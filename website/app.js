@@ -440,6 +440,9 @@ async function showDetails(row, benchmarkFields = null) {
     ui["detail-fields"].replaceChildren(...fieldsList(entries));
     ui["detail-fields"].parentElement.open = false;
     ref.replaceChildren();
+    if (row.collection === "core_IPs") {
+        ref.append(element("p", "The evGF2@HF and qsGF2 core-IP data use SRG regularization with flow parameter s = 1. The evGW@HF and qsGW core-IP data use s = 500."));
+    }
     matrix.textContent = "Loading calculated energies…";
     showGeometryLinks(row, byId("detail-geometries"));
     if (!ui.detail.open) ui.detail.showModal();

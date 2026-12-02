@@ -75,6 +75,7 @@ async function loadBenchmark(params = new URLSearchParams()) {
     benchData = [];
     get("figure").hidden = true;
     get("gf2").hidden = true;
+    get("core-settings").hidden = group !== "core_IPs";
     for (const field of ["export", "export-stats", "share"]) get(field).disabled = true;
     get("stats").replaceChildren();
     get("inspect").replaceChildren(option("Select a state", ""));

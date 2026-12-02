@@ -74,6 +74,10 @@ Missing charged energies are omitted and missing uncertainties or weights
 remain blank. The separate `charged/core_IPs/output.json` lacks a molecule,
 site, and method identifier and remains in the source tree.
 
+For core ionizations, `evGF2@HF` and `qsGF2` use SRG regularization with
+flow parameter `s = 1`. The core-IP benchmark and state-details views
+display this setting. The `evGW@HF` and `qsGW` core-IP data use `s = 500`.
+
 ## Publish
 
 Set **Settings → Pages → Build and deployment → Source** to **GitHub

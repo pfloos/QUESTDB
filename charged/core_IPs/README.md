@@ -2,7 +2,7 @@
 
 ## GF2 core-IP benchmark
 
-The per-target JSON files include `GF2@HF`, `evGF2@HF`, and `qsGF2` core ionization energies at aug-cc-pCVTZ for all 84 CVS core targets. `GF2@HF` is the single-shot HF-based calculation. The eigenvalue-self-consistent and quasiparticle-self-consistent results use the SRG variants identified in the source data.
+The per-target JSON files include `GF2@HF`, `evGF2@HF`, and `qsGF2` core ionization energies at aug-cc-pCVTZ for all 84 CVS core targets. `GF2@HF` is the single-shot HF-based calculation. The `evGF2@HF` and `qsGF2` results use similarity renormalization group (SRG) regularization with flow parameter **`s = 1`**.
 
 The JSON entries preserve the supplied energy precision and include the reported `Z` for `GF2@HF` and `evGF2@HF`. The qsGF2 self-energy derivative diagnostic is recorded only in the provenance table.
 
