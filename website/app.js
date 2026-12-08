@@ -31,6 +31,29 @@ function option(label, value) {
     return node;
 }
 
+// Preserve source codes for filtering; missing labels do not imply an orbital assignment.
+function transitionType(row) {
+    if (!row.fields) return null;
+    const code = String(row.type ?? "").trim();
+    return !code || code === "n.d." ? "unspecified" : code;
+}
+
+function transitionTypeLabel(code) {
+    const labels = {
+        ppi: "π → π*", npi: "n → π*", spi: "σ → π*",
+        nsi: "n → σ*", psi: "π → σ*", nspi: "(n/σ) → π*",
+        "n3p/ppi": "n → 3p / π → π* (mixed)",
+        dou: "Double excitation", unspecified: "Unspecified",
+    };
+    if (labels[code]) return labels[code];
+    const rydberg = /^([np])([34][spd])$/.exec(code);
+    if (rydberg) return `${rydberg[1] === "p" ? "π" : "n"} → ${rydberg[2]}`;
+    const atomic = /^(si|[2345][spd])([345][spd])$/.exec(code);
+    if (atomic) return `${atomic[1] === "si" ? "σ" : atomic[1]} → ${atomic[2]}`;
+    // Keep uncommon legacy codes verbatim rather than guess their meaning.
+    return `${code} (source label)`;
+}
+
 function choices(select, label, values) {
     select.replaceChildren(option(label, ""), ...values.map(value => option(value, value)));
 }
@@ -296,13 +319,14 @@ const facetValues = {
     method: row => row.calculations.map(item => item.method),
     basis: row => row.calculations.map(item => item.basis),
     character: row => [row.character],
+    type: row => [transitionType(row)],
     spin: row => [row.spin],
     transition: row => [row.fields ? (row.fluorescence ? "Fluorescence" : "Vertical excitation") : row.state],
 };
 const facetLabels = {collection: "Collection", method: "Method", basis: "Basis set", character: "Character",
-    spin: "Multiplicity", transition: "Transition"};
+    spin: "Multiplicity", type: "Transition type", transition: "Transition"};
 const facetFormats = {collection: collectionName, character: value => characterNames[value] ?? value,
-    spin: value => spinNames[value] ?? value};
+    spin: value => spinNames[value] ?? value, type: transitionTypeLabel};
 const exploreFilters = Object.fromEntries(Object.keys(facetValues).map(key =>
     [key, createFilter(byId(key), facetLabels[key], () => { page = 0; renderExplore(); })]));
 const columns = ["Molecule", "State", "Collection", "Character", "Method", "Basis", "Energy (eV)",
@@ -554,7 +578,7 @@ function init() {
         const revision = element("a", manifest.revision.slice(0, 7));
         revision.href = `${manifest.repository}/commit/${manifest.revision}`;
         ui.snapshot.replaceChildren(
-            `${manifest.neutralStates.toLocaleString()} neutral states · ${manifest.collections.length} collections · ${manifest.date.slice(0, 10)} · `, revision
+            `${manifest.neutralStates.toLocaleString()} neutral states · ${manifest.chargedStates.toLocaleString()} charged states · ${manifest.collections.length} collections · ${manifest.date.slice(0, 10)} · `, revision
         );
         for (const link of document.querySelectorAll("[data-source]")) {
             link.href = sourceLink(link.dataset.source, "tree");

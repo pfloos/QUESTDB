@@ -13,12 +13,23 @@ load the JSON collections. The site is built from the repository's JSON data
 and geometry registry. The Explorer displays 40 records per page and exports
 the full filtered result as CSV with state IDs, source URLs, and the commit.
 
+The homepage counts neutral and charged states separately. Charged counts use
+distinct state IDs, so additional methods and basis sets do not inflate the total.
+
 ## Explore
 
 Search accepts a molecule name, formula, source alias, or state text. Formula
 matches preserve separate isomers. The formula index is generated from XYZ
 element counts. Common names and display formulas that differ from those
 counts are maintained in `catalog.py`.
+
+Explore and Benchmark include a multiselect **Transition type** filter for
+recorded orbital assignments (for example π → π* or n → π*), Rydberg
+transitions and double excitations. Missing neutral assignments appear as
+**Unspecified**. Charged collections have no neutral orbital assignments,
+so this filter is hidden in their Benchmark view. Source codes are trimmed;
+uncommon legacy labels are retained verbatim rather than inferred. Shared
+benchmark links preserve transition-type selections.
 
 The molecule page gathers states from all associated collections and puts
 the canonical geometry first. It also lists separately documented structures

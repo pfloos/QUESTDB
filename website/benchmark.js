@@ -8,7 +8,7 @@ let benchStats = [], plotPoints = [];
 let methodOptions = [], pickedReference;
 
 const filters = Object.fromEntries([
-    ["sector", "Transition"], ["spin", "Multiplicity"], ["character", "Character"],
+    ["sector", "Transition"], ["spin", "Multiplicity"], ["character", "Character"], ["type", "Transition type"],
     ["method-list", "Method", "None"], ["basis", "Basis set"], ["spec", "Exact combinations"],
 ].map(([key, label, empty]) => [key, createFilter(get(key), label, renderBenchmark, empty)]));
 
@@ -105,6 +105,7 @@ async function loadBenchmark(params = new URLSearchParams()) {
         filters.sector.options(sectors, value => value === "IP" ? "Valence IPs" : value);
         filters.spin.options(sorted(benchRows.map(({row}) => row.spin)), value => spinNames[value] ?? value);
         filters.character.options(sorted(benchRows.map(({row}) => row.character)), value => characterNames[value] ?? value);
+        filters.type.options(sorted(benchRows.map(({row}) => transitionType(row))), transitionTypeLabel);
         filters["method-list"].options(methods);
         filters.basis.options(bases);
         filters.spec.options(methodOptions.map(spec => spec.key), methodLabel);
@@ -126,7 +127,7 @@ async function loadBenchmark(params = new URLSearchParams()) {
         filters.basis.set(shared ? params.getAll("basis").map(basis => sharedBasisLabel(basis, neutral))
             : bases.includes(preferredBasis) ? [preferredBasis] : []);
         filters.sector.set(shared ? params.getAll("sector") : group === "valence_IPs" ? ["IP"] : []);
-        for (const facet of ["spin", "character"]) filters[facet].set(params.getAll(facet));
+        for (const facet of ["spin", "character", "type"]) filters[facet].set(params.getAll(facet));
         filters.spec.set(params.getAll("spec").map(spec => sharedSpecKey(spec, neutral)));
         get("gf2").hidden = group !== "core_IPs" || !coreGF2Methods.every(method => methods.includes(method));
         benchReady = true;
@@ -162,7 +163,7 @@ function renderBenchmark() {
     const allowsMethod = spec => selections["method-list"].has(spec.method);
     const allowsBasis = spec => !selections.basis.size || selections.basis.has(spec.basis);
     const allowsSpec = spec => !exact.size || exact.has(spec.key ?? specKey(spec.method, spec.basis));
-    const facets = {sector: row => row.state, spin: row => row.spin, character: row => row.character};
+    const facets = {sector: row => row.state, spin: row => row.spin, character: row => row.character, type: transitionType};
     const counts = Object.fromEntries(Object.keys(filters).map(key => [key, new Map()]));
     const eligible = [];
     const coverage = new Map();

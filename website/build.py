@@ -294,6 +294,8 @@ def main():
         "geometries": len(geometries),
         "geometryDownloads": downloads, "benchmarkPacks": packs,
         "neutralStates": sum(c["rows"] for c in collections if c["kind"] == "neutral"),
+        "chargedStates": sum(len({row["stateId"] for row in collection_rows[c["id"]]})
+                             for c in collections if c["kind"] == "charged"),
     }
     write_json(assets / "manifest.json", manifest)
     template = (ROOT / "website/index.html").read_text(encoding="utf-8")
