@@ -5,6 +5,8 @@ It provides highly detailed information for each excited state, including both p
 
 For these neutral-excitation collections, TBEs and method energies without an explicit basis label use **aug-cc-pVTZ (AVTZ)** by default. `TBE/AVTZ` is the reference at that basis. `TBE/AVQZ` is a separate reference at aug-cc-pVQZ. Explicit basis labels on energies and properties take precedence, including the aug-cc-pVDZ labels on some single-excitation percentages. All excitation energies are in eV. Charged collections specify their basis sets separately in [`charged/README.md`](../charged/README.md).
 
+The [reviewed TBE corrections of 8 December 2026](TBE-corrections-2026-12-08.md) document the reconciled references in the JSON files and spreadsheets.
+
 | Subset       | Compounds Total | Nature            | Transitions Total | Safe | 1–2 atoms | 3–5 atoms | 6–9 atoms | 10–16 atoms | S   | T   | D   | Q   | Valence | Rydberg | GD  | PD  | CT  | FL |
 |--------------|------------------|--------------------|--------------------|--------|-----------|-----|-----|--------|-----|-----|-----|-----|-------------------------------|---------|-----|-----|-----|----|
 | **Main**     | 117              | Organic & Inorganic      | 927                | 837    | 129       | 318 | 338 | 142    | 582 | 345 |     |     | 659       | 259     | 28  | 21  | 28  | 10 |
