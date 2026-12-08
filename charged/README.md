@@ -4,6 +4,21 @@ This directory gathers high-quality data on **charged excitations** from the **Q
 
 📌 At this stage, the dataset includes **electron-removal processes** (i.e., ionization potentials). Future updates aim to incorporate **electron-addition transitions** (e.g., electron affinities).
 
+## 📊 Data Overview
+
+| Subset | Molecules | Reference transitions | Removal process | Reference basis |
+|--------|----------:|----------------------:|-----------------|-----------------|
+| **Valence IPs** | 23 | 58 | One electron; inner- and outer-valence ionization | aug-cc-pVTZ |
+| **Valence satellites** | 21 | 42 | One electron; satellite states | aug-cc-pVTZ |
+| **Core IPs** | 43 | 84 | One electron; selected core sites | aug-cc-pCVTZ |
+| **Singlet DIPs** | 23 | 23 | Two electrons; singlet final states | aug-cc-pVTZ |
+| **Triplet DIPs** | 23 | 23 | Two electrons; triplet final states | aug-cc-pVTZ |
+| **Total** | **51 unique** | **230** | One- and two-electron removal | Collection-dependent |
+
+Counts refer to distinct transitions with finite selected-CI reference energies at the listed basis. Core references use the core-valence separation (CVS) approximation. The total of 51 molecules is the union across the canonical species in the geometry registry; molecules shared by several subsets are counted once. All energies are in eV.
+
+Additional basis sets are available with collection-dependent coverage. In particular, aug-cc-pVQZ provides 56 valence IPs and 35 satellites, while aug-cc-pCVQZ provides 34 core IPs. The [website explorer and benchmark](https://pfloos.github.io/QUESTDB/) expose the method and basis coverage of each collection.
+
 ---
 
 ## 📂 Contents
