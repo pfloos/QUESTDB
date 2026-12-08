@@ -42,6 +42,7 @@ async function openMolecule(id) {
             }
             return item;
         }));
+        if (!records.length && molecule.geometryNote) geometries.append(element("p", molecule.geometryNote));
         moleculeRows = collectionRows.flat().filter(row => row.moleculeId === id);
         const neutral = sorted(moleculeRows.filter(row => row.fields && !row.fluorescence && Number.isFinite(row.energy))
             .map(row => row.collection));

@@ -9,6 +9,8 @@ Use [`registry.json`](registry.json) to find the canonical XYZ and the original 
 - When the same structure is present in the neutral and charged collections, the neutral XYZ is canonical. For structures unique to the charged collections, use the valence-IP XYZ where available, followed by the core-IP XYZ. Different charge states, isomers, electronic-state geometries, and documented conformers or symmetry variants have distinct records.
 - `texLine` points to the coordinate block in [the neutral geometry TeX source](TeX/QUEST-geometries.tex). The CON XYZ was regenerated from that coordinate block with one conversion from bohr to ångströms.
 
+`pendingSpecies` lists systems with excitation data but no validated geometry. It currently records Selenoindigo (Model), whose corrected coordinates are awaited. These entries are excluded from XYZ archives. The four available [December 2026 CHROM additions](../data/CHROM-additions-2026-12-08.md) are included in the canonical registry and downloads.
+
 The [geometry explorer](https://pfloos.github.io/QUESTDB/#geometries) provides the canonical archive and collection downloads.
 
 Welcome to the **Geometries** section of the QUEST Database!

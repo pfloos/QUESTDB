@@ -11,10 +11,12 @@ The [reviewed TBE corrections of 8 December 2026](TBE-corrections-2026-12-08.md)
 |--------------|------------------|--------------------|--------------------|--------|-----------|-----|-----|--------|-----|-----|-----|-----|-------------------------------|---------|-----|-----|-----|----|
 | **Main**     | 117              | Organic & Inorganic      | 927                | 837    | 129       | 318 | 338 | 142    | 582 | 345 |     |     | 659       | 259     | 28  | 21  | 28  | 10 |
 | **Rad**      | 33               | Open-shell         | 281                | 225    | 201       | 80  |     |        |     |     | 217 | 64  | 166       | 82      | 11  | 22  |     |    |
-| **Chrom**    | 18               | Organic Chromophore       | 158                | ~135  |           |     |     | 158    | 86  | 72  |     |     | 149    | 9       |     | 7   |     |    |
+| **Chrom**    | 23               | Organic Chromophore       | 203                | ~135* |           |     |     | 203    | 110 | 93  |     |     | 194    | 9       |     | 11  |     |    |
 | **Bio**      | 5                | Nucleobases        | 56                 | ~51   |           |     | 33  | 23     | 35  | 21  |     |     | 40         | 16      |     |     |     |    |
 | **TM**       | 11               | Transition metal diatomics | 67                 | 46     | 67        |     |     |        | 28  | 23  | 16  |     |   |         | 4   |     |     |    |
-| **QUEST**    | 184              |                    | 1489               | ~1294   | 397       | 398 | 371 | 323    | 731 | 461 | 233 | 64  | 1014      | 366     | 43  | 50  | 28  | 10 |
+| **QUEST**    | 189              |                    | 1534               | ~1294*  | 397       | 398 | 371 | 368    | 755 | 482 | 233 | 64  | 1059      | 366     | 43  | 54  | 28  | 10 |
+
+*Safety classifications for the 45 new CHROM transitions are not yet assigned; the approximate safe counts above exclude these additions. See the [CHROM addition notes](CHROM-additions-2026-12-08.md) for sources, approved metadata corrections, and the pending Selenoindigo geometry.*
 
 *S, T, D, and Q refer to singlet, triplet, doublet, and quartet states, respectively.  
 GD, PD, CT, and FL denote genuine double, partial double, charge transfer, and fluorescence, respectively.*

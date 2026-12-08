@@ -85,7 +85,7 @@ function showGeometryLinks(row, target) {
         if (!geometry) {
             const link = moleculeLink(row);
             link.textContent = "Browse the molecule’s geometries";
-            target.replaceChildren(element("p", "No calculation geometry is assigned in the registry."), link);
+            target.replaceChildren(element("p", row.geometryNote ?? "No calculation geometry is assigned in the registry."), link);
             return;
         }
         const original = row.benchmarkXyz && row.benchmarkXyz !== geometry.source;

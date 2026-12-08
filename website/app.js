@@ -426,7 +426,10 @@ async function showDetails(row, benchmarkFields = null) {
     ui["detail-title"].replaceChildren(moleculeLabel(row), " · ", stateLabel(row.state.trim()));
     if (row.root || row.occurrence > 1) ui["detail-title"].append(` #${row.root ?? row.occurrence}`);
     ui["detail-source"].href = sourceLink(row.source);
-    byId("detail-paper").href = `https://doi.org/${row.paper}`;
+    const paper = byId("detail-paper");
+    paper.textContent = row.paper ? "Collection reference" : "Unpublished data";
+    if (row.paper) paper.href = `https://doi.org/${row.paper}`;
+    else paper.removeAttribute("href");
     byId("detail-molecule").href = moleculeLink(row).href;
     const ref = byId("detail-reference");
     const matrix = byId("detail-matrix");
@@ -560,6 +563,7 @@ function init() {
             const li = element("li");
             const title = element("strong", pack.name);
             const details = element("small", `${pack.count} states · ${pack.geometries} XYZ · ${pack.reference}`);
+            if (pack.pendingGeometries) details.append(` · ${pack.pendingGeometries} additional states await corrected geometries (listed in ZIP)`);
             const link = element("a", "Download ZIP");
             link.href = snapshotUrl(pack.file);
             link.download = "";

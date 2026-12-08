@@ -19,6 +19,8 @@ PAPERS = {
     "DIPs": "10.1063/5.0250155",
 }
 NAMES = {
+    "indigo_model": "Indigo (Model)", "thioindigo_model": "Thioindigo (Model)",
+    "selenoindigo_model": "Selenoindigo (Model)",
     "Ar": "Argon", "BeO": "Beryllium monoxide", "BF": "Boron monofluoride",
     "BH": "Boron monohydride", "BH2": "Boron dihydride radical", "BH3": "Borane", "BN": "Boron mononitride",
     "CH2CHF": "Vinyl fluoride", "CH3CN": "Acetonitrile", "CH3F": "Fluoromethane",
@@ -70,6 +72,15 @@ def annotate(root, collections, geometries, registry):
     geometry_by_id = {g["id"]: g for g in geometries}
     by_label = defaultdict(list)
     species_index = {}
+    pending = registry.get("pendingSpecies", {})
+    for species, entry in pending.items():
+        if any(g["species"] == species for g in geometries):
+            raise ValueError(f"{species}: remove pending status once a geometry is registered")
+        species_index[species] = {
+            "id": species, "name": entry["name"], "formula": entry["formula"],
+            "aliases": {entry["formula"], *entry["labels"]}, "collections": set(),
+            "geometries": [], "geometryNote": entry["note"],
+        }
     for geometry in geometries:
         entry = registry["geometries"][geometry["id"]]
         species = entry["species"]
@@ -97,6 +108,9 @@ def annotate(root, collections, geometries, registry):
                 # An exact XYZ stem outranks a normalized collision (BH2/BH_2).
                 exact = [g for g in candidates if Path(g["source"]).stem.casefold() == row["molecule"].strip().casefold()]
                 candidate_species = {g["moleculeId"] for g in exact or candidates}
+                if not candidate_species:
+                    candidate_species = {key for key, entry in pending.items()
+                                         if group in entry["collections"] and row["molecule"].strip() in entry["labels"]}
                 if len(candidate_species) != 1:
                     raise ValueError(f"{row['source']}: ambiguous or missing species for {row['molecule']!r}")
                 species = candidate_species.pop()
@@ -122,7 +136,10 @@ def annotate(root, collections, geometries, registry):
                 species = geometry_by_id[row["geometryId"]]["moleculeId"]
             molecule = species_index[species]
             row.update(collection=group, moleculeId=species, name=molecule["name"],
-                       formula=molecule["formula"], paper=PAPERS[group])
+                       formula=molecule["formula"],
+                       paper=None if row.get("fields", {}).get("Reference") == "Unpublished" else PAPERS[group])
+            if molecule.get("geometryNote"):
+                row["geometryNote"] = molecule["geometryNote"]
             molecule["collections"].add(group)
             molecule["aliases"].add(row["molecule"].strip())
 
@@ -141,6 +158,10 @@ def write_pack(out, slug, title, rows, geometries, repository, revision):
     if not rows:
         raise ValueError(f"No reference states for benchmark pack {slug}")
     charged = "basis" in rows[0]
+    pending = [row for row in rows if not row.get("geometryId")]
+    rows = [row for row in rows if row.get("geometryId")]
+    if not rows:
+        raise ValueError(f"No geometries available for benchmark pack {slug}")
     reference_basis = rows[0]["basis"] if charged else "aug-cc-pVTZ"
     reference = f"{'sCI' if charged else 'TBE'} / {reference_basis}"
     reference_rows = [["state_id", "molecule", "formula", "state", "site", "root",
@@ -162,7 +183,8 @@ def write_pack(out, slug, title, rows, geometries, repository, revision):
         reference_rows.append([
             row["stateId"], row["name"], row["formula"], row["state"].strip(), row.get("site", ""),
             row.get("root", row.get("occurrence")), xyz,
-            reference, row["energy"], f"{repository}/blob/{revision}/{row['source']}", f"https://doi.org/{row['paper']}",
+            reference, row["energy"], f"{repository}/blob/{revision}/{row['source']}",
+            f"https://doi.org/{row['paper']}" if row.get("paper") else "Unpublished",
             row.get("uncertainty"), row.get("safe"), row.get("spin"), row.get("character"), row.get("type"),
             fields.get("Special ?"), "sCI" if charged else fields.get("Method", fields.get("Method (all in RO)")),
             row.get("referenceQZ"), fields.get("Corr. Method"),
@@ -175,6 +197,12 @@ def write_pack(out, slug, title, rows, geometries, repository, revision):
 
     geometry_count = len(files)
     files["reference.csv"] = csv_bytes(reference_rows)
+    if pending:
+        files["geometry-pending.csv"] = csv_bytes([
+            ["state_id", "molecule", "formula", "state", "reference_eV", "source_json", "geometry_status"],
+            *([row["stateId"], row["name"], row["formula"], row["state"].strip(), row["energy"],
+               f"{repository}/blob/{revision}/{row['source']}", row["geometryNote"]] for row in pending),
+        ])
     files["results-template.csv"] = csv_bytes([
         ["state_id", "method", "basis", "calculated_eV"],
         *([r[0], "", "", ""] for r in reference_rows[1:]),
@@ -184,7 +212,9 @@ def write_pack(out, slug, title, rows, geometries, repository, revision):
         f"{repository}/commit/{revision}\n"
         f"{len(rows)} states · {geometry_count} geometries · {reference}\n\n"
         "reference.csv defines the benchmark cases, energies in eV, geometry paths and citations.\n"
-        "Empty metadata fields mean the source does not report a value.\n"
+        + (f"{len(pending)} additional states await corrected geometries. Their references are in geometry-pending.csv; "
+           "they are available in the website benchmark but are excluded from the ready-to-run template.\n" if pending else "")
+        + "Empty metadata fields mean the source does not report a value.\n"
         + ("Charged root indices are one-based positions in the source arrays, grouped by state/sector.\n"
            if charged else
            "Neutral root numbers count repeated symmetry labels for a molecule in source order.\n"
@@ -203,6 +233,7 @@ def write_pack(out, slug, title, rows, geometries, repository, revision):
     return {
         "name": title, "file": filename, "count": len(rows), "geometries": geometry_count,
         "reference": reference, "kind": "charged" if charged else "neutral",
+        **({"pendingGeometries": len(pending)} if pending else {}),
     }
 
 
