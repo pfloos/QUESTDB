@@ -95,3 +95,5 @@ move notice. Its source and history are in
 ## Unpublished additions and pending geometries
 
 The [December 2026 CHROM additions](../data/CHROM-additions-2026-12-08.md) use `Reference: Unpublished` in their source JSON. Their details and benchmark citations do not link to an earlier collection paper. `pendingSpecies` in the geometry registry supports explicit molecule names, formulas, and search while corrected coordinates are awaited. Such states remain available in the online benchmark; benchmark ZIPs list them in `geometry-pending.csv` separately from cases with runnable geometries.
+
+All five December 2026 CHROM geometries are now validated and registered, including Selenoindigo (Model). The CHROM benchmark ZIP contains all 203 states and 23 XYZ files, with no pending-geometry exclusions.

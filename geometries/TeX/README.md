@@ -9,7 +9,7 @@ This folder provides the **Cartesian coordinates** of all molecules, compiled in
 - `QUEST-geometries.tex` — LaTeX source file containing the full list of molecular geometries.
 - `QUEST-geometries.pdf` — Human-readable PDF generated from the LaTeX source for easy viewing.
 
-The four available December 2026 CHROM additions are included in the TeX source and appended to the PDF as pages S74–S77. The uncorrected Selenoindigo block is excluded.
+All five December 2026 CHROM additions are included in the TeX source and appended to the PDF as pages S74–S78. The corrected Selenoindigo structure is on page S78.
 
 ## ⚡ Important Information
 

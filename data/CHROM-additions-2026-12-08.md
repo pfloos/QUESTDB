@@ -7,10 +7,10 @@ The following unpublished results were supplied in `QUEST-All.xlsx` and
 |---|---|---:|---:|---:|---|
 | Dithiophthalimide | C8H5NS2 | 9 | 5 | 14 | Available |
 | Indigo (Model) | C8H6N2O2 | 4 | 4 | 8 | Available |
-| Selenoindigo (Model) | C8H4O2Se2 | 4 | 4 | 8 | Corrected coordinates pending |
+| Selenoindigo (Model) | C8H4O2Se2 | 4 | 4 | 8 | Available |
 | Thioindigo (Model) | C8H4O2S2 | 4 | 4 | 8 | Available |
 | Xanthone | C13H8O2 | 3 | 4 | 7 | Available |
-| Total | | 24 | 21 | 45 | Four new structures |
+| Total | | 24 | 21 | 45 | Five new structures |
 
 CHROM now contains **23 systems and 203 transitions**. The complete neutral
 database contains **1,534 transitions**. All 45 new TBEs use **aug-cc-pVTZ**.
@@ -40,21 +40,21 @@ the JSON files. Existing records and earlier reviewed TBE corrections are retain
 
 ## Geometries and downloads
 
-The four available geometries were optimized at **CCSD(T)(FC)/cc-pVTZ**.
+All five geometries were optimized at **CCSD(T)(FC)/cc-pVTZ**.
 Their source coordinates are retained in bohr in the TeX document, and
 converted once to angstrom for the canonical XYZ files using
-1 bohr = 0.529177210903 angstrom. The four new coordinate pages are appended
-to the existing geometry PDF, preserving its original pages and bookmarks.
+1 bohr = 0.529177210903 angstrom. The five new coordinate pages are appended
+to the existing geometry PDF as pages S74-S78, preserving its original pages
+and bookmarks.
 
-The supplied Selenoindigo block is identical to Thioindigo and contains sulfur.
-It is **not imported**. `geometries/registry.json` records its pending status
-under `pendingSpecies`, separately from the available geometries. When the
-correct coordinates arrive, add the canonical XYZ and geometry entry and remove
-the corresponding `pendingSpecies` entry. The website build checks that a
-species cannot have both available and pending geometry registrations.
+The corrected Selenoindigo geometry was supplied in `QUEST-Geom(1).tex` on
+8 December 2026. It contains two selenium atoms and distinct coordinates,
+consistent with C8H4O2Se2. It replaces the earlier, rejected duplicate of
+Thioindigo. Its pending status has been removed from the registry and website.
+The corrected spreadsheets confirm the already applied spin, size, and
+basis-header changes. No further excitation-energy changes were required.
 
-All 203 CHROM transitions are available in the website explorer and benchmark.
-The CHROM benchmark ZIP contains **195 ready-to-run states and 22 geometries**.
-Its separate `geometry-pending.csv` preserves the eight Selenoindigo references
-and source links until a reproducible geometry can be included. Geometry ZIP
-archives contain only validated, available structures.
+All **203 CHROM transitions and 23 geometries** are now included in the website,
+the ready-to-run benchmark ZIP, and the CHROM geometry archive. Every benchmark
+reference has an assigned calculation geometry; no separate pending-geometry
+CSV is needed.

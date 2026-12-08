@@ -16,7 +16,7 @@ The [reviewed TBE corrections of 8 December 2026](TBE-corrections-2026-12-08.md)
 | **TM**       | 11               | Transition metal diatomics | 67                 | 46     | 67        |     |     |        | 28  | 23  | 16  |     |   |         | 4   |     |     |    |
 | **QUEST**    | 189              |                    | 1534               | ~1294*  | 397       | 398 | 371 | 368    | 755 | 482 | 233 | 64  | 1059      | 366     | 43  | 54  | 28  | 10 |
 
-*Safety classifications for the 45 new CHROM transitions are not yet assigned; the approximate safe counts above exclude these additions. See the [CHROM addition notes](CHROM-additions-2026-12-08.md) for sources, approved metadata corrections, and the pending Selenoindigo geometry.*
+*Safety classifications for the 45 new CHROM transitions are not yet assigned; the approximate safe counts above exclude these additions. See the [CHROM addition notes](CHROM-additions-2026-12-08.md) for sources, approved metadata corrections, and all five new geometries.*
 
 *S, T, D, and Q refer to singlet, triplet, doublet, and quartet states, respectively.  
 GD, PD, CT, and FL denote genuine double, partial double, charge transfer, and fluorescence, respectively.*

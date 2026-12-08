@@ -6,10 +6,11 @@ let rotation = [0.3, 0.5], structureZoom = 1, dragStart;
 const covalentRadii = {
     H: .31, Li: 1.28, Be: .96, B: .84, C: .76, N: .71, O: .66, F: .57,
     Al: 1.21, Si: 1.11, P: 1.07, S: 1.05, Cl: 1.02, Sc: 1.70, Ti: 1.60, Cu: 1.32, Zn: 1.22,
+    Se: 1.20, // Cordero et al., Dalton Trans. (2008), DOI: 10.1039/B801115J.
 };
 const atomColors = {
     H: "#ecf1f7", C: "#43546b", N: "#3867c5", O: "#d34536", F: "#48a157",
-    Cl: "#398a42", S: "#e2b43a", P: "#db8333", B: "#c07863", Cu: "#a96535",
+    Cl: "#398a42", S: "#e2b43a", Se: "#d18b22", P: "#db8333", B: "#c07863", Cu: "#a96535",
 };
 
 function navigate() {
