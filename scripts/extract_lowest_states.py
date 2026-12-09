@@ -1,6 +1,6 @@
 import json
 import argparse
-from pathlib import Path
+from quest_data import excitation_rows, input_files
 
 def find_lowest_energy_state(data, target_spin, vr_filter):
     """Find the lowest TBE/AVTZ energy state matching the given spin and V/R filter."""
@@ -30,21 +30,14 @@ def main():
     parser.add_argument("-o", "--output", default="lowest_states.json", help="Output JSON filename")
     args = parser.parse_args()
 
-    input_dir = Path(args.directory)
-    assert input_dir.is_dir(), f"Invalid directory: {input_dir}"
-
     results = []
 
-    for json_file in sorted(input_dir.glob("*.json")):
-        try:
-            with open(json_file, 'r') as f:
-                data = json.load(f)
-            lowest_state = find_lowest_energy_state(data, args.spin, args.vr)
-            if lowest_state:
-                lowest_state["Source File"] = json_file.name
-                results.append(lowest_state)
-        except Exception as e:
-            print(f"⚠️ Error processing {json_file.name}: {e}")
+    for json_file in input_files(args.directory):
+        data = excitation_rows(json_file)
+        lowest_state = find_lowest_energy_state(data, args.spin, args.vr)
+        if lowest_state:
+            lowest_state["Source File"] = str(json_file)
+            results.append(lowest_state)
 
     with open(args.output, 'w') as f:
         json.dump(results, f, indent=2)

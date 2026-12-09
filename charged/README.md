@@ -1,6 +1,6 @@
 # ⚡ Charged Excitations of the QUEST Database
 
-This directory gathers high-quality data on **charged excitations** from the **QUEST database**, offering a benchmark for state-of-the-art electronic structure methods.
+The molecular JSON collections contain the charged excitation energies. This directory contains their provenance, benchmark geometries and documentation.
 
 📌 At this stage, the dataset includes **electron-removal processes** (i.e., ionization potentials). Future updates aim to incorporate **electron-addition transitions** (e.g., electron affinities).
 
@@ -23,7 +23,7 @@ Additional basis sets are available with collection-dependent coverage. In parti
 
 ## 📂 Contents
 
-### 🔹 `valence_IPs/`  
+### [Valence molecular JSON](../data/molecular/valence_IPs)
 **Inner- and Outer-Valence Ionization Potentials & Satellite Transitions**  
 Based on the study by [Marie and Loos (2024)](https://pubs.acs.org/10.1021/acs.jctc.4c00216), this dataset focuses on:
 - **58 valence ionization potentials**
@@ -39,11 +39,11 @@ Each molecule’s `.json` file contains:
 
 ---
 
-### 🔹 `core_IPs/`  
+### [Core molecular JSON](../data/molecular/core_IPs)
 **Core Ionization Potentials**  
 Based on the study by [Marie, Burth and Loos (2026)](https://arxiv.org/pdf/2604.05920), this dataset provides high-quality reference data for core-level ionization potentials. This new collection is intended to support benchmarking of methods that target deep core electrons and core spectroscopies (XPS-like transitions).
 
-What to expect in `charged/core_IPs/`:
+The core collection provides:
 - Per-molecule `.json` files containing core-ionization energies (vertical) for selected atoms/sites in each molecule
 - FCI reference values are obtained in the core-valence separation (CVS) approximation.
 - Method-specific results from high-level approaches (ΔSCF, EOM-CC variants, Green's function and related many-body approaches) and notes on convergence/uncertainty
@@ -66,7 +66,7 @@ because equivalent sites could not be distinguished by their orbital populations
 
 ---
 
-### 🔹 `DIPs/`  
+### [Double-ionization molecular JSON](../data/molecular/DIPs)
 **Valence Double Ionization Potentials (DIPs)**  
 From [Marie *et al.* (2024)](https://doi.org/10.1063/5.0250155), this set includes:
 - **Singlet and triplet DIPs** for 23 molecules

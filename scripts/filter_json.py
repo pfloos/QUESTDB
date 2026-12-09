@@ -1,11 +1,12 @@
 import json
-import os
 import argparse
 from collections import Counter
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
 from rich import box
+
+from quest_data import excitation_rows, input_files
 
 console = Console()
 
@@ -15,28 +16,10 @@ def parse_list(arg):
 def parse_int_list(arg):
     return [int(x) for x in arg.split(",")] if arg else None
 
+
 def load_json_files(paths):
-    all_data = []
-    for path in paths:
-        if os.path.isdir(path):
-            for filename in os.listdir(path):
-                if filename.endswith(".json"):
-                    with open(os.path.join(path, filename), "r") as f:
-                        chunk = json.load(f)
-                        if isinstance(chunk, list):
-                            all_data.extend(chunk)
-                        else:
-                            raise ValueError(f"File {filename} does not contain a list.")
-        elif os.path.isfile(path) and path.endswith(".json"):
-            with open(path, "r") as f:
-                chunk = json.load(f)
-                if isinstance(chunk, list):
-                    all_data.extend(chunk)
-                else:
-                    raise ValueError(f"File {path} does not contain a list.")
-        else:
-            raise ValueError(f"{path} is not a valid file or directory.")
-    return all_data
+    return [row for path in paths for file in input_files(path) for row in excitation_rows(file)]
+
 
 def filter_excitations(
     input_files, output_file,

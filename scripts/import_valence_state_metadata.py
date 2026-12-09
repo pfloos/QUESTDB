@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from catalog import state_id
+from molecular_data import valence_references
 
 BASES = ['6-31+G*', 'aug-cc-pVDZ', 'aug-cc-pVTZ', 'aug-cc-pVQZ']
 TABLES = {'T1', 'T3', 'T4', 'T5', 'T8', 'T9'}
@@ -40,13 +41,7 @@ def scalars(cells):
 
 
 def references():
-    result = []
-    for path in sorted((ROOT / 'charged/valence_IPs').glob('*.json')):
-        for sector, entries in json.loads(path.read_text()).items():
-            sci = next(item['sCI']['Energy'] for item in entries if 'sCI' in item)
-            for i in range(max(len(values) for values in sci.values())):
-                values = [sci.get(basis, [])[i] if len(sci.get(basis, [])) > i else None for basis in BASES]
-                result.append(dict(path=path.relative_to(ROOT).as_posix(), sector=sector, root=i + 1, values=values))
+    result = [record for _, record in valence_references(ROOT / 'data/molecular', BASES)]
     if len(result) != 100:
         raise ValueError('Expected 58 valence IPs and 42 satellites')
     return result

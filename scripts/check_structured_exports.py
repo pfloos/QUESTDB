@@ -6,12 +6,15 @@ import sys
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'website'))
+from charged_metadata import core_targets
 
 
 def main():
     site = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'site'
     core_states, valence_states = set(), set()
     exchange, flows = Counter(), Counter()
+    known_core = core_targets(ROOT)
     with ZipFile(site / 'data/v2/QUESTDB-v2.zip') as archive:
         for name in archive.namelist():
             if not name.startswith(('core_IPs/', 'valence_IPs/')):
@@ -21,7 +24,7 @@ def main():
             if name.startswith('core_IPs/'):
                 core_states.update(states)
                 for state in states.values():
-                    if state['ionization']['atomic_shell'] != '1s' or not state['ionization']['element']:
+                    if state['ionization'] != known_core[Path(state['source']['path']).stem]:
                         raise ValueError('Missing ionized element/shell')
             else:
                 valence_states.update(states)

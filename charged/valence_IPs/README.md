@@ -1,5 +1,7 @@
 ## 🔍 Inner- and Outer-valence Ionization Potentials & Satellite Transitions
 
+The maintained molecular files are in [`data/molecular/valence_IPs/`](../../data/molecular/valence_IPs).
+
 Welcome to the data directory accompanying the study by [Marie and Loos](https://pubs.acs.org/10.1021/acs.jctc.4c00216), focusing on **valence ionization potentials (IPs)** and **satellite transitions** across a set of 23 representative molecules.
 
 📁 This folder contains:

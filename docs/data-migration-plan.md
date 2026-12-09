@@ -24,7 +24,10 @@ inputs must come from the Git repository, not chat attachments.
 - [x] **P3 — Website cutover and compatibility.** Explore, Benchmark, state
   details, molecule pages and benchmark packs use the versioned molecular
   data. The build projects compact collection indexes and loads additional
-  calculations on demand. The original flat files remain available to scripts.
+  calculations on demand. The repository utilities read molecular JSON, and
+  the website generates flat compatibility downloads. The old repository
+  copies are preserved in Git history, indexed by the
+  [retirement ledger](../data/audits/retired-json-sources.json).
   Evidence: [website guide](../website/README.md#structured-data-and-properties),
   data-loading tests across all eight collections and matching benchmark
   case IDs, energies, uncertainties and XYZ files across all ten packs.

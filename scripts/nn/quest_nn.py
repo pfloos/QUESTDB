@@ -15,6 +15,7 @@ import os
 import sys
 import json
 import argparse
+from pathlib import Path
 import joblib
 import pandas as pd
 import numpy as np
@@ -86,22 +87,13 @@ class TBEPredictor(nn.Module):
         features = self.feature_extractor(x)
         return self.regressor(features)
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from quest_data import excitation_rows, input_files
+
 # === Data Loading and Processing ===
 def load_json_directory(directory: str) -> pd.DataFrame:
     """Load all JSON files from a directory into a DataFrame."""
-    all_data = []
-    for filename in os.listdir(directory):
-        if filename.endswith(".json"):
-            with open(os.path.join(directory, filename), "r") as f:
-                try:
-                    data = json.load(f)
-                    if isinstance(data, dict):
-                        all_data.append(data)
-                    elif isinstance(data, list):
-                        all_data.extend(data)
-                except (json.JSONDecodeError, TypeError) as e:
-                    print(f"Error loading {filename}: {e}")
-    return pd.DataFrame(all_data)
+    return pd.DataFrame([row for path in input_files(directory) for row in excitation_rows(path)])
 
 def prepare_data(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
     # Clean molecule names
@@ -281,10 +273,7 @@ def process_prediction_file(model: nn.Module,
                           args: argparse.Namespace,
                           console: Console) -> pd.DataFrame:
     """Process a single JSON file for predictions."""
-    with open(file_path, "r") as f:
-        sample_data = json.load(f)
-        if isinstance(sample_data, dict):
-            sample_data = [sample_data]
+    sample_data = excitation_rows(file_path)
 
     results = []
     grouped_output = {}
@@ -555,9 +544,7 @@ def cli():
             files_to_process = [args.predict]
         elif os.path.isdir(args.predict):
             files_to_process = [
-                os.path.join(args.predict, f)
-                for f in os.listdir(args.predict)
-                if f.endswith('.json')
+                str(path) for path in input_files(args.predict)
             ]
         else:
             console.print(f"[bold red]❌ Path {args.predict} is neither a file nor directory[/bold red]")

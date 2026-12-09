@@ -1,11 +1,15 @@
-"""Validate reviewed pp-BSE values and normalized ADC(2.5) JSON precision."""
+"""Validate the reviewed pp-BSE values and ADC(2.5) from molecular JSON."""
+
 import csv
-import json
-import re
 from decimal import Decimal, ROUND_HALF_UP
+import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "website"))
+from molecular_data import NEUTRAL_COLLECTIONS, curated, state_transitions
+
 STEP = Decimal("0.001")
 
 
@@ -15,53 +19,50 @@ def load(path):
 
 def main():
     adc_count = 0
-    for path in sorted((ROOT / "data/json").glob("*/*.json")):
-        text = path.read_text(encoding="utf-8")
-        records = load(path)
-        if not isinstance(records, list):
-            continue
-        for row in records:
-            if "ADC(2.5)" not in row:
-                continue
-            value = row["ADC(2.5)"]
-            if value is None:
-                continue
-            if not isinstance(value, Decimal) or value.as_tuple().exponent != -3:
-                raise ValueError(f"{path}: ADC(2.5) must have three decimal places")
-            a, b = row.get("ADC(2)"), row.get("ADC(3)")
-            if not isinstance(a, (int, Decimal)) or not isinstance(b, (int, Decimal)):
-                raise ValueError(f"{path}: missing ADC parents")
-            expected = ((Decimal(a) + Decimal(b)) / 2).quantize(STEP, rounding=ROUND_HALF_UP)
-            if value != expected:
-                raise ValueError(f"{path}: ADC(2.5) {value} != {expected}")
-            adc_count += 1
-        literals = re.findall(r'"ADC\(2\.5\)"\s*:\s*([-+0-9.eE]+)', text)
-        if any(not re.fullmatch(r"-?\d+\.\d{3}", value) for value in literals):
-            raise ValueError(f"{path}: inconsistent ADC(2.5) number formatting")
+    dip_results = {}
+    for group in (*NEUTRAL_COLLECTIONS, "DIPs"):
+        for path in sorted((ROOT / "data/molecular" / group).glob("*.json")):
+            for state, transition in state_transitions(load(path)):
+                if group == "DIPs":
+                    for item in transition["results"]:
+                        if item["method"] == "TDA dynBSE@GW":
+                            name = Path(state["source"]["path"]).stem
+                            key = name, state["source"]["sector"], item["basis"]
+                            if key in dip_results:
+                                raise ValueError(f"Duplicate DIP correction target: {key}")
+                            dip_results[key] = item
+                    continue
+                methods = {(item["method"], item["basis"]): item for item in curated(transition["results"])}
+                for (method, basis), item in methods.items():
+                    if method != "ADC(2.5)" or item["value"] is None:
+                        continue
+                    a = methods["ADC(2)", basis]["value"]
+                    b = methods["ADC(3)", basis]["value"]
+                    expected = ((Decimal(a) + Decimal(b)) / 2).quantize(STEP, rounding=ROUND_HALF_UP)
+                    if item["value"] != expected or item["printed_value"] != f"{expected:.3f}":
+                        raise ValueError(f"{path}: wrong ADC(2.5) value or precision at {transition['id']}")
+                    adc_count += 1
 
     ledger = ROOT / "charged/DIPs/dynamic_ppbse_erratum_2026.csv"
     keys = set()
     with ledger.open(newline="", encoding="utf-8") as stream:
         for record in csv.DictReader(stream):
-            molecule, spin = record["molecule"], record["spin"]
-            key = (molecule, spin)
+            key = record["molecule"], record["spin"], record["basis"]
+            item = dip_results[key]
             if key in keys:
                 raise ValueError(f"Duplicate erratum entry: {key}")
             keys.add(key)
-            data = load(ROOT / "charged/DIPs" / f"{molecule}.json")
-            block = data["methods"]["TDA dynBSE@GW"]
-            basis = "aug-cc-pvtz"
-            if block["basis_sets"][basis][spin] != [Decimal(record["corrected_eV"])]:
-                raise ValueError(f"{molecule}/{spin}: erratum energy disagreement")
-            factor = block["dynamic_correction_factors"][basis][spin][0]
+            if item["value"] != Decimal(record["corrected_eV"]):
+                raise ValueError(f"{key}: erratum energy disagreement")
+            factor = item["dynamic_correction_factor"]
             if factor != Decimal(record["dynamic_factor"]) or not 0 < factor <= 1:
-                raise ValueError(f"{molecule}/{spin}: dynamic factor disagreement")
-            if block["settings"]["eta_hartree"] != Decimal(record["eta_hartree"]):
-                raise ValueError(f"{molecule}: wrong corrected calculation setting")
-            if block["source"]["doi"] != record["source_doi"] or block["source"]["table"] != "I":
-                raise ValueError(f"{molecule}: missing correction provenance")
-    if len(keys) != 46 or {spin for _, spin in keys} != {"singlet", "triplet"}:
-        raise ValueError("Incomplete 23-molecule / 46-transition correction ledger")
+                raise ValueError(f"{key}: dynamic factor disagreement")
+            if item["settings"]["eta_hartree"] != Decimal(record["eta_hartree"]):
+                raise ValueError(f"{key}: wrong corrected calculation setting")
+            if item["source"]["doi"] != record["source_doi"] or item["source"]["table"] != record["source_table"]:
+                raise ValueError(f"{key}: missing correction provenance")
+    if len(keys) != 46 or keys != set(dip_results) or adc_count < 1137:
+        raise ValueError("Incomplete ADC(2.5) or pp-BSE correction coverage")
 
     sources = load(ROOT / "data/properties/sources.json")
     esa = next(x for x in sources["datasets"] if x["id"] == "excited_state_absorption")

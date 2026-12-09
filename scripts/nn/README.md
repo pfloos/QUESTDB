@@ -109,7 +109,7 @@ python quest_nn.py --predict data/samples/ --model model.pt
 ## 📤 Sample Output
 
 ```bash
-🔮 Processing file: ../../data/json/CHROM/Heptazine.json
+🔮 Processing file: ../../data/molecular/CHROM/heptazine.json
                            Molecule: Heptazine                           
 ┏━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━┓
 ┃ State   ┃ Spin ┃ Actual TBE ┃ Predicted TBE ┃ ± Uncertainty ┃ Δ Error ┃

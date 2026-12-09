@@ -1,12 +1,12 @@
 import os
-import sys
-import json
 import numpy as np
 import matplotlib.pyplot as plt
 import argparse
 from rich.console import Console
 from rich.table import Table
 from rich import box
+
+from quest_data import excitation_rows, input_files
 
 # === Config ===
 SKIP_FIELDS = {
@@ -21,23 +21,8 @@ console = Console()
 def load_data(json_input: str, filters: dict):
     entries = []
 
-    # Determine if input is a file or a directory
-    if os.path.isfile(json_input):
-        filepaths = [json_input]
-    elif os.path.isdir(json_input):
-        filepaths = [os.path.join(json_input, f) for f in os.listdir(json_input) if f.endswith(".json")]
-    else:
-        console.print(f"❌ Error: '{json_input}' is not a valid file or directory.", style="bold red")
-        sys.exit(1)
-
-    for filepath in filepaths:
-        with open(filepath, "r") as f:
-            try:
-                data = json.load(f)
-            except Exception as e:
-                console.print(f"[red]Failed to load {filepath}:[/red] {e}")
-                continue
-
+    for filepath in input_files(json_input):
+        data = excitation_rows(filepath)
         for entry in data:
             ref_energy = entry.get("TBE/AVTZ")
             if ref_energy is None:

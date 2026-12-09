@@ -1,8 +1,10 @@
 # Core Ionization Potentials
 
+The maintained molecular files are in [`data/molecular/core_IPs/`](../../data/molecular/core_IPs).
+
 ## GF2 core-IP benchmark
 
-The per-target JSON files include `GF2@HF`, `evGF2@HF`, and `qsGF2` core ionization energies at aug-cc-pCVTZ for all 84 CVS core targets. `GF2@HF` is the single-shot HF-based calculation. The `evGF2@HF` and `qsGF2` results use similarity renormalization group (SRG) regularization with flow parameter **`s = 1`**.
+The molecular JSON files include `GF2@HF`, `evGF2@HF`, and `qsGF2` core ionization energies at aug-cc-pCVTZ for all 84 CVS core targets. `GF2@HF` is the single-shot HF-based calculation. The `evGF2@HF` and `qsGF2` results use similarity renormalization group (SRG) regularization with flow parameter **`s = 1`**.
 
 The JSON entries preserve the supplied energy precision and include the reported `Z` for `GF2@HF` and `evGF2@HF`. The qsGF2 self-energy derivative diagnostic is recorded only in the provenance table.
 
@@ -15,18 +17,9 @@ On the [QUESTDB website](https://pfloos.github.io/QUESTDB/#benchmark), choose **
 
 ## GW quasiparticle energies and renormalization factors
 
-For each of the 84 CVS core-ionization targets, `G0W0@PBEh`,
-`G0W0@HF`, and `evGW@HF` use the same `Energy`/`Z` representation used
-in `charged/valence_IPs`, for example:
-
-```json
-"G0W0@HF": {
-    "Energy": { "aug-cc-pCVTZ": 301.53 },
-    "Z":      { "aug-cc-pCVTZ": 0.881860 }
-}
-```
-
-`Energy` contains core IPs in eV, while `Z` is dimensionless. The PBEh
+For the 84 CVS core targets, each available `G0W0@PBEh`, `G0W0@HF`,
+and `evGW@HF` result has an explicit basis and an energy in eV.
+The dimensionless residue is stored in `quasiparticle_weight`. The PBEh
 quasiparticle residues were transcribed from Tables S1--S2 of the SI for
 A. Marie, L. Burth, and P.-F. Loos, *J. Chem. Theory Comput.* **22**,
 6609 (2026), DOI: https://doi.org/10.1021/acs.jctc.6c00713 .
@@ -38,7 +31,7 @@ The `G0W0@HF` and `evGW@HF` residues come from the core-IP QuAcK
 calculations used in the 2026 benchmark (84 matching states, aug-cc-pCVTZ).
 The qsGW calculations also produced self-energy derivative diagnostics,
 but these are not residues of the auxiliary static qsGW Green's function.
-Therefore, qsGW `Z` values are **not reported in the per-target JSON files**;
+Therefore, qsGW `Z` values are **not reported in the molecular JSON files**;
 the separately labeled `qsGW_Z_diagnostic` column is retained in
 `gw_z_provenance.csv` for reproducibility. The qsGW IPs are unchanged.
 The full computational settings and orbital-assignment caveats are given
@@ -54,8 +47,7 @@ are also available in the corresponding update package.
 ## Structured target descriptions
 
 The version-2 molecular exports group all core sites of a molecule in one
-file, while retaining every original per-target source file and its stable
-state ID. Each target explicitly records the ionized element, atomic `1s`
+file, with each historical source path and stable state ID. Each target explicitly records the ionized element, atomic `1s`
 character, original site label, mapped benchmark-geometry site, HF molecular
 orbital index, and assignment-ambiguity flag. Atomic orbital character is
 separate from the HF molecular orbital index; a delocalized or ambiguous

@@ -84,8 +84,8 @@ energies and source metadata, citations, and a blank results CSV. To
 reproduce an older pack, check out its source commit and rebuild the site.
 
 Missing charged energies are omitted and missing uncertainties or weights
-remain blank. The separate `charged/core_IPs/output.json` lacks a molecule,
-site, and method identifier and remains in the source tree.
+remain blank. The separate core-IP output lacks a molecule,
+site, and method identifier. It is archived as [an unassigned output](../data/audits/core-ip-unassigned-output.json).
 
 For core ionizations, `evGF2@HF` and `qsGF2` use SRG regularization with
 flow parameter `s = 1`. The core-IP benchmark and state-details views
@@ -121,10 +121,12 @@ details load additional reviewed calculations on demand. The build verifies
 the molecular file hashes, and CI independently regenerates the data from
 repository sources to detect stale files.
 
-Existing consumers can still read the original repository JSON files or the
-published flat `data/<collection>.json` files. Stable state IDs and benchmark
-CSV columns work across both formats. The compatibility files retain the
-original field names and layout. Prefer the schema-documented molecular JSON
+The published flat `data/<collection>.json` files remain available for
+existing consumers. The build generates them from the molecular records,
+with the same field names and stable state IDs. Their source links point to
+the current molecular file. Historical per-molecule and per-site inputs are
+available at the Git revision recorded in the
+[retirement ledger](../data/audits/retired-json-sources.json). Prefer the schema-documented molecular JSON
 for new scripts, since website indexes may change with the interface.
 The build also creates `data/v2/QUESTDB-v2.zip`, containing one JSON file per
 molecule within each collection. Existing state IDs link records across exports.
@@ -135,8 +137,8 @@ Each molecular document holds explicit states and transitions, described by
 record an observable, numeric value, method, basis, units, and source. Neutral
 energies also carry a three-decimal `printed_value`. ADC(2.5) uses decimal
 half-up rounding to three decimal places. Other numeric values retain source
-precision. The default basis of legacy neutral JSON energies and properties is
-aug-cc-pVTZ. An explicit source basis takes precedence.
+precision. Every energy declares its basis. The neutral default is aug-cc-pVTZ when
+the source provides no overriding basis.
 
 References carry their construction and safety annotation where available.
 Charged records retain their original benchmark geometry, source sector and

@@ -100,7 +100,9 @@ function snapshotUrl(path) {
 }
 
 function sourceLink(path, type = "blob") {
-    return `${manifest.repository}/${type}/${manifest.revision}/${path.split("/").map(encodeURIComponent).join("/")}`;
+    const historical = /^(data\/json\/|charged\/(valence_IPs|core_IPs|DIPs)\/[^/]+\.json$)/.test(path);
+    const revision = historical ? manifest.historicalSources : manifest.revision;
+    return `${manifest.repository}/${type}/${revision}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 function stateParts(value) {

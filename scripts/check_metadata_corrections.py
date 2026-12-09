@@ -10,15 +10,28 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from catalog import state_id
 from workbooks import primary_rows, symmetry
+from molecular_data import NEUTRAL_COLLECTIONS, molecular_documents, state_transitions, excitation_fields
 
 
 def main():
     ledger = json.loads((ROOT / 'data/audits/metadata-corrections-2026-12-09.json').read_text())
+    rows = {}
+    counts_by_collection = {}
+    for record in molecular_documents(ROOT / 'data/molecular'):
+        group = record['collection']
+        if group not in NEUTRAL_COLLECTIONS:
+            continue
+        counter = counts_by_collection.setdefault(group, Counter())
+        for state, transition in state_transitions(record):
+            row = excitation_fields(record, state, transition)
+            counter[row['Spin']] += 1
+            rows[transition['id']] = (group, state, row)
     workbooks = {}
     for correction in ledger['corrections']:
         path = correction['json_path']
-        data = json.loads((ROOT / path).read_text())
-        row = data[correction['record_index']]
+        group, state, row = rows[correction['state_id']]
+        if state['source']['path'] != path:
+            raise ValueError(f'{path}: wrong historical source')
         for field, value in correction['new'].items():
             if row[field] != value:
                 raise ValueError(f'{path}: wrong corrected {field}')
@@ -26,16 +39,11 @@ def main():
         if source['path'] not in workbooks:
             workbooks[source['path']] = load_workbook(ROOT / source['path'], data_only=True)
         sheet = workbooks[source['path']][source['sheet']]
-        group = path.split('/')[2]
         sources, _, _, _ = primary_rows(sheet, group, {}, {'species'})
         parsed = next(r for r in sources if r['source']['row'] == source['row'])
         if symmetry(row['State']) != symmetry(parsed['label']) or row['Spin'] != parsed['spin']:
             raise ValueError(f'{path}: corrected metadata disagree with repository spreadsheet')
-        occurrences = Counter()
-        for item in data[:correction['record_index'] + 1]:
-            signature = item['Molecule'].strip(), item['State'].strip()
-            occurrences[signature] += 1
-        identifier = state_id(path, row['Molecule'].strip(), row['State'].strip(), occurrences[signature])
+        identifier = state_id(path, row['Molecule'].strip(), row['State'].strip(), state['source']['occurrence'])
         if identifier != correction['state_id']:
             raise ValueError(f'{path}: changed a historical state ID')
     master = load_workbook(ROOT / 'data/xlsx/QUEST-All.xlsx', data_only=True)
@@ -53,9 +61,8 @@ def main():
             raise ValueError('A reviewed benchmark multiplicity header changed')
     documentation = (ROOT / 'data/README.md').read_text().splitlines()
     headers = [field.strip() for field in next(line for line in documentation if line.startswith('| Subset')).split('|')[1:-1]]
-    for label, directory in [('Rad', ROOT / 'data/json/RAD'), ('QUEST', ROOT / 'data/json')]:
-        counts = Counter(record['Spin'] for path in directory.rglob('*.json')
-                         for record in json.loads(path.read_text()) if 'Spin' in record)
+    totals = sum(counts_by_collection.values(), Counter())
+    for label, counts in [('Rad', counts_by_collection['RAD']), ('QUEST', totals)]:
         fields = [field.strip() for field in next(line for line in documentation if line.startswith('| **' + label + '**')).split('|')[1:-1]]
         for name, spin in [('S',1),('T',3),('D',2),('Q',4)]:
             reported = fields[headers.index(name)]

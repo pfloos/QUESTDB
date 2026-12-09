@@ -38,7 +38,9 @@ Canonical compact LaTeX labels are derived from these fields: `^1A_1`,
 `^3\Sigma_u^-`, or `2 ^2B_1`. A prime is not a reflection sign.
 The original neutral label (including a fluorescence annotation) remains in
 `state.source.label`; the repeated-label occurrence remains in
-`state.source.occurrence`. Fluorescence itself is a transition process.
+`state.source.occurrence`. Source metadata outside the measurement lists is
+retained in `state.source.metadata` for the neutral wide-table projection.
+Fluorescence itself is a transition process.
 
 `symmetry_root` is an explicitly reported root within a symmetry. It is not
 the source array index (`state.source.root` for charged data), repeated-label

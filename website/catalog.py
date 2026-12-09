@@ -1,12 +1,11 @@
 """Normalize species, annotate transitions, and package benchmark inputs."""
 
-from collections import Counter, defaultdict
+from collections import Counter
 import csv
 import json
 from hashlib import sha256
 from io import StringIO
 from pathlib import Path
-import re
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 PAPERS = {
@@ -41,7 +40,6 @@ DISPLAY_FORMULAS = {
     "SiH4": "SiH4", "PH3": "PH3", "SiO": "SiO", "CuCl": "CuCl",
 }
 EXCLUDED_LABELS = {"BH_ES": {"BH2"}}
-FLUORESCENCE_GEOMETRIES = {"^1A_u[F]": "acetylene_ES1", "^1A_2[F]": "acetylene_ES2"}
 TYPO_FIX = "20ada882a5d45c312a329a6b9a63fbc677630de1"
 # The previous and corrected values and the repeated-symmetry occurrence
 # identify these documented corrections without relying on a file line number.
@@ -75,7 +73,6 @@ def state_id(*parts):
 
 def annotate(root, collections, geometries, registry):
     geometry_by_id = {g["id"]: g for g in geometries}
-    by_label = defaultdict(list)
     species_index = {}
     pending = registry.get("pendingSpecies", {})
     for species, entry in pending.items():
@@ -105,47 +102,26 @@ def annotate(root, collections, geometries, registry):
         if entry.get("default") or "defaultGeometry" not in molecule:
             molecule["defaultGeometry"] = geometry["id"]
         molecule["aliases"].update([geometry["id"], *geometry["aliases"], *(label.strip() for label in geometry["labels"])])
-        for group in geometry["subsets"]:
-            for label in geometry["labels"]:
-                by_label[group, label].append(geometry)
-
     for group, rows in collections.items():
         for row in rows:
-            if "fields" in row:
-                candidates = by_label[group, row["molecule"]]
-                # An exact XYZ stem outranks a normalized collision (BH2/BH_2).
-                exact = [g for g in candidates if Path(g["source"]).stem.casefold() == row["molecule"].strip().casefold()]
-                candidate_species = {g["moleculeId"] for g in exact or candidates}
-                if not candidate_species:
-                    candidate_species = {key for key, entry in pending.items()
-                                         if group in entry["collections"] and row["molecule"].strip() in entry["labels"]}
-                if len(candidate_species) != 1:
-                    raise ValueError(f"{row['source']}: ambiguous or missing species for {row['molecule']!r}")
-                species = candidate_species.pop()
-                variants = [g for g in candidates if g["moleculeId"] == species]
-                if row["fluorescence"]:
-                    variants = [g for g in variants if (g["variant"] or "").startswith("ES")]
-                    if species == "acetylene":
-                        gid = FLUORESCENCE_GEOMETRIES.get(re.sub(r"\s+", "", row["state"]))
-                        variants = [g for g in variants if g["id"] == gid]
-                else:
-                    variants = [g for g in variants if not (g["variant"] or "").startswith("ES")]
-                if len(variants) == 1:
-                    row["geometryId"] = variants[0]["id"]
-                for revised, pair in zip(("energy", "referenceQZ"), REFERENCE_REVISIONS.get(
-                    (Path(row["source"]).name, row["state"].strip(), row["occurrence"]), ()
-                )):
-                    if pair and row[revised] == pair[1]:
-                        row.setdefault("revisions", []).append({
-                            "field": revised, "previous": pair[0], "value": pair[1],
-                            "commit": TYPO_FIX, "reason": "Corrected a transcription error.",
-                        })
-            else:
-                species = geometry_by_id[row["geometryId"]]["moleculeId"]
+            species = row["moleculeId"]
+            geometry_id = row["geometryId"]
+            if geometry_id and geometry_by_id[geometry_id]["moleculeId"] != species:
+                raise ValueError(f"{row['source']}: geometry is assigned to another molecule")
+            if not geometry_id and species not in pending:
+                raise ValueError(f"{row['source']}: missing geometry for {species}")
+            for revised, pair in zip(("energy", "referenceQZ"), REFERENCE_REVISIONS.get(
+                (Path(row.get("originalSource") or row["source"]).name, row["state"].strip(), row.get("occurrence")), ()
+            )):
+                if pair and row[revised] == pair[1]:
+                    row.setdefault("revisions", []).append({
+                        "field": revised, "previous": pair[0], "value": pair[1],
+                        "commit": TYPO_FIX, "reason": "Corrected a transcription error.",
+                    })
             molecule = species_index[species]
-            row.update(collection=group, moleculeId=species, name=molecule["name"],
-                       formula=molecule["formula"],
-                       paper=None if row.get("fields", {}).get("Reference") == "Unpublished" else PAPERS[group])
+            if (molecule["name"], molecule["formula"]) != (row["name"], row["formula"]):
+                raise ValueError(f"{row['source']}: name or formula differs from molecule catalog")
+            row["paper"] = None if row.get("fields", {}).get("Reference") == "Unpublished" else PAPERS[group]
             if molecule.get("geometryNote"):
                 row["geometryNote"] = molecule["geometryNote"]
             molecule["collections"].add(group)

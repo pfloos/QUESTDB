@@ -23,6 +23,7 @@ For neutral excitations, theoretical best estimates (TBEs) and method energies w
 - [✨ Key Features](#-key-features)
 - [🧪 Why Use QUESTDB?](#-why-use-questdb)
 - [📂 Repository Contents](#-repository-contents)
+- [Molecular JSON for neutral and charged excitations](data/molecular/README.md)
 - [⚡ Charged Excitations (charged/)](charged/README.md)
   - [valence_IPs](charged/valence_IPs/)
   - [DIPs](charged/DIPs/)
@@ -94,7 +95,7 @@ This repository provides:
 - **Vertical Excitation Energies**
 - **Oscillator Strengths**
 - **Many Other Properties**
-- **Charged Excitations:** High-quality datasets for ionization potentials (IPs), valence double ionization potentials (DIPs), and core ionization potentials — see the `charged/` directory for details and per-molecule JSON files (`charged/README.md`).
+- **Charged Excitations:** High-quality datasets for ionization potentials (IPs), valence double ionization potentials (DIPs), and core ionization potentials — see the [charged data guide](charged/README.md) for molecular files, geometries and provenance.
 
 📌 **See the accompanying paper:**  
 [**The QUEST database of highly-accurate excitation energies**](https://arxiv.org/abs/2506.11590)  

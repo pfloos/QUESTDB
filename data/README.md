@@ -1,15 +1,13 @@
 # 📊 Data Overview
 
-This directory contains the core data from the **QUEST** database.  
-It provides highly detailed information for each excited state, including both physical characteristics and computational results.
+The [molecular JSON files](molecular/README.md) are the maintained inputs for the scripts and website. They record neutral and charged transitions, calculation settings and provenance.
 
 For these neutral-excitation collections, TBEs and method energies without an explicit basis label use **aug-cc-pVTZ (AVTZ)** by default. `TBE/AVTZ` is the reference at that basis. `TBE/AVQZ` is a separate reference at aug-cc-pVQZ. Explicit basis labels on energies and properties take precedence, including the aug-cc-pVDZ labels on some single-excitation percentages. All excitation energies are in eV. Charged collections specify their basis sets separately in [`charged/README.md`](../charged/README.md).
 
 Stored `ADC(2.5)` energies are recomputed from matching `ADC(2)` and
 `ADC(3)` values with decimal arithmetic and rounded to **three decimal
-places in eV**, using round-half-up. The JSON text retains three decimal
-places, including trailing zeros. This normalization applies to the JSON
-database; original workbook formulas retain their source precision.
+places in eV**, using round-half-up. The molecular `printed_value` field
+includes trailing zeros. The workbook formulas retain their source precision.
 Other observables have separate precision rules. See the
 [9 December correction notes](corrections-2026-12-09.md).
 
@@ -85,45 +83,11 @@ Dedicated files for subsets (see below) also include:
 
 ---
 
-### 🧾 Example Entry
+### Example
 
-```json
-  [{
-    "Molecule": "Water ",
-    "Size": 1,
-    "Group": 12,
-    "State": "^1B_1",
-    "Spin": 1,
-    "V/R": "R",
-    "Type": "n3s",
-    "%T1 [CC3/AVTZ]": 93.4,
-    "f [LR-CC3/AVTZ]": 0.054,
-    "TBE/AVTZ": 7.626,
-    "Method": "exFCI/AVTZ",
-    "Safe ? (~50 meV)": "Y",
-    "TBE/AVQZ": 7.672,
-    "Corr. Method": "CCSDT",
-    "CIS(D)": 7.168,
-    "CC2": 7.234,
-    "EOM-MP2": 7.577,
-    "STEOM-CCSD": 7.564,
-    "CCSD": 7.597,
-    "CCSD(T)(a)*": 7.596,
-    "CCSDR(3)": 7.597,
-    "CCSDT-3": 7.605,
-    "CC3": 7.605,
-    "CCSDT": 7.591,
-    "SOS-ADC(2) [TM]": 7.401,
-    "SOS-CC2": 7.452,
-    "SCS-CC2": 7.379,
-    "SOS-ADC(2) [QC]": 7.23,
-    "ADC(2)": 7.181,
-    "ADC(3)": 7.842,
-    "ADC(2.5)": 7.5115
-  }]
-```
-
----
+The [water example](../docs/examples/molecule-v2-neutral.json) shows a state,
+transition and separate reference and calculation entries. The
+[format guide](../docs/molecular-json-v2.md) describes the fields.
 
 ## 📂 Files in This Directory
 
@@ -136,7 +100,7 @@ Dedicated files for subsets (see below) also include:
 | **`QUEST-Bio.xlsx`**   | Presents previously unpublished data for five nucleobases: adenine, cytosine, guanine, thymine, and uracil. |
 | **`QUEST-TM.xlsx`**    | Contains results for 11 diatomic molecules featuring one transition metal (Cu, Sc, Ti, or Zn), covering both closed-shell and open-shell cases. |
 
-In addition, `.json` files, gathering the same information, are available for each molecule.
+The spreadsheets are in [`data/xlsx/`](xlsx). Molecular JSON combines their linked measurements with the reviewed references and published charged data.
 
 ---
 

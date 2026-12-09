@@ -60,7 +60,7 @@ If you're contributing new benchmark data:
   - Method and basis set
   - Source/reference (DOI, paper)
 - Prefer CSV or JSON formats for raw data.
-- Follow the folder structure.
+- Put curated excitations in the appropriate [molecular JSON collection](data/molecular/README.md). Run `python scripts/update_molecular_json.py --write` to refresh the linked workbook measurements and manifest.
 
 ---
 

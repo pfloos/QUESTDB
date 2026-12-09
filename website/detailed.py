@@ -1,7 +1,7 @@
 """Prepare reviewed workbook energies for lazy loading in the explorer."""
 import json
 from collections import defaultdict
-from molecular_views import workbook_measurement
+from molecular_data import workbook_measurement
 
 TOLERANCE = 0.00051
 

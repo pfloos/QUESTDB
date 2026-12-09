@@ -1,4 +1,4 @@
-"""Regenerate or check repository-visible molecular JSON from repository sources.
+"""Refresh and validate workbook measurements in the maintained molecular JSON.
 
 python -P scripts/update_molecular_json.py --write
 python -P scripts/update_molecular_json.py --check
@@ -19,7 +19,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 DEPENDENCIES = ['geometries/registry.json', 'geometries/TeX/QUEST-geometries.tex',
                 'data/schema/molecule-v2.schema.json', 'data/state-id-aliases.json',
-                'data/valence-state-metadata.json', 'charged/core_IPs/gf2_provenance.csv']
+                'data/valence-state-metadata.json', 'charged/core_IPs/gf2_provenance.csv',
+                'data/audits/retired-json-sources.json']
 COLLECTIONS = {'MAIN','RAD','CHROM','BIO','TM','core_IPs','valence_IPs','DIPs'}
 
 
@@ -84,8 +85,9 @@ def expected_documents(root, site):
         raise ValueError('Workbook assignments do not cover every neutral molecular state')
     if set(documents) != set(index['files']):
         raise ValueError('Archive manifest differs from molecular documents')
+    retired = json.loads((root / 'data/audits/retired-json-sources.json').read_text())
     hashes = {}
-    for name in sorted(sources):
+    for name in sorted(sources - retired['file_sha256'].keys()):
         path = PurePosixPath(name)
         if path.is_absolute() or '..' in path.parts or not (root / name).is_file():
             raise ValueError(f'Invalid/missing repository source: {name}')
@@ -93,7 +95,7 @@ def expected_documents(root, site):
             hashes[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
     manifest = dict(schema_version=2, schema_revision=1,
                     generated_by='scripts/update_molecular_json.py',
-                    files=sorted(documents), transitions=index['transitions'],
+                    files=sorted(documents), transitions=index['transitions'], historical_source_revision=retired['revision'],
                     property_counts=index['property_counts'], source_coverage=coverage, source_sha256=hashes,
                     file_sha256={name:hashlib.sha256(payload).hexdigest() for name,payload in documents.items()})
     documents['manifest.json'] = (json.dumps(manifest,ensure_ascii=False,indent=2,sort_keys=True)+'\n').encode()

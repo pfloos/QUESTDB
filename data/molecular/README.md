@@ -1,8 +1,8 @@
 # Molecular JSON v2
 
 This directory contains 277 validated molecular JSON files, organised by
-collection. It is generated from the scientific sources committed to the
-repository. The full [format contract](../../docs/molecular-json-v2.md) describes
+collection. It is the maintained repository dataset for neutral and charged
+excitation energies. The full [format contract](../../docs/molecular-json-v2.md) describes
 states, transitions, measurements, charge, geometry and provenance. The
 [working checklist](../../docs/data-migration-plan.md) tracks the website cutover
 and remaining integration work.
@@ -21,9 +21,9 @@ may additionally record its build revision.
 
 ## Source precedence during migration
 
-1. Reviewed values and assignments in the existing curated JSON records remain
-   the accepted references and method values for their existing combinations.
-   Documented correction ledgers and the reference checks remain applicable.
+1. Reviewed values and assignments in these molecular files provide the
+   accepted references and curated method values. Documented correction
+   ledgers and the reference checks apply to these records.
 2. The importer adds detailed measurements from the **repository XLSX files**,
    including other bases and calculation settings. Original values, cells,
    component labels and settings remain available in the molecular records.
@@ -40,10 +40,13 @@ may additionally record its build revision.
    symmetry roots. Standalone property-paper datasets retain their documented
    scopes until the common-schema integration stage.
 
-The website builds its energy and state indexes from these files. The original
-JSON files remain available as curator inputs and compatibility sources.
+The scripts and website read these files. The website also generates flat
+collection JSON for older clients. Historical source paths refer to the Git
+revision recorded in the [retirement ledger](../audits/retired-json-sources.json).
+That ledger includes each retired file's SHA-256 checksum. Neutral row metadata
+needed by the wide-table utilities is retained in `state.source.metadata`.
 The [website guide](../../website/README.md#structured-data-and-properties)
-describes the public downloads and compatibility paths.
+describes the public downloads.
 
 ## Update workflow
 
@@ -56,17 +59,16 @@ python -P scripts/update_molecular_json.py --write
 python -P scripts/update_molecular_json.py --check
 ```
 
-Both commands rebuild directly from the checkout in a temporary directory.
-They do not use chat attachments or an old downloaded archive. The update
-validates every molecular document before writing. It modifies only generated
-files listed in the manifest, refuses unmanaged JSON files, and reports changed
-or obsolete files. Inspect the diff and the relevant scientific review before
-committing source and generated changes together.
+Both commands rebuild in a temporary directory using the committed workbooks
+and the curated measurements in these files. For a reviewed correction or
+new charged result, edit the molecular record, then run `--write` to refresh
+the workbook measurements and manifest. Edit the corresponding repository
+workbook for a correction to a workbook measurement. Review the resulting diff
+and commit the source and molecular changes together. The refresh validates
+every document and blocks on unmatched workbook assignments.
 
 CI performs a full website build and then uses
 `python -P scripts/update_molecular_json.py --check --built-site site` to check
 freshness without repeating that build. New unmatched source rows, sheets or multiplicity conflicts also block
 regeneration; they cannot silently disappear from the molecular dataset.
-A change to an input file's hash or to
-a molecular document causes the check to fail until the generated records are
-updated. Do not edit the generated files by hand.
+A change to a source file or curated measurement requires a manifest refresh.

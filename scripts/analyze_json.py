@@ -1,8 +1,5 @@
 import argparse
-import json
-import os
 from collections import Counter, defaultdict
-from typing import List
 from rich import print
 from rich.console import Console
 from rich.table import Table
@@ -11,20 +8,14 @@ from rich.padding import Padding
 from rich.rule import Rule
 from rich.text import Text
 
+from quest_data import excitation_rows, input_files
+
 console = Console()
 
-def load_json_files(paths: List[str]) -> List[dict]:
-    all_data = []
-    for path in paths:
-        if os.path.isdir(path):
-            for filename in os.listdir(path):
-                if filename.endswith(".json"):
-                    with open(os.path.join(path, filename)) as f:
-                        all_data.extend(json.load(f))
-        elif os.path.isfile(path) and path.endswith(".json"):
-            with open(path) as f:
-                all_data.extend(json.load(f))
-    return all_data
+
+def load_json_files(paths):
+    return [row for path in paths for file in input_files(path) for row in excitation_rows(file)]
+
 
 def analyze_data(data: List[dict]) -> dict:
     stats = defaultdict(Counter)
@@ -33,7 +24,7 @@ def analyze_data(data: List[dict]) -> dict:
     for entry in data:
         multiplicity_value = entry.get("Spin")
         transition_type = entry.get("Type", "").strip().lower()
-        vr_value = entry.get("V/R", "").strip().upper()
+        vr_value = str(entry.get("V/R") or "").strip().upper()
         group = str(entry.get("Group", "unknown"))
         safe_flag = str(entry.get("Safe ? (~50 meV)", "")).strip().upper()
         molecule = entry.get("Molecule", "unknown")
@@ -64,7 +55,7 @@ def analyze_data(data: List[dict]) -> dict:
         stats["type"][transition_type or "unknown"] += 1
         stats["v_r"][vr_category] += 1
         stats["group"][group] += 1
-        stats["safe"]["Unsafe" if safe_flag == "N" else "Safe"] += 1
+        stats["safe"][{"Y": "Safe", "N": "Unsafe"}.get(safe_flag, "Unspecified")] += 1
 
     stats["meta"]["distinct_molecules"] = len(unique_molecules)
     stats["meta"]["total_excitations"] = len(data)

@@ -1,14 +1,13 @@
 import os
-import json
 from collections import defaultdict
 from rich.console import Console
 from rich.table import Table
 from rich import box
+from quest_data import excitation_rows, input_files
 
 
 def extract_states_from_file(filepath):
-    with open(filepath, 'r') as f:
-        data = json.load(f)
+    data = excitation_rows(filepath)
     return [
         {
             "State": entry.get("State", "N/A"),
@@ -27,23 +26,9 @@ def extract_states_from_file(filepath):
 def gather_states(input_path):
     molecule_dict = defaultdict(list)
 
-    if os.path.isdir(input_path):
-        for filename in sorted(os.listdir(input_path)):
-            if filename.endswith(".json"):
-                filepath = os.path.join(input_path, filename)
-                try:
-                    for state in extract_states_from_file(filepath):
-                        molecule_dict[state["Molecule"]].append(state)
-                except Exception as e:
-                    Console().print(f"[red]Failed to process {filename}:[/red] {e}")
-    elif input_path.endswith(".json"):
-        try:
-            for state in extract_states_from_file(input_path):
-                molecule_dict[state["Molecule"]].append(state)
-        except Exception as e:
-            Console().print(f"[red]Failed to process {input_path}:[/red] {e}")
-    else:
-        raise ValueError("Input must be a JSON file or directory of JSON files.")
+    for filepath in input_files(input_path):
+        for state in extract_states_from_file(filepath):
+            molecule_dict[state["Molecule"]].append(state)
 
     return molecule_dict
 

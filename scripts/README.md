@@ -16,28 +16,30 @@ Converts atomic coordinates in `.xyz` files from **Bohr** (atomic units) to **Å
 
 ---
 
-### 🔹 `xlsx2json.py`
-Converts `.xlsx` Excel sheets (e.g. `QUEST-All.xlsx`) to per-molecule `.json` files.
+### Refresh the molecular JSON
 
-**Usage:**
+`xlsx2json.py` uses the same validated refresh as
+`update_molecular_json.py`. It reads the repository workbooks and updates
+their linked measurements in the maintained molecular files. For a new state,
+add its curated molecular record and geometry before refreshing the workbook
+measurements.
+
 ```bash
-usage: xlsx2json.py --excel-file EXCEL_FILE [--output-dir OUTPUT_DIR]
-                    [--skip-sheets SHEET1 SHEET2 ...] [--only-sheets SHEET1 SHEET2 ...]
-
-options:
-  -h, --help                    Show this help message and exit
-  --excel-file EXCEL_FILE      Path to Excel file (e.g., QUEST-All.xlsx)
-  --output-dir OUTPUT_DIR      Directory to save JSON files (default: ./json)
-  --skip-sheets SHEET [...]    Names of sheets to skip
-  --only-sheets SHEET [...]    Only process these sheets (overrides skip)
+python -m pip install -r website/requirements.txt
+python scripts/xlsx2json.py --write
+python scripts/xlsx2json.py --check
 ```
 
----
+Analysis scripts accept a molecular file, a collection directory such as
+`data/molecular/MAIN`, or the molecular archive root. Neutral utilities also
+accept older flat excitation tables, including saved diet subsets. CSV and
+Parquet use one row per neutral excitation or per charged energy result.
 
-### 🔹 `cleanup_json.py`
-Cleans the JSON files by removing unwanted characters or formatting inconsistencies.
-
----
+```bash
+python scripts/print_excitations.py data/molecular/MAIN/water.json
+python scripts/filter_json.py data/molecular/MAIN singlets.json --spin 1
+python scripts/json2csv.py data/molecular/core_IPs
+```
 
 ### 🔹 `json2parquet.py`
 Converts `.json` excitation data files to Apache Parquet format for efficient storage and fast processing.
@@ -165,7 +167,7 @@ options:
 
 ---
 
-### 🔹 `printing_excitations.py`
+### 🔹 `print_excitations.py`
 Print the various excited states and their corresponding characteristics gathered from a set of `.json` files or a single `.json` file.
 
 ```bash

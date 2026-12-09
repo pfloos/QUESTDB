@@ -1,9 +1,7 @@
 """Build a static QUESTDB explorer from the current Git checkout."""
 
 import argparse
-from collections import Counter
 import json
-import math
 from pathlib import Path
 import re
 import shutil
@@ -12,10 +10,11 @@ import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from structured import write_structured
-from molecular_views import collection_views
-from charged_metadata import core_targets
+from molecular_views import collection_rows, write_collection_indexes
+from molecular_data import molecular_documents, state_transitions, read_json
+from detailed import write_calculations
 
-from catalog import EXCLUDED_LABELS, annotate, benchmark_packs, state_id
+from catalog import EXCLUDED_LABELS, annotate, benchmark_packs
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/pfloos/QUESTDB"
@@ -28,8 +27,6 @@ CHARGED = {
     "core_IPs": "Core ionizations",
     "DIPs": "Double ionizations",
 }
-# This file has no method, molecule, or core-site identification.
-CORE_SUPPLEMENT = "charged/core_IPs/output.json"
 REGISTRY_PATH = "geometries/registry.json"
 NEUTRAL_XYZ = "geometries/xyz"
 BENCHMARK_XYZ = {
@@ -59,7 +56,7 @@ def geometry_key(label):
     return "".join(c for c in unicodedata.normalize("NFKC", label).lower() if c.isalnum())
 
 
-def load_geometry_registry():
+def load_geometry_registry(records):
     registry = read_json(ROOT / REGISTRY_PATH)
     if registry["schemaVersion"] != 1 or registry["units"] != "angstrom":
         raise ValueError("Unsupported geometry registry schema or units")
@@ -81,13 +78,18 @@ def load_geometry_registry():
     for species, variants in by_species.items():
         if len(variants) > 1 and sum(entry.get("default") is True for entry in variants) != 1:
             raise ValueError(f"{species}: select exactly one default geometry")
-    expected = {p.relative_to(ROOT).as_posix() for group in CHARGED
-                for p in (ROOT / "charged" / group).glob("*.json")
-                if p.relative_to(ROOT).as_posix() != CORE_SUPPLEMENT}
     benchmarks = registry["chargedBenchmarks"]
-    if expected != set(benchmarks):
-        raise ValueError(f"Geometry mappings missing: {sorted(expected - set(benchmarks))}; "
-                         f"unexpected: {sorted(set(benchmarks) - expected)}")
+    assigned = {}
+    for record in records:
+        if record["collection"] not in CHARGED:
+            continue
+        for state, transition in state_transitions(record):
+            source = state["source"]["path"]
+            mapping = {"geometryId": transition["geometry_id"], "benchmarkXyz": transition["benchmark_xyz"]}
+            if assigned.setdefault(source, mapping) != mapping:
+                raise ValueError(f"{source}: conflicting benchmark geometry assignments")
+    if assigned != benchmarks:
+        raise ValueError("Molecular and registry benchmark geometry assignments differ")
     mapped = dict(canonical)
     for source, mapping in benchmarks.items():
         group = source.split("/")[1]
@@ -167,90 +169,6 @@ def geometry_assets(out, registry, paths, neutral_molecules):
     return geometries, downloads
 
 
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"), parse_constant=lambda _: None)
-
-
-def number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
-
-
-def neutral_records(path):
-    source = path.relative_to(ROOT).as_posix()
-    occurrences = Counter()
-    for row in read_json(path):
-        if not isinstance(row, dict) or not row.get("Molecule") or not row.get("State"):
-            raise ValueError(f"{source}: expected a molecule and state for every record")
-        signature = (row["Molecule"].strip(), row["State"].strip())
-        occurrences[signature] += 1
-        occurrence = occurrences[signature]
-        strength, strength_source = next((
-            (value, key) for key, value in row.items() if key.startswith("f [") and number(value) and value >= 0
-        ), (None, None))
-        yield {
-            "stateId": state_id(source, *signature, occurrence), "occurrence": occurrence,
-            "strength": strength, "strengthSource": strength_source,
-            "fluorescence": "FL" in str(row.get("Special ?", "")).split() or bool(re.search(r"\[F\]", row["State"])),
-            "molecule": row["Molecule"], "state": row["State"], "source": source,
-            "energy": row.get("TBE/AVTZ"), "referenceQZ": row.get("TBE/AVQZ"),
-            "safe": row.get("Safe ? (~50 meV)"), "spin": row.get("Spin"),
-            "character": row.get("V/R"), "type": row.get("Type"), "fields": row,
-        }
-
-
-def charged_records(path, group, mapping):
-    source = path.relative_to(ROOT).as_posix()
-    data = read_json(path)
-    site = path.stem.partition("_")[2] if group == "core_IPs" else ""
-    molecule = Path(mapping["benchmarkXyz"]).stem
-    if group == "DIPs":
-        methods = ((spin, method, {basis: values})
-                   for method, block in data["methods"].items()
-                   for basis, sectors in block["basis_sets"].items()
-                   for spin, values in sectors.items())
-    elif group == "valence_IPs":
-        methods = ((sector, method, block)
-                   for sector, entries in data.items()
-                   for entry in entries for method, block in entry.items())
-    else:
-        methods = (("Core IP", method, block) for method, block in data.items())
-    metadata = read_json(ROOT / "data/valence-state-metadata.json")["states"] if group == "valence_IPs" else {}
-    for sector, method, block in methods:
-        energies = block.get("Energy", block)
-        for basis, values in energies.items():
-            if values is None:
-                continue
-            basis_label = re.sub(r"^aug-cc-p(c?v[dtq56]z)$",
-                                 lambda match: "aug-cc-p" + match[1].upper(), basis, flags=re.I)
-            series = values if isinstance(values, list) else [values]
-            weights = block.get("Z", {}).get(basis)
-            uncertainties = block.get("Incertitudes", {}).get(basis)
-            for offset, energy in enumerate(series):
-                if energy is None:
-                    continue
-                if not number(energy):
-                    raise ValueError(f"{source}: invalid energy for {method}/{basis}")
-                weight = weights[offset] if isinstance(weights, list) and offset < len(weights) else (
-                    weights if not isinstance(weights, list) and offset == 0 else None
-                )
-                uncertainty = uncertainties[offset] if isinstance(uncertainties, list) and offset < len(uncertainties) else (
-                    uncertainties if not isinstance(uncertainties, list) and offset == 0 else None
-                )
-                identifier = state_id(source, sector, offset + 1)
-                description = metadata.get(identifier)
-                yield {
-                    "stateId": identifier,
-                    **({"electronicStateLabel": description["electronic_state_label"],
-                        "spin": description["multiplicity"], "stateDescription": description} if description else {}),
-                    "molecule": molecule, "state": sector, "source": source,
-                    **({"site": site.capitalize()} if site else {}),
-                    **mapping,
-                    **({"coreTarget": core_targets(ROOT)[path.stem]} if group == "core_IPs" else {}),
-                    "method": method, "basis": basis_label, "root": offset + 1,
-                    "energy": energy, "weight": weight, "uncertainty": uncertainty,
-                }
-
-
 def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf-8")
 
@@ -277,53 +195,35 @@ def main():
     revision, date = subprocess.check_output(
         ["git", "show", "-s", "--format=%H%n%cI", "HEAD"], cwd=ROOT, text=True
     ).splitlines()
-    collections = []
-    neutral_molecules = {}
-    collection_rows = {}
-    registry, xyz_paths = load_geometry_registry()
+    records = list(molecular_documents(ROOT / "data/molecular"))
+    rows = collection_rows(records)
+    collections = [{"id": group, "name": label, "kind": "neutral" if group in NEUTRAL else "charged",
+                    "rows": len(rows[group]), "files": len({row["source"] for row in rows[group]})}
+                   for group, label in (NEUTRAL | CHARGED).items()]
+    neutral_molecules = {group: {row["molecule"] for row in rows[group]} for group in NEUTRAL}
+    registry, xyz_paths = load_geometry_registry(records)
     shutil.copyfile(ROOT / REGISTRY_PATH, assets / "geometry-registry.json")
-    for group, label in (NEUTRAL | CHARGED).items():
-        neutral = group in NEUTRAL
-        directory = ROOT / ("data/json" if neutral else "charged") / group
-        paths = sorted(directory.glob("*.json"))
-        rows = [
-            row for path in paths if path.relative_to(ROOT).as_posix() != CORE_SUPPLEMENT
-            for row in (neutral_records(path) if neutral else charged_records(
-                path, group, registry["chargedBenchmarks"][path.relative_to(ROOT).as_posix()]
-            ))
-        ]
-        if not rows:
-            raise ValueError(f"{group}: no data found")
-        rows.sort(key=lambda row: row["molecule"].casefold())
-        collection_rows[group] = rows
-        if neutral:
-            neutral_molecules[group] = {row["molecule"] for row in rows}
-        collections.append({
-            "id": group, "name": label, "kind": "neutral" if neutral else "charged",
-            "rows": len(rows), "files": len({row["source"] for row in rows}),
-        })
     geometries, downloads = geometry_assets(out, registry, xyz_paths, neutral_molecules)
-    molecules = annotate(ROOT, collection_rows, geometries, registry)
+    molecules = annotate(ROOT, rows, geometries, registry)
     detailed = None
     if args.with_workbooks:
         from workbooks import import_workbooks
-        detailed = import_workbooks(ROOT, assets, collection_rows, molecules)
-    molecular_directory = ROOT / "data/molecular"
-    if args.with_workbooks:
-        structured = write_structured(ROOT, assets, collection_rows, molecules, revision, detailed)
-    else:
-        committed_index = read_json(molecular_directory / "manifest.json")
-        structured = {key: committed_index[key] for key in
-                      ("schema_version", "schema_revision", "files", "transitions", "property_counts")}
-        structured["revision"] = revision
+        detailed = import_workbooks(ROOT, assets, rows, molecules)
+    valence_annotations = (read_json(ROOT / "data/valence-state-metadata.json")["states"]
+                           if args.with_workbooks else None)
+    structured = write_structured(assets, records, revision, detailed, valence_annotations)
     if args.molecular_export_only:
         return
-    projected_rows, molecular_transitions, property_files = collection_views(
-        molecular_directory, assets, collection_rows, revision, archive_is_fresh=args.with_workbooks)
-    from detailed import write_calculations
-    structured.update(write_calculations(assets, molecular_transitions))
-    structured["property_files"] = property_files
+    neutral_transitions = {group: [] for group in NEUTRAL}
+    for record in records:
+        if record["collection"] in NEUTRAL:
+            neutral_transitions[record["collection"]].extend(record["transitions"])
+    structured.update(write_calculations(assets, neutral_transitions))
     structured["collection_index"] = "data/v2/collections"
+    if valence_annotations is not None:
+        rows = collection_rows(records)
+        annotate(ROOT, rows, geometries, registry)
+    write_collection_indexes(assets, rows)
     for property_file in (ROOT / "data/properties").glob("*.json"):
         shutil.copyfile(property_file, assets / "v2" / property_file.name)
     from geometry_matching import BOHR_TO_ANGSTROM
@@ -347,22 +247,24 @@ def main():
     shutil.copyfile(ROOT / "data/valence-state-metadata.json", assets / "v2/valence-state-metadata.json")
     structured["workbooks"] = args.with_workbooks
     shutil.copyfile(ROOT / "data/schema/molecule-v2.schema.json", assets / "v2/molecule.schema.json")
-    for group, rows in collection_rows.items():
-        rows.sort(key=lambda row: row["name"].casefold())
-        # Fetch the 100 shared state descriptions once, rather than repeat them
-        # in every method/basis row of the flat charged table.
-        exported_rows = [{key: value for key, value in row.items() if key != "stateDescription"} for row in rows] if group == "valence_IPs" else rows
-        write_json(assets / f"{group}.json", exported_rows)
+    for group, group_rows in rows.items():
+        compatibility = [
+            {key: value for key, value in row.items()
+             if key not in {"stateDescription", "displayStateLabel", "curatedCalculations", "originalSource", "settings"}}
+            for row in group_rows
+        ]
+        write_json(assets / f"{group}.json", compatibility)
     write_json(assets / "molecules.json", molecules)
     write_json(assets / "geometries.json", geometries)
-    packs = benchmark_packs(ROOT, out, projected_rows, geometries, read_json, REPO, revision)
+    packs = benchmark_packs(ROOT, out, rows, geometries, read_json, REPO, revision)
     manifest = {
         "repository": REPO, "revision": revision, "date": date, "collections": collections,
         "geometries": len(geometries),
         "geometryDownloads": downloads, "benchmarkPacks": packs,
         "structured": structured,
+        "historicalSources": read_json(ROOT / "data/audits/retired-json-sources.json")["revision"],
         "neutralStates": sum(c["rows"] for c in collections if c["kind"] == "neutral"),
-        "chargedStates": sum(len({row["stateId"] for row in collection_rows[c["id"]]})
+        "chargedStates": sum(len({row["stateId"] for row in rows[c["id"]]})
                              for c in collections if c["kind"] == "charged"),
     }
     write_json(assets / "manifest.json", manifest)

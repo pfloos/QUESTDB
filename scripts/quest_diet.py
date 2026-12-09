@@ -28,6 +28,8 @@ from rich.progress import Progress, SpinnerColumn, BarColumn, TextColumn, TimeEl
 
 import optuna
 
+from quest_data import excitation_rows, input_files
+
 # ======================
 # CONFIGURATION DEFAULTS
 # ======================
@@ -57,55 +59,54 @@ console = Console()
 # DATA LOADING & PROCESSING
 # ==================
 
+
 def load_data(json_dir: str, filters: dict) -> List[Dict]:
     entries = []
-    for file in os.listdir(json_dir):
-        if not file.endswith(".json"):
-            continue
-        with open(os.path.join(json_dir, file)) as f:
-            data = json.load(f)
-            for i, d in enumerate(data):
-                if not filters.get("allow_gd", False) and d.get("Type") == "dou":
+    for path in input_files(json_dir):
+        file = path.name
+        data = excitation_rows(path)
+        for i, d in enumerate(data):
+            if not filters.get("allow_gd", False) and d.get("Type") == "dou":
+                continue
+            if filters.get("safe_only", True) and d.get("Safe ? (~50 meV)") != "Y":
+                continue
+            if filters.get("only_singlet") and d.get("Spin") != 1:
+                continue
+            if filters.get("only_doublet") and d.get("Spin") != 2:
+                continue
+            if filters.get("only_triplet") and d.get("Spin") != 3:
+                continue
+            if filters.get("only_quartet") and d.get("Spin") != 4:
+                continue
+            if filters.get("only_valence") and d.get("V/R") != "V":
+                continue
+            if filters.get("only_rydberg") and d.get("V/R") != "R":
+                continue
+            if filters.get("only_ppi") and d.get("Type") != "ppi":
+                continue
+            if filters.get("only_npi") and d.get("Type") != "npi":
+                continue
+            if "Size" in d:
+                if d["Size"] < filters.get("min_size", 0) or d["Size"] > filters.get("max_size", 1000):
                     continue
-                if filters.get("safe_only", True) and d.get("Safe ? (~50 meV)") != "Y":
-                    continue
-                if filters.get("only_singlet") and d.get("Spin") != 1:
-                    continue
-                if filters.get("only_doublet") and d.get("Spin") != 2:
-                    continue
-                if filters.get("only_triplet") and d.get("Spin") != 3:
-                    continue
-                if filters.get("only_quartet") and d.get("Spin") != 4:
-                    continue
-                if filters.get("only_valence") and d.get("V/R") != "V":
-                    continue
-                if filters.get("only_rydberg") and d.get("V/R") != "R":
-                    continue
-                if filters.get("only_ppi") and d.get("Type") != "ppi":
-                    continue
-                if filters.get("only_npi") and d.get("Type") != "npi":
-                    continue
-                if "Size" in d:
-                    if d["Size"] < filters.get("min_size", 0) or d["Size"] > filters.get("max_size", 1000):
-                        continue
-                ref = d.get(REFERENCE_KEY)
-                if ref is None:
-                    continue
-                values = {
-                    k: v for k, v in d.items()
-                    if k not in SKIP_KEYS and isinstance(v, (int, float))
-                }
-                if not values:
-                    continue
-                categories = {k: d[k] for k in CATEGORY_KEYS if k in d}
-                entries.append({
-                    "data": values,
-                    "ref": ref,
-                    "index": i,
-                    "file": file,
-                    "categories": categories,
-                    "full": d
-                })
+            ref = d.get(REFERENCE_KEY)
+            if ref is None:
+                continue
+            values = {
+                k: v for k, v in d.items()
+                if k not in SKIP_KEYS and isinstance(v, (int, float))
+            }
+            if not values:
+                continue
+            categories = {k: d[k] for k in CATEGORY_KEYS if k in d}
+            entries.append({
+                "data": values,
+                "ref": ref,
+                "index": i,
+                "file": file,
+                "categories": categories,
+                "full": d
+            })
     return entries
 
 def compute_stats(entries: List[Dict]) -> Dict[str, Dict[str, float]]:
