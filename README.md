@@ -12,6 +12,8 @@
 
 **[Open the QUESTDB website](https://pfloos.github.io/QUESTDB/)** to search by name or formula, inspect reference energies and molecular spectra, benchmark methods, and download geometries and ready-to-run benchmark packs. The site is rebuilt from the database after pushes to `main`.
 
+The **[Properties view](https://pfloos.github.io/QUESTDB/#properties)** includes dipoles, oscillator strengths, and corrected excited-state absorption data with source-specific geometries. See the [import and review status](data/audits/migration-status-2026-12-09.md) for coverage and unresolved source labels.
+
 For neutral excitations, theoretical best estimates (TBEs) and method energies without an explicit basis label use **aug-cc-pVTZ (AVTZ)** by default. Explicit basis labels, including `TBE/AVQZ`, take precedence. Core-IP data use aug-cc-pCVTZ. Energies are reported in eV. See the [data documentation](data/README.md) and [charged-excitation documentation](charged/README.md) for collection-specific details.
 
 ---

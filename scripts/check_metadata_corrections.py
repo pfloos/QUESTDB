@@ -51,6 +51,16 @@ def main():
         workbook = load_workbook(ROOT / correction['path'], data_only=True)
         if workbook[correction['sheet']][correction['cell']].value != correction['new']:
             raise ValueError('A reviewed benchmark multiplicity header changed')
+    documentation = (ROOT / 'data/README.md').read_text().splitlines()
+    headers = [field.strip() for field in next(line for line in documentation if line.startswith('| Subset')).split('|')[1:-1]]
+    for label, directory in [('Rad', ROOT / 'data/json/RAD'), ('QUEST', ROOT / 'data/json')]:
+        counts = Counter(record['Spin'] for path in directory.rglob('*.json')
+                         for record in json.loads(path.read_text()) if 'Spin' in record)
+        fields = [field.strip() for field in next(line for line in documentation if line.startswith('| **' + label + '**')).split('|')[1:-1]]
+        for name, spin in [('S',1),('T',3),('D',2),('Q',4)]:
+            reported = fields[headers.index(name)]
+            if reported and int(reported) != counts[spin]:
+                raise ValueError(f'Stale {label} {name} count in data README')
     print(f"Validated {len(ledger['corrections'])} assignments, historical IDs, and master workbook metadata.")
 
 
