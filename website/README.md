@@ -145,7 +145,10 @@ This produces `data/QUESTDB-workbook-cells.zip` with every populated cell,
 cached formula value, formula, number format, comment, and merged range from
 the six QUEST workbooks. Formula caches reflect the saved spreadsheets.
 The subset import matches the primary TBE-search block using a molecular alias,
-multiplicity, symmetry, and corroborating AVTZ TBE. TM uses CC3/AVTZ as its
+multiplicity, symmetry, absorption/fluorescence scope, and corroborating AVTZ TBE.
+Shifted table layouts, named molecular blocks, and labelled geometries are
+read explicitly. Symmetry matching handles equivalent subscript/superscript
+orders and prime notation. TM uses CC3/AVTZ as its
 anchor. A unique match is required in both directions. Every linked measurement
 retains its sheet, row, cell, and original value. Later method-benchmark blocks
 are available in the complete cell archive. `data/workbook-reconciliation.json`
@@ -156,3 +159,15 @@ The detailed workbook energies are available in the structured molecular archive
 The main energy Benchmark continues to use the curated collection exports.
 The published workflow performs the full build after validating reviewed data
 corrections. The schema manifest records coverage and property counts.
+
+Component pairs in radical tables can link to an existing averaged state when
+their mean TBE agrees within the source's three-decimal rounding precision
+and their mean RO-CC3/aug-cc-pVTZ energy independently agrees. The individual
+measurements retain an explicit `component` field and both worksheet rows.
+The match uses the component means for identification. Each exported value
+keeps its individual source component. The report lists each successful
+assignment, remaining conflicts, explicit source exclusions, and disagreements
+between a JSON state's printed multiplicity and its `Spin` field.
+
+The indacene worksheet explicitly excludes two mixed Ag states in cell D17.
+Their source rows appear under `excluded_rows` in the reconciliation report.
