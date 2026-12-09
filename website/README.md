@@ -129,9 +129,14 @@ assignment ambiguity from the core provenance CSV. Additional quantum numbers
 require a documented assignment. A molecular document's `gs` ID is local to
 that document. ESA has independent paper-local state IDs.
 
-The Properties tab exposes corrected ground-geometry ESA energies and oscillator
-strengths with method, basis, molecule, and gauge filters. Its paired statistics
-use QR-CC3/d-aug-cc-pVTZ as the reference. State details expose available
+The Properties tab includes ground-state and excited-state absorption at both
+S0 and optimized S1/S2 geometries, transition dipoles, and the 2023 FCI benchmark
+of permanent dipole magnitudes. Filters select dataset, observable, molecule,
+method/basis, and available gauge. Paired MSE, MAE, and RMSE match state, geometry,
+observable, and gauge. ESA uses QR-CC3/d-aug-cc-pVTZ, ground-state absorption uses
+LR-CC3/d-aug-cc-pVTZ, and FCI dipoles use exFCI at the selected basis. Reported
+extrapolation-error estimates remain visible. Original source geometries can be
+downloaded individually or as an archive. State details expose available
 oscillator strengths and diagnostics from uniquely matched workbook rows.
 
 For detailed workbook data, use the full build.

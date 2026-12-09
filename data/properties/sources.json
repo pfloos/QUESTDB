@@ -8,7 +8,7 @@
       "preferred_supplement_doi": "10.1021/acs.jctc.6c00505.s001",
       "preferred_deposit_url": "https://acs.figshare.com/articles/journal_contribution/Correction_to_Excited-State_Absorption_Reference_Oscillator_Strengths_Wave_Function_and_TDDFT_Benchmarks_/31876205",
       "preferred_file": "ct6c00505_si_001.pdf",
-      "status": "partially_imported",
+      "status": "primary_tables_imported",
       "original_supplement_doi": "10.1021/acs.jctc.5c00159.s001",
       "notes": [
         "Use the corrected supplement for the property migration; do not reapply a degeneracy multiplier to already corrected values.",
@@ -17,8 +17,30 @@
         "The correction also addresses the extra factor of two used in the original TD(A)-DFT statistical analysis for three CO transitions."
       ],
       "data_file": "data/properties/esa-ground-geometry.json",
-      "imported_tables": "S20–S37, ground-state geometries",
-      "remaining_scope": "Excited-state geometries and transition-dipole tables"
+      "imported_tables": "S1–S38 and S49–S64, plus all 30 source geometries",
+      "data_files": [
+        "data/properties/esa-ground-absorption.json",
+        "data/properties/esa-ground-geometry.json",
+        "data/properties/esa-relaxed-absorption.json",
+        "data/properties/esa-relaxed-geometry.json",
+        "data/properties/esa-geometries.json"
+      ],
+      "remaining_scope": "Published statistical summary tables are available in the supplement."
+    },
+    {
+      "id": "fci_properties_2023",
+      "publication_doi": "10.1021/acs.jctc.2c01111",
+      "preferred_supplement_doi": "10.1021/acs.jctc.2c01111.s002",
+      "preferred_deposit_url": "https://acs.figshare.com/articles/journal_contribution/21774583",
+      "preferred_file": "ct2c01111_si_002.pdf",
+      "status": "primary_tables_imported",
+      "data_file": "data/properties/fci-2023.json",
+      "imported_tables": "I–XI, 11 molecules and 26 states",
+      "notes": [
+        "Dipole magnitudes are reported in Debye.",
+        "Parentheses give the source extrapolation-error estimate.",
+        "Canonical geometry equivalence requires coordinate verification."
+      ]
     }
   ]
 }

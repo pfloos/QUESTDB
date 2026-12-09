@@ -17,7 +17,7 @@ strength analyses. It must be considered when importing the data, including
 whether a reported strength is an individual component or a sum.
 Do not globally multiply all degenerate transitions by the same factor.
 
-The numerical data from corrected Tables S20–S37 are imported in
+The ground-geometry ESA data from corrected Tables S19–S38 are imported in
 [esa-ground-geometry.json](esa-ground-geometry.json). They cover 53 state pairs
 in 22 systems at the ground-state geometries. Each result records its method,
 basis, observable, gauge when relevant, unit, printed value, table, and PDF page.
@@ -28,13 +28,45 @@ The imported values retain the corrected supplement's conventions. The website
 compares like state pairs at the same geometry and gauge against QR-CC3 with
 d-aug-cc-pVTZ. It applies no additional degeneracy factors.
 
-The excited-state geometry tables and transition-dipole tables remain to be
-transcribed. The [source registry](sources.json) records the imported scope.
+The complete primary data now include the following files.
+
+| File | Scope | Records |
+| --- | --- | --- |
+| `esa-ground-absorption.json` | Ground-state absorption, S0 geometries, Tables S1–S18 | 71 transitions |
+| `esa-ground-geometry.json` | ESA and transition dipoles, S0 geometries, Tables S19–S38 | 53 transitions |
+| `esa-relaxed-absorption.json` | Ground-state absorption, optimized S1/S2 geometries, Tables S49–S56 | 16 transitions |
+| `esa-relaxed-geometry.json` | ESA, optimized S1/S2 geometries, Tables S57–S64 | 14 transitions |
+| `esa-geometries.json` | All original coordinates and optimization levels | 30 structures |
+
+Geometry identity is part of every transition. S1 and S2 refer to different
+optimized structures. Table S53 omits the geometry column, so the import uses
+the matching molecule and state sequence in S49 and checks that sequence.
+Spatial extraction preserves blank numeric cells. Signed strengths and source
+precision are retained. The source geometries are stored in bohr and exported
+as downloadable XYZ files in angstrom using the CODATA 2018 conversion factor.
+The supplement's statistical summary tables provide independent checks.
 
 To regenerate the numerical file from the corrected 134-page PDF, install
 PyMuPDF and run the following command. The importer records the PDF SHA-256
 and checks the expected row count in each table.
 
 ```bash
-python -P scripts/import_corrected_esa.py /path/to/ct6c00505_si_001.pdf
+python -P scripts/import_esa_properties.py /path/to/ct6c00505_si_001.pdf
+```
+
+## FCI-quality permanent dipoles and strengths
+
+`fci-2023.json` contains Tables I–XI of
+[Damour et al. (2023)](https://doi.org/10.1021/acs.jctc.2c01111), from the
+[published supplement](https://doi.org/10.1021/acs.jctc.2c01111.s002).
+There are 11 molecules, 26 ground/excited states, 396 dipole measurements, and
+478 excitation-energy/oscillator-strength measurements. Dipoles are magnitudes
+in Debye. The CC dipoles are orbital-relaxed linear-response values, as described
+in the paper. Parenthesized exFCI extrapolation-error estimates are retained
+with their source meaning and precision. Comparisons use exFCI at the same
+basis. State IDs are local to this source. The original source geometries require
+coordinate verification before assignment to canonical QUEST geometries.
+
+```bash
+python -P scripts/import_fci_properties.py /path/to/ct2c01111_si_002.pdf
 ```

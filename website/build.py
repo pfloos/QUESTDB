@@ -292,7 +292,23 @@ def main():
         from workbooks import import_workbooks
         detailed = import_workbooks(ROOT, assets, collection_rows, molecules)
     structured = write_structured(ROOT, assets, collection_rows, molecules, revision, detailed)
-    shutil.copyfile(ROOT / "data/properties/esa-ground-geometry.json", assets / "v2/esa-ground-geometry.json")
+    for property_file in (ROOT / "data/properties").glob("*.json"):
+        shutil.copyfile(property_file, assets / "v2" / property_file.name)
+    property_geometries = read_json(ROOT / "data/properties/esa-geometries.json")
+    geometry_directory = assets / "v2/property-geometries"
+    geometry_directory.mkdir(exist_ok=True)
+    with ZipFile(out / "downloads/QUESTDB-ESA-geometries.zip", "w", ZIP_DEFLATED) as archive:
+        for geometry in property_geometries["geometries"]:
+            # CODATA 2018 conversion, retaining the original bohr coordinates in JSON.
+            lines = [str(len(geometry["atoms"])),
+                     f"{geometry['molecule']} {geometry['label']}, angstrom, {geometry['optimization_level']}, corrected ESA SI {geometry['source_section']}"]
+            lines.extend(atom["element"] + " " + " ".join(f"{coordinate * 0.529177210903:.10f}" for coordinate in atom["coordinates"])
+                         for atom in geometry["atoms"])
+            text = "\n".join(lines) + "\n"
+            filename = geometry["id"] + ".xyz"
+            (geometry_directory / filename).write_text(text)
+            archive.writestr(filename, text)
+        archive.writestr("source-geometries.json", json.dumps(property_geometries, ensure_ascii=False, indent=2))
     structured["workbooks"] = args.with_workbooks
     shutil.copyfile(ROOT / "data/schema/molecule-v2.schema.json", assets / "v2/molecule.schema.json")
     for group, rows in collection_rows.items():

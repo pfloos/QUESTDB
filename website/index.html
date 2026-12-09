@@ -184,15 +184,17 @@
     </section>
     <section class="container explorer" id="properties" data-panel aria-labelledby="properties-title" hidden>
       <h2 id="properties-title">Properties</h2>
-      <p>Excited-state absorption at the ground-state geometries, from the corrected supplement. State labels follow the paper. Oscillator strengths retain the tabulated convention and sign.</p>
+      <p id="property-description"></p>
       <div class="filters">
+        <label>Dataset <select id="property-dataset"><option value="esa-ground-geometry">ESA, ground-state geometries</option><option value="esa-relaxed-geometry">ESA, excited-state geometries</option><option value="esa-ground-absorption">Absorption, ground-state geometries</option><option value="esa-relaxed-absorption">Absorption, excited-state geometries</option><option value="fci-2023">FCI dipoles and strengths</option></select></label>
+        <label>Property <select id="property-observable"></select></label>
         <label>Molecule <select id="property-molecule"><option value="">All molecules</option></select></label>
         <label>Method and basis <select id="property-level"></select></label>
-        <label>Gauge <select id="property-gauge"><option value="length">Length</option><option value="velocity">Velocity</option><option value="mixed">Mixed</option></select></label>
+        <label id="property-gauge-label">Gauge <select id="property-gauge"><option value="length">Length</option><option value="velocity">Velocity</option><option value="mixed">Mixed</option></select></label>
       </div>
       <p id="property-status" role="status">Loading properties…</p>
       <p id="property-benchmark"></p>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Excited-state absorption properties"><table><thead><tr><th>Molecule</th><th>Initial state</th><th>Final state</th><th>Energy / eV</th><th>Oscillator strength</th><th>Source</th></tr></thead><tbody id="property-rows"></tbody></table></div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Spectroscopic properties"><table><thead><tr><th>Molecule</th><th>State or transition</th><th>Geometry</th><th id="property-value-heading">Value</th><th>Reference</th><th>Signed error</th><th>Source</th></tr></thead><tbody id="property-rows"></tbody></table></div>
       <div id="property-downloads" class="geometry-actions"></div>
       <p>State details in Explore include additional uniquely assigned workbook properties. Download the molecular JSON archive for explicit states, transitions, basis sets, and provenance.</p>
     </section>
@@ -296,6 +298,8 @@
               <p>A. Chrayteh, A. Blondel, P.-F. Loos, and D. Jacquemin, <cite>J. Chem. Theory Comput.</cite> 17, 416–438 (2021).</p></li>
             <li><a href="https://doi.org/10.1021/acs.jctc.0c01228">Benchmarking TD-DFT and Wave Function Methods for Oscillator Strengths and Excited-State Dipole Moments</a>
               <p>R. Sarkar, M. Boggio-Pasqua, P.-F. Loos, and D. Jacquemin, <cite>J. Chem. Theory Comput.</cite> 17, 1117–1132 (2021).</p></li>
+            <li><a href="https://doi.org/10.1021/acs.jctc.2c01111">Ground- and Excited-State Dipole Moments and Oscillator Strengths of Full Configuration Interaction Quality</a>
+              <span>Y. Damour, R. Quintero-Monsebaiz, M. Caffarel, D. Jacquemin, F. Kossoski, A. Scemama, and P.-F. Loos, JCTC 19, 221–234 (2023).</span></li>
             <li><a href="https://doi.org/10.1021/acs.jctc.4c01090">Two-Photon Absorption Strengths of Small Molecules: Reference CC3 Values and Benchmarks</a>
               <p>C. Naim, R. Zaleśny, and D. Jacquemin, <cite>J. Chem. Theory Comput.</cite> 20, 9093–9106 (2024). <a href="https://doi.org/10.1021/acs.jctc.6c01763">Published correction</a>.</p></li>
             <li><a href="https://doi.org/10.1021/acs.jctc.5c00159">Excited-State Absorption: Reference Oscillator Strengths, Wave Function, and TDDFT Benchmarks</a>

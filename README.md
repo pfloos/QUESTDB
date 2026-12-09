@@ -206,6 +206,9 @@ Overview articles on the QUEST database.
 - [**Benchmarking TD-DFT and Wave Function Methods for Oscillator Strengths and Excited-State Dipole Moments**](https://doi.org/10.1021/acs.jctc.0c01228)
   R. Sarkar, M. Boggio-Pasqua, P.-F. Loos, and D. Jacquemin, *J. Chem. Theory Comput.* **17**, 1117–1132 (2021).
 
+- [**Ground- and Excited-State Dipole Moments and Oscillator Strengths of Full Configuration Interaction Quality**](https://doi.org/10.1021/acs.jctc.2c01111)
+  Y. Damour, R. Quintero-Monsebaiz, M. Caffarel, D. Jacquemin, F. Kossoski, A. Scemama, and P.-F. Loos, *J. Chem. Theory Comput.* **19**, 221–234 (2023).
+
 - [**Two-Photon Absorption Strengths of Small Molecules: Reference CC3 Values and Benchmarks**](https://doi.org/10.1021/acs.jctc.4c01090)
   C. Naim, R. Zaleśny, and D. Jacquemin, *J. Chem. Theory Comput.* **20**, 9093–9106 (2024). [Published correction](https://doi.org/10.1021/acs.jctc.6c01763).
 
