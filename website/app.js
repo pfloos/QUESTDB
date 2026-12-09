@@ -106,19 +106,20 @@ function sourceLink(path, type = "blob") {
 }
 
 function stateParts(value) {
-    const match = String(value ?? "").trim().replaceAll('"', "''").match(/^\^\s*(\d+)\s*\\*(Sigma|Pi|Delta|Phi|Gamma|[A-Z])(?:_(?:\{([\da-z]+)\}|([\da-z]+)))?\^?([+'-]*)(\s*\[F\])?$/);
+    const match = String(value ?? "").trim().replaceAll('"', "''").match(/^(?:(\d+)\s+)?\^\s*(\d+)\s*\\*(Sigma|Pi|Delta|Phi|Gamma|[ΣΠΔΦΓA-Z])(?:_(?:\{([\da-z]+)\}|([\da-z]+)))?\^?([+'-]*)(\s*\[F\])?$/);
     if (!match) return null;
-    const [, multiplicity, label, braced, bare, signs, note] = match;
+    const [, root, multiplicity, label, braced, bare, signs, note] = match;
     const symbol = {Sigma: "Σ", Pi: "Π", Delta: "Δ", Phi: "Φ", Gamma: "Γ"}[label] ?? label;
-    return [multiplicity, symbol, braced ?? bare ?? "", signs.replace(/''/g, "″").replace(/'/g, "′").replace(/-/g, "−"), note ? " [F]" : ""];
+    return [multiplicity, symbol, braced ?? bare ?? "", signs.replace(/''/g, "″").replace(/'/g, "′").replace(/-/g, "−"), note ? " [F]" : "", root ?? ""];
 }
 
 function stateLabel(value) {
     const parts = stateParts(value);
     const label = element("span", parts ? "" : value ?? "—");
     if (parts) {
-        const [multiplicity, symbol, subscript, superscript, note] = parts;
+        const [multiplicity, symbol, subscript, superscript, note, root] = parts;
         label.className = "state-label";
+        if (root) label.append(root + " ");
         label.append(element("sup", multiplicity), symbol);
         if (subscript) label.append(element("sub", subscript));
         if (superscript) label.append(element("sup", superscript));
@@ -130,11 +131,11 @@ function stateLabel(value) {
 function stateOptionText(value) {
     const parts = stateParts(value);
     if (!parts) return value;
-    const [multiplicity, symbol, subscript, superscript, note] = parts;
+    const [multiplicity, symbol, subscript, superscript, note, root] = parts;
     const sub = {"0":"₀","1":"₁","2":"₂","3":"₃",a:"ₐ",e:"ₑ",i:"ᵢ",o:"ₒ",u:"ᵤ",v:"ᵥ"};
     const suffix = [...subscript].every(char => Object.hasOwn(sub, char))
         ? [...subscript].map(char => sub[char]).join("") : (subscript ? `(${subscript})` : "");
-    return [...multiplicity].map(digit => "⁰¹²³⁴⁵⁶⁷⁸⁹"[digit]).join("") + symbol + suffix
+    return (root ? root + " " : "") + [...multiplicity].map(digit => "⁰¹²³⁴⁵⁶⁷⁸⁹"[digit]).join("") + symbol + suffix
         + superscript.replace(/\+/g, "⁺").replace(/−/g, "⁻") + note;
 }
 
@@ -180,7 +181,10 @@ function collectionName(id) {
 
 function loadCollection(id) {
     if (!cache.has(id)) {
-        cache.set(id, json(snapshotUrl(`data/${id}.json`)).catch(error => {
+        cache.set(id, Promise.all([json(snapshotUrl(`data/${id}.json`)),
+            id === "valence_IPs" ? json(snapshotUrl("data/v2/valence-state-metadata.json")) : null])
+            .then(([rows, metadata]) => metadata ? rows.map(row => ({...row, stateDescription: metadata.states[row.stateId]})) : rows)
+            .catch(error => {
             cache.delete(id);
             throw error;
         }));
@@ -225,14 +229,15 @@ function computations(row) {
 
 function stateText(row) {
     const suffix = row.root ? ` #${row.root}` : row.occurrence > 1 ? ` (${row.occurrence})` : "";
-    return stateOptionText(row.state.trim()) + suffix;
+    return stateOptionText(row.electronicStateLabel ?? row.state.trim()) + (row.electronicStateLabel ? ` (${row.state.toLowerCase()} #${row.root})` : suffix);
 }
 
 function stateButton(row) {
     const button = element("button");
     button.className = "row-link";
     button.type = "button";
-    button.append(stateLabel(row.state.trim()));
+    button.append(stateLabel(row.electronicStateLabel ?? row.state.trim()));
+    button.title = row.electronicStateLabel ? `${row.state}, source array root ${row.root}` : stateText(row);
     if (row.root) button.append(` #${row.root}`);
     if (row.occurrence > 1) button.append(` (${row.occurrence})`);
     button.addEventListener("click", () => showDetails(row));
@@ -356,7 +361,7 @@ function recordValues(row, selections) {
     const selected = row.calculations.filter(calculation => matchesCalculation(calculation, selections));
     const showMethods = !row.fields || selections.method.size || selections.basis.size;
     const single = selected.length === 1 ? selected[0] : null;
-    return [systemText(row), row.state.trim() + (row.root ? ` #${row.root}` : ""), collectionName(row.collection),
+    return [systemText(row), stateText(row), collectionName(row.collection),
         characterNames[row.character] ?? row.character,
         showMethods ? single?.method ?? `${selected.length} selected` : "TBE",
         showMethods ? single?.basis ?? "See state details" : defaultNeutralBasis,
@@ -476,7 +481,7 @@ let detailGeneration = 0;
 async function showDetails(row, benchmarkFields = null) {
     const generation = ++detailGeneration;
     loadStateProperties(row, generation);
-    ui["detail-title"].replaceChildren(moleculeLabel(row), " · ", stateLabel(row.state.trim()));
+    ui["detail-title"].replaceChildren(moleculeLabel(row), " · ", stateLabel(row.electronicStateLabel ?? row.state.trim()));
     if (row.root || row.occurrence > 1) ui["detail-title"].append(` #${row.root ?? row.occurrence}`);
     ui["detail-source"].href = sourceLink(row.source);
     const paper = byId("detail-paper");
@@ -487,7 +492,11 @@ async function showDetails(row, benchmarkFields = null) {
     const ref = byId("detail-reference");
     const matrix = byId("detail-matrix");
     const entries = row.fields ?? {
-        "Source state": row.state, Method: row.method, Basis: normalizedBasis(row.basis), Root: row.root,
+        "Source state": row.state,
+        ...(row.stateDescription ? {"Electronic state": stateOptionText(row.electronicStateLabel),
+            "Dominant configuration (source notation)": row.stateDescription.configuration.label,
+            "Assignment source": `10.1021/acs.jctc.4c00216, Table ${row.stateDescription.source.published_table}`,
+            ...(row.stateDescription.source_label_review_notes.length ? {"Source label review": row.stateDescription.source_label_review_notes.join(" ")} : {})} : {}), Method: row.method, Basis: normalizedBasis(row.basis), Root: row.root,
         "Energy (eV)": row.energy, Z: row.weight, "Uncertainty (eV)": row.uncertainty,
     };
     function fieldsList(fields) {
@@ -582,7 +591,7 @@ function loadExplore() {
         }
         exploreRows = data.flat().sort((a, b) => alphabetical.compare(a.name, b.name)).map(row => ({
             ...row, calculations: computations(row),
-            search: normal([systemText(row), row.state, row.type, row.source, row.method,
+            search: normal([systemText(row), row.state, row.electronicStateLabel, row.stateDescription?.configuration.label, row.type, row.source, row.method,
                 ...molecules[row.moleculeId].aliases].join(" ")),
         }));
         for (const [key, values] of Object.entries(facetValues)) {

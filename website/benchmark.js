@@ -452,14 +452,14 @@ get("export").addEventListener("click", () => {
     const meta = benchmarkExportMeta();
     const records = [[...exportMetaColumns, "State ID", "Molecule", "Formula", "Site", "State", "Root",
         "Reference (eV)", "Method", "Basis", "Calculated (eV)", "Signed error (eV)",
-        "Source JSON", "Value sources", "Value provenance", "Derivation"]];
+        "Source JSON", "Value sources", "Value provenance", "Derivation", "Electronic state", "Dominant configuration (source notation)"]];
     for (const {row, calculations, reference, plotted} of benchData) {
         for (const key of plotted) {
             const result = calculations.get(key);
             const {method, basis, energy} = result;
             records.push([...meta, row.stateId, row.name, row.formula, row.site, row.state.trim(),
                 row.root ?? row.occurrence, reference, method, basis, energy, energy - reference, sourceLink(row.source),
-                calculationSources(result, row), JSON.stringify(result.source ?? {path: row.source}), result.derivation ?? ""]);
+                calculationSources(result, row), JSON.stringify(result.source ?? {path: row.source}), result.derivation ?? "", row.electronicStateLabel ?? "", row.stateDescription?.configuration.label ?? ""]);
         }
     }
     downloadCsv("benchmark", records);

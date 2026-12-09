@@ -207,6 +207,7 @@ def charged_records(path, group, mapping):
                    for entry in entries for method, block in entry.items())
     else:
         methods = (("Core IP", method, block) for method, block in data.items())
+    metadata = read_json(ROOT / "data/valence-state-metadata.json")["states"] if group == "valence_IPs" else {}
     for sector, method, block in methods:
         energies = block.get("Energy", block)
         for basis, values in energies.items():
@@ -228,8 +229,12 @@ def charged_records(path, group, mapping):
                 uncertainty = uncertainties[offset] if isinstance(uncertainties, list) and offset < len(uncertainties) else (
                     uncertainties if not isinstance(uncertainties, list) and offset == 0 else None
                 )
+                identifier = state_id(source, sector, offset + 1)
+                description = metadata.get(identifier)
                 yield {
-                    "stateId": state_id(source, sector, offset + 1),
+                    "stateId": identifier,
+                    **({"electronicStateLabel": description["electronic_state_label"],
+                        "spin": description["multiplicity"], "stateDescription": description} if description else {}),
                     "molecule": molecule, "state": sector, "source": source,
                     **({"site": site.capitalize()} if site else {}),
                     **mapping,
@@ -315,11 +320,15 @@ def main():
                 (geometry_directory / filename).write_text(text)
                 archive.writestr(filename, text)
             archive.writestr("source-geometries.json", json.dumps(property_geometries, ensure_ascii=False, indent=2))
+    shutil.copyfile(ROOT / "data/valence-state-metadata.json", assets / "v2/valence-state-metadata.json")
     structured["workbooks"] = args.with_workbooks
     shutil.copyfile(ROOT / "data/schema/molecule-v2.schema.json", assets / "v2/molecule.schema.json")
     for group, rows in collection_rows.items():
         rows.sort(key=lambda row: row["name"].casefold())
-        write_json(assets / f"{group}.json", rows)
+        # Fetch the 100 shared state descriptions once, rather than repeat them
+        # in every method/basis row of the flat charged table.
+        exported_rows = [{key: value for key, value in row.items() if key != "stateDescription"} for row in rows] if group == "valence_IPs" else rows
+        write_json(assets / f"{group}.json", exported_rows)
     write_json(assets / "molecules.json", molecules)
     write_json(assets / "geometries.json", geometries)
     packs = benchmark_packs(ROOT, out, collection_rows, geometries, read_json, REPO, revision)

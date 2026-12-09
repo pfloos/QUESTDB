@@ -18,3 +18,26 @@ In total, the dataset includes:
 - **42 satellite transition energies**
 
 These data provide a comprehensive benchmark for charged excitations, spanning both inner- and outer-valence electronic structure features.
+
+### Electronic states and dominant configurations
+
+[`data/valence-state-metadata.json`](../../data/valence-state-metadata.json) binds
+all 58 IP and 42 satellite array roots to the source state symmetry,
+multiplicity, symmetry-root number (where printed), and dominant orbital
+configuration. Each binding uses at least three identical FCI energies across
+the four basis sets, is unique, and checks the source FCI vector against the
+published article. Source array roots and electronic symmetry-root numbers
+are separate fields; they are not interchangeable.
+
+These descriptions are included in the website and the version-2 molecular
+JSON exports. Dominant configurations are annotations, rather than exact
+wavefunctions. Printed source inconsistencies and eight source/repository
+reference differences are recorded explicitly. Existing numerical data and
+uncertainties have not been replaced by paper values.
+
+The metadata importer takes the arXiv v2 HTML (machine-readable formula labels)
+and the published article HTML (independent FCI vector check):
+
+```bash
+python -P scripts/import_valence_state_metadata.py arxiv.html published.html
+```

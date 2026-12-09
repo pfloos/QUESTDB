@@ -120,6 +120,12 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
             geometry = dict(geometry_id=row["geometryId"], benchmark_xyz=row["benchmarkXyz"])
             source = dict(path=path, sector=row["state"], root=row["root"])
             state = record["states"].setdefault(sid, dict(id=sid, label=row["state"], source=source, charge=2 if collection == "DIPs" else 1, **geometry))
+            if collection == "valence_IPs" and row.get("stateDescription"):
+                description = row["stateDescription"]
+                state.update(label=description["electronic_state_label"], multiplicity=description["multiplicity"],
+                             symmetry=description["symmetry"], symmetry_root=description["symmetry_root"],
+                             configuration=description["configuration"], assignment_source=description["source"],
+                             source_label_review_notes=description["source_label_review_notes"])
             if collection == "core_IPs":
                 site = sites[Path(path).stem]
                 state["ionization"] = dict(
@@ -133,7 +139,7 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
             transition = record["transitions"].setdefault(sid, dict(
                 id=sid, initial_state_id="gs", final_state_id=sid,
                 process={"DIPs": "double_ionization", "core_IPs": "core_ionization",
-                         "valence_IPs": "valence_ionization"}[collection],
+                         "valence_IPs": "satellite_ionization" if row["state"] == "Satellite" else "valence_ionization"}[collection],
                 **geometry, references=[], results=[], properties=[],
             ))
             extra = {}
