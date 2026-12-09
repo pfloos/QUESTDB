@@ -210,7 +210,7 @@ Overview articles on the QUEST database.
   C. Naim, R. Zaleśny, and D. Jacquemin, *J. Chem. Theory Comput.* **20**, 9093–9106 (2024). [Published correction](https://doi.org/10.1021/acs.jctc.6c01763).
 
 - [**Excited-State Absorption: Reference Oscillator Strengths, Wave Function, and TDDFT Benchmarks**](https://doi.org/10.1021/acs.jctc.5c00159)
-  J. Širůček, B. Le Guennic, Y. Damour, P.-F. Loos, and D. Jacquemin, *J. Chem. Theory Comput.* **21**, 4688–4703 (2025).
+  J. Širůček, B. Le Guennic, Y. Damour, P.-F. Loos, and D. Jacquemin, *J. Chem. Theory Comput.* **21**, 4688–4703 (2025). [Published correction and corrected SI](https://doi.org/10.1021/acs.jctc.6c00505).
 
 ---
 
@@ -227,7 +227,7 @@ A. Marie and P.-F. Loos,
 - Valence Double IPs (DIPs) and Double Core Holes (DCHs):  
 [**Anomalous propagators and the particle-particle channel: Bethe-Salpeter equation**](https://doi.org/10.1063/5.0250155)  
 A. Marie, P. Romaniello, X. Blase, and P.-F. Loos,  
-*J. Chem. Phys.* **162**, 134105 (2025).
+*J. Chem. Phys.* **162**, 134105 (2025). [Published erratum; corrected dynamic pp-BSE data](https://doi.org/10.1063/5.0315355).
 
 - Core IPs:  
 [**Reference energies for non-relativistic core ionization potentials**](https://doi.org/10.1021/acs.jctc.6c00713)  
