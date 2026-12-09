@@ -292,6 +292,9 @@ def main():
         from workbooks import import_workbooks
         detailed = import_workbooks(ROOT, assets, collection_rows, molecules)
     structured = write_structured(ROOT, assets, collection_rows, molecules, revision, detailed)
+    if detailed:
+        from detailed import write_calculations
+        structured.update(write_calculations(assets, collection_rows, detailed))
     for property_file in (ROOT / "data/properties").glob("*.json"):
         shutil.copyfile(property_file, assets / "v2" / property_file.name)
     property_geometries = read_json(ROOT / "data/properties/esa-geometries.json")
