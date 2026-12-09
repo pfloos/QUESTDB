@@ -44,7 +44,7 @@ def parse_page(page, table, molecule):
     methods = fields[start - len(positions):start]
     sections = []
     for i, (a, b) in enumerate(zip(positions, [*positions[1:], width])):
-        level = methods[i]
+        level = methods[i].replace("CAMB3LYP", "CAM-B3LYP")
         if table == 32:
             level = "ISR-ADC(2)/" + level
         if table >= 33:
