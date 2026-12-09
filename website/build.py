@@ -305,7 +305,7 @@ def main():
     from geometry_matching import BOHR_TO_ANGSTROM
     geometry_directory = assets / "v2/property-geometries"
     geometry_directory.mkdir(exist_ok=True)
-    for source_name, archive_name in [("esa", "ESA"), ("fci", "FCI")]:
+    for source_name, archive_name in [("esa", "ESA"), ("fci", "FCI"), ("properties-2021", "Properties-2021")]:
         property_geometries = read_json(ROOT / f"data/properties/{source_name}-geometries.json")
         with ZipFile(out / f"downloads/QUESTDB-{archive_name}-geometries.zip", "w", ZIP_DEFLATED) as archive:
             for geometry in property_geometries["geometries"]:

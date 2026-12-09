@@ -27,6 +27,8 @@ def annotate_geometries(root, geometries):
         if composition in compositions:
             canonical.append((identifier, entry, composition, fingerprint(atoms)))
     for geometry in geometries:
+        for field in ['canonical_geometry_id', 'molecule_id', 'canonical_distance_fingerprint_max_error_angstrom', 'canonical_geometry_candidates']:
+            geometry.pop(field, None)
         factor = BOHR_TO_ANGSTROM if geometry['coordinate_unit'] == 'bohr' else 1
         signature = fingerprint(geometry['atoms'], factor)
         composition = tuple(sorted(Counter(a['element'] for a in geometry['atoms']).items()))

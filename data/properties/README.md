@@ -82,3 +82,39 @@ S1/S2) are registered as documented ES variants with source sections and
 optimization levels. The original neutral ground-state geometry remains each
 molecule's default. Source-local geometry IDs and original coordinates are
 retained alongside the canonical IDs.
+
+## 2021 property benchmark
+
+The primary benchmark tables of [Sarkar et al. (2021)](https://doi.org/10.1021/acs.jctc.0c01228)
+are transcribed from the published supplement with original printed precision:
+
+| Dataset | Primary tables | Records |
+| --- | --- | ---: |
+| `properties-2021-ground-dipoles.json` | S7 and S9 | 16 GS dipoles |
+| `properties-2021-excited-dipoles.json` | S14–S15 | 40 ES dipoles |
+| `properties-2021-strengths.json` | S10–S12 | 34 oscillator strengths |
+| `properties-2021-geometries.json` | S7.1–S7.18 | 18 source structures |
+
+Every calculation has an explicit aug-cc-pVTZ basis, as specified by main-article
+Sections 3.1–3.3. The TBE construction includes incremental CCSDTQ corrections.
+Orbital relaxation (OR/OU), LR/EOM/ISR formalisms, and gauges remain distinct.
+Source dipole signs follow the original coordinate frame; HCF and nitroxyl use
+total magnitudes. Magnitudes derived from signed components are separate
+observables with an explicit derivation. All 18 original source structures match
+the canonical neutral geometries, while downloads preserve source atom order
+and coordinate frame.
+
+The website compares each oscillator-strength gauge with the published
+length-gauge TBE, explicitly labelled. Dipole errors are computed consistently
+for the selected representation. The [statistical audit](../audits/property-statistics-2021-2026-12-09.md)
+explains the source's different MSE and MAE conventions for checked methods.
+Source-local symmetry occurrences do not assign a canonical QUEST excitation
+state without an independent energy/character match.
+
+```bash
+python -P scripts/import_properties_2021.py /path/to/ct0c01228_si_001.pdf
+```
+
+The additional reference-construction, software-comparison and water basis-study
+tables remain outside this primary benchmark import. Their scope is recorded in
+`sources.json`.

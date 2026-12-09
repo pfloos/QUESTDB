@@ -38,7 +38,10 @@ def main():
     fci_geometries = load('fci-geometries')['geometries']
     if len(fci_geometries) != 11 or sum(len(g['hf_energies']) for g in fci_geometries) != 34:
         raise ValueError('Incomplete original FCI coordinates or HF energies')
-    for group in [list(geometries.values()), fci_geometries]:
+    properties_2021_geometries = load('properties-2021-geometries')['geometries']
+    if len(properties_2021_geometries) != 18:
+        raise ValueError('Incomplete 2021 source geometries')
+    for group in [list(geometries.values()), fci_geometries, properties_2021_geometries]:
         expected = [(g.get('canonical_geometry_id'), g.get('molecule_id')) for g in group]
         if any(identifier is None or species is None for identifier, species in expected):
             raise ValueError('Unverified property geometry link')
@@ -81,7 +84,49 @@ def main():
                 errors.append(values[method] - values['QR-CC3'])
         if len(errors) != 53 or round(mean(errors), 3) != expected_mse or round(mean(map(abs, errors)), 3) != expected_mae:
             raise ValueError(f'ESA statistics disagree with corrected Table S44 for {method}')
-    print('Validated all primary ESA scopes, 41 source geometry links, 34 HF energies, 396 dipoles, and published statistics.')
+    # Independent primary table counts, source frames and orbital-response/gauge identities.
+    geometry_ids = {g['id'] for g in properties_2021_geometries}
+    for scope, rows, measurements in [('ground-dipoles', 16, 568), ('excited-dipoles', 40, 1440), ('strengths', 34, 1224)]:
+        dataset = load('properties-2021-' + scope)
+        records = dataset['records']
+        if len(records) != rows or sum(len(record['results']) for record in records) != measurements:
+            raise ValueError('Incomplete 2021 primary table import')
+        for record in records:
+            if record['geometry_id'] not in geometry_ids:
+                raise ValueError('Missing source dipole coordinate frame')
+            keys = set()
+            for result in record['results']:
+                key = (result['observable'], result['method'], result['basis'], result.get('gauge'),
+                       result.get('settings', {}).get('orbital_response'))
+                if key in keys or result['basis'] != 'aug-cc-pVTZ':
+                    raise ValueError('Merged distinct gauges or orbital response settings')
+                keys.add(key)
+                if 'original_source_value' in result and result['value'] != abs(result['original_source_value']):
+                    raise ValueError('Incorrect derived dipole magnitude')
+    # Table S17's reported MSE is reproduced with norms, its MAE with source components.
+    # Keep both observations explicit, rather than silently mixing definitions online.
+    for method, response, published_mse, published_mae in [('LR-CCSD', 'relaxed', -.010, .137),
+            ('ISR-ADC(3/2)', None, .030, .189), ('TDDFT/B3LYP', None, .624, .780)]:
+        signed_errors, norm_errors = [], []
+        for record in load('properties-2021-excited-dipoles')['records']:
+            raw = [result for result in record['results'] if result['observable'] == 'dipole_moment']
+            reference = next(result['value'] for result in raw if result['method'] == 'TBE')
+            value = next(result['value'] for result in raw if result['method'] == method
+                         and result.get('settings', {}).get('orbital_response') == response)
+            signed_errors.append(value - reference)
+            norm_errors.append(abs(value) - abs(reference))
+        if round(mean(norm_errors), 3) != published_mse or round(mean(map(abs, signed_errors)), 3) != published_mae:
+            raise ValueError('Dipole transcription no longer reproduces source Table S17 conventions')
+    # Table S13, independently reported length-gauge statistics across all 34 strengths.
+    for method, mse, mae in [('LR-CC3', .002, .004), ('LR-CCSD', .005, .008), ('ISR-ADC(3/2)', .003, .015)]:
+        errors = []
+        for record in load('properties-2021-strengths')['records']:
+            reference = next(result['value'] for result in record['results'] if result['method'] == 'TBE')
+            value = next(result['value'] for result in record['results'] if result['method'] == method and result.get('gauge') == 'length')
+            errors.append(value-reference)
+        if round(mean(errors),3) != mse or round(mean(map(abs, errors)),3) != mae:
+            raise ValueError('Oscillator-strength transcription differs from source Table S13')
+    print('Validated primary ESA/FCI/2021 properties, 59 source geometries, orbital/gauge settings and published checks.')
 
 
 if __name__ == '__main__':

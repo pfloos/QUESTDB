@@ -2,14 +2,16 @@
 
 const propertyCache = new Map();
 const statePropertyCache = new Map();
-const propertyLevel = result => JSON.stringify([result.method, result.basis]);
+const propertyLevel = result => JSON.stringify([result.method, result.basis, ...(result.settings?.orbital_response ? [result.settings.orbital_response] : [])]);
 const propertyNames = {energy: "Excitation energy", oscillator_strength: "Oscillator strength",
-    transition_dipole_moment: "Transition dipole moment", dipole_moment_magnitude: "Permanent dipole magnitude"};
+    transition_dipole_moment: "Transition dipole moment", dipole_moment: "Permanent dipole (source signed component or total)", dipole_moment_magnitude: "Permanent dipole magnitude"};
 let propertyGeneration = 0;
 let activePropertyRows = [];
 let activePropertySource;
+let activePropertyPreferred;
 
 function propertyRecords(data) {
+    if (data.records) return data.records;
     if (data.transitions) return data.transitions.map(t => ({...t,
         stateLabel: `${t.initial_state_label} → ${t.final_state_label}`}));
     return data.molecules.flatMap(molecule => [
@@ -32,13 +34,16 @@ async function openProperties() {
         const data = await propertyCache.get(dataset);
         if (generation !== propertyGeneration) return;
         activePropertySource = data.source;
+        activePropertyPreferred = data.preferred_calculation;
         activePropertyRows = propertyRecords(data);
         const names = [...new Set(activePropertyRows.map(t => t.molecule))].sort();
         byId("property-molecule").replaceChildren(option("All molecules", ""), ...names.map(n => option(n, n)));
         const observables = [...new Set(activePropertyRows.flatMap(t => t.results.map(r => r.observable)))];
         byId("property-observable").replaceChildren(...observables.map(name => option(propertyNames[name] ?? name, name)));
-        byId("property-observable").value = dataset === "fci-2023" ? "dipole_moment_magnitude" : "oscillator_strength";
-        byId("property-description").textContent = dataset === "fci-2023"
+        byId("property-observable").value = data.default_observable ?? (dataset === "fci-2023" ? "dipole_moment_magnitude" : "oscillator_strength");
+        byId("property-description").textContent = dataset.startsWith("properties-2021")
+            ? "The 2021 benchmark at aug-cc-pVTZ. Orbital-relaxed and unrelaxed results stay separate. Original signed dipoles and derived magnitudes are selectable; errors use the selected representation consistently. Oscillator-strength errors use the published length-gauge TBE for every gauge. State occurrences are local to the source tables."
+            : dataset === "fci-2023"
             ? "Ground- and excited-state dipole magnitudes, energies, and strengths from the FCI benchmark. Dipoles are in Debye. Parentheses give the source extrapolation-error estimate."
             : "Energies, oscillator strengths, and available transition dipoles from the corrected ESA supplement. State numerals give root order within a symmetry. Signed values follow the source convention.";
         const downloads = [
@@ -48,6 +53,7 @@ async function openProperties() {
             ["JSON schema", "data/v2/molecule.schema.json"],
             ["ESA source geometries", "downloads/QUESTDB-ESA-geometries.zip"],
             ["FCI source geometries", "downloads/QUESTDB-FCI-geometries.zip"],
+            ["2021 property geometries", "downloads/QUESTDB-Properties-2021-geometries.zip"],
             ["FCI geometries and HF energies", "data/v2/fci-geometries.json"],
         ];
         if (manifest.structured.workbooks) downloads.push(
@@ -71,12 +77,12 @@ function updatePropertyLevels() {
     const observable = byId("property-observable").value;
     const levels = [...new Set(activePropertyRows.flatMap(t => t.results.filter(r => r.observable === observable).map(propertyLevel)))];
     byId("property-level").replaceChildren(...levels.map(key => {
-        const [method, basis] = JSON.parse(key);
-        return option(`${method} / ${basis}`, key);
+        const [method, basis, response] = JSON.parse(key);
+        return option(`${method} / ${basis}${response ? ` · orbital-${response}` : ""}`, key);
     }));
     const dataset = byId("property-dataset").value;
-    const preferred = dataset === "fci-2023" ? ["CCSD", "aug-cc-pVTZ"]
-        : [dataset.includes("absorption") ? "LR-CC3" : "QR-CC3", "d-aug-cc-pVTZ"];
+    const preferred = activePropertyPreferred ?? (dataset === "fci-2023" ? ["CCSD", "aug-cc-pVTZ"]
+        : [dataset.includes("absorption") ? "LR-CC3" : "QR-CC3", "d-aug-cc-pVTZ"]);
     if (levels.includes(JSON.stringify(preferred))) byId("property-level").value = JSON.stringify(preferred);
     byId("property-gauge-label").hidden = observable !== "oscillator_strength";
     updatePropertyGauge();
@@ -104,8 +110,8 @@ function renderProperties() {
     const observable = byId("property-observable").value;
     const gauge = observable === "oscillator_strength" ? byId("property-gauge").value : undefined;
     const dataset = byId("property-dataset").value;
-    const referenceMethod = dataset === "fci-2023" ? "exFCI" : dataset.includes("absorption") ? "LR-CC3" : "QR-CC3";
-    const referenceBasis = dataset === "fci-2023" ? basis : "d-aug-cc-pVTZ";
+    const referenceMethod = activePropertySource.reference_method ?? (dataset === "fci-2023" ? "exFCI" : dataset.includes("absorption") ? "LR-CC3" : "QR-CC3");
+    const referenceBasis = activePropertySource.reference_basis ?? (dataset === "fci-2023" ? basis : "d-aug-cc-pVTZ");
     const errors = [];
     const rows = [];
     let unit;
@@ -115,13 +121,15 @@ function renderProperties() {
         const selected = record.results.find(r => propertyLevel(r) === level && matchesObservable(r));
         if (!Number.isFinite(selected?.value)) continue;
         unit = selected.unit;
-        const reference = record.results.find(r => r.method === referenceMethod && r.basis === referenceBasis && matchesObservable(r));
+        const reference = record.results.find(r => r.method === referenceMethod && r.basis === referenceBasis
+            && r.observable === observable && (r.gauge === gauge || (observable === "oscillator_strength"
+                && activePropertySource.reference_gauge_policy === "length_reference_for_all_gauges" && r.gauge === "length")));
         const error = Number.isFinite(reference?.value) ? selected.value - reference.value : null;
         if (error !== null) errors.push(error);
         const tr = element("tr");
         tr.append(element("td", record.molecule), element("td", record.stateLabel));
         const geometry = element("td", record.geometry_label);
-        if (record.geometry_id && /^(esa-|fci2023-)/.test(record.geometry_id)) {
+        if (record.geometry_id && /^(esa-|fci2023-|properties2021-)/.test(record.geometry_id)) {
             const link = element("a", record.geometry_label);
             link.href = snapshotUrl(`data/v2/property-geometries/${record.geometry_id}.xyz`);
             link.download = "";
@@ -143,7 +151,7 @@ function renderProperties() {
     const mae = errors.length ? errors.reduce((sum, error) => sum + Math.abs(error), 0) / errors.length : null;
     const rmse = errors.length ? Math.sqrt(errors.reduce((sum, error) => sum + error ** 2, 0) / errors.length) : null;
     const statistics = errors.length ? `N = ${errors.length}, MSE ${mse.toFixed(3)}, MAE ${mae.toFixed(3)}, RMSE ${rmse.toFixed(3)}${unit && unit !== "1" ? ` ${unit}` : ""}.` : "No matching references available.";
-    byId("property-benchmark").textContent = `Reference ${referenceMethod}/${referenceBasis}, matched by molecule, state, geometry, property, and gauge. ${statistics}`;
+    byId("property-benchmark").textContent = `Reference ${referenceMethod}/${referenceBasis}, matched by molecule, state, geometry, and property${activePropertySource.reference_gauge_policy === "length_reference_for_all_gauges" && gauge ? "; published length-gauge TBE" : gauge ? ", and gauge" : ""}. ${statistics}`;
 }
 
 byId("property-dataset").addEventListener("change", openProperties);
