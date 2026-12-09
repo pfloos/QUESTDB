@@ -40,11 +40,10 @@ may additionally record its build revision.
    symmetry roots. Standalone property-paper datasets retain their documented
    scopes until the common-schema integration stage.
 
-The original JSON files currently remain curator inputs and compatibility
-sources. Changing the website's primary interface to these molecular files is
-the next stage. This directory already makes the new structure inspectable,
-versioned and reproducible; it does not remove source records or overwrite
-unresolved scientific disagreements.
+The website builds its energy and state indexes from these files. The original
+JSON files remain available as curator inputs and compatibility sources.
+The [website guide](../../website/README.md#structured-data-and-properties)
+describes the public downloads and compatibility paths.
 
 ## Update workflow
 

@@ -4,14 +4,16 @@ The explorer builds from the same Git checkout as the database. The build
 requires Python 3.12 and Git. The published output contains only static files.
 
 ```bash
+python3 -m pip install -r website/requirements.txt
 python3 website/build.py
 python3 -m http.server 8000 --directory site
 ```
 
 Open http://localhost:8000. Serve the directory over HTTP so the browser can
-load the JSON collections. The site is built from the repository's JSON data
-and geometry registry. The Explorer displays 40 records per page and exports
-the full filtered result as CSV with state IDs, source URLs, and the commit.
+load the JSON collections. Explore, Benchmark, molecule pages and benchmark
+packs use indexes generated from the versioned molecular JSON and the geometry
+registry. Explore displays 40 records per page and exports the full filtered
+result as CSV with state IDs, source URLs and the commit.
 
 The homepage counts neutral and charged states separately. Charged counts use
 distinct state IDs, so additional methods and basis sets do not inflate the total.
@@ -111,8 +113,19 @@ All five December 2026 CHROM geometries are now validated and registered, includ
 
 ## Structured data and properties
 
-The same molecular documents are versioned in [`data/molecular/`](../data/molecular/README.md)
-and checked against a fresh source build by CI.
+The versioned [molecular documents](../data/molecular/README.md) feed the
+website's `data/v2/collections/<collection>.json` indexes. Each index carries
+the curated measurements and state metadata needed for browsing. Shared
+method and basis entries are stored once per collection. Benchmark and state
+details load additional reviewed calculations on demand. The build verifies
+the molecular file hashes, and CI independently regenerates the data from
+repository sources to detect stale files.
+
+Existing consumers can still read the original repository JSON files or the
+published flat `data/<collection>.json` files. Stable state IDs and benchmark
+CSV columns work across both formats. The compatibility files retain the
+original field names and layout. Prefer the schema-documented molecular JSON
+for new scripts, since website indexes may change with the interface.
 The build also creates `data/v2/QUESTDB-v2.zip`, containing one JSON file per
 molecule within each collection. Existing state IDs link records across exports.
 The [molecular contract](../docs/molecular-json-v2.md) describes canonical state notation,
@@ -164,9 +177,9 @@ are available in the complete cell archive. `data/workbook-reconciliation.json`
 records unresolved rows and unsupported or unmatched sheets. These entries
 need scientific review before their data can be assigned to existing states.
 
-The detailed workbook energies are available in the structured molecular archive.
-The energy Benchmark and state-detail matrices lazily load additional reviewed
-workbook calculations from `data/v2/<collection>-calculations.json`. Curated
+The molecular archive includes workbook measurements. Benchmark and state
+details use `data/v2/<collection>-calculations.json` for the additional reviewed
+energies selected from those measurements. Curated
 values have priority for existing method/basis pairs. Complete component pairs
 are averaged explicitly for energy comparisons, retaining both source cells.
 Conflicting source values are listed in `data/workbook-energy-conflicts.json`.

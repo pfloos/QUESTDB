@@ -1,63 +1,118 @@
 "use strict";
-const fs = require("fs");
-const path = require("path");
-const vm = require("vm");
-const assert = require("assert");
+
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
 const directory = process.argv[2] ?? "site";
 const app = fs.readFileSync("website/app.js", "utf8");
 const benchmark = fs.readFileSync("website/benchmark.js", "utf8");
+const read = file => JSON.parse(fs.readFileSync(path.join(directory, file)));
+const manifest = read("data/manifest.json");
+const requests = [];
 const context = vm.createContext({
-    metadata: /^(?:Size|Group|Spin|TBE(?:\/|$)|%|f\s*\[)/i,
-    neutralBasisSuffix: /\s*\/\s*(AV[DTQ56]Z|aug-cc-pV[DTQ56]Z|cc-pV[DTQ56]Z)\s*$/i,
+    manifest,
+    cache: new Map(),
     defaultNeutralBasis: "aug-cc-pVTZ",
-    stateText: row => row.state,
+    snapshotUrl: file => file,
+    json: async file => {
+        requests.push(file);
+        return read(file);
+    },
     specKey: (method, basis) => JSON.stringify([method, basis]),
 });
+
 function install(source, start, end) {
     vm.runInContext(source.slice(source.indexOf(start), source.indexOf(end)), context);
 }
+
 install(app, "function stateParts(", "function normal(");
-install(app, "function stateText(", "// Checkbox menus");
-assert.equal(vm.runInContext('stateOptionText("1 ^2 B_1")', context), "1 ²B₁");
-assert.equal(vm.runInContext('stateOptionText("1 ^2 Σ_g^+")', context), "1 ²Σ(g)⁺");
-assert.equal(vm.runInContext('stateOptionText("^1 A_1")', context), "¹A₁");
-install(app, "function normalizedBasis(", "function referenceLabel(");
-install(app, "function computations(", "function stateText(");
+install(app, "function loadCollection(", "// Checkbox menus");
 install(benchmark, "function benchmarkStates(", "async function loadBenchmark(");
-const manifest = JSON.parse(fs.readFileSync(path.join(directory, "data/manifest.json")));
-let added = 0;
-const chargedDescriptions = new Set();
-const coreDescriptions = new Set();
-for (const collection of manifest.collections) {
-    const rows = JSON.parse(fs.readFileSync(path.join(directory, `data/${collection.id}.json`)));
-    const file = path.join(directory, `data/v2/${collection.id}-calculations.json`);
-    const descriptions = collection.id === "valence_IPs" ? JSON.parse(fs.readFileSync(path.join(directory,"data/v2/valence-state-metadata.json"))).states : {};
-    const extra = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : {};
-    for (const row of rows) {
-        if (row.collection === "valence_IPs") {
-            row.stateDescription = descriptions[row.stateId];
-            assert(row.electronicStateLabel && row.stateDescription.configuration);
-            assert.equal(row.spin, 2);
-            chargedDescriptions.add(row.stateId);
-        }
-        if (row.collection === "core_IPs") {
-            assert.equal(row.coreTarget.atomic_shell,"1s");
-            assert(row.coreTarget.element && Number.isInteger(row.coreTarget.hf_orbital_index));
-            coreDescriptions.add(row.stateId);
-        }
-        row.additionalCalculations = extra[row.stateId]?.calculations ?? [];
-        row.additionalReferences = extra[row.stateId]?.references ?? [];
-        added += row.additionalCalculations.length;
-    }
-    context.rows = rows;
-    const states = vm.runInContext("benchmarkStates(rows)", context);
-    assert.equal(states.length, new Set(rows.map(r => r.stateId)).size);
-    for (const state of states) for (const result of state.calculations.values()) {
-        assert(Number.isFinite(result.energy));
-        assert(result.method && result.basis);
-    }
+
+function calculations(row) {
+    context.row = row;
+    return JSON.parse(vm.runInContext("JSON.stringify(computations(row))", context));
 }
-assert.equal(chargedDescriptions.size,100);
-assert.equal(coreDescriptions.size,84);
-assert(added > 10000, "Expected the detailed workbook results to reach the benchmark entry point");
-console.log(`Validated energy benchmark views with ${added} additional workbook calculations.`);
+
+function legacyCalculations(row) {
+    if (!row.fields) return [[row.method, row.basis, row.energy]];
+    const metadata = /^(?:Size|Group|Spin|TBE(?:\/|$)|%|f\s*\[)/i;
+    const basisSuffix = /\s*\/\s*(AV[DTQ56]Z|aug-cc-pV[DTQ56]Z|cc-pV[DTQ56]Z)\s*$/i;
+    return Object.entries(row.fields)
+        .filter(([key, value]) => Number.isFinite(value) && !metadata.test(key))
+        .map(([label, energy]) => {
+            const suffix = label.match(basisSuffix);
+            const basis = row.methodBases?.[label] ?? suffix?.[1] ?? "aug-cc-pVTZ";
+            context.basis = basis;
+            return [suffix ? label.slice(0, suffix.index) : label,
+                vm.runInContext("normalizedBasis(basis)", context), energy];
+        });
+}
+
+async function main() {
+    assert.equal(vm.runInContext('stateOptionText("1 ^2 B_1")', context), "1 ²B₁");
+    assert.equal(vm.runInContext('stateOptionText("1 ^2 Σ_g^+")', context), "1 ²Σ(g)⁺");
+    assert.equal(vm.runInContext('stateOptionText("^1 A_1")', context), "¹A₁");
+
+    let added = 0;
+    const chargedDescriptions = new Set();
+    const coreDescriptions = new Set();
+    for (const collection of manifest.collections) {
+        const {id} = collection;
+        const legacy = read(`data/${id}.json`);
+        context.id = id;
+        requests.length = 0;
+        const rows = await vm.runInContext("loadCollection(id)", context);
+        assert.deepEqual(requests, [`data/v2/collections/${id}.json`]);
+        assert.equal(rows.length, legacy.length);
+
+        for (const [index, row] of rows.entries()) {
+            const original = legacy[index];
+            for (const key of ["stateId", "moleculeId", "source", "geometryId", "benchmarkXyz", "method",
+                "basis", "energy", "referenceQZ", "uncertainty", "weight", "safe", "strength", "fluorescence"]) {
+                assert.equal(row[key] ?? null, original[key] ?? null, `${id} ${row.stateId}: ${key}`);
+            }
+            const signature = result => [result.method, result.basis, result.energy];
+            assert.deepEqual(calculations(row).map(signature), legacyCalculations(original));
+            if (id === "valence_IPs") {
+                assert(row.electronicStateLabel && row.stateDescription.configuration);
+                assert.equal(row.spin, 2);
+                chargedDescriptions.add(row.stateId);
+            }
+            if (id === "core_IPs") {
+                assert.equal(row.coreTarget.atomic_shell, "1s");
+                assert(row.coreTarget.element && Number.isInteger(row.coreTarget.hf_orbital_index));
+                coreDescriptions.add(row.stateId);
+            }
+        }
+
+        const detailed = await vm.runInContext("loadDetailedCollection(id)", context);
+        const expectedRequests = [`data/v2/collections/${id}.json`];
+        if (manifest.structured.calculation_files.includes(id)) {
+            expectedRequests.push(`data/v2/${id}-calculations.json`);
+        }
+        assert.deepEqual(requests, expectedRequests);
+        added += detailed.reduce((total, row) => total + (row.additionalCalculations?.length ?? 0), 0);
+        context.rows = detailed;
+        const states = vm.runInContext("benchmarkStates(rows)", context);
+        assert.equal(states.length, new Set(rows.map(row => row.stateId)).size);
+        for (const state of states) {
+            for (const result of state.calculations.values()) {
+                assert(Number.isFinite(result.energy));
+                assert(result.method && result.basis);
+            }
+        }
+    }
+
+    assert.equal(chargedDescriptions.size, 100);
+    assert.equal(coreDescriptions.size, 84);
+    assert.equal(added, manifest.structured.calculation_counts.calculations);
+    assert(added > 10000, "Expected detailed workbook results at the benchmark entry point");
+    console.log(`Validated v2 loading, legacy-value parity and ${added} lazily loaded benchmark calculations.`);
+}
+
+main().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});

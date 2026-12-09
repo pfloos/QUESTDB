@@ -12,6 +12,7 @@ import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from structured import write_structured
+from molecular_views import collection_views
 from charged_metadata import core_targets
 
 from catalog import EXCLUDED_LABELS, annotate, benchmark_packs, state_id
@@ -258,7 +259,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "site")
     parser.add_argument("--with-workbooks", action="store_true", help="Import detailed workbook measurements (requires openpyxl)")
+    parser.add_argument("--molecular-export-only", action="store_true",
+                        help="Rebuild the molecular archive and reports from repository sources")
     args = parser.parse_args()
+    if args.molecular_export_only:
+        args.with_workbooks = True
     out = args.out.resolve()
     assets = out / "data"
     assets.mkdir(parents=True, exist_ok=True)
@@ -303,10 +308,22 @@ def main():
     if args.with_workbooks:
         from workbooks import import_workbooks
         detailed = import_workbooks(ROOT, assets, collection_rows, molecules)
-    structured = write_structured(ROOT, assets, collection_rows, molecules, revision, detailed)
-    if detailed:
-        from detailed import write_calculations
-        structured.update(write_calculations(assets, collection_rows, detailed))
+    molecular_directory = ROOT / "data/molecular"
+    if args.with_workbooks:
+        structured = write_structured(ROOT, assets, collection_rows, molecules, revision, detailed)
+    else:
+        committed_index = read_json(molecular_directory / "manifest.json")
+        structured = {key: committed_index[key] for key in
+                      ("schema_version", "schema_revision", "files", "transitions", "property_counts")}
+        structured["revision"] = revision
+    if args.molecular_export_only:
+        return
+    projected_rows, molecular_transitions, property_files = collection_views(
+        molecular_directory, assets, collection_rows, revision, archive_is_fresh=args.with_workbooks)
+    from detailed import write_calculations
+    structured.update(write_calculations(assets, molecular_transitions))
+    structured["property_files"] = property_files
+    structured["collection_index"] = "data/v2/collections"
     for property_file in (ROOT / "data/properties").glob("*.json"):
         shutil.copyfile(property_file, assets / "v2" / property_file.name)
     from geometry_matching import BOHR_TO_ANGSTROM
@@ -338,7 +355,7 @@ def main():
         write_json(assets / f"{group}.json", exported_rows)
     write_json(assets / "molecules.json", molecules)
     write_json(assets / "geometries.json", geometries)
-    packs = benchmark_packs(ROOT, out, collection_rows, geometries, read_json, REPO, revision)
+    packs = benchmark_packs(ROOT, out, projected_rows, geometries, read_json, REPO, revision)
     manifest = {
         "repository": REPO, "revision": revision, "date": date, "collections": collections,
         "geometries": len(geometries),

@@ -141,7 +141,7 @@ def main():
     with TemporaryDirectory(prefix='questdb-molecular-') as temporary:
         site = args.built_site.resolve() if args.built_site else Path(temporary) / 'site'
         if not args.built_site:
-            subprocess.run([sys.executable,str(ROOT/'website/build.py'),'--with-workbooks','--out',str(site)],check=True,cwd=ROOT)
+            subprocess.run([sys.executable,str(ROOT/'website/build.py'),'--molecular-export-only','--out',str(site)],check=True,cwd=ROOT)
         expected = expected_documents(ROOT,site)
         changed,obsolete = synchronize(destination,expected,args.write)
     print(f'{"Regenerated" if args.write else "Checked"} {len(expected)-1} molecular files; {changed} changed, {obsolete} obsolete.')

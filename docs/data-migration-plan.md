@@ -21,10 +21,13 @@ inputs must come from the Git repository, not chat attachments.
   Evidence: [versioned molecular directory](../data/molecular/README.md),
   277 documents, 602 source-file hashes, independent rebuild comparison,
   stale-file/unmatched-row guards and CI freshness checks.
-- [ ] **P3 — Website cutover and compatibility.** Make the shared format the
-  primary website interface; exercise Explore, Benchmark, state details,
-  geometry links and downloads. Supply/document compatibility for existing
-  scripts and the original JSON formats.
+- [x] **P3 — Website cutover and compatibility.** Explore, Benchmark, state
+  details, molecule pages and benchmark packs use the versioned molecular
+  data. The build projects compact collection indexes and loads additional
+  calculations on demand. The original flat files remain available to scripts.
+  Evidence: [website guide](../website/README.md#structured-data-and-properties),
+  data-loading tests across all eight collections and matching benchmark
+  case IDs, energies, uncertainties and XYZ files across all ten packs.
 - [ ] **P4 — Consistent labels and precision throughout.** Centralize method,
   basis and orbital labels. Apply the agreed neutral-energy display/serialization
   policy consistently across molecular files and exports, retaining original

@@ -1,9 +1,7 @@
 """Prepare reviewed workbook energies for lazy loading in the explorer."""
 import json
 from collections import defaultdict
-from pathlib import Path
-
-from structured import neutral_state
+from molecular_views import workbook_measurement
 
 TOLERANCE = 0.00051
 
@@ -29,20 +27,21 @@ def combined_value(items):
     return None
 
 
-def write_calculations(assets, collections, detailed):
+def write_calculations(assets, collections):
     files = []
     conflicts = []
     counts = defaultdict(int)
     for group, rows in collections.items():
         output = {}
-        for row in rows:
-            if 'fields' not in row:
-                continue
-            _, legacy = neutral_state(row, dict(path=row['source']))
-            preferred = {(m['method'], m['basis']): m['value'] for m in legacy['results'] + legacy['references']}
+        for transition in rows:
+            state_id = transition['id']
+            preferred = {}
             candidates = defaultdict(list)
-            for item in detailed.get(row['stateId'], []):
-                if item['observable'] != 'energy' or not item['basis']:
+            for item in transition['results'] + transition['references']:
+                if not workbook_measurement(item):
+                    preferred[item['method'], item['basis']] = item['value']
+                    continue
+                if not item['basis']:
                     continue
                 settings = json.dumps(item.get('settings', {}), sort_keys=True)
                 candidates[item['method'], item['basis'], settings].append(item)
@@ -51,13 +50,13 @@ def write_calculations(assets, collections, detailed):
                 merged = combined_value(items)
                 settings = json.loads(settings_text)
                 if merged is None:
-                    conflicts.append(dict(state_id=row['stateId'], collection=group, method=method,
+                    conflicts.append(dict(state_id=state_id, collection=group, method=method,
                                           basis=basis, reason='Multiple source values or incomplete component pair',
                                           measurements=items))
                     continue
                 if not settings and (method, basis) in preferred:
                     if abs(merged['energy'] - preferred[method, basis]) >= TOLERANCE:
-                        conflicts.append(dict(state_id=row['stateId'], collection=group, method=method,
+                        conflicts.append(dict(state_id=state_id, collection=group, method=method,
                                               basis=basis, reason='Workbook value differs from curated value',
                                               curated=preferred[method, basis], measurements=items))
                     continue
@@ -70,7 +69,7 @@ def write_calculations(assets, collections, detailed):
                 target = references if method == 'TBE' else calculations
                 target.append(result)
             if calculations or references:
-                output[row['stateId']] = dict(calculations=calculations, references=references)
+                output[state_id] = dict(calculations=calculations, references=references)
                 counts['states'] += 1
                 counts['calculations'] += len(calculations)
                 counts['references'] += len(references)

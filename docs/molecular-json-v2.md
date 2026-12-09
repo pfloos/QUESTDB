@@ -3,9 +3,9 @@
 Schema version 2, revision 1 is the common molecular envelope for neutral
 excitations, valence ionizations/satellites, core ionizations and DIPs. This
 contract is implemented in generated exports and the versioned
-[`data/molecular/`](../data/molecular/README.md) directory. The website cutover
-and compatibility work are the next migration stage in the
-[working checklist](data-migration-plan.md).
+[`data/molecular/`](../data/molecular/README.md) directory. The website builds its
+energy and state indexes from the versioned molecular files. The
+[working checklist](data-migration-plan.md) tracks the remaining stages.
 
 ## Organisation and identity
 
