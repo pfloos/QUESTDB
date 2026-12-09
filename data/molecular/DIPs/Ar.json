@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "DIPs",
+  "molecule_id": "Ar",
+  "reference_charge": 0,
+  "name": "Argon",
+  "formula": "Ar",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "2e59d22a0aa67be8ef5d",
+      "label": "singlet",
+      "source": {
+        "path": "charged/DIPs/ar.json",
+        "sector": "singlet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 1,
+      "properties": [],
+      "geometry_id": "Ar",
+      "benchmark_xyz": "charged/valence_IPs/geometries/Ar.xyz"
+    },
+    {
+      "id": "989b3c35dfa79964ff94",
+      "label": "triplet",
+      "source": {
+        "path": "charged/DIPs/ar.json",
+        "sector": "triplet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 3,
+      "properties": [],
+      "geometry_id": "Ar",
+      "benchmark_xyz": "charged/valence_IPs/geometries/Ar.xyz"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "2e59d22a0aa67be8ef5d",
+      "initial_state_id": "gs",
+      "final_state_id": "2e59d22a0aa67be8ef5d",
+      "process": "double_ionization",
+      "geometry_id": "Ar",
+      "benchmark_xyz": "charged/valence_IPs/geometries/Ar.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 44.74,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "44.740"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 45.17,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "45.170"
+        },
+        {
+          "observable": "energy",
+          "value": 47.14,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "47.140"
+        },
+        {
+          "observable": "energy",
+          "value": 46.38,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "46.380"
+        },
+        {
+          "observable": "energy",
+          "value": 45.73,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "45.730"
+        },
+        {
+          "observable": "energy",
+          "value": 45.98,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "45.980"
+        },
+        {
+          "observable": "energy",
+          "value": 44.01,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "44.010"
+        },
+        {
+          "observable": "energy",
+          "value": 44.1,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "44.100"
+        },
+        {
+          "observable": "energy",
+          "value": 43,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.84,
+          "printed_value": "43.000"
+        },
+        {
+          "observable": "energy",
+          "value": 43.07,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "43.070"
+        },
+        {
+          "observable": "energy",
+          "value": 44.78,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "44.780"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "989b3c35dfa79964ff94",
+      "initial_state_id": "gs",
+      "final_state_id": "989b3c35dfa79964ff94",
+      "process": "double_ionization",
+      "geometry_id": "Ar",
+      "benchmark_xyz": "charged/valence_IPs/geometries/Ar.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 42.98,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "42.980"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 43.45,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "43.450"
+        },
+        {
+          "observable": "energy",
+          "value": 45.42,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "45.420"
+        },
+        {
+          "observable": "energy",
+          "value": 44.66,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "44.660"
+        },
+        {
+          "observable": "energy",
+          "value": 44.01,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "44.010"
+        },
+        {
+          "observable": "energy",
+          "value": 44.26,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "44.260"
+        },
+        {
+          "observable": "energy",
+          "value": 42.66,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "42.660"
+        },
+        {
+          "observable": "energy",
+          "value": 42.7,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "42.700"
+        },
+        {
+          "observable": "energy",
+          "value": 41.83,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.87,
+          "printed_value": "41.830"
+        },
+        {
+          "observable": "energy",
+          "value": 41.56,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "41.560"
+        },
+        {
+          "observable": "energy",
+          "value": 43.15,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ar.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "43.150"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}

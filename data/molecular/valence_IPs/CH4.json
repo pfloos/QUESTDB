@@ -1,0 +1,1538 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "valence_IPs",
+  "molecule_id": "CH4",
+  "reference_charge": 0,
+  "name": "Methane",
+  "formula": "CH4",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "491f5b6f0a0f7c8b26cd",
+      "label": "1 ^2T_2",
+      "source": {
+        "path": "charged/valence_IPs/ch4.json",
+        "sector": "IP",
+        "root": 1,
+        "label": "1 ^2 T_2"
+      },
+      "charge": 1,
+      "spatial_symmetry": {
+        "symbol": "T",
+        "index": 2,
+        "inversion": null,
+        "reflection": null,
+        "primes": 0
+      },
+      "symmetry_root": 1,
+      "multiplicity": 2,
+      "properties": [],
+      "geometry_id": "CH4",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH4.xyz",
+      "symmetry": "T_2",
+      "configuration": {
+        "label": "(1t_2)^-1",
+        "latex": "(1t_{2})^{-1}",
+        "occupations": [
+          {
+            "orbital": "1t_2",
+            "orbital_latex": "1t_{2}",
+            "electron_change": -1
+          }
+        ],
+        "electron_number_change": -1,
+        "character": "1h0p"
+      },
+      "assignment_source": {
+        "publication_doi": "10.1021/acs.jctc.4c00216",
+        "published_table": "1",
+        "arxiv_version": "2402.13877v2",
+        "arxiv_table_id": "S3.T1.2",
+        "state_latex": "1~^{2}\\mathrm{T}_{2}",
+        "configuration_latex": "(1t_{2})^{-1}"
+      },
+      "source_label_review_notes": []
+    },
+    {
+      "id": "b190c5b7be85a6ce3819",
+      "label": "1 ^2A_1",
+      "source": {
+        "path": "charged/valence_IPs/ch4.json",
+        "sector": "IP",
+        "root": 2,
+        "label": "1 ^2 A_1"
+      },
+      "charge": 1,
+      "spatial_symmetry": {
+        "symbol": "A",
+        "index": 1,
+        "inversion": null,
+        "reflection": null,
+        "primes": 0
+      },
+      "symmetry_root": 1,
+      "multiplicity": 2,
+      "properties": [],
+      "geometry_id": "CH4",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH4.xyz",
+      "symmetry": "A_1",
+      "configuration": {
+        "label": "(2a_1)^-1",
+        "latex": "(2a_{1})^{-1}",
+        "occupations": [
+          {
+            "orbital": "2a_1",
+            "orbital_latex": "2a_{1}",
+            "electron_change": -1
+          }
+        ],
+        "electron_number_change": -1,
+        "character": "1h0p"
+      },
+      "assignment_source": {
+        "publication_doi": "10.1021/acs.jctc.4c00216",
+        "published_table": "1",
+        "arxiv_version": "2402.13877v2",
+        "arxiv_table_id": "S3.T1.2",
+        "state_latex": "1~^{2}\\mathrm{A}_{1}",
+        "configuration_latex": "(2a_{1})^{-1}"
+      },
+      "source_label_review_notes": []
+    },
+    {
+      "id": "65bd9c10a178e154ee0f",
+      "label": "2 ^2T_2",
+      "source": {
+        "path": "charged/valence_IPs/ch4.json",
+        "sector": "Satellite",
+        "root": 1,
+        "label": "2 ^2 T_2"
+      },
+      "charge": 1,
+      "spatial_symmetry": {
+        "symbol": "T",
+        "index": 2,
+        "inversion": null,
+        "reflection": null,
+        "primes": 0
+      },
+      "symmetry_root": 2,
+      "multiplicity": 2,
+      "properties": [],
+      "geometry_id": "CH4",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH4.xyz",
+      "symmetry": "T_2",
+      "configuration": {
+        "label": "(1t_2)^-2(3a_1)^1",
+        "latex": "(1t_{2})^{-2}(3a_{1})^{1}",
+        "occupations": [
+          {
+            "orbital": "1t_2",
+            "orbital_latex": "1t_{2}",
+            "electron_change": -2
+          },
+          {
+            "orbital": "3a_1",
+            "orbital_latex": "3a_{1}",
+            "electron_change": 1
+          }
+        ],
+        "electron_number_change": -1,
+        "character": "2h1p"
+      },
+      "assignment_source": {
+        "publication_doi": "10.1021/acs.jctc.4c00216",
+        "published_table": "1",
+        "arxiv_version": "2402.13877v2",
+        "arxiv_table_id": "S3.T1.2",
+        "state_latex": "2~^{2}\\mathrm{T}_{2}",
+        "configuration_latex": "(1t_{2})^{-2}(3a_{1})^{1}"
+      },
+      "source_label_review_notes": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "491f5b6f0a0f7c8b26cd",
+      "initial_state_id": "gs",
+      "final_state_id": "491f5b6f0a0f7c8b26cd",
+      "process": "valence_ionization",
+      "geometry_id": "CH4",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH4.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 14.073,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "14.073"
+        },
+        {
+          "observable": "energy",
+          "value": 14.285,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "14.285"
+        },
+        {
+          "observable": "energy",
+          "value": 14.377,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "14.377"
+        },
+        {
+          "observable": "energy",
+          "value": 14.407,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "14.407"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 13.787,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "13.787"
+        },
+        {
+          "observable": "energy",
+          "value": 13.888,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "13.888"
+        },
+        {
+          "observable": "energy",
+          "value": 14.028,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.028"
+        },
+        {
+          "observable": "energy",
+          "value": 14.079,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.079"
+        },
+        {
+          "observable": "energy",
+          "value": 14.102,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.102"
+        },
+        {
+          "observable": "energy",
+          "value": 14.258,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.258"
+        },
+        {
+          "observable": "energy",
+          "value": 14.387,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.387"
+        },
+        {
+          "observable": "energy",
+          "value": 14.428,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.428"
+        },
+        {
+          "observable": "energy",
+          "value": 14.06,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.060"
+        },
+        {
+          "observable": "energy",
+          "value": 14.27,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.270"
+        },
+        {
+          "observable": "energy",
+          "value": 14.365,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.365"
+        },
+        {
+          "observable": "energy",
+          "value": 14.395,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.395"
+        },
+        {
+          "observable": "energy",
+          "value": 14.068,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.068"
+        },
+        {
+          "observable": "energy",
+          "value": 14.269,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.269"
+        },
+        {
+          "observable": "energy",
+          "value": 14.365,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.365"
+        },
+        {
+          "observable": "energy",
+          "value": 14.395,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.395"
+        },
+        {
+          "observable": "energy",
+          "value": 14.072,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.072"
+        },
+        {
+          "observable": "energy",
+          "value": 14.284,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.284"
+        },
+        {
+          "observable": "energy",
+          "value": 14.376,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.376"
+        },
+        {
+          "observable": "energy",
+          "value": 14.073,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.073"
+        },
+        {
+          "observable": "energy",
+          "value": 14.284,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.284"
+        },
+        {
+          "observable": "energy",
+          "value": 14.376,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.376"
+        },
+        {
+          "observable": "energy",
+          "value": 14.338,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.94936,
+          "printed_value": "14.338"
+        },
+        {
+          "observable": "energy",
+          "value": 14.466,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.94287,
+          "printed_value": "14.466"
+        },
+        {
+          "observable": "energy",
+          "value": 14.753,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.94061,
+          "printed_value": "14.753"
+        },
+        {
+          "observable": "energy",
+          "value": 14.872,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.94007,
+          "printed_value": "14.872"
+        },
+        {
+          "observable": "energy",
+          "value": 13.861,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.92809,
+          "printed_value": "13.861"
+        },
+        {
+          "observable": "energy",
+          "value": 13.913,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.92097,
+          "printed_value": "13.913"
+        },
+        {
+          "observable": "energy",
+          "value": 14.102,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.91845,
+          "printed_value": "14.102"
+        },
+        {
+          "observable": "energy",
+          "value": 14.176,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.91793,
+          "printed_value": "14.176"
+        },
+        {
+          "observable": "energy",
+          "value": 14.117,
+          "unit": "eV",
+          "method": "GT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.96431,
+          "printed_value": "14.117"
+        },
+        {
+          "observable": "energy",
+          "value": 14.117,
+          "unit": "eV",
+          "method": "GT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.96112,
+          "printed_value": "14.117"
+        },
+        {
+          "observable": "energy",
+          "value": 14.275,
+          "unit": "eV",
+          "method": "GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.96041,
+          "printed_value": "14.275"
+        },
+        {
+          "observable": "energy",
+          "value": 14.142,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.142"
+        },
+        {
+          "observable": "energy",
+          "value": 14.446,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.446"
+        },
+        {
+          "observable": "energy",
+          "value": 14.621,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.621"
+        },
+        {
+          "observable": "energy",
+          "value": 14.686,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "14.686"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "b190c5b7be85a6ce3819",
+      "initial_state_id": "gs",
+      "final_state_id": "b190c5b7be85a6ce3819",
+      "process": "valence_ionization",
+      "geometry_id": "CH4",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH4.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 23.043,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "uncertainty": 0,
+          "printed_value": "23.043"
+        },
+        {
+          "observable": "energy",
+          "value": 23.056,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "uncertainty": 0,
+          "printed_value": "23.056"
+        },
+        {
+          "observable": "energy",
+          "value": 23.146,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "uncertainty": 0,
+          "printed_value": "23.146"
+        },
+        {
+          "observable": "energy",
+          "value": 23.148,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "uncertainty": 0.01,
+          "printed_value": "23.148"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 23.289,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.289"
+        },
+        {
+          "observable": "energy",
+          "value": 23.227,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.227"
+        },
+        {
+          "observable": "energy",
+          "value": 23.311,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.311"
+        },
+        {
+          "observable": "energy",
+          "value": 23.352,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.352"
+        },
+        {
+          "observable": "energy",
+          "value": 23.238,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.238"
+        },
+        {
+          "observable": "energy",
+          "value": 23.247,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.247"
+        },
+        {
+          "observable": "energy",
+          "value": 23.383,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.383"
+        },
+        {
+          "observable": "energy",
+          "value": 23.426,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.426"
+        },
+        {
+          "observable": "energy",
+          "value": 23.034,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.034"
+        },
+        {
+          "observable": "energy",
+          "value": 23.035,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.035"
+        },
+        {
+          "observable": "energy",
+          "value": 23.138,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.138"
+        },
+        {
+          "observable": "energy",
+          "value": 23.173,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.173"
+        },
+        {
+          "observable": "energy",
+          "value": 23.04,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.040"
+        },
+        {
+          "observable": "energy",
+          "value": 23.035,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.035"
+        },
+        {
+          "observable": "energy",
+          "value": 23.135,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.135"
+        },
+        {
+          "observable": "energy",
+          "value": 23.171,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.171"
+        },
+        {
+          "observable": "energy",
+          "value": 23.039,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.039"
+        },
+        {
+          "observable": "energy",
+          "value": 23.05,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.050"
+        },
+        {
+          "observable": "energy",
+          "value": 23.142,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.142"
+        },
+        {
+          "observable": "energy",
+          "value": 23.042,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.042"
+        },
+        {
+          "observable": "energy",
+          "value": 23.052,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.052"
+        },
+        {
+          "observable": "energy",
+          "value": 23.143,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.143"
+        },
+        {
+          "observable": "energy",
+          "value": 23.647,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.91173,
+          "printed_value": "23.647"
+        },
+        {
+          "observable": "energy",
+          "value": 23.626,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.90112,
+          "printed_value": "23.626"
+        },
+        {
+          "observable": "energy",
+          "value": 23.875,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.89846,
+          "printed_value": "23.875"
+        },
+        {
+          "observable": "energy",
+          "value": 23.988,
+          "unit": "eV",
+          "method": "GW",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.89756,
+          "printed_value": "23.988"
+        },
+        {
+          "observable": "energy",
+          "value": 23.377,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.89161,
+          "printed_value": "23.377"
+        },
+        {
+          "observable": "energy",
+          "value": 23.257,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.87774,
+          "printed_value": "23.257"
+        },
+        {
+          "observable": "energy",
+          "value": 23.385,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.87492,
+          "printed_value": "23.385"
+        },
+        {
+          "observable": "energy",
+          "value": 23.447,
+          "unit": "eV",
+          "method": "GF2",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.87416,
+          "printed_value": "23.447"
+        },
+        {
+          "observable": "energy",
+          "value": 24.107,
+          "unit": "eV",
+          "method": "GT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.95032,
+          "printed_value": "24.107"
+        },
+        {
+          "observable": "energy",
+          "value": 24.051,
+          "unit": "eV",
+          "method": "GT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.94483,
+          "printed_value": "24.051"
+        },
+        {
+          "observable": "energy",
+          "value": 24.163,
+          "unit": "eV",
+          "method": "GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "quasiparticle_weight": 0.94432,
+          "printed_value": "24.163"
+        },
+        {
+          "observable": "energy",
+          "value": 23.248,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.248"
+        },
+        {
+          "observable": "energy",
+          "value": 23.426,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.426"
+        },
+        {
+          "observable": "energy",
+          "value": 23.55,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.550"
+        },
+        {
+          "observable": "energy",
+          "value": 23.605,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "IP",
+            "root": 2
+          },
+          "printed_value": "23.605"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "65bd9c10a178e154ee0f",
+      "initial_state_id": "gs",
+      "final_state_id": "65bd9c10a178e154ee0f",
+      "process": "satellite_ionization",
+      "geometry_id": "CH4",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH4.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 27.859,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "27.859"
+        },
+        {
+          "observable": "energy",
+          "value": 28.108,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "28.108"
+        },
+        {
+          "observable": "energy",
+          "value": 28.238,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "28.238"
+        },
+        {
+          "observable": "energy",
+          "value": 28.277,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "uncertainty": 0.005,
+          "printed_value": "28.277"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 28.102,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.102"
+        },
+        {
+          "observable": "energy",
+          "value": 28.188,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.188"
+        },
+        {
+          "observable": "energy",
+          "value": 28.388,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.388"
+        },
+        {
+          "observable": "energy",
+          "value": 28.445,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.445"
+        },
+        {
+          "observable": "energy",
+          "value": 28.21,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.210"
+        },
+        {
+          "observable": "energy",
+          "value": 28.415,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.415"
+        },
+        {
+          "observable": "energy",
+          "value": 28.643,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.643"
+        },
+        {
+          "observable": "energy",
+          "value": 28.713,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.713"
+        },
+        {
+          "observable": "energy",
+          "value": 27.922,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "27.922"
+        },
+        {
+          "observable": "energy",
+          "value": 28.111,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.111"
+        },
+        {
+          "observable": "energy",
+          "value": 28.271,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.271"
+        },
+        {
+          "observable": "energy",
+          "value": 27.931,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "27.931"
+        },
+        {
+          "observable": "energy",
+          "value": 28.123,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.123"
+        },
+        {
+          "observable": "energy",
+          "value": 28.282,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/ch4.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "28.282"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}

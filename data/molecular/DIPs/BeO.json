@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "DIPs",
+  "molecule_id": "BeO",
+  "reference_charge": 0,
+  "name": "Beryllium monoxide",
+  "formula": "BeO",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "31f27a252b7e1ce31b2e",
+      "label": "singlet",
+      "source": {
+        "path": "charged/DIPs/beo.json",
+        "sector": "singlet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 1,
+      "properties": [],
+      "geometry_id": "BeO",
+      "benchmark_xyz": "charged/valence_IPs/geometries/BeO.xyz"
+    },
+    {
+      "id": "7ee6181db75b24616b51",
+      "label": "triplet",
+      "source": {
+        "path": "charged/DIPs/beo.json",
+        "sector": "triplet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 3,
+      "properties": [],
+      "geometry_id": "BeO",
+      "benchmark_xyz": "charged/valence_IPs/geometries/BeO.xyz"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "31f27a252b7e1ce31b2e",
+      "initial_state_id": "gs",
+      "final_state_id": "31f27a252b7e1ce31b2e",
+      "process": "double_ionization",
+      "geometry_id": "BeO",
+      "benchmark_xyz": "charged/valence_IPs/geometries/BeO.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 32.18,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "32.180"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 33.21,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "33.210"
+        },
+        {
+          "observable": "energy",
+          "value": 36.43,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "36.430"
+        },
+        {
+          "observable": "energy",
+          "value": 34.97,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "34.970"
+        },
+        {
+          "observable": "energy",
+          "value": 32.0,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "32.000"
+        },
+        {
+          "observable": "energy",
+          "value": 33.73,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "33.730"
+        },
+        {
+          "observable": "energy",
+          "value": 30.56,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "30.560"
+        },
+        {
+          "observable": "energy",
+          "value": 30.67,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "30.670"
+        },
+        {
+          "observable": "energy",
+          "value": 28.33,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.86,
+          "printed_value": "28.330"
+        },
+        {
+          "observable": "energy",
+          "value": 24.38,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "24.380"
+        },
+        {
+          "observable": "energy",
+          "value": 31.42,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "31.420"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "7ee6181db75b24616b51",
+      "initial_state_id": "gs",
+      "final_state_id": "7ee6181db75b24616b51",
+      "process": "double_ionization",
+      "geometry_id": "BeO",
+      "benchmark_xyz": "charged/valence_IPs/geometries/BeO.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 30.17,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "30.170"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 31.38,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "31.380"
+        },
+        {
+          "observable": "energy",
+          "value": 35.06,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "35.060"
+        },
+        {
+          "observable": "energy",
+          "value": 33.6,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "33.600"
+        },
+        {
+          "observable": "energy",
+          "value": 30.63,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "30.630"
+        },
+        {
+          "observable": "energy",
+          "value": 32.36,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "32.360"
+        },
+        {
+          "observable": "energy",
+          "value": 29.39,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "29.390"
+        },
+        {
+          "observable": "energy",
+          "value": 29.43,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "29.430"
+        },
+        {
+          "observable": "energy",
+          "value": 27.64,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.77,
+          "printed_value": "27.640"
+        },
+        {
+          "observable": "energy",
+          "value": 22.95,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "22.950"
+        },
+        {
+          "observable": "energy",
+          "value": 30.03,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/beo.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "30.030"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}

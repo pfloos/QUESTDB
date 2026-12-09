@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "DIPs",
+  "molecule_id": "ammonia",
+  "reference_charge": 0,
+  "name": "Ammonia",
+  "formula": "H3N",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "1be90539b93ea6bbdc07",
+      "label": "singlet",
+      "source": {
+        "path": "charged/DIPs/nh3.json",
+        "sector": "singlet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 1,
+      "properties": [],
+      "geometry_id": "ammonia",
+      "benchmark_xyz": "charged/valence_IPs/geometries/NH3.xyz"
+    },
+    {
+      "id": "cb3ceed4d78a9876dfae",
+      "label": "triplet",
+      "source": {
+        "path": "charged/DIPs/nh3.json",
+        "sector": "triplet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 3,
+      "properties": [],
+      "geometry_id": "ammonia",
+      "benchmark_xyz": "charged/valence_IPs/geometries/NH3.xyz"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "1be90539b93ea6bbdc07",
+      "initial_state_id": "gs",
+      "final_state_id": "1be90539b93ea6bbdc07",
+      "process": "double_ionization",
+      "geometry_id": "ammonia",
+      "benchmark_xyz": "charged/valence_IPs/geometries/NH3.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 35.91,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "35.910"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 36.25,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "36.250"
+        },
+        {
+          "observable": "energy",
+          "value": 39.45,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "39.450"
+        },
+        {
+          "observable": "energy",
+          "value": 38.45,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "38.450"
+        },
+        {
+          "observable": "energy",
+          "value": 36.55,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "36.550"
+        },
+        {
+          "observable": "energy",
+          "value": 37.47,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "37.470"
+        },
+        {
+          "observable": "energy",
+          "value": 34.94,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "34.940"
+        },
+        {
+          "observable": "energy",
+          "value": 35.13,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "35.130"
+        },
+        {
+          "observable": "energy",
+          "value": 33.33,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.83,
+          "printed_value": "33.330"
+        },
+        {
+          "observable": "energy",
+          "value": 32.4,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "32.400"
+        },
+        {
+          "observable": "energy",
+          "value": 35.75,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "35.750"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "cb3ceed4d78a9876dfae",
+      "initial_state_id": "gs",
+      "final_state_id": "cb3ceed4d78a9876dfae",
+      "process": "double_ionization",
+      "geometry_id": "ammonia",
+      "benchmark_xyz": "charged/valence_IPs/geometries/NH3.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 38.38,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "38.380"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 38.86,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "38.860"
+        },
+        {
+          "observable": "energy",
+          "value": 41.98,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "41.980"
+        },
+        {
+          "observable": "energy",
+          "value": 41.25,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "41.250"
+        },
+        {
+          "observable": "energy",
+          "value": 39.44,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "39.440"
+        },
+        {
+          "observable": "energy",
+          "value": 40.23,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "40.230"
+        },
+        {
+          "observable": "energy",
+          "value": 38.61,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "38.610"
+        },
+        {
+          "observable": "energy",
+          "value": 38.65,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "38.650"
+        },
+        {
+          "observable": "energy",
+          "value": 37.64,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.89,
+          "printed_value": "37.640"
+        },
+        {
+          "observable": "energy",
+          "value": 35.73,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "35.730"
+        },
+        {
+          "observable": "energy",
+          "value": 38.65,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/nh3.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "38.650"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}

@@ -2,8 +2,9 @@
 
 Schema version 2, revision 1 is the common molecular envelope for neutral
 excitations, valence ionizations/satellites, core ionizations and DIPs. This
-contract is implemented in generated exports; replacing the original repository
-files and the website's primary interface are the next migration stages in the
+contract is implemented in generated exports and the versioned
+[`data/molecular/`](../data/molecular/README.md) directory. The website cutover
+and compatibility work are the next migration stage in the
 [working checklist](data-migration-plan.md).
 
 ## Organisation and identity
@@ -105,7 +106,8 @@ The current export retains accepted curated references and all linked source
 measurements. Conflicting workbook combinations remain explicit review items.
 These are not alternative calculations to mix automatically into a benchmark.
 The existing comparison-selection audit remains in force during migration;
-P2 will make source precedence and deterministic regeneration repository-visible.
+The repository-visible molecular directory documents source precedence and
+provides deterministic regeneration and freshness checks.
 
 ## Examples and checks
 

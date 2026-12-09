@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "DIPs",
+  "molecule_id": "formaldehyde",
+  "reference_charge": 0,
+  "name": "Formaldehyde",
+  "formula": "CH2O",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "d2538c7a96cb7669c75c",
+      "label": "singlet",
+      "source": {
+        "path": "charged/DIPs/ch2o.json",
+        "sector": "singlet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 1,
+      "properties": [],
+      "geometry_id": "formaldehyde_GS",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH2O.xyz"
+    },
+    {
+      "id": "3947740429ee0ea673f7",
+      "label": "triplet",
+      "source": {
+        "path": "charged/DIPs/ch2o.json",
+        "sector": "triplet",
+        "root": 1
+      },
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 3,
+      "properties": [],
+      "geometry_id": "formaldehyde_GS",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH2O.xyz"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "d2538c7a96cb7669c75c",
+      "initial_state_id": "gs",
+      "final_state_id": "d2538c7a96cb7669c75c",
+      "process": "double_ionization",
+      "geometry_id": "formaldehyde_GS",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH2O.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 33.33,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "33.330"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 33.85,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "33.850"
+        },
+        {
+          "observable": "energy",
+          "value": 35.66,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "35.660"
+        },
+        {
+          "observable": "energy",
+          "value": 34.2,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "34.200"
+        },
+        {
+          "observable": "energy",
+          "value": 31.45,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "31.450"
+        },
+        {
+          "observable": "energy",
+          "value": 32.79,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "32.790"
+        },
+        {
+          "observable": "energy",
+          "value": 33.15,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "33.150"
+        },
+        {
+          "observable": "energy",
+          "value": 33.24,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "33.240"
+        },
+        {
+          "observable": "energy",
+          "value": 32.51,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.9,
+          "printed_value": "32.510"
+        },
+        {
+          "observable": "energy",
+          "value": 30.32,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "30.320"
+        },
+        {
+          "observable": "energy",
+          "value": 32.6,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "singlet",
+            "root": 1
+          },
+          "printed_value": "32.600"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "3947740429ee0ea673f7",
+      "initial_state_id": "gs",
+      "final_state_id": "3947740429ee0ea673f7",
+      "process": "double_ionization",
+      "geometry_id": "formaldehyde_GS",
+      "benchmark_xyz": "charged/valence_IPs/geometries/CH2O.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 35.68,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "35.680"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 36.53,
+          "unit": "eV",
+          "method": "DIP-EOM-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "36.530"
+        },
+        {
+          "observable": "energy",
+          "value": 38.35,
+          "unit": "eV",
+          "method": "ppRPA@HF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "38.350"
+        },
+        {
+          "observable": "energy",
+          "value": 37.61,
+          "unit": "eV",
+          "method": "ppRPA@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "37.610"
+        },
+        {
+          "observable": "energy",
+          "value": 35.64,
+          "unit": "eV",
+          "method": "ppRPA@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "35.640"
+        },
+        {
+          "observable": "energy",
+          "value": 36.41,
+          "unit": "eV",
+          "method": "ppRPA@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "36.410"
+        },
+        {
+          "observable": "energy",
+          "value": 35.84,
+          "unit": "eV",
+          "method": "ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "35.840"
+        },
+        {
+          "observable": "energy",
+          "value": 35.86,
+          "unit": "eV",
+          "method": "TDA ppBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "35.860"
+        },
+        {
+          "observable": "energy",
+          "value": 35.03,
+          "unit": "eV",
+          "method": "TDA dynBSE@GW",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1,
+            "doi": "10.1063/5.0315355",
+            "table": "I",
+            "supersedes_doi": "10.1063/5.0250155"
+          },
+          "settings": {
+            "eta_hartree": 0.1
+          },
+          "dynamic_correction_factor": 0.87,
+          "printed_value": "35.030"
+        },
+        {
+          "observable": "energy",
+          "value": 33.25,
+          "unit": "eV",
+          "method": "ppBSE@GF2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "33.250"
+        },
+        {
+          "observable": "energy",
+          "value": 35.61,
+          "unit": "eV",
+          "method": "ppBSE@GT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/DIPs/ch2o.json",
+            "sector": "triplet",
+            "root": 1
+          },
+          "printed_value": "35.610"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}

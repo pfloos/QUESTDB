@@ -1,0 +1,151 @@
+"""Regenerate or check repository-visible molecular JSON from repository sources.
+
+python -P scripts/update_molecular_json.py --write
+python -P scripts/update_molecular_json.py --check
+
+Both commands rebuild from the Git checkout in a temporary directory. CI may
+reuse an immediately preceding full build with --check --built-site site.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+DEPENDENCIES = ['geometries/registry.json', 'geometries/TeX/QUEST-geometries.tex',
+                'data/schema/molecule-v2.schema.json', 'data/state-id-aliases.json',
+                'data/valence-state-metadata.json', 'charged/core_IPs/gf2_provenance.csv']
+COLLECTIONS = {'MAIN','RAD','CHROM','BIO','TM','core_IPs','valence_IPs','DIPs'}
+
+
+def source_paths(value):
+    """Find explicit source-file and benchmark-coordinate locators recursively."""
+    paths = set()
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key in {'path','benchmark_xyz'} and isinstance(item, str):
+                paths.add(item)
+            paths.update(source_paths(item))
+    elif isinstance(value, list):
+        for item in value:
+            paths.update(source_paths(item))
+    return paths
+
+
+def valid_document_path(name):
+    path = PurePosixPath(name)
+    if (len(path.parts) != 2 or path.parts[0] not in COLLECTIONS or path.suffix != '.json'
+            or not re.fullmatch(r'[A-Za-z0-9_+.-]+', path.stem) or path.stem in {'.','..'}):
+        raise ValueError(f'Invalid molecular archive path: {name}')
+    return path
+
+
+def validate_assignment_report(report):
+    for key in ['unresolved', 'unmatched_sheets', 'label_spin_conflicts', 'unresolved_benchmark_rows']:
+        if key not in report or not isinstance(report[key], list):
+            raise ValueError('A complete workbook-assignment report is required')
+        if report[key]:
+            raise ValueError(f'Unresolved source assignments ({key}); review before regenerating molecular JSON')
+    return report['counts']
+
+
+def expected_documents(root, site):
+    report_path = site / 'data/workbook-reconciliation.json'
+    if not report_path.is_file():
+        raise ValueError('Molecular regeneration requires the full workbook build')
+    coverage = validate_assignment_report(json.loads(report_path.read_text()))
+    documents = {}
+    sources = set(DEPENDENCIES)
+    registry = json.loads((root / 'geometries/registry.json').read_text())
+    sources.update(path.relative_to(root).as_posix() for path in (root / 'data/xlsx').glob('QUEST-*.xlsx'))
+    with ZipFile(site / 'data/v2/QUESTDB-v2.zip') as archive:
+        names = archive.namelist()
+        if len(names) != len(set(names)):
+            raise ValueError('Duplicate molecular archive member')
+        index = json.loads(archive.read('manifest.json'))
+        for name in sorted(name for name in names if name != 'manifest.json'):
+            path = valid_document_path(name)
+            payload = archive.read(name)
+            record = json.loads(payload)
+            if (record['schema_version'] != 2 or record['schema_revision'] != 1
+                    or record['collection'] != path.parts[0] or record['molecule_id'] != path.stem):
+                raise ValueError(f'Molecular identity differs from archive path: {name}')
+            documents[name] = payload.rstrip(b'\n') + b'\n'
+            sources.update(source_paths(record))
+            for geometry_id in {item.get('geometry_id') for item in record['states'] + record['transitions']} - {None}:
+                sources.add(registry['geometries'][geometry_id]['xyz'])
+    if coverage['linked_states'] != sum(count for collection,count in index['transitions'].items()
+                                       if collection in {'MAIN','RAD','CHROM','BIO','TM'}):
+        raise ValueError('Workbook assignments do not cover every neutral molecular state')
+    if set(documents) != set(index['files']):
+        raise ValueError('Archive manifest differs from molecular documents')
+    hashes = {}
+    for name in sorted(sources):
+        path = PurePosixPath(name)
+        if path.is_absolute() or '..' in path.parts or not (root / name).is_file():
+            raise ValueError(f'Invalid/missing repository source: {name}')
+        with (root / name).open('rb') as stream:
+            hashes[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
+    manifest = dict(schema_version=2, schema_revision=1,
+                    generated_by='scripts/update_molecular_json.py',
+                    files=sorted(documents), transitions=index['transitions'],
+                    property_counts=index['property_counts'], source_coverage=coverage, source_sha256=hashes,
+                    file_sha256={name:hashlib.sha256(payload).hexdigest() for name,payload in documents.items()})
+    documents['manifest.json'] = (json.dumps(manifest,ensure_ascii=False,indent=2,sort_keys=True)+'\n').encode()
+    return documents
+
+
+def synchronize(destination, expected, write=False):
+    """Compare bytes; replace/remove only files owned by the generated manifest."""
+    old_manifest = destination / 'manifest.json'
+    previous = set(json.loads(old_manifest.read_text()).get('files', [])) if old_manifest.exists() else set()
+    for name in previous:
+        valid_document_path(name)
+    actual = {path.relative_to(destination).as_posix() for path in destination.rglob('*.json')} if destination.exists() else set()
+    unknown = actual - set(expected) - previous
+    if unknown:
+        raise ValueError(f'Unmanaged JSON files in generated directory: {sorted(unknown)}')
+    changed = [name for name,payload in expected.items()
+               if not (destination / name).exists() or (destination / name).read_bytes() != payload]
+    obsolete = sorted(previous - set(expected))
+    if not write and (changed or obsolete):
+        raise ValueError('Stale molecular JSON: ' + ', '.join(sorted(changed + obsolete)[:12]) +
+                         '. Run python -P scripts/update_molecular_json.py --write.')
+    if write:
+        for name in changed:
+            path = destination / name
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(expected[name])
+        for name in obsolete:
+            path = destination / name
+            if path.exists():
+                path.unlink()
+    return len(changed), len(obsolete)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument('--write',action='store_true')
+    action.add_argument('--check',action='store_true')
+    parser.add_argument('--built-site',type=Path,help='CI-only reuse of an immediately preceding full build; check only')
+    args = parser.parse_args()
+    if args.built_site and args.write:
+        parser.error('--write always rebuilds; --built-site is available only with --check')
+    destination = ROOT / 'data/molecular'
+    with TemporaryDirectory(prefix='questdb-molecular-') as temporary:
+        site = args.built_site.resolve() if args.built_site else Path(temporary) / 'site'
+        if not args.built_site:
+            subprocess.run([sys.executable,str(ROOT/'website/build.py'),'--with-workbooks','--out',str(site)],check=True,cwd=ROOT)
+        expected = expected_documents(ROOT,site)
+        changed,obsolete = synchronize(destination,expected,args.write)
+    print(f'{"Regenerated" if args.write else "Checked"} {len(expected)-1} molecular files; {changed} changed, {obsolete} obsolete.')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,5308 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "RAD",
+  "molecule_id": "OH",
+  "reference_charge": 0,
+  "name": "Hydroxyl",
+  "formula": "HO",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "ed897553d94d05b96010",
+      "label": "^2\\Sigma^+",
+      "multiplicity": 2,
+      "character": "valence",
+      "transition_type": null,
+      "geometry_id": "OH",
+      "charge": 0,
+      "source": {
+        "path": "data/json/RAD/OH.json",
+        "state_id": "ed897553d94d05b96010",
+        "label": "^2\\Sigma^+",
+        "occurrence": 1
+      },
+      "properties": [
+        {
+          "observable": "spin_squared",
+          "value": 0.75,
+          "unit": "1",
+          "method": "EOM-RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AA5",
+            "original": "S^2=0.75",
+            "method_header": "EOM-RO-CCSD",
+            "method_header_cell": "AA3",
+            "software_label": "QC"
+          }
+        },
+        {
+          "observable": "spatial_extent",
+          "value": 16.0,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AB5",
+            "original": "<r2>=16",
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AB3",
+            "software_label": "QC"
+          }
+        },
+        {
+          "observable": "source_diagnostic",
+          "value": 0,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AC5",
+            "original": 0,
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AC3",
+            "software_label": "QC"
+          },
+          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
+        },
+        {
+          "observable": "orbital_assignment",
+          "value": "3b=>6b/3b=>10b/3b=>13b",
+          "unit": null,
+          "method": "EOM-U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AD5",
+            "original": "3b=>6b/3b=>10b/3b=>13b",
+            "method_header": "EOM-U-CCSD",
+            "method_header_cell": "AD3",
+            "software_label": "Gaussian"
+          }
+        }
+      ],
+      "spatial_symmetry": {
+        "symbol": "Sigma",
+        "index": null,
+        "inversion": null,
+        "reflection": "+",
+        "primes": 0
+      },
+      "symmetry_root": null
+    },
+    {
+      "id": "cdf8ff11ba0ed505fb99",
+      "label": "^2\\Sigma^-",
+      "multiplicity": 2,
+      "character": "rydberg",
+      "transition_type": null,
+      "geometry_id": "OH",
+      "charge": 0,
+      "source": {
+        "path": "data/json/RAD/OH.json",
+        "state_id": "cdf8ff11ba0ed505fb99",
+        "label": "^2\\Sigma^-",
+        "occurrence": 1
+      },
+      "properties": [
+        {
+          "observable": "spin_squared",
+          "value": 1.43,
+          "unit": "1",
+          "method": "EOM-RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AA6",
+            "original": "S^2=1.43",
+            "method_header": "EOM-RO-CCSD",
+            "method_header_cell": "AA3",
+            "software_label": "QC"
+          }
+        },
+        {
+          "observable": "spatial_extent",
+          "value": 33.0,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AB6",
+            "original": "<r2>=33",
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AB3",
+            "software_label": "QC"
+          }
+        },
+        {
+          "observable": "source_diagnostic",
+          "value": 17,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AC6",
+            "original": 17,
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AC3",
+            "software_label": "QC"
+          },
+          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
+        },
+        {
+          "observable": "orbital_assignment",
+          "value": "5a=>6a/5a=>7a/5a=>10a",
+          "unit": null,
+          "method": "EOM-U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "AD6",
+            "original": "5a=>6a/5a=>7a/5a=>10a",
+            "method_header": "EOM-U-CCSD",
+            "method_header_cell": "AD3",
+            "software_label": "Gaussian"
+          }
+        }
+      ],
+      "spatial_symmetry": {
+        "symbol": "Sigma",
+        "index": null,
+        "inversion": null,
+        "reflection": "-",
+        "primes": 0
+      },
+      "symmetry_root": null
+    },
+    {
+      "id": "f5bc37ccca0fe5c9b720",
+      "label": "^2\\Delta",
+      "multiplicity": 2,
+      "character": "rydberg",
+      "transition_type": null,
+      "geometry_id": "OH",
+      "charge": 0,
+      "source": {
+        "path": "data/json/RAD/OH.json",
+        "state_id": "f5bc37ccca0fe5c9b720",
+        "label": "^2\\Delta",
+        "occurrence": 1
+      },
+      "properties": [
+        {
+          "observable": "spin_squared",
+          "value": 0.75,
+          "unit": "1",
+          "method": "EOM-RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "AA7",
+            "original": "S^2=0.75",
+            "method_header": "EOM-RO-CCSD",
+            "method_header_cell": "AA3",
+            "software_label": "QC"
+          },
+          "component": "1"
+        },
+        {
+          "observable": "spatial_extent",
+          "value": 32.0,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "AB7",
+            "original": "<r2>=32",
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AB3",
+            "software_label": "QC"
+          },
+          "component": "1"
+        },
+        {
+          "observable": "source_diagnostic",
+          "value": 16,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "AC7",
+            "original": 16,
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AC3",
+            "software_label": "QC"
+          },
+          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
+        },
+        {
+          "observable": "orbital_assignment",
+          "value": "4a=>6a/4a=>7a/4a=>10a",
+          "unit": null,
+          "method": "EOM-U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "AD7",
+            "original": "4a=>6a/4a=>7a/4a=>10a",
+            "method_header": "EOM-U-CCSD",
+            "method_header_cell": "AD3",
+            "software_label": "Gaussian"
+          },
+          "component": "1"
+        },
+        {
+          "observable": "spin_squared",
+          "value": 2.13,
+          "unit": "1",
+          "method": "EOM-RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "AA8",
+            "original": "S^2=2.13",
+            "method_header": "EOM-RO-CCSD",
+            "method_header_cell": "AA3",
+            "software_label": "QC"
+          },
+          "component": "2"
+        },
+        {
+          "observable": "spatial_extent",
+          "value": 47.0,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "AB8",
+            "original": "<r2>=47",
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AB3",
+            "software_label": "QC"
+          },
+          "component": "2"
+        },
+        {
+          "observable": "source_diagnostic",
+          "value": 31,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "AC8",
+            "original": 31,
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AC3",
+            "software_label": "QC"
+          },
+          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
+        },
+        {
+          "observable": "orbital_assignment",
+          "value": "4b=>7b/4b=>5b/4b=>11b",
+          "unit": null,
+          "method": "EOM-U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "AD8",
+            "original": "4b=>7b/4b=>5b/4b=>11b",
+            "method_header": "EOM-U-CCSD",
+            "method_header_cell": "AD3",
+            "software_label": "Gaussian"
+          },
+          "component": "2"
+        }
+      ],
+      "spatial_symmetry": {
+        "symbol": "Delta",
+        "index": null,
+        "inversion": null,
+        "reflection": null,
+        "primes": 0
+      },
+      "symmetry_root": null
+    },
+    {
+      "id": "9d3ff156ba18f1c029aa",
+      "label": "^4\\Sigma^-",
+      "multiplicity": 4,
+      "character": "rydberg",
+      "transition_type": null,
+      "geometry_id": "OH",
+      "charge": 0,
+      "source": {
+        "path": "data/json/RAD/OH.json",
+        "state_id": "9d3ff156ba18f1c029aa",
+        "label": "^4\\Sigma^-",
+        "occurrence": 1
+      },
+      "properties": [
+        {
+          "observable": "spin_squared",
+          "value": 2.61,
+          "unit": "1",
+          "method": "EOM-RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "AA9",
+            "original": "S^2=2.61",
+            "method_header": "EOM-RO-CCSD",
+            "method_header_cell": "AA3",
+            "software_label": "QC"
+          }
+        },
+        {
+          "observable": "spatial_extent",
+          "value": 34.0,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "AB9",
+            "original": "<r2>=34",
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AB3",
+            "software_label": "QC"
+          }
+        },
+        {
+          "observable": "source_diagnostic",
+          "value": 18,
+          "unit": null,
+          "method": "RO-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "AC9",
+            "original": 18,
+            "method_header": "RO-ADC(2)",
+            "method_header_cell": "AC3",
+            "software_label": "QC"
+          },
+          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
+        },
+        {
+          "observable": "orbital_assignment",
+          "value": "4b=>5b/4b=>9b/4b=>7b",
+          "unit": null,
+          "method": "EOM-U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "AD9",
+            "original": "4b=>5b/4b=>9b/4b=>7b",
+            "method_header": "EOM-U-CCSD",
+            "method_header_cell": "AD3",
+            "software_label": "Gaussian"
+          }
+        }
+      ],
+      "spatial_symmetry": {
+        "symbol": "Sigma",
+        "index": null,
+        "inversion": null,
+        "reflection": "-",
+        "primes": 0
+      },
+      "symmetry_root": null
+    }
+  ],
+  "transitions": [
+    {
+      "id": "ed897553d94d05b96010",
+      "final_state_id": "ed897553d94d05b96010",
+      "initial_state_id": "gs",
+      "process": "vertical_excitation",
+      "geometry_id": "OH",
+      "orbital_character": {
+        "source_code": null,
+        "status": "unreported",
+        "kind": null,
+        "components": []
+      },
+      "references": [
+        {
+          "observable": "energy",
+          "value": 4.115,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "TBE/AVTZ"
+          },
+          "construction": "exFCI/AVTZ",
+          "safe": true,
+          "printed_value": "4.115"
+        },
+        {
+          "observable": "energy",
+          "value": 4.101000000000001,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "TBE/AVQZ"
+          },
+          "construction": "CCSDTQ",
+          "printed_value": "4.101"
+        },
+        {
+          "observable": "energy",
+          "value": 4.115,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "V5",
+            "original": 4.115,
+            "method_header": "TBE",
+            "method_header_cell": "V3"
+          },
+          "printed_value": "4.115"
+        },
+        {
+          "observable": "energy",
+          "value": 4.101000000000001,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "W5",
+            "original": 4.101000000000001,
+            "method_header": "TBE",
+            "method_header_cell": "W3"
+          },
+          "printed_value": "4.101"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 4.288,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "U-ADC(2)"
+          },
+          "printed_value": "4.288"
+        },
+        {
+          "observable": "energy",
+          "value": 4.052,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "U-ADC(3)"
+          },
+          "printed_value": "4.052"
+        },
+        {
+          "observable": "energy",
+          "value": 4.257,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "U-CC2"
+          },
+          "printed_value": "4.257"
+        },
+        {
+          "observable": "energy",
+          "value": 4.208,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "RO-CC2"
+          },
+          "printed_value": "4.208"
+        },
+        {
+          "observable": "energy",
+          "value": 4.14,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "U-CCSD"
+          },
+          "printed_value": "4.140"
+        },
+        {
+          "observable": "energy",
+          "value": 4.126,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "RO-CCSD"
+          },
+          "printed_value": "4.126"
+        },
+        {
+          "observable": "energy",
+          "value": 4.129,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "U-CC3"
+          },
+          "printed_value": "4.129"
+        },
+        {
+          "observable": "energy",
+          "value": 4.125,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "RO-CC3"
+          },
+          "printed_value": "4.125"
+        },
+        {
+          "observable": "energy",
+          "value": 4.546,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "CASSCF"
+          },
+          "printed_value": "4.546"
+        },
+        {
+          "observable": "energy",
+          "value": 4.18,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "CASPT2 (No IPEA)"
+          },
+          "printed_value": "4.180"
+        },
+        {
+          "observable": "energy",
+          "value": 4.174,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "CASPT2"
+          },
+          "printed_value": "4.174"
+        },
+        {
+          "observable": "energy",
+          "value": 4.183,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "SC-NEVPT2"
+          },
+          "printed_value": "4.183"
+        },
+        {
+          "observable": "energy",
+          "value": 4.154,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "PC-NEVPT2"
+          },
+          "printed_value": "4.154"
+        },
+        {
+          "observable": "energy",
+          "value": 4.168,
+          "unit": "eV",
+          "method": "CASPT3 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "CASPT3 (No IPEA)"
+          },
+          "printed_value": "4.168"
+        },
+        {
+          "observable": "energy",
+          "value": 4.176,
+          "unit": "eV",
+          "method": "CASPT3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "CASPT3"
+          },
+          "printed_value": "4.176"
+        },
+        {
+          "observable": "energy",
+          "value": 4.292,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "C5",
+            "original": 4.292,
+            "method_header": "RO-CC3",
+            "method_header_cell": "C3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "4.292"
+        },
+        {
+          "observable": "energy",
+          "value": 4.169,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "D5",
+            "original": 4.169,
+            "method_header": "RO-CC3",
+            "method_header_cell": "D3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "4.169"
+        },
+        {
+          "observable": "energy",
+          "value": 4.125,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "E5",
+            "original": 4.125,
+            "method_header": "RO-CC3",
+            "method_header_cell": "E3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "4.125"
+        },
+        {
+          "observable": "energy",
+          "value": 4.111,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "F5",
+            "original": 4.111,
+            "method_header": "RO-CC3",
+            "method_header_cell": "F3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "4.111"
+        },
+        {
+          "observable": "energy",
+          "value": 4.283,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "G5",
+            "original": 4.283,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "G3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "4.283"
+        },
+        {
+          "observable": "energy",
+          "value": 4.163,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "H5",
+            "original": 4.163,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "H3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "4.163"
+        },
+        {
+          "observable": "energy",
+          "value": 4.118,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "I5",
+            "original": 4.118,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "I3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "4.118"
+        },
+        {
+          "observable": "energy",
+          "value": 4.118,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "d-aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "J5",
+            "original": 4.118,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "J3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.118"
+        },
+        {
+          "observable": "energy",
+          "value": 4.103,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "K5",
+            "original": 4.103,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "K3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.103"
+        },
+        {
+          "observable": "energy",
+          "value": 4.281,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "L5",
+            "original": 4.281,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "L3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.281"
+        },
+        {
+          "observable": "energy",
+          "value": 4.161,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "M5",
+            "original": 4.161,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "M3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.161"
+        },
+        {
+          "observable": "energy",
+          "value": 4.116,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "N5",
+            "original": 4.116,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "N3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.116"
+        },
+        {
+          "observable": "energy",
+          "value": 4.102,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "O5",
+            "original": 4.102,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "O3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.102"
+        },
+        {
+          "observable": "energy",
+          "value": 4.281,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "P5",
+            "original": 4.281,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "P3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.281"
+        },
+        {
+          "observable": "energy",
+          "value": 4.161,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "Q5",
+            "original": 4.161,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "Q3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.161"
+        },
+        {
+          "observable": "energy",
+          "value": 4.116,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "R5",
+            "original": 4.116,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "R3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "4.116"
+        },
+        {
+          "observable": "energy",
+          "value": 4.281,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "S5",
+            "original": "4.281(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "S3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.001,
+          "printed_value": "4.281"
+        },
+        {
+          "observable": "energy",
+          "value": 4.161,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "T5",
+            "original": "4.161(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "T3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.001,
+          "printed_value": "4.161"
+        },
+        {
+          "observable": "energy",
+          "value": 4.115,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "U5",
+            "original": "4.115(2)",
+            "method_header": "CISPI",
+            "method_header_cell": "U3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.002,
+          "printed_value": "4.115"
+        },
+        {
+          "observable": "energy",
+          "value": 4.11,
+          "unit": "eV",
+          "method": "iCIPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "X5",
+            "original": "4.11(0)",
+            "method_header": "iCIPT2",
+            "method_header_cell": "X3",
+            "software_label": "Ref. [1]"
+          },
+          "uncertainty": 0.0,
+          "printed_value": "4.110"
+        },
+        {
+          "observable": "energy",
+          "value": 4.288,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "C15",
+            "original": 4.288,
+            "method_header": "U-ADC(2)",
+            "method_header_cell": "C13",
+            "software_label": "QC"
+          },
+          "printed_value": "4.288"
+        },
+        {
+          "observable": "energy",
+          "value": 4.052,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "D15",
+            "original": 4.052,
+            "method_header": "U-ADC(3)",
+            "method_header_cell": "D13",
+            "software_label": "QC"
+          },
+          "printed_value": "4.052"
+        },
+        {
+          "observable": "energy",
+          "value": 4.257,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "E15",
+            "original": 4.257,
+            "method_header": "U-CC2",
+            "method_header_cell": "E13",
+            "software_label": "QC"
+          },
+          "printed_value": "4.257"
+        },
+        {
+          "observable": "energy",
+          "value": 4.208,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "F15",
+            "original": 4.208,
+            "method_header": "RO-CC2",
+            "method_header_cell": "F13",
+            "software_label": "QC"
+          },
+          "printed_value": "4.208"
+        },
+        {
+          "observable": "energy",
+          "value": 4.14,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "G15",
+            "original": 4.14,
+            "method_header": "U-CCSD",
+            "method_header_cell": "G13",
+            "software_label": "Gaussian"
+          },
+          "printed_value": "4.140"
+        },
+        {
+          "observable": "energy",
+          "value": 4.126,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "H15",
+            "original": 4.126,
+            "method_header": "RO-CCSD",
+            "method_header_cell": "H13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "4.126"
+        },
+        {
+          "observable": "energy",
+          "value": 4.129,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "I15",
+            "original": 4.129,
+            "method_header": "U-CC3",
+            "method_header_cell": "I13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "4.129"
+        },
+        {
+          "observable": "energy",
+          "value": 4.125,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "J15",
+            "original": 4.125,
+            "method_header": "RO-CC3",
+            "method_header_cell": "J13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "4.125"
+        },
+        {
+          "observable": "energy",
+          "value": 4.546,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "K15",
+            "original": 4.546,
+            "method_header": "CASSCF",
+            "method_header_cell": "K13",
+            "software_label": "MP"
+          },
+          "printed_value": "4.546"
+        },
+        {
+          "observable": "energy",
+          "value": 4.18,
+          "unit": "eV",
+          "method": "CASPT2 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "L15",
+            "original": 4.18,
+            "method_header": "CASPT2 (NOIPEA)",
+            "method_header_cell": "L13",
+            "software_label": "MP"
+          },
+          "printed_value": "4.180"
+        },
+        {
+          "observable": "energy",
+          "value": 4.174,
+          "unit": "eV",
+          "method": "CASPT2 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "M15",
+            "original": 4.174,
+            "method_header": "CASPT2 (IPEA)",
+            "method_header_cell": "M13",
+            "software_label": "MP"
+          },
+          "printed_value": "4.174"
+        },
+        {
+          "observable": "energy",
+          "value": 4.183,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "N15",
+            "original": 4.183,
+            "method_header": "SC-NEVPT2",
+            "method_header_cell": "N13",
+            "software_label": "MP"
+          },
+          "printed_value": "4.183"
+        },
+        {
+          "observable": "energy",
+          "value": 4.154,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "O15",
+            "original": 4.154,
+            "method_header": "PC-NEVPT2",
+            "method_header_cell": "O13",
+            "software_label": "MP"
+          },
+          "printed_value": "4.154"
+        },
+        {
+          "observable": "energy",
+          "value": 4.168,
+          "unit": "eV",
+          "method": "CASPT3 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "P15",
+            "original": 4.168,
+            "method_header": "CASPT3 (NOIPEA)",
+            "method_header_cell": "P13",
+            "software_label": "MP"
+          },
+          "printed_value": "4.168"
+        },
+        {
+          "observable": "energy",
+          "value": 4.176,
+          "unit": "eV",
+          "method": "CASPT3 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 15,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 5,
+            "cell": "Q15",
+            "original": 4.176,
+            "method_header": "CASPT3 (IPEA)",
+            "method_header_cell": "Q13",
+            "software_label": "MP"
+          },
+          "printed_value": "4.176"
+        }
+      ],
+      "properties": [
+        {
+          "observable": "oscillator_strength",
+          "value": 0.002,
+          "unit": "1",
+          "method": "LR-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "ed897553d94d05b96010",
+            "field": "f [LR-CCSD/AVTZ]"
+          }
+        },
+        {
+          "observable": "oscillator_strength",
+          "value": 0.002,
+          "unit": "1",
+          "method": "LR-U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 5,
+            "label": "Sigma^+ (Val)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "Y5",
+            "original": "f=0.002",
+            "method_header": "LR-U-CCSD",
+            "method_header_cell": "Y3",
+            "software_label": "Gaussian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cdf8ff11ba0ed505fb99",
+      "final_state_id": "cdf8ff11ba0ed505fb99",
+      "initial_state_id": "gs",
+      "process": "vertical_excitation",
+      "geometry_id": "OH",
+      "orbital_character": {
+        "source_code": null,
+        "status": "unreported",
+        "kind": null,
+        "components": []
+      },
+      "references": [
+        {
+          "observable": "energy",
+          "value": 8.03,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "TBE/AVTZ"
+          },
+          "construction": "exFCI/AVTZ",
+          "safe": true,
+          "printed_value": "8.030"
+        },
+        {
+          "observable": "energy",
+          "value": 8.087999999999997,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "TBE/AVQZ"
+          },
+          "construction": "CCSDTQ",
+          "printed_value": "8.088"
+        },
+        {
+          "observable": "energy",
+          "value": 8.03,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "V6",
+            "original": 8.03,
+            "method_header": "TBE",
+            "method_header_cell": "V3"
+          },
+          "printed_value": "8.030"
+        },
+        {
+          "observable": "energy",
+          "value": 8.087999999999997,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "W6",
+            "original": 8.087999999999997,
+            "method_header": "TBE",
+            "method_header_cell": "W3"
+          },
+          "printed_value": "8.088"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 8.481,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "U-ADC(2)"
+          },
+          "printed_value": "8.481"
+        },
+        {
+          "observable": "energy",
+          "value": 8.219,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "U-ADC(3)"
+          },
+          "printed_value": "8.219"
+        },
+        {
+          "observable": "energy",
+          "value": 8.53,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "U-CC2"
+          },
+          "printed_value": "8.530"
+        },
+        {
+          "observable": "energy",
+          "value": 8.52,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "RO-CC2"
+          },
+          "printed_value": "8.520"
+        },
+        {
+          "observable": "energy",
+          "value": 8.511,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "U-CCSD"
+          },
+          "printed_value": "8.511"
+        },
+        {
+          "observable": "energy",
+          "value": 8.488,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "RO-CCSD"
+          },
+          "printed_value": "8.488"
+        },
+        {
+          "observable": "energy",
+          "value": 8.192,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "U-CC3"
+          },
+          "printed_value": "8.192"
+        },
+        {
+          "observable": "energy",
+          "value": 8.174,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "RO-CC3"
+          },
+          "printed_value": "8.174"
+        },
+        {
+          "observable": "energy",
+          "value": 7.388,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "CASSCF"
+          },
+          "printed_value": "7.388"
+        },
+        {
+          "observable": "energy",
+          "value": 7.721,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "CASPT2 (No IPEA)"
+          },
+          "printed_value": "7.721"
+        },
+        {
+          "observable": "energy",
+          "value": 7.916,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "CASPT2"
+          },
+          "printed_value": "7.916"
+        },
+        {
+          "observable": "energy",
+          "value": 8.001,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "SC-NEVPT2"
+          },
+          "printed_value": "8.001"
+        },
+        {
+          "observable": "energy",
+          "value": 8.012,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "PC-NEVPT2"
+          },
+          "printed_value": "8.012"
+        },
+        {
+          "observable": "energy",
+          "value": 7.947,
+          "unit": "eV",
+          "method": "CASPT3 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "CASPT3 (No IPEA)"
+          },
+          "printed_value": "7.947"
+        },
+        {
+          "observable": "energy",
+          "value": 7.961,
+          "unit": "eV",
+          "method": "CASPT3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "cdf8ff11ba0ed505fb99",
+            "field": "CASPT3"
+          },
+          "printed_value": "7.961"
+        },
+        {
+          "observable": "energy",
+          "value": 8.88,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "C6",
+            "original": 8.88,
+            "method_header": "RO-CC3",
+            "method_header_cell": "C3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.880"
+        },
+        {
+          "observable": "energy",
+          "value": 8.009,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "D6",
+            "original": 8.009,
+            "method_header": "RO-CC3",
+            "method_header_cell": "D3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.009"
+        },
+        {
+          "observable": "energy",
+          "value": 8.174,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "E6",
+            "original": 8.174,
+            "method_header": "RO-CC3",
+            "method_header_cell": "E3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.174"
+        },
+        {
+          "observable": "energy",
+          "value": 8.233,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "F6",
+            "original": 8.233,
+            "method_header": "RO-CC3",
+            "method_header_cell": "F3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.233"
+        },
+        {
+          "observable": "energy",
+          "value": 8.825,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "G6",
+            "original": 8.825,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "G3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "8.825"
+        },
+        {
+          "observable": "energy",
+          "value": 7.873,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "H6",
+            "original": 7.873,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "H3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "7.873"
+        },
+        {
+          "observable": "energy",
+          "value": 8.033,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "I6",
+            "original": 8.033,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "I3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "8.033"
+        },
+        {
+          "observable": "energy",
+          "value": 8.096,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "K6",
+            "original": 8.096,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "K3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.096"
+        },
+        {
+          "observable": "energy",
+          "value": 8.828,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "L6",
+            "original": 8.828,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "L3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.828"
+        },
+        {
+          "observable": "energy",
+          "value": 7.88,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "M6",
+            "original": 7.88,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "M3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.880"
+        },
+        {
+          "observable": "energy",
+          "value": 8.026,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "N6",
+            "original": 8.026,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "N3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.026"
+        },
+        {
+          "observable": "energy",
+          "value": 8.084,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "O6",
+            "original": 8.084,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "O3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.084"
+        },
+        {
+          "observable": "energy",
+          "value": 8.83,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "P6",
+            "original": 8.83,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "P3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.830"
+        },
+        {
+          "observable": "energy",
+          "value": 7.883,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "Q6",
+            "original": 7.883,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "Q3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.883"
+        },
+        {
+          "observable": "energy",
+          "value": 8.029,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "R6",
+            "original": 8.029,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "R3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.029"
+        },
+        {
+          "observable": "energy",
+          "value": 8.83,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "S6",
+            "original": "8.830(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "S3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.001,
+          "printed_value": "8.830"
+        },
+        {
+          "observable": "energy",
+          "value": 7.882,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "T6",
+            "original": "7.882(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "T3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.001,
+          "printed_value": "7.882"
+        },
+        {
+          "observable": "energy",
+          "value": 8.03,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "U6",
+            "original": "8.030(3)",
+            "method_header": "CISPI",
+            "method_header_cell": "U3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.003,
+          "printed_value": "8.030"
+        },
+        {
+          "observable": "energy",
+          "value": 8.03,
+          "unit": "eV",
+          "method": "iCIPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 6,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "cell": "X6",
+            "original": "8.03(0)",
+            "method_header": "iCIPT2",
+            "method_header_cell": "X3",
+            "software_label": "Ref. [1]"
+          },
+          "uncertainty": 0.0,
+          "printed_value": "8.030"
+        },
+        {
+          "observable": "energy",
+          "value": 8.481,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "C16",
+            "original": 8.481,
+            "method_header": "U-ADC(2)",
+            "method_header_cell": "C13",
+            "software_label": "QC"
+          },
+          "printed_value": "8.481"
+        },
+        {
+          "observable": "energy",
+          "value": 8.219,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "D16",
+            "original": 8.219,
+            "method_header": "U-ADC(3)",
+            "method_header_cell": "D13",
+            "software_label": "QC"
+          },
+          "printed_value": "8.219"
+        },
+        {
+          "observable": "energy",
+          "value": 8.53,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "E16",
+            "original": 8.53,
+            "method_header": "U-CC2",
+            "method_header_cell": "E13",
+            "software_label": "QC"
+          },
+          "printed_value": "8.530"
+        },
+        {
+          "observable": "energy",
+          "value": 8.52,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "F16",
+            "original": 8.52,
+            "method_header": "RO-CC2",
+            "method_header_cell": "F13",
+            "software_label": "QC"
+          },
+          "printed_value": "8.520"
+        },
+        {
+          "observable": "energy",
+          "value": 8.511,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "G16",
+            "original": 8.511,
+            "method_header": "U-CCSD",
+            "method_header_cell": "G13",
+            "software_label": "Gaussian"
+          },
+          "printed_value": "8.511"
+        },
+        {
+          "observable": "energy",
+          "value": 8.488,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "H16",
+            "original": 8.488,
+            "method_header": "RO-CCSD",
+            "method_header_cell": "H13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.488"
+        },
+        {
+          "observable": "energy",
+          "value": 8.192,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "I16",
+            "original": 8.192,
+            "method_header": "U-CC3",
+            "method_header_cell": "I13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.192"
+        },
+        {
+          "observable": "energy",
+          "value": 8.174,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "J16",
+            "original": 8.174,
+            "method_header": "RO-CC3",
+            "method_header_cell": "J13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.174"
+        },
+        {
+          "observable": "energy",
+          "value": 7.388,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "K16",
+            "original": 7.388,
+            "method_header": "CASSCF",
+            "method_header_cell": "K13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.388"
+        },
+        {
+          "observable": "energy",
+          "value": 7.721,
+          "unit": "eV",
+          "method": "CASPT2 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "L16",
+            "original": 7.721,
+            "method_header": "CASPT2 (NOIPEA)",
+            "method_header_cell": "L13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.721"
+        },
+        {
+          "observable": "energy",
+          "value": 7.916,
+          "unit": "eV",
+          "method": "CASPT2 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "M16",
+            "original": 7.916,
+            "method_header": "CASPT2 (IPEA)",
+            "method_header_cell": "M13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.916"
+        },
+        {
+          "observable": "energy",
+          "value": 8.001,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "N16",
+            "original": 8.001,
+            "method_header": "SC-NEVPT2",
+            "method_header_cell": "N13",
+            "software_label": "MP"
+          },
+          "printed_value": "8.001"
+        },
+        {
+          "observable": "energy",
+          "value": 8.012,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "O16",
+            "original": 8.012,
+            "method_header": "PC-NEVPT2",
+            "method_header_cell": "O13",
+            "software_label": "MP"
+          },
+          "printed_value": "8.012"
+        },
+        {
+          "observable": "energy",
+          "value": 7.947,
+          "unit": "eV",
+          "method": "CASPT3 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "P16",
+            "original": 7.947,
+            "method_header": "CASPT3 (NOIPEA)",
+            "method_header_cell": "P13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.947"
+        },
+        {
+          "observable": "energy",
+          "value": 7.961,
+          "unit": "eV",
+          "method": "CASPT3 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 16,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 6,
+            "cell": "Q16",
+            "original": 7.961,
+            "method_header": "CASPT3 (IPEA)",
+            "method_header_cell": "Q13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.961"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "f5bc37ccca0fe5c9b720",
+      "final_state_id": "f5bc37ccca0fe5c9b720",
+      "initial_state_id": "gs",
+      "process": "vertical_excitation",
+      "geometry_id": "OH",
+      "orbital_character": {
+        "source_code": null,
+        "status": "unreported",
+        "kind": null,
+        "components": []
+      },
+      "references": [
+        {
+          "observable": "energy",
+          "value": 9.843,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "TBE/AVTZ"
+          },
+          "construction": "exFCI/AVTZ",
+          "safe": true,
+          "printed_value": "9.843"
+        },
+        {
+          "observable": "energy",
+          "value": 9.864999999999998,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "TBE/AVQZ"
+          },
+          "construction": "CCSDTQ",
+          "printed_value": "9.865"
+        },
+        {
+          "observable": "energy",
+          "value": 9.843,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "V7",
+            "original": 9.843,
+            "method_header": "TBE",
+            "method_header_cell": "V3"
+          },
+          "component": "1",
+          "printed_value": "9.843"
+        },
+        {
+          "observable": "energy",
+          "value": 9.864999999999998,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "W7",
+            "original": 9.864999999999998,
+            "method_header": "TBE",
+            "method_header_cell": "W3"
+          },
+          "component": "1",
+          "printed_value": "9.865"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 10.453,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "U-ADC(2)"
+          },
+          "printed_value": "10.453"
+        },
+        {
+          "observable": "energy",
+          "value": 10.3535,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "U-ADC(3)"
+          },
+          "printed_value": "10.354"
+        },
+        {
+          "observable": "energy",
+          "value": 10.4885,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "U-CC2"
+          },
+          "printed_value": "10.489"
+        },
+        {
+          "observable": "energy",
+          "value": 10.4675,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "RO-CC2"
+          },
+          "printed_value": "10.467"
+        },
+        {
+          "observable": "energy",
+          "value": 10.561499999999999,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "U-CCSD"
+          },
+          "printed_value": "10.561"
+        },
+        {
+          "observable": "energy",
+          "value": 10.553,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "RO-CCSD"
+          },
+          "printed_value": "10.553"
+        },
+        {
+          "observable": "energy",
+          "value": 10.4085,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "U-CC3"
+          },
+          "printed_value": "10.409"
+        },
+        {
+          "observable": "energy",
+          "value": 10.3985,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "RO-CC3"
+          },
+          "printed_value": "10.399"
+        },
+        {
+          "observable": "energy",
+          "value": 9.112,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "CASSCF"
+          },
+          "printed_value": "9.112"
+        },
+        {
+          "observable": "energy",
+          "value": 9.544,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "CASPT2 (No IPEA)"
+          },
+          "printed_value": "9.544"
+        },
+        {
+          "observable": "energy",
+          "value": 9.661,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "CASPT2"
+          },
+          "printed_value": "9.661"
+        },
+        {
+          "observable": "energy",
+          "value": 9.766,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "SC-NEVPT2"
+          },
+          "printed_value": "9.766"
+        },
+        {
+          "observable": "energy",
+          "value": 9.835,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "PC-NEVPT2"
+          },
+          "printed_value": "9.835"
+        },
+        {
+          "observable": "energy",
+          "value": 9.732,
+          "unit": "eV",
+          "method": "CASPT3 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "CASPT3 (No IPEA)"
+          },
+          "printed_value": "9.732"
+        },
+        {
+          "observable": "energy",
+          "value": 9.726,
+          "unit": "eV",
+          "method": "CASPT3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "f5bc37ccca0fe5c9b720",
+            "field": "CASPT3"
+          },
+          "printed_value": "9.726"
+        },
+        {
+          "observable": "energy",
+          "value": 10.706,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "C7",
+            "original": 10.706,
+            "method_header": "RO-CC3",
+            "method_header_cell": "C3",
+            "software_label": "Psi4"
+          },
+          "component": "1",
+          "printed_value": "10.706"
+        },
+        {
+          "observable": "energy",
+          "value": 10.009,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "D7",
+            "original": 10.009,
+            "method_header": "RO-CC3",
+            "method_header_cell": "D3",
+            "software_label": "Psi4"
+          },
+          "component": "1",
+          "printed_value": "10.009"
+        },
+        {
+          "observable": "energy",
+          "value": 10.076,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "E7",
+            "original": 10.076,
+            "method_header": "RO-CC3",
+            "method_header_cell": "E3",
+            "software_label": "Psi4"
+          },
+          "component": "1",
+          "printed_value": "10.076"
+        },
+        {
+          "observable": "energy",
+          "value": 10.103,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "F7",
+            "original": 10.103,
+            "method_header": "RO-CC3",
+            "method_header_cell": "F3",
+            "software_label": "Psi4"
+          },
+          "component": "1",
+          "printed_value": "10.103"
+        },
+        {
+          "observable": "energy",
+          "value": 10.57,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "G7",
+            "original": 10.57,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "G3",
+            "software_label": "MRCC/QC"
+          },
+          "component": "1",
+          "printed_value": "10.570"
+        },
+        {
+          "observable": "energy",
+          "value": 9.831,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "H7",
+            "original": 9.831,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "H3",
+            "software_label": "MRCC/QC"
+          },
+          "component": "1",
+          "printed_value": "9.831"
+        },
+        {
+          "observable": "energy",
+          "value": 9.893,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "I7",
+            "original": 9.893,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "I3",
+            "software_label": "MRCC/QC"
+          },
+          "component": "1",
+          "printed_value": "9.893"
+        },
+        {
+          "observable": "energy",
+          "value": 9.927,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "K7",
+            "original": 9.927,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "K3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "9.927"
+        },
+        {
+          "observable": "energy",
+          "value": 10.558,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "L7",
+            "original": 10.558,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "L3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "10.558"
+        },
+        {
+          "observable": "energy",
+          "value": 9.811,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "M7",
+            "original": 9.811,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "M3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "9.811"
+        },
+        {
+          "observable": "energy",
+          "value": 9.84,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "N7",
+            "original": 9.84,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "N3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "9.840"
+        },
+        {
+          "observable": "energy",
+          "value": 9.862,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "O7",
+            "original": 9.862,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "O3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "9.862"
+        },
+        {
+          "observable": "energy",
+          "value": 10.558,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "P7",
+            "original": 10.558,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "P3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "10.558"
+        },
+        {
+          "observable": "energy",
+          "value": 9.814,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "Q7",
+            "original": 9.814,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "Q3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "9.814"
+        },
+        {
+          "observable": "energy",
+          "value": 9.842,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "R7",
+            "original": 9.842,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "R3",
+            "software_label": "MRCC"
+          },
+          "component": "1",
+          "printed_value": "9.842"
+        },
+        {
+          "observable": "energy",
+          "value": 10.558,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "S7",
+            "original": "10.558(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "S3",
+            "software_label": "QP"
+          },
+          "component": "1",
+          "uncertainty": 0.001,
+          "printed_value": "10.558"
+        },
+        {
+          "observable": "energy",
+          "value": 9.813,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "T7",
+            "original": "9.813(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "T3",
+            "software_label": "QP"
+          },
+          "component": "1",
+          "uncertainty": 0.001,
+          "printed_value": "9.813"
+        },
+        {
+          "observable": "energy",
+          "value": 9.843,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 7,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "cell": "U7",
+            "original": "9.843(2)",
+            "method_header": "CISPI",
+            "method_header_cell": "U3",
+            "software_label": "QP"
+          },
+          "component": "1",
+          "uncertainty": 0.002,
+          "printed_value": "9.843"
+        },
+        {
+          "observable": "energy",
+          "value": 11.68,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "C8",
+            "original": 11.68,
+            "method_header": "RO-CC3",
+            "method_header_cell": "C3",
+            "software_label": "Psi4"
+          },
+          "component": "2",
+          "printed_value": "11.680"
+        },
+        {
+          "observable": "energy",
+          "value": 10.965,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "D8",
+            "original": 10.965,
+            "method_header": "RO-CC3",
+            "method_header_cell": "D3",
+            "software_label": "Psi4"
+          },
+          "component": "2",
+          "printed_value": "10.965"
+        },
+        {
+          "observable": "energy",
+          "value": 10.721,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "E8",
+            "original": 10.721,
+            "method_header": "RO-CC3",
+            "method_header_cell": "E3",
+            "software_label": "Psi4"
+          },
+          "component": "2",
+          "printed_value": "10.721"
+        },
+        {
+          "observable": "energy",
+          "value": 10.59,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "F8",
+            "original": 10.59,
+            "method_header": "RO-CC3",
+            "method_header_cell": "F3",
+            "software_label": "Psi4"
+          },
+          "component": "2",
+          "printed_value": "10.590"
+        },
+        {
+          "observable": "energy",
+          "value": 10.577,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "G8",
+            "original": 10.577,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "G3",
+            "software_label": "MRCC/QC"
+          },
+          "component": "2",
+          "printed_value": "10.577"
+        },
+        {
+          "observable": "energy",
+          "value": 9.843,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "H8",
+            "original": 9.843,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "H3",
+            "software_label": "MRCC/QC"
+          },
+          "component": "2",
+          "printed_value": "9.843"
+        },
+        {
+          "observable": "energy",
+          "value": 9.912,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "I8",
+            "original": 9.912,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "I3",
+            "software_label": "MRCC/QC"
+          },
+          "component": "2",
+          "printed_value": "9.912"
+        },
+        {
+          "observable": "energy",
+          "value": 9.948,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "K8",
+            "original": 9.948,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "K3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "9.948"
+        },
+        {
+          "observable": "energy",
+          "value": 10.556,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "L8",
+            "original": 10.556,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "L3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "10.556"
+        },
+        {
+          "observable": "energy",
+          "value": 9.809,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "M8",
+            "original": 9.809,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "M3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "9.809"
+        },
+        {
+          "observable": "energy",
+          "value": 9.838,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "N8",
+            "original": 9.838,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "N3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "9.838"
+        },
+        {
+          "observable": "energy",
+          "value": 9.861,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "O8",
+            "original": 9.861,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "O3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "9.861"
+        },
+        {
+          "observable": "energy",
+          "value": 10.558,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "P8",
+            "original": 10.558,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "P3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "10.558"
+        },
+        {
+          "observable": "energy",
+          "value": 9.814,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "Q8",
+            "original": 9.814,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "Q3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "9.814"
+        },
+        {
+          "observable": "energy",
+          "value": 9.842,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 8,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "cell": "R8",
+            "original": 9.842,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "R3",
+            "software_label": "MRCC"
+          },
+          "component": "2",
+          "printed_value": "9.842"
+        },
+        {
+          "observable": "energy",
+          "value": 10.462,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "C17",
+            "original": 10.462,
+            "method_header": "U-ADC(2)",
+            "method_header_cell": "C13",
+            "software_label": "QC"
+          },
+          "component": "1",
+          "printed_value": "10.462"
+        },
+        {
+          "observable": "energy",
+          "value": 9.929,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "D17",
+            "original": 9.929,
+            "method_header": "U-ADC(3)",
+            "method_header_cell": "D13",
+            "software_label": "QC"
+          },
+          "component": "1",
+          "printed_value": "9.929"
+        },
+        {
+          "observable": "energy",
+          "value": 10.481,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "E17",
+            "original": 10.481,
+            "method_header": "U-CC2",
+            "method_header_cell": "E13",
+            "software_label": "QC"
+          },
+          "component": "1",
+          "printed_value": "10.481"
+        },
+        {
+          "observable": "energy",
+          "value": 10.431,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "F17",
+            "original": 10.431,
+            "method_header": "RO-CC2",
+            "method_header_cell": "F13",
+            "software_label": "QC"
+          },
+          "component": "1",
+          "printed_value": "10.431"
+        },
+        {
+          "observable": "energy",
+          "value": 10.385,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "G17",
+            "original": 10.385,
+            "method_header": "U-CCSD",
+            "method_header_cell": "G13",
+            "software_label": "Gaussian"
+          },
+          "component": "1",
+          "printed_value": "10.385"
+        },
+        {
+          "observable": "energy",
+          "value": 10.358,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "H17",
+            "original": 10.358,
+            "method_header": "RO-CCSD",
+            "method_header_cell": "H13",
+            "software_label": "Psi4"
+          },
+          "component": "1",
+          "printed_value": "10.358"
+        },
+        {
+          "observable": "energy",
+          "value": 10.093,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "I17",
+            "original": 10.093,
+            "method_header": "U-CC3",
+            "method_header_cell": "I13",
+            "software_label": "Psi4"
+          },
+          "component": "1",
+          "printed_value": "10.093"
+        },
+        {
+          "observable": "energy",
+          "value": 10.076,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "J17",
+            "original": 10.076,
+            "method_header": "RO-CC3",
+            "method_header_cell": "J13",
+            "software_label": "Psi4"
+          },
+          "component": "1",
+          "printed_value": "10.076"
+        },
+        {
+          "observable": "energy",
+          "value": 9.112,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "K17",
+            "original": 9.112,
+            "method_header": "CASSCF",
+            "method_header_cell": "K13",
+            "software_label": "MP"
+          },
+          "component": "1",
+          "printed_value": "9.112"
+        },
+        {
+          "observable": "energy",
+          "value": 9.544,
+          "unit": "eV",
+          "method": "CASPT2 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "L17",
+            "original": 9.544,
+            "method_header": "CASPT2 (NOIPEA)",
+            "method_header_cell": "L13",
+            "software_label": "MP"
+          },
+          "component": "1",
+          "printed_value": "9.544"
+        },
+        {
+          "observable": "energy",
+          "value": 9.661,
+          "unit": "eV",
+          "method": "CASPT2 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "M17",
+            "original": 9.661,
+            "method_header": "CASPT2 (IPEA)",
+            "method_header_cell": "M13",
+            "software_label": "MP"
+          },
+          "component": "1",
+          "printed_value": "9.661"
+        },
+        {
+          "observable": "energy",
+          "value": 9.766,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "N17",
+            "original": 9.766,
+            "method_header": "SC-NEVPT2",
+            "method_header_cell": "N13",
+            "software_label": "MP"
+          },
+          "component": "1",
+          "printed_value": "9.766"
+        },
+        {
+          "observable": "energy",
+          "value": 9.835,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "O17",
+            "original": 9.835,
+            "method_header": "PC-NEVPT2",
+            "method_header_cell": "O13",
+            "software_label": "MP"
+          },
+          "component": "1",
+          "printed_value": "9.835"
+        },
+        {
+          "observable": "energy",
+          "value": 9.732,
+          "unit": "eV",
+          "method": "CASPT3 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "P17",
+            "original": 9.732,
+            "method_header": "CASPT3 (NOIPEA)",
+            "method_header_cell": "P13",
+            "software_label": "MP"
+          },
+          "component": "1",
+          "printed_value": "9.732"
+        },
+        {
+          "observable": "energy",
+          "value": 9.726,
+          "unit": "eV",
+          "method": "CASPT3 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 17,
+            "label": "Delta [1] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "1",
+            "table_block": "AVTZ",
+            "primary_row": 7,
+            "cell": "Q17",
+            "original": 9.726,
+            "method_header": "CASPT3 (IPEA)",
+            "method_header_cell": "Q13",
+            "software_label": "MP"
+          },
+          "component": "1",
+          "printed_value": "9.726"
+        },
+        {
+          "observable": "energy",
+          "value": 10.444,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "C18",
+            "original": 10.444,
+            "method_header": "U-ADC(2)",
+            "method_header_cell": "C13",
+            "software_label": "QC"
+          },
+          "component": "2",
+          "printed_value": "10.444"
+        },
+        {
+          "observable": "energy",
+          "value": 10.778,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "D18",
+            "original": 10.778,
+            "method_header": "U-ADC(3)",
+            "method_header_cell": "D13",
+            "software_label": "QC"
+          },
+          "component": "2",
+          "printed_value": "10.778"
+        },
+        {
+          "observable": "energy",
+          "value": 10.496,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "E18",
+            "original": 10.496,
+            "method_header": "U-CC2",
+            "method_header_cell": "E13",
+            "software_label": "QC"
+          },
+          "component": "2",
+          "printed_value": "10.496"
+        },
+        {
+          "observable": "energy",
+          "value": 10.504,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "F18",
+            "original": 10.504,
+            "method_header": "RO-CC2",
+            "method_header_cell": "F13",
+            "software_label": "QC"
+          },
+          "component": "2",
+          "printed_value": "10.504"
+        },
+        {
+          "observable": "energy",
+          "value": 10.738,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "G18",
+            "original": 10.738,
+            "method_header": "U-CCSD",
+            "method_header_cell": "G13",
+            "software_label": "Gaussian"
+          },
+          "component": "2",
+          "printed_value": "10.738"
+        },
+        {
+          "observable": "energy",
+          "value": 10.748,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "H18",
+            "original": 10.748,
+            "method_header": "RO-CCSD",
+            "method_header_cell": "H13",
+            "software_label": "Psi4"
+          },
+          "component": "2",
+          "printed_value": "10.748"
+        },
+        {
+          "observable": "energy",
+          "value": 10.724,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "I18",
+            "original": 10.724,
+            "method_header": "U-CC3",
+            "method_header_cell": "I13",
+            "software_label": "Psi4"
+          },
+          "component": "2",
+          "printed_value": "10.724"
+        },
+        {
+          "observable": "energy",
+          "value": 10.721,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 18,
+            "label": "Delta [2] (Ryd, par. dou)",
+            "multiplicity": 2,
+            "fluorescence": false,
+            "component": "2",
+            "table_block": "AVTZ",
+            "primary_row": 8,
+            "cell": "J18",
+            "original": 10.721,
+            "method_header": "RO-CC3",
+            "method_header_cell": "J13",
+            "software_label": "Psi4"
+          },
+          "component": "2",
+          "printed_value": "10.721"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "9d3ff156ba18f1c029aa",
+      "final_state_id": "9d3ff156ba18f1c029aa",
+      "initial_state_id": "gs",
+      "process": "vertical_excitation",
+      "geometry_id": "OH",
+      "orbital_character": {
+        "source_code": null,
+        "status": "unreported",
+        "kind": null,
+        "components": []
+      },
+      "references": [
+        {
+          "observable": "energy",
+          "value": 7.499,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "TBE/AVTZ"
+          },
+          "construction": "exFCI/AVTZ",
+          "safe": true,
+          "printed_value": "7.499"
+        },
+        {
+          "observable": "energy",
+          "value": 7.561000000000001,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "TBE/AVQZ"
+          },
+          "construction": "CCSDTQ",
+          "printed_value": "7.561"
+        },
+        {
+          "observable": "energy",
+          "value": 7.499,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "V9",
+            "original": 7.499,
+            "method_header": "TBE",
+            "method_header_cell": "V3"
+          },
+          "printed_value": "7.499"
+        },
+        {
+          "observable": "energy",
+          "value": 7.561000000000001,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "W9",
+            "original": 7.561000000000001,
+            "method_header": "TBE",
+            "method_header_cell": "W3"
+          },
+          "printed_value": "7.561"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 7.535,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "U-ADC(2)"
+          },
+          "printed_value": "7.535"
+        },
+        {
+          "observable": "energy",
+          "value": 7.656,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "U-ADC(3)"
+          },
+          "printed_value": "7.656"
+        },
+        {
+          "observable": "energy",
+          "value": 7.591,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "U-CC2"
+          },
+          "printed_value": "7.591"
+        },
+        {
+          "observable": "energy",
+          "value": 7.602,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "RO-CC2"
+          },
+          "printed_value": "7.602"
+        },
+        {
+          "observable": "energy",
+          "value": 7.751,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "U-CCSD"
+          },
+          "printed_value": "7.751"
+        },
+        {
+          "observable": "energy",
+          "value": 7.758,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "RO-CCSD"
+          },
+          "printed_value": "7.758"
+        },
+        {
+          "observable": "energy",
+          "value": 7.663,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "U-CC3"
+          },
+          "printed_value": "7.663"
+        },
+        {
+          "observable": "energy",
+          "value": 7.653,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "RO-CC3"
+          },
+          "printed_value": "7.653"
+        },
+        {
+          "observable": "energy",
+          "value": 6.858,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "CASSCF"
+          },
+          "printed_value": "6.858"
+        },
+        {
+          "observable": "energy",
+          "value": 7.208,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "CASPT2 (No IPEA)"
+          },
+          "printed_value": "7.208"
+        },
+        {
+          "observable": "energy",
+          "value": 7.393,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "CASPT2"
+          },
+          "printed_value": "7.393"
+        },
+        {
+          "observable": "energy",
+          "value": 7.481,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "SC-NEVPT2"
+          },
+          "printed_value": "7.481"
+        },
+        {
+          "observable": "energy",
+          "value": 7.492,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "PC-NEVPT2"
+          },
+          "printed_value": "7.492"
+        },
+        {
+          "observable": "energy",
+          "value": 7.414,
+          "unit": "eV",
+          "method": "CASPT3 (No IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "CASPT3 (No IPEA)"
+          },
+          "printed_value": "7.414"
+        },
+        {
+          "observable": "energy",
+          "value": 7.431,
+          "unit": "eV",
+          "method": "CASPT3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/RAD/OH.json",
+            "state_id": "9d3ff156ba18f1c029aa",
+            "field": "CASPT3"
+          },
+          "printed_value": "7.431"
+        },
+        {
+          "observable": "energy",
+          "value": 8.067,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "C9",
+            "original": 8.067,
+            "method_header": "RO-CC3",
+            "method_header_cell": "C3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "8.067"
+        },
+        {
+          "observable": "energy",
+          "value": 7.482,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "D9",
+            "original": 7.482,
+            "method_header": "RO-CC3",
+            "method_header_cell": "D3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "7.482"
+        },
+        {
+          "observable": "energy",
+          "value": 7.653,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "E9",
+            "original": 7.653,
+            "method_header": "RO-CC3",
+            "method_header_cell": "E3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "7.653"
+        },
+        {
+          "observable": "energy",
+          "value": 7.716,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "F9",
+            "original": 7.716,
+            "method_header": "RO-CC3",
+            "method_header_cell": "F3",
+            "software_label": "Psi4"
+          },
+          "printed_value": "7.716"
+        },
+        {
+          "observable": "energy",
+          "value": 7.956,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "G9",
+            "original": 7.956,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "G3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "7.956"
+        },
+        {
+          "observable": "energy",
+          "value": 7.343,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "H9",
+            "original": 7.343,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "H3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "7.343"
+        },
+        {
+          "observable": "energy",
+          "value": 7.524,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "I9",
+            "original": 7.524,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "I3",
+            "software_label": "MRCC/QC"
+          },
+          "printed_value": "7.524"
+        },
+        {
+          "observable": "energy",
+          "value": 7.593,
+          "unit": "eV",
+          "method": "RO-CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "K9",
+            "original": 7.593,
+            "method_header": "RO-CCSDT",
+            "method_header_cell": "K3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.593"
+        },
+        {
+          "observable": "energy",
+          "value": 7.948,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "L9",
+            "original": 7.948,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "L3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.948"
+        },
+        {
+          "observable": "energy",
+          "value": 7.333,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "M9",
+            "original": 7.333,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "M3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.333"
+        },
+        {
+          "observable": "energy",
+          "value": 7.495,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "N9",
+            "original": 7.495,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "N3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.495"
+        },
+        {
+          "observable": "energy",
+          "value": 7.557,
+          "unit": "eV",
+          "method": "RO-CCSDTQ",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "O9",
+            "original": 7.557,
+            "method_header": "RO-CCSDTQ",
+            "method_header_cell": "O3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.557"
+        },
+        {
+          "observable": "energy",
+          "value": 7.949,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "P9",
+            "original": 7.949,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "P3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.949"
+        },
+        {
+          "observable": "energy",
+          "value": 7.336,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "Q9",
+            "original": 7.336,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "Q3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.336"
+        },
+        {
+          "observable": "energy",
+          "value": 7.498,
+          "unit": "eV",
+          "method": "RO-CCSDTQP",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "R9",
+            "original": 7.498,
+            "method_header": "RO-CCSDTQP",
+            "method_header_cell": "R3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.498"
+        },
+        {
+          "observable": "energy",
+          "value": 7.949,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "S9",
+            "original": "7.949(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "S3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.001,
+          "printed_value": "7.949"
+        },
+        {
+          "observable": "energy",
+          "value": 7.336,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "T9",
+            "original": "7.336(1)",
+            "method_header": "CISPI",
+            "method_header_cell": "T3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.001,
+          "printed_value": "7.336"
+        },
+        {
+          "observable": "energy",
+          "value": 7.499,
+          "unit": "eV",
+          "method": "CISPI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "U9",
+            "original": "7.499(3)",
+            "method_header": "CISPI",
+            "method_header_cell": "U3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.003,
+          "printed_value": "7.499"
+        },
+        {
+          "observable": "energy",
+          "value": 7.5,
+          "unit": "eV",
+          "method": "iCIPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 9,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "cell": "X9",
+            "original": "7.50(0)",
+            "method_header": "iCIPT2",
+            "method_header_cell": "X3",
+            "software_label": "Ref. [1]"
+          },
+          "uncertainty": 0.0,
+          "printed_value": "7.500"
+        },
+        {
+          "observable": "energy",
+          "value": 7.535,
+          "unit": "eV",
+          "method": "U-ADC(2)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "C19",
+            "original": 7.535,
+            "method_header": "U-ADC(2)",
+            "method_header_cell": "C13",
+            "software_label": "QC"
+          },
+          "printed_value": "7.535"
+        },
+        {
+          "observable": "energy",
+          "value": 7.656,
+          "unit": "eV",
+          "method": "U-ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "D19",
+            "original": 7.656,
+            "method_header": "U-ADC(3)",
+            "method_header_cell": "D13",
+            "software_label": "QC"
+          },
+          "printed_value": "7.656"
+        },
+        {
+          "observable": "energy",
+          "value": 7.591,
+          "unit": "eV",
+          "method": "U-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "E19",
+            "original": 7.591,
+            "method_header": "U-CC2",
+            "method_header_cell": "E13",
+            "software_label": "QC"
+          },
+          "printed_value": "7.591"
+        },
+        {
+          "observable": "energy",
+          "value": 7.602,
+          "unit": "eV",
+          "method": "RO-CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "F19",
+            "original": 7.602,
+            "method_header": "RO-CC2",
+            "method_header_cell": "F13",
+            "software_label": "QC"
+          },
+          "printed_value": "7.602"
+        },
+        {
+          "observable": "energy",
+          "value": 7.751,
+          "unit": "eV",
+          "method": "U-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "G19",
+            "original": 7.751,
+            "method_header": "U-CCSD",
+            "method_header_cell": "G13",
+            "software_label": "Gaussian"
+          },
+          "printed_value": "7.751"
+        },
+        {
+          "observable": "energy",
+          "value": 7.758,
+          "unit": "eV",
+          "method": "RO-CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "H19",
+            "original": 7.758,
+            "method_header": "RO-CCSD",
+            "method_header_cell": "H13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "7.758"
+        },
+        {
+          "observable": "energy",
+          "value": 7.663,
+          "unit": "eV",
+          "method": "U-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "I19",
+            "original": 7.663,
+            "method_header": "U-CC3",
+            "method_header_cell": "I13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "7.663"
+        },
+        {
+          "observable": "energy",
+          "value": 7.653,
+          "unit": "eV",
+          "method": "RO-CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "J19",
+            "original": 7.653,
+            "method_header": "RO-CC3",
+            "method_header_cell": "J13",
+            "software_label": "Psi4"
+          },
+          "printed_value": "7.653"
+        },
+        {
+          "observable": "energy",
+          "value": 6.858,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "K19",
+            "original": 6.858,
+            "method_header": "CASSCF",
+            "method_header_cell": "K13",
+            "software_label": "MP"
+          },
+          "printed_value": "6.858"
+        },
+        {
+          "observable": "energy",
+          "value": 7.208,
+          "unit": "eV",
+          "method": "CASPT2 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "L19",
+            "original": 7.208,
+            "method_header": "CASPT2 (NOIPEA)",
+            "method_header_cell": "L13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.208"
+        },
+        {
+          "observable": "energy",
+          "value": 7.393,
+          "unit": "eV",
+          "method": "CASPT2 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "M19",
+            "original": 7.393,
+            "method_header": "CASPT2 (IPEA)",
+            "method_header_cell": "M13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.393"
+        },
+        {
+          "observable": "energy",
+          "value": 7.481,
+          "unit": "eV",
+          "method": "SC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "N19",
+            "original": 7.481,
+            "method_header": "SC-NEVPT2",
+            "method_header_cell": "N13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.481"
+        },
+        {
+          "observable": "energy",
+          "value": 7.492,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "O19",
+            "original": 7.492,
+            "method_header": "PC-NEVPT2",
+            "method_header_cell": "O13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.492"
+        },
+        {
+          "observable": "energy",
+          "value": 7.414,
+          "unit": "eV",
+          "method": "CASPT3 (NOIPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "P19",
+            "original": 7.414,
+            "method_header": "CASPT3 (NOIPEA)",
+            "method_header_cell": "P13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.414"
+        },
+        {
+          "observable": "energy",
+          "value": 7.431,
+          "unit": "eV",
+          "method": "CASPT3 (IPEA)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Rad.xlsx",
+            "sheet": "OH",
+            "row": 19,
+            "label": "Sigma^- (Ryd)",
+            "multiplicity": 4,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 9,
+            "cell": "Q19",
+            "original": 7.431,
+            "method_header": "CASPT3 (IPEA)",
+            "method_header_cell": "Q13",
+            "software_label": "MP"
+          },
+          "printed_value": "7.431"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}

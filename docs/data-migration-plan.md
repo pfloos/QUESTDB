@@ -14,10 +14,13 @@ inputs must come from the Git repository, not chat attachments.
   Evidence: [schema contract](molecular-json-v2.md), four validated examples,
   19 regression tests and full validation of all 277 molecular documents.
   A before/after comparison preserves every state/transition ID and measurement.
-- [ ] **P2 — Reproducible, repository-visible molecular JSON.** Generate and
+- [x] **P2 — Reproducible, repository-visible molecular JSON (completed).** Generate and
   maintain one molecular file per collection from repository sources, with a
   deterministic importer, a freshness check and documented precedence for
   reviewed corrections. Preserve all original source values and provenance.
+  Evidence: [versioned molecular directory](../data/molecular/README.md),
+  277 documents, 602 source-file hashes, independent rebuild comparison,
+  stale-file/unmatched-row guards and CI freshness checks.
 - [ ] **P3 — Website cutover and compatibility.** Make the shared format the
   primary website interface; exercise Explore, Benchmark, state details,
   geometry links and downloads. Supply/document compatibility for existing
@@ -28,7 +31,8 @@ inputs must come from the Git repository, not chat attachments.
   precision separately. Keep ADC(2.5) decimal arithmetic checks.
 - [ ] **P5 — Resolve source ambiguities.** Review 14 basis headers, 226 energy
   comparisons, eight valence-reference differences and nine charged-label
-  entries. Record each decision, source and reason; preserve uncertainty where
+  entries, plus unresolved neutral character codes `pis`, `ns` and `ppi/nsp`.
+  Record each decision, source and reason; preserve uncertainty where
   author interpretation is needed. Review the 2021 statistical conventions.
 - [ ] **P6 — Multireference information.** Integrate active spaces, state
   averaging, frozen-core choices, IPEA/level shifts and settings variants.

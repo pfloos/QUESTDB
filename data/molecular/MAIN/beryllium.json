@@ -1,0 +1,824 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "MAIN",
+  "molecule_id": "beryllium",
+  "reference_charge": 0,
+  "name": "Beryllium",
+  "formula": "Be",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "6fd0bd60b1d3933bea4f",
+      "label": "^1D",
+      "multiplicity": 1,
+      "character": "rydberg",
+      "transition_type": "dou",
+      "geometry_id": "beryllium",
+      "charge": 0,
+      "source": {
+        "path": "data/json/MAIN/Beryllium.json",
+        "state_id": "6fd0bd60b1d3933bea4f",
+        "label": "^1D",
+        "occurrence": 1
+      },
+      "properties": [
+        {
+          "observable": "single_excitation_percent",
+          "value": 31.4,
+          "unit": "%",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "%T1 [CC3/AVTZ]"
+          }
+        },
+        {
+          "observable": "single_excitation_percent",
+          "value": 31.4,
+          "unit": "%",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "W4",
+            "original": 31.4,
+            "method_header": "%T1 (CC3/AVTZ)",
+            "method_header_cell": "W3",
+            "software_label": "Dalton"
+          }
+        },
+        {
+          "observable": "spatial_extent",
+          "value": 24.0,
+          "unit": null,
+          "method": "ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "Y4",
+            "original": "<r2>=24",
+            "method_header": "ADC(3)/AVTZ",
+            "method_header_cell": "Y3",
+            "software_label": "Q-Chem"
+          }
+        },
+        {
+          "observable": "source_diagnostic",
+          "value": 7,
+          "unit": null,
+          "method": "ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "Z4",
+            "original": 7,
+            "method_header": "ADC(3)/AVTZ",
+            "method_header_cell": "Z3",
+            "software_label": "Q-Chem"
+          },
+          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
+        },
+        {
+          "observable": "orbital_assignment",
+          "value": "2,2=>7,7; 2,2=>8,8; 2,2=>9,9 (in CC3)",
+          "unit": null,
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "AA4",
+            "original": "2,2=>7,7; 2,2=>8,8; 2,2=>9,9 (in CC3)",
+            "method_header": "CCSD/AVTZ",
+            "method_header_cell": "AA3",
+            "software_label": "Gaussian"
+          }
+        }
+      ],
+      "spatial_symmetry": {
+        "symbol": "D",
+        "index": null,
+        "inversion": null,
+        "reflection": null,
+        "primes": 0
+      },
+      "symmetry_root": null
+    }
+  ],
+  "transitions": [
+    {
+      "id": "6fd0bd60b1d3933bea4f",
+      "final_state_id": "6fd0bd60b1d3933bea4f",
+      "initial_state_id": "gs",
+      "process": "vertical_excitation",
+      "geometry_id": "beryllium",
+      "orbital_character": {
+        "source_code": "dou",
+        "status": "assigned",
+        "kind": "double_excitation",
+        "components": []
+      },
+      "references": [
+        {
+          "observable": "energy",
+          "value": 7.151,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "TBE/AVTZ"
+          },
+          "construction": "FCI/AVTZ",
+          "safe": true,
+          "printed_value": "7.151"
+        },
+        {
+          "observable": "energy",
+          "value": 7.106,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "TBE/AVQZ"
+          },
+          "construction": "FCI",
+          "printed_value": "7.106"
+        },
+        {
+          "observable": "energy",
+          "value": 7.151,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "U4",
+            "original": 7.151,
+            "method_header": "TBE/AVTZ",
+            "method_header_cell": "U3"
+          },
+          "printed_value": "7.151"
+        },
+        {
+          "observable": "energy",
+          "value": 7.106,
+          "unit": "eV",
+          "method": "TBE",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "V4",
+            "original": 7.106,
+            "method_header": "TBE/AVQZ",
+            "method_header_cell": "V3"
+          },
+          "printed_value": "7.106"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 7.157,
+          "unit": "eV",
+          "method": "CCSDT-3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "CCSDT-3"
+          },
+          "printed_value": "7.157"
+        },
+        {
+          "observable": "energy",
+          "value": 7.158,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "CC3"
+          },
+          "printed_value": "7.158"
+        },
+        {
+          "observable": "energy",
+          "value": 7.152,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "CCSDT"
+          },
+          "printed_value": "7.152"
+        },
+        {
+          "observable": "energy",
+          "value": 6.118,
+          "unit": "eV",
+          "method": "ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "ADC(3)"
+          },
+          "printed_value": "6.118"
+        },
+        {
+          "observable": "energy",
+          "value": 7.12,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "CASPT2"
+          },
+          "printed_value": "7.120"
+        },
+        {
+          "observable": "energy",
+          "value": 7.11,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/json/MAIN/Beryllium.json",
+            "state_id": "6fd0bd60b1d3933bea4f",
+            "field": "PC-NEVPT2"
+          },
+          "printed_value": "7.110"
+        },
+        {
+          "observable": "energy",
+          "value": 8.041,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "C4",
+            "original": 8.041,
+            "method_header": "CC3/6-31+G(d)",
+            "method_header_cell": "C3",
+            "software_label": "Dalton"
+          },
+          "printed_value": "8.041"
+        },
+        {
+          "observable": "energy",
+          "value": 7.234,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "D4",
+            "original": 7.234,
+            "method_header": "CC3/AVDZ",
+            "method_header_cell": "D3",
+            "software_label": "Dalton"
+          },
+          "printed_value": "7.234"
+        },
+        {
+          "observable": "energy",
+          "value": 7.158,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "E4",
+            "original": 7.158,
+            "method_header": "CC3/AVTZ",
+            "method_header_cell": "E3",
+            "software_label": "Dalton"
+          },
+          "printed_value": "7.158"
+        },
+        {
+          "observable": "energy",
+          "value": 7.119,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "F4",
+            "original": 7.119,
+            "method_header": "CC3/AVQZ",
+            "method_header_cell": "F3",
+            "software_label": "Dalton"
+          },
+          "printed_value": "7.119"
+        },
+        {
+          "observable": "energy",
+          "value": 8.038,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "G4",
+            "original": 8.038,
+            "method_header": "CCSDT/6-31+G(d)",
+            "method_header_cell": "G3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.038"
+        },
+        {
+          "observable": "energy",
+          "value": 7.225,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "H4",
+            "original": 7.225,
+            "method_header": "CCSDT/AVDZ",
+            "method_header_cell": "H3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.225"
+        },
+        {
+          "observable": "energy",
+          "value": 7.152,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "I4",
+            "original": 7.152,
+            "method_header": "CCSDT/AVTZ",
+            "method_header_cell": "I3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.152"
+        },
+        {
+          "observable": "energy",
+          "value": 7.107,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "J4",
+            "original": 7.107,
+            "method_header": "CCSDT/AVQZ",
+            "method_header_cell": "J3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.107"
+        },
+        {
+          "observable": "energy",
+          "value": 8.038,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "K4",
+            "original": 8.038,
+            "method_header": "CC4/6-31+G(d)",
+            "method_header_cell": "K3",
+            "software_label": "Cfour"
+          },
+          "printed_value": "8.038"
+        },
+        {
+          "observable": "energy",
+          "value": 7.225,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "L4",
+            "original": 7.225,
+            "method_header": "CC4/ADZ",
+            "method_header_cell": "L3",
+            "software_label": "Cfour"
+          },
+          "printed_value": "7.225"
+        },
+        {
+          "observable": "energy",
+          "value": 7.151,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "M4",
+            "original": 7.151,
+            "method_header": "CC4/AVTZ",
+            "method_header_cell": "M3",
+            "software_label": "Cfour"
+          },
+          "printed_value": "7.151"
+        },
+        {
+          "observable": "energy",
+          "value": 8.038,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "N4",
+            "original": 8.038,
+            "method_header": "CCSDTQ/6-31+G(d)",
+            "method_header_cell": "N3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "8.038"
+        },
+        {
+          "observable": "energy",
+          "value": 7.225,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "O4",
+            "original": 7.225,
+            "method_header": "CCSDTQ/AVDZ",
+            "method_header_cell": "O3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.225"
+        },
+        {
+          "observable": "energy",
+          "value": 7.151,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "P4",
+            "original": 7.151,
+            "method_header": "CCSDTQ/AVTZ",
+            "method_header_cell": "P3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.151"
+        },
+        {
+          "observable": "energy",
+          "value": 7.106,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVQZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "Q4",
+            "original": 7.106,
+            "method_header": "CCSDTQ/AVQZ",
+            "method_header_cell": "Q3",
+            "software_label": "MRCC"
+          },
+          "printed_value": "7.106"
+        },
+        {
+          "observable": "energy",
+          "value": 8.038,
+          "unit": "eV",
+          "method": "CIPSI",
+          "basis": "6-31+G*",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "R4",
+            "original": "8.038(0)",
+            "method_header": "CIPSI/6-31+G(d)",
+            "method_header_cell": "R3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.0,
+          "printed_value": "8.038"
+        },
+        {
+          "observable": "energy",
+          "value": 7.225,
+          "unit": "eV",
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "S4",
+            "original": "7.225(0)",
+            "method_header": "CIPSI/AVDZ",
+            "method_header_cell": "S3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.0,
+          "printed_value": "7.225"
+        },
+        {
+          "observable": "energy",
+          "value": 7.151,
+          "unit": "eV",
+          "method": "CIPSI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 4,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "cell": "T4",
+            "original": "7.151(0)",
+            "method_header": "CIPSI/AVTZ",
+            "method_header_cell": "T3",
+            "software_label": "QP"
+          },
+          "uncertainty": 0.0,
+          "printed_value": "7.151"
+        },
+        {
+          "observable": "energy",
+          "value": 7.157,
+          "unit": "eV",
+          "method": "CCSDT-3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 9,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 4,
+            "cell": "J9",
+            "original": 7.157,
+            "method_header": "CCSDT-3",
+            "method_header_cell": "J8",
+            "software_label": "Cfour"
+          },
+          "printed_value": "7.157"
+        },
+        {
+          "observable": "energy",
+          "value": 7.158,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 9,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 4,
+            "cell": "K9",
+            "original": 7.158,
+            "method_header": "CC3",
+            "method_header_cell": "K8",
+            "software_label": "Dalton/Cfour"
+          },
+          "printed_value": "7.158"
+        },
+        {
+          "observable": "energy",
+          "value": 7.152,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 9,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 4,
+            "cell": "L9",
+            "original": 7.152,
+            "method_header": "CCSDT",
+            "method_header_cell": "L8",
+            "software_label": "Cfour"
+          },
+          "printed_value": "7.152"
+        },
+        {
+          "observable": "energy",
+          "value": 6.118,
+          "unit": "eV",
+          "method": "ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 9,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 4,
+            "cell": "R9",
+            "original": 6.118,
+            "method_header": "ADC(3)",
+            "method_header_cell": "R8",
+            "software_label": "QC"
+          },
+          "printed_value": "6.118"
+        },
+        {
+          "observable": "energy",
+          "value": 7.12,
+          "unit": "eV",
+          "method": "CASPT2 IPEA",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 9,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 4,
+            "cell": "U9",
+            "original": 7.12,
+            "method_header": "CASPT2 IPEA",
+            "method_header_cell": "U8",
+            "software_label": "MP"
+          },
+          "printed_value": "7.120"
+        },
+        {
+          "observable": "energy",
+          "value": 7.11,
+          "unit": "eV",
+          "method": "PC-NEVPT2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/xlsx/QUEST-Main.xlsx",
+            "sheet": "Beryllium",
+            "row": 9,
+            "label": "D (double 2s,2s-2p,2p)",
+            "multiplicity": 1,
+            "fluorescence": false,
+            "table_block": "AVTZ",
+            "primary_row": 4,
+            "cell": "Z9",
+            "original": 7.11,
+            "method_header": "PC-NEVPT2",
+            "method_header_cell": "Z8",
+            "software_label": "MP"
+          },
+          "printed_value": "7.110"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}

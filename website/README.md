@@ -111,6 +111,8 @@ All five December 2026 CHROM geometries are now validated and registered, includ
 
 ## Structured data and properties
 
+The same molecular documents are versioned in [`data/molecular/`](../data/molecular/README.md)
+and checked against a fresh source build by CI.
 The build also creates `data/v2/QUESTDB-v2.zip`, containing one JSON file per
 molecule within each collection. Existing state IDs link records across exports.
 The [molecular contract](../docs/molecular-json-v2.md) describes canonical state notation,

@@ -1,0 +1,660 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "core_IPs",
+  "molecule_id": "methanimine",
+  "reference_charge": 0,
+  "name": "Methanimine",
+  "formula": "CH3N",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "be53f336736bca52ec45",
+      "label": "C 1s core ionization",
+      "source": {
+        "path": "charged/core_IPs/ch2nh_c.json",
+        "sector": "Core IP",
+        "root": 1
+      },
+      "charge": 1,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": null,
+      "properties": [],
+      "geometry_id": "methanimine",
+      "benchmark_xyz": "charged/core_IPs/geometries/CH2NH.xyz",
+      "ionization": {
+        "element": "C",
+        "atomic_shell": "1s",
+        "orbital_label": "C 1s",
+        "source_site": "1",
+        "mapped_xyz_site": "1",
+        "hf_orbital_index": 2,
+        "assignment_ambiguous": false,
+        "provenance": "charged/core_IPs/gf2_provenance.csv",
+        "source_key": "ch2nh_c",
+        "atomic_shell_source": {
+          "publication_doi": "10.1021/acs.jctc.6c00713",
+          "location": "Core-ionization targets, main article and SI Tables S1–S2"
+        }
+      }
+    },
+    {
+      "id": "e3c932a70164ae698f1b",
+      "label": "N 1s core ionization",
+      "source": {
+        "path": "charged/core_IPs/ch2nh_n.json",
+        "sector": "Core IP",
+        "root": 1
+      },
+      "charge": 1,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": null,
+      "properties": [],
+      "geometry_id": "methanimine",
+      "benchmark_xyz": "charged/core_IPs/geometries/CH2NH.xyz",
+      "ionization": {
+        "element": "N",
+        "atomic_shell": "1s",
+        "orbital_label": "N 1s",
+        "source_site": "1",
+        "mapped_xyz_site": "1",
+        "hf_orbital_index": 1,
+        "assignment_ambiguous": false,
+        "provenance": "charged/core_IPs/gf2_provenance.csv",
+        "source_key": "ch2nh_n",
+        "atomic_shell_source": {
+          "publication_doi": "10.1021/acs.jctc.6c00713",
+          "location": "Core-ionization targets, main article and SI Tables S1–S2"
+        }
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "id": "be53f336736bca52ec45",
+      "initial_state_id": "gs",
+      "final_state_id": "be53f336736bca52ec45",
+      "process": "core_ionization",
+      "geometry_id": "methanimine",
+      "benchmark_xyz": "charged/core_IPs/geometries/CH2NH.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 293.82,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pCVDZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "approximation": "CVS",
+          "printed_value": "293.820"
+        },
+        {
+          "observable": "energy",
+          "value": 292.58,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "approximation": "CVS",
+          "printed_value": "292.580"
+        },
+        {
+          "observable": "energy",
+          "value": 292.24,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pCVQZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "approximation": "CVS",
+          "printed_value": "292.240"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 292.68,
+          "unit": "eV",
+          "method": "Delta ROHF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "292.680"
+        },
+        {
+          "observable": "energy",
+          "value": 292.02,
+          "unit": "eV",
+          "method": "Delta UHF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "292.020"
+        },
+        {
+          "observable": "energy",
+          "value": 293.45,
+          "unit": "eV",
+          "method": "Delta UMP2",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "293.450"
+        },
+        {
+          "observable": "energy",
+          "value": 293.77,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "293.770"
+        },
+        {
+          "observable": "energy",
+          "value": 294.01,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "294.010"
+        },
+        {
+          "observable": "energy",
+          "value": 292.75,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "292.750"
+        },
+        {
+          "observable": "energy",
+          "value": 292.65,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "292.650"
+        },
+        {
+          "observable": "energy",
+          "value": 292.62,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "292.620"
+        },
+        {
+          "observable": "energy",
+          "value": 292.62,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "292.620"
+        },
+        {
+          "observable": "energy",
+          "value": 292.9,
+          "unit": "eV",
+          "method": "G0W0@PBEh",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.69,
+          "settings": {
+            "exact_exchange_fraction": 0.45,
+            "eta_hartree": 0,
+            "quasiparticle_equation": "nonlinear"
+          },
+          "printed_value": "292.900"
+        },
+        {
+          "observable": "energy",
+          "value": 298.63,
+          "unit": "eV",
+          "method": "G0W0@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.881903,
+          "printed_value": "298.630"
+        },
+        {
+          "observable": "energy",
+          "value": 297.03,
+          "unit": "eV",
+          "method": "evGW@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.83083,
+          "settings": {
+            "srg_flow_parameter": 500
+          },
+          "printed_value": "297.030"
+        },
+        {
+          "observable": "energy",
+          "value": 295.82,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "settings": {
+            "srg_flow_parameter": 500
+          },
+          "printed_value": "295.820"
+        },
+        {
+          "observable": "energy",
+          "value": 294.322208,
+          "unit": "eV",
+          "method": "GF2@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.793218,
+          "printed_value": "294.322"
+        },
+        {
+          "observable": "energy",
+          "value": 291.253345,
+          "unit": "eV",
+          "method": "evGF2@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.847933,
+          "settings": {
+            "srg_flow_parameter": 1
+          },
+          "printed_value": "291.253"
+        },
+        {
+          "observable": "energy",
+          "value": 289.435442,
+          "unit": "eV",
+          "method": "qsGF2",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_c.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "settings": {
+            "srg_flow_parameter": 1
+          },
+          "printed_value": "289.435"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "e3c932a70164ae698f1b",
+      "initial_state_id": "gs",
+      "final_state_id": "e3c932a70164ae698f1b",
+      "process": "core_ionization",
+      "geometry_id": "methanimine",
+      "benchmark_xyz": "charged/core_IPs/geometries/CH2NH.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 407.21,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pCVDZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "approximation": "CVS",
+          "printed_value": "407.210"
+        },
+        {
+          "observable": "energy",
+          "value": 405.59,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "approximation": "CVS",
+          "printed_value": "405.590"
+        },
+        {
+          "observable": "energy",
+          "value": 405.21,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pCVQZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "approximation": "CVS",
+          "printed_value": "405.210"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 405.04,
+          "unit": "eV",
+          "method": "Delta ROHF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "405.040"
+        },
+        {
+          "observable": "energy",
+          "value": 404.71,
+          "unit": "eV",
+          "method": "Delta UHF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "404.710"
+        },
+        {
+          "observable": "energy",
+          "value": 405.83,
+          "unit": "eV",
+          "method": "Delta UMP2",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "405.830"
+        },
+        {
+          "observable": "energy",
+          "value": 405.16,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "405.160"
+        },
+        {
+          "observable": "energy",
+          "value": 407.28,
+          "unit": "eV",
+          "method": "CCSD",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "407.280"
+        },
+        {
+          "observable": "energy",
+          "value": 405.18,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "405.180"
+        },
+        {
+          "observable": "energy",
+          "value": 405.46,
+          "unit": "eV",
+          "method": "CCSDT",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "405.460"
+        },
+        {
+          "observable": "energy",
+          "value": 405.57,
+          "unit": "eV",
+          "method": "CC4",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "405.570"
+        },
+        {
+          "observable": "energy",
+          "value": 405.58,
+          "unit": "eV",
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "printed_value": "405.580"
+        },
+        {
+          "observable": "energy",
+          "value": 405.52,
+          "unit": "eV",
+          "method": "G0W0@PBEh",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.64,
+          "settings": {
+            "exact_exchange_fraction": 0.45,
+            "eta_hartree": 0,
+            "quasiparticle_equation": "nonlinear"
+          },
+          "printed_value": "405.520"
+        },
+        {
+          "observable": "energy",
+          "value": 412.3,
+          "unit": "eV",
+          "method": "G0W0@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.864382,
+          "printed_value": "412.300"
+        },
+        {
+          "observable": "energy",
+          "value": 409.84,
+          "unit": "eV",
+          "method": "evGW@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.793666,
+          "settings": {
+            "srg_flow_parameter": 500
+          },
+          "printed_value": "409.840"
+        },
+        {
+          "observable": "energy",
+          "value": 408.8,
+          "unit": "eV",
+          "method": "qsGW",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "settings": {
+            "srg_flow_parameter": 500
+          },
+          "printed_value": "408.800"
+        },
+        {
+          "observable": "energy",
+          "value": 405.646889,
+          "unit": "eV",
+          "method": "GF2@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.756928,
+          "printed_value": "405.647"
+        },
+        {
+          "observable": "energy",
+          "value": 399.658149,
+          "unit": "eV",
+          "method": "evGF2@HF",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "quasiparticle_weight": 0.818826,
+          "settings": {
+            "srg_flow_parameter": 1
+          },
+          "printed_value": "399.658"
+        },
+        {
+          "observable": "energy",
+          "value": 397.677281,
+          "unit": "eV",
+          "method": "qsGF2",
+          "basis": "aug-cc-pCVTZ",
+          "source": {
+            "path": "charged/core_IPs/ch2nh_n.json",
+            "sector": "Core IP",
+            "root": 1
+          },
+          "settings": {
+            "srg_flow_parameter": 1
+          },
+          "printed_value": "397.677"
+        }
+      ],
+      "properties": []
+    }
+  ]
+}
