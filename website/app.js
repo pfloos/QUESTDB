@@ -228,15 +228,16 @@ function computations(row) {
 }
 
 function stateText(row) {
+    if (row.coreTarget) return `${row.coreTarget.orbital_label}${row.site ? ` · ${row.site}` : ""}`;
     const suffix = row.root ? ` #${row.root}` : row.occurrence > 1 ? ` (${row.occurrence})` : "";
-    return stateOptionText(row.electronicStateLabel ?? row.state.trim()) + (row.electronicStateLabel ? ` (${row.state.toLowerCase()} #${row.root})` : suffix);
+    return stateOptionText(row.electronicStateLabel ?? row.coreTarget?.orbital_label ?? row.state.trim()) + (row.electronicStateLabel ? ` (${row.state.toLowerCase()} #${row.root})` : suffix);
 }
 
 function stateButton(row) {
     const button = element("button");
     button.className = "row-link";
     button.type = "button";
-    button.append(stateLabel(row.electronicStateLabel ?? row.state.trim()));
+    button.append(stateLabel(row.electronicStateLabel ?? row.coreTarget?.orbital_label ?? row.state.trim()));
     button.title = row.electronicStateLabel ? `${row.state}, source array root ${row.root}` : stateText(row);
     if (row.root) button.append(` #${row.root}`);
     if (row.occurrence > 1) button.append(` (${row.occurrence})`);
@@ -481,7 +482,7 @@ let detailGeneration = 0;
 async function showDetails(row, benchmarkFields = null) {
     const generation = ++detailGeneration;
     loadStateProperties(row, generation);
-    ui["detail-title"].replaceChildren(moleculeLabel(row), " · ", stateLabel(row.electronicStateLabel ?? row.state.trim()));
+    ui["detail-title"].replaceChildren(moleculeLabel(row), " · ", stateLabel(row.electronicStateLabel ?? row.coreTarget?.orbital_label ?? row.state.trim()));
     if (row.root || row.occurrence > 1) ui["detail-title"].append(` #${row.root ?? row.occurrence}`);
     ui["detail-source"].href = sourceLink(row.source);
     const paper = byId("detail-paper");
@@ -493,6 +494,10 @@ async function showDetails(row, benchmarkFields = null) {
     const matrix = byId("detail-matrix");
     const entries = row.fields ?? {
         "Source state": row.state,
+        ...(row.coreTarget ? {"Ionized element": row.coreTarget.element, "Atomic orbital character": row.coreTarget.atomic_shell,
+            "Source site": row.coreTarget.source_site, "HF molecular orbital index": row.coreTarget.hf_orbital_index,
+            "Site assignment": row.coreTarget.assignment_ambiguous ? "Ambiguous; see source provenance" : "Source-assigned",
+            "Target provenance": row.coreTarget.provenance} : {}),
         ...(row.stateDescription ? {"Electronic state": stateOptionText(row.electronicStateLabel),
             "Dominant configuration (source notation)": row.stateDescription.configuration.label,
             "Assignment source": `10.1021/acs.jctc.4c00216, Table ${row.stateDescription.source.published_table}`,
@@ -591,7 +596,7 @@ function loadExplore() {
         }
         exploreRows = data.flat().sort((a, b) => alphabetical.compare(a.name, b.name)).map(row => ({
             ...row, calculations: computations(row),
-            search: normal([systemText(row), row.state, row.electronicStateLabel, row.stateDescription?.configuration.label, row.type, row.source, row.method,
+            search: normal([systemText(row), row.state, row.electronicStateLabel, row.stateDescription?.configuration.label, row.coreTarget?.orbital_label, row.type, row.source, row.method,
                 ...molecules[row.moleculeId].aliases].join(" ")),
         }));
         for (const [key, values] of Object.entries(facetValues)) {

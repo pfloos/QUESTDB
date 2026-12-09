@@ -27,6 +27,7 @@ install(benchmark, "function benchmarkStates(", "async function loadBenchmark(")
 const manifest = JSON.parse(fs.readFileSync(path.join(directory, "data/manifest.json")));
 let added = 0;
 const chargedDescriptions = new Set();
+const coreDescriptions = new Set();
 for (const collection of manifest.collections) {
     const rows = JSON.parse(fs.readFileSync(path.join(directory, `data/${collection.id}.json`)));
     const file = path.join(directory, `data/v2/${collection.id}-calculations.json`);
@@ -38,6 +39,11 @@ for (const collection of manifest.collections) {
             assert(row.electronicStateLabel && row.stateDescription.configuration);
             assert.equal(row.spin, 2);
             chargedDescriptions.add(row.stateId);
+        }
+        if (row.collection === "core_IPs") {
+            assert.equal(row.coreTarget.atomic_shell,"1s");
+            assert(row.coreTarget.element && Number.isInteger(row.coreTarget.hf_orbital_index));
+            coreDescriptions.add(row.stateId);
         }
         row.additionalCalculations = extra[row.stateId]?.calculations ?? [];
         row.additionalReferences = extra[row.stateId]?.references ?? [];
@@ -52,5 +58,6 @@ for (const collection of manifest.collections) {
     }
 }
 assert.equal(chargedDescriptions.size,100);
+assert.equal(coreDescriptions.size,84);
 assert(added > 10000, "Expected the detailed workbook results to reach the benchmark entry point");
 console.log(`Validated energy benchmark views with ${added} additional workbook calculations.`);

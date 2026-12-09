@@ -1,11 +1,12 @@
 """Generate versioned molecular data alongside QUESTDB's existing exports."""
-import csv
 import json
 import re
 from collections import defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
+
+from charged_metadata import core_targets
 
 BASIS = re.compile(r"(?:[dt]?AV[DTQ56]Z|A[DTQ56]Z|(?:[dt]-)?aug-cc-pC?V[DTQ56]Z|cc-pV[DTQ56]Z|6-31\+G\(d\)|6-31\+G\*)", re.I)
 
@@ -86,8 +87,6 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
     records = {}
     properties = {}
     factors = {}
-    with (root / "charged/core_IPs/gf2_provenance.csv").open(newline="", encoding="utf-8") as file:
-        sites = {r["key"]: r for r in csv.DictReader(file)}
 
     def file_for(collection, molecule):
         key = (collection, molecule)
@@ -127,13 +126,8 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
                              configuration=description["configuration"], assignment_source=description["source"],
                              source_label_review_notes=description["source_label_review_notes"])
             if collection == "core_IPs":
-                site = sites[Path(path).stem]
-                state["ionization"] = dict(
-                    element=site["element"], source_site=site["site"], hf_orbital_index=int(site["orbital"]),
-                    assignment_ambiguous=site["assignment_ambiguous"] == "True",
-                    provenance="charged/core_IPs/gf2_provenance.csv",
-                    source_key=site["key"],
-                )
+                state["ionization"] = core_targets(root)[Path(path).stem]
+                state["label"] = state["ionization"]["orbital_label"] + " core ionization"
             elif collection == "DIPs":
                 state["multiplicity"] = {"singlet": 1, "triplet": 3}[row["state"]]
             transition = record["transitions"].setdefault(sid, dict(
@@ -151,6 +145,9 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
                 flow = {"evGF2@HF": 1, "qsGF2": 1, "evGW@HF": 500, "qsGW": 500}.get(row["method"])
                 if flow is not None:
                     extra["settings"] = {"srg_flow_parameter": flow}
+                if row["method"] == "G0W0@PBEh":
+                    extra["settings"] = dict(exact_exchange_fraction=.70 if state["ionization"]["element"] in {"Si", "P", "S", "Cl"} else .45,
+                                             eta_hartree=0, quasiparticle_equation="nonlinear")
                 if row["method"] == "sCI":
                     extra["approximation"] = "CVS"
             if collection == "DIPs" and row["method"] == "TDA dynBSE@GW":

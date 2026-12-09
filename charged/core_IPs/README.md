@@ -50,3 +50,19 @@ records, the higher-precision calculated GW energies, site-mapping
 metadata, three GW residues, and the separate qsGW self-energy derivative
 diagnostic. The update script and its source table
 are also available in the corresponding update package.
+
+## Structured target descriptions
+
+The version-2 molecular exports group all core sites of a molecule in one
+file, while retaining every original per-target source file and its stable
+state ID. Each target explicitly records the ionized element, atomic `1s`
+character, original site label, mapped benchmark-geometry site, HF molecular
+orbital index, and assignment-ambiguity flag. Atomic orbital character is
+separate from the HF molecular orbital index; a delocalized or ambiguous
+site assignment is not silently made unique.
+
+The published `G0W0@PBEh` settings are explicit in the structured results:
+45% exact exchange for C/N/O/F, 70% for Si/P/S/Cl, zero broadening, and a
+nonlinear quasiparticle-equation solution. The separate GF2 flow parameter
+`s = 1` and GW flow parameter `s = 500` remain attached to their respective
+methods. Existing numerical data are unchanged.

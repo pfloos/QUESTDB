@@ -12,6 +12,7 @@ import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from structured import write_structured
+from charged_metadata import core_targets
 
 from catalog import EXCLUDED_LABELS, annotate, benchmark_packs, state_id
 
@@ -238,6 +239,7 @@ def charged_records(path, group, mapping):
                     "molecule": molecule, "state": sector, "source": source,
                     **({"site": site.capitalize()} if site else {}),
                     **mapping,
+                    **({"coreTarget": core_targets(ROOT)[path.stem]} if group == "core_IPs" else {}),
                     "method": method, "basis": basis_label, "root": offset + 1,
                     "energy": energy, "weight": weight, "uncertainty": uncertainty,
                 }
