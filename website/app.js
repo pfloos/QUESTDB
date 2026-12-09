@@ -447,6 +447,7 @@ function energyMatrix(calculations) {
 let detailGeneration = 0;
 async function showDetails(row, benchmarkFields = null) {
     const generation = ++detailGeneration;
+    loadStateProperties(row, generation);
     ui["detail-title"].replaceChildren(moleculeLabel(row), " · ", stateLabel(row.state.trim()));
     if (row.root || row.occurrence > 1) ui["detail-title"].append(` #${row.root ?? row.occurrence}`);
     ui["detail-source"].href = sourceLink(row.source);

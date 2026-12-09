@@ -108,3 +108,51 @@ move notice. Its source and history are in
 The [December 2026 CHROM additions](../data/CHROM-additions-2026-12-08.md) use `Reference: Unpublished` in their source JSON. Their details and benchmark citations do not link to an earlier collection paper. `pendingSpecies` in the geometry registry supports explicit molecule names, formulas, and search while corrected coordinates are awaited. Such states remain available in the online benchmark; benchmark ZIPs list them in `geometry-pending.csv` separately from cases with runnable geometries.
 
 All five December 2026 CHROM geometries are now validated and registered, including Selenoindigo (Model). The CHROM benchmark ZIP contains all 203 states and 23 XYZ files, with no pending-geometry exclusions.
+
+## Structured data and properties
+
+The build also creates `data/v2/QUESTDB-v2.zip`, containing one JSON file per
+molecule within each collection. Existing state IDs link records across exports.
+Each molecular document holds explicit states and transitions, described by
+[`molecule-v2.schema.json`](../data/schema/molecule-v2.schema.json). Measurements
+record an observable, numeric value, method, basis, units, and source. Neutral
+energies also carry a three-decimal `printed_value`. ADC(2.5) uses decimal
+half-up rounding to three decimal places. Other numeric values retain source
+precision. The default basis of legacy neutral JSON energies and properties is
+aug-cc-pVTZ. An explicit source basis takes precedence.
+
+References carry their construction and safety annotation where available.
+Charged records retain their original benchmark geometry, source sector and
+root, uncertainty, quasiparticle weight, and documented regularization settings.
+Core records include the element, original site label, orbital index, and
+assignment ambiguity from the core provenance CSV. Additional quantum numbers
+require a documented assignment. A molecular document's `gs` ID is local to
+that document. ESA has independent paper-local state IDs.
+
+The Properties tab exposes corrected ground-geometry ESA energies and oscillator
+strengths with method, basis, molecule, and gauge filters. Its paired statistics
+use QR-CC3/d-aug-cc-pVTZ as the reference. State details expose available
+oscillator strengths and diagnostics from uniquely matched workbook rows.
+
+For detailed workbook data, use the full build.
+
+```bash
+python -m pip install openpyxl==3.1.5
+python website/build.py --with-workbooks
+```
+
+This produces `data/QUESTDB-workbook-cells.zip` with every populated cell,
+cached formula value, formula, number format, comment, and merged range from
+the six QUEST workbooks. Formula caches reflect the saved spreadsheets.
+The subset import matches the primary TBE-search block using a molecular alias,
+multiplicity, symmetry, and corroborating AVTZ TBE. TM uses CC3/AVTZ as its
+anchor. A unique match is required in both directions. Every linked measurement
+retains its sheet, row, cell, and original value. Later method-benchmark blocks
+are available in the complete cell archive. `data/workbook-reconciliation.json`
+records unresolved rows and unsupported or unmatched sheets. These entries
+need scientific review before their data can be assigned to existing states.
+
+The detailed workbook energies are available in the structured molecular archive.
+The main energy Benchmark continues to use the curated collection exports.
+The published workflow performs the full build after validating reviewed data
+corrections. The schema manifest records coverage and property counts.

@@ -32,6 +32,7 @@ function navigate() {
         if (params.has("set") || !hasBenchmark()) loadBenchmark(params);
         else if (!byId("bench-figure").hidden) plotBenchmark();
     }
+    if (id === "properties") openProperties();
     if (id === "molecule") openMolecule(params.get("id"));
     if (id === "geometries") {
         loadGeometries().then(renderGeometries).catch(error => { byId("geometry-count").textContent = error.message; });

@@ -27,6 +27,7 @@
   <script src="app.js?v=QUESTDB_REVISION" defer></script>
   <script src="views.js?v=QUESTDB_REVISION" defer></script>
   <script src="spectrum.js?v=QUESTDB_REVISION" defer></script>
+  <script src="properties.js?v=QUESTDB_REVISION" defer></script>
   <script src="benchmark.js?v=QUESTDB_REVISION" defer></script>
 </head>
 <body>
@@ -37,6 +38,7 @@
       <nav aria-label="Main navigation">
         <a href="#explore" data-view>Explore</a>
         <a href="#benchmark" data-view>Benchmark</a>
+        <a href="#properties" data-view>Properties</a>
         <a href="#geometries" data-view>Geometries</a>
         <a href="#references" data-view>References</a>
         <a href="#downloads">Downloads</a>
@@ -180,6 +182,21 @@
       </section>
       <div id="molecule-states"></div>
     </section>
+    <section class="container explorer" id="properties" data-panel aria-labelledby="properties-title" hidden>
+      <h2 id="properties-title">Properties</h2>
+      <p>Excited-state absorption at the ground-state geometries, from the corrected supplement. State labels follow the paper. Oscillator strengths retain the tabulated convention and sign.</p>
+      <div class="filters">
+        <label>Molecule <select id="property-molecule"><option value="">All molecules</option></select></label>
+        <label>Method and basis <select id="property-level"></select></label>
+        <label>Gauge <select id="property-gauge"><option value="length">Length</option><option value="velocity">Velocity</option><option value="mixed">Mixed</option></select></label>
+      </div>
+      <p id="property-status" role="status">Loading properties…</p>
+      <p id="property-benchmark"></p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Excited-state absorption properties"><table><thead><tr><th>Molecule</th><th>Initial state</th><th>Final state</th><th>Energy / eV</th><th>Oscillator strength</th><th>Source</th></tr></thead><tbody id="property-rows"></tbody></table></div>
+      <div id="property-downloads" class="geometry-actions"></div>
+      <p>State details in Explore include additional uniquely assigned workbook properties. Download the molecular JSON archive for explicit states, transitions, basis sets, and provenance.</p>
+    </section>
+
     <section class="container explorer" id="geometries" data-panel aria-labelledby="geometry-title" hidden>
       <div class="section-head"><div><h2 id="geometry-title">Molecular geometries</h2>
         <p>Browse canonical XYZ structures shared across the QUESTDB collections. Ground states, excited states, and other documented variants have separate entries.</p></div></div>
@@ -375,6 +392,7 @@
     <div id="detail-reference"></div>
     <div id="detail-geometries" tabindex="-1"></div>
     <div id="detail-matrix"></div>
+    <div id="detail-properties"></div>
     <details><summary>Source fields</summary><dl id="detail-fields"></dl></details>
   </dialog>
   <dialog id="structure" aria-labelledby="structure-title">

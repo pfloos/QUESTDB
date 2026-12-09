@@ -24,7 +24,8 @@ jobs:
           python-version: '3.12'
       - name: Validate reviewed reference corrections
         run: python scripts/check_reference_corrections.py
-      - run: python website/build.py
+      - run: python -m pip install openpyxl==3.1.5
+      - run: python website/build.py --with-workbooks
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

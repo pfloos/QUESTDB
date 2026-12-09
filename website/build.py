@@ -11,6 +11,8 @@ import subprocess
 import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from structured import write_structured
+
 from catalog import EXCLUDED_LABELS, annotate, benchmark_packs, state_id
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -243,10 +245,12 @@ def write_json(path, value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "site")
-    out = parser.parse_args().out.resolve()
+    parser.add_argument("--with-workbooks", action="store_true", help="Import detailed workbook measurements (requires openpyxl)")
+    args = parser.parse_args()
+    out = args.out.resolve()
     assets = out / "data"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in ("style.css", "app.js", "views.js", "spectrum.js", "benchmark.js", "quest-mark.svg"):
+    for name in ("style.css", "app.js", "views.js", "spectrum.js", "benchmark.js", "properties.js", "quest-mark.svg"):
         shutil.copyfile(ROOT / "website" / name, out / name)
     shutil.copyfile(ROOT / "logo/TOC.jpg", out / "quest-art.jpg")
     shutil.copyfile(ROOT / "logo/ERC.png", out / "erc.png")
@@ -283,6 +287,14 @@ def main():
         })
     geometries, downloads = geometry_assets(out, registry, xyz_paths, neutral_molecules)
     molecules = annotate(ROOT, collection_rows, geometries, registry)
+    detailed = None
+    if args.with_workbooks:
+        from workbooks import import_workbooks
+        detailed = import_workbooks(ROOT, assets, collection_rows, molecules)
+    structured = write_structured(ROOT, assets, collection_rows, molecules, revision, detailed)
+    shutil.copyfile(ROOT / "data/properties/esa-ground-geometry.json", assets / "v2/esa-ground-geometry.json")
+    structured["workbooks"] = args.with_workbooks
+    shutil.copyfile(ROOT / "data/schema/molecule-v2.schema.json", assets / "v2/molecule.schema.json")
     for group, rows in collection_rows.items():
         rows.sort(key=lambda row: row["name"].casefold())
         write_json(assets / f"{group}.json", rows)
@@ -293,6 +305,7 @@ def main():
         "repository": REPO, "revision": revision, "date": date, "collections": collections,
         "geometries": len(geometries),
         "geometryDownloads": downloads, "benchmarkPacks": packs,
+        "structured": structured,
         "neutralStates": sum(c["rows"] for c in collections if c["kind"] == "neutral"),
         "chargedStates": sum(len({row["stateId"] for row in collection_rows[c["id"]]})
                              for c in collections if c["kind"] == "charged"),

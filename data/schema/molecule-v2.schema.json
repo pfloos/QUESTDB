@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QUESTDB molecular collection export, version 2",
+  "type": "object",
+  "required": ["schema_version", "collection", "molecule_id", "name", "formula", "states", "transitions"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "collection": {"type": "string"},
+    "molecule_id": {"type": "string"},
+    "name": {"type": "string"},
+    "formula": {"type": "string"},
+    "states": {"type": "array", "items": {"$ref": "#/$defs/state"}},
+    "transitions": {"type": "array", "items": {"$ref": "#/$defs/transition"}}
+  },
+  "$defs": {
+    "measurement": {
+      "type": "object",
+      "required": ["observable", "value", "unit", "method", "basis", "source"],
+      "properties": {
+        "observable": {"type": "string"},
+        "value": {"type": ["number", "string", "null"]},
+        "printed_value": {"type": "string"},
+        "method": {"type": ["string", "null"]},
+        "basis": {"type": ["string", "null"]},
+        "unit": {"type": ["string", "null"]},
+        "source": {"type": "object"}
+      }
+    },
+    "measurements": {"type": "array", "items": {"$ref": "#/$defs/measurement"}},
+    "state": {
+      "type": "object",
+      "required": ["id", "label", "charge"],
+      "properties": {
+        "id": {"type": "string"},
+        "label": {"type": "string"},
+        "charge": {"type": "integer"},
+        "properties": {"$ref": "#/$defs/measurements"}
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": ["id", "initial_state_id", "final_state_id", "process", "references", "results", "properties"],
+      "properties": {
+        "id": {"type": "string"},
+        "initial_state_id": {"type": "string"},
+        "final_state_id": {"type": "string"},
+        "process": {"type": "string"},
+        "references": {"$ref": "#/$defs/measurements"},
+        "results": {"$ref": "#/$defs/measurements"},
+        "properties": {"$ref": "#/$defs/measurements"}
+      }
+    }
+  }
+}
