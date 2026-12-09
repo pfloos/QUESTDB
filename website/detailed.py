@@ -1,0 +1,82 @@
+"""Prepare reviewed workbook energies for lazy loading in the explorer."""
+import json
+from collections import defaultdict
+from pathlib import Path
+
+from structured import neutral_state
+
+TOLERANCE = 0.00051
+
+
+def combined_value(items):
+    """Retain an explicit source value or a complete two-component mean."""
+    components = defaultdict(list)
+    for item in items:
+        components[item.get('component')].append(item)
+    selected = {}
+    for component, values in components.items():
+        if max(v['value'] for v in values) - min(v['value'] for v in values) >= TOLERANCE:
+            return None
+        selected[component] = values[0]
+    if None in selected and len(selected) != 1:
+        return None
+    if None in selected:
+        return dict(energy=selected[None]['value'], source=selected[None]['source'])
+    if set(selected) == {'1', '2'}:
+        return dict(energy=(selected['1']['value'] + selected['2']['value']) / 2,
+                    source=[selected['1']['source'], selected['2']['source']],
+                    derivation='Arithmetic mean of source components 1 and 2')
+    return None
+
+
+def write_calculations(assets, collections, detailed):
+    files = []
+    conflicts = []
+    counts = defaultdict(int)
+    for group, rows in collections.items():
+        output = {}
+        for row in rows:
+            if 'fields' not in row:
+                continue
+            _, legacy = neutral_state(row, dict(path=row['source']))
+            preferred = {(m['method'], m['basis']): m['value'] for m in legacy['results'] + legacy['references']}
+            candidates = defaultdict(list)
+            for item in detailed.get(row['stateId'], []):
+                if item['observable'] != 'energy' or not item['basis']:
+                    continue
+                settings = json.dumps(item.get('settings', {}), sort_keys=True)
+                candidates[item['method'], item['basis'], settings].append(item)
+            calculations, references = [], []
+            for (method, basis, settings_text), items in candidates.items():
+                merged = combined_value(items)
+                settings = json.loads(settings_text)
+                if merged is None:
+                    conflicts.append(dict(state_id=row['stateId'], collection=group, method=method,
+                                          basis=basis, reason='Multiple source values or incomplete component pair',
+                                          measurements=items))
+                    continue
+                if not settings and (method, basis) in preferred:
+                    if abs(merged['energy'] - preferred[method, basis]) >= TOLERANCE:
+                        conflicts.append(dict(state_id=row['stateId'], collection=group, method=method,
+                                              basis=basis, reason='Workbook value differs from curated value',
+                                              curated=preferred[method, basis], measurements=items))
+                    continue
+                label = method
+                if 'frozen_core_orbitals' in settings:
+                    label += f" [{settings['frozen_core_orbitals']} frozen core orbitals]"
+                result = dict(method=label, basis=basis, **merged)
+                if settings:
+                    result['settings'] = settings
+                target = references if method == 'TBE' else calculations
+                target.append(result)
+            if calculations or references:
+                output[row['stateId']] = dict(calculations=calculations, references=references)
+                counts['states'] += 1
+                counts['calculations'] += len(calculations)
+                counts['references'] += len(references)
+        if output:
+            files.append(group)
+            (assets / 'v2' / f'{group}-calculations.json').write_text(json.dumps(output, ensure_ascii=False))
+    (assets / 'workbook-energy-conflicts.json').write_text(json.dumps(conflicts, ensure_ascii=False, indent=2))
+    counts['conflicts'] = len(conflicts)
+    return dict(calculation_files=files, calculation_counts=dict(counts))

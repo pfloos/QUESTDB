@@ -193,19 +193,34 @@ function normalizedBasis(basis) {
         .replace(/^(aug-cc-p|cc-p)(C?V[DTQ56]Z)$/i, (_, prefix, tail) => prefix.toLowerCase() + tail.toUpperCase());
 }
 
+const detailedCollectionCache = new Map();
+function loadDetailedCollection(group) {
+    if (!manifest.structured?.calculation_files?.includes(group)) return loadCollection(group);
+    if (!detailedCollectionCache.has(group)) detailedCollectionCache.set(group,
+        Promise.all([loadCollection(group), json(snapshotUrl(`data/v2/${group}-calculations.json`))])
+            .then(([rows, data]) => rows.map(row => ({...row,
+                additionalCalculations: data[row.stateId]?.calculations ?? [],
+                additionalReferences: data[row.stateId]?.references ?? []})))
+            .catch(error => {detailedCollectionCache.delete(group); throw error;}));
+    return detailedCollectionCache.get(group);
+}
+
 function referenceLabel(reference) {
-    return reference.replace(/^TBE\/(AV[DTQ56]Z)$/, (_, basis) => `TBE / ${normalizedBasis(basis)}`);
+    return reference.replace(/^TBE\/(.+)$/, (_, basis) => `TBE / ${normalizedBasis(basis)}`);
 }
 
 function computations(row) {
     if (!row.fields) return [{method: row.method, basis: normalizedBasis(row.basis), energy: row.energy}];
-    return Object.entries(row.fields)
+    const original = Object.entries(row.fields)
         .filter(([key, value]) => Number.isFinite(value) && !metadata.test(key))
         .map(([label, energy]) => {
             const suffix = label.match(neutralBasisSuffix);
             const basis = row.methodBases?.[label] ?? suffix?.[1] ?? defaultNeutralBasis;
             return {method: suffix ? label.slice(0, suffix.index) : label, basis: normalizedBasis(basis), energy};
         });
+    const present = new Set(original.map(result => JSON.stringify([result.method, result.basis])));
+    return [...original, ...(row.additionalCalculations ?? []).filter(result =>
+        !present.has(JSON.stringify([result.method, result.basis])))];
 }
 
 function stateText(row) {
@@ -414,6 +429,11 @@ ui.export.addEventListener("click", () => {
         })]);
 });
 
+function calculationSources(result, row) {
+    const sources = result?.source ? (Array.isArray(result.source) ? result.source : [result.source]) : [{path: row.source}];
+    return sources.map(source => sourceLink(source.path)).join(" | ");
+}
+
 function energyMatrix(calculations) {
     const methods = sorted(calculations.map(entry => entry.method));
     const bases = sorted(calculations.map(entry => entry.basis));
@@ -431,8 +451,16 @@ function energyMatrix(calculations) {
         const tr = element("tr");
         tr.append(element("td", method));
         for (const basis of bases) {
-            const energy = calculations.find(entry => entry.method === method && entry.basis === basis)?.energy;
-            tr.append(element("td", fixed(energy)));
+            const result = calculations.find(entry => entry.method === method && entry.basis === basis);
+            const cell = element("td", fixed(result?.energy));
+            if (result?.source) {
+                const sources = Array.isArray(result.source) ? result.source : [result.source];
+                const link = element("a", fixed(result.energy));
+                link.href = sourceLink(sources[0].path);
+                link.title = sources.map(source => `${source.sheet}, ${source.cell}`).join("\n");
+                cell.replaceChildren(link);
+            }
+            tr.append(cell);
         }
         body.append(tr);
     }
@@ -498,9 +526,17 @@ async function showDetails(row, benchmarkFields = null) {
         ref.append(note);
     }
     try {
-        const values = row.fields ? computations(row) : (await loadCollection(row.collection))
+        const fullRow = row.fields ? (await loadDetailedCollection(row.collection)).find(entry => entry.stateId === row.stateId) : row;
+        const values = row.fields ? computations(fullRow) : (await loadCollection(row.collection))
             .filter(entry => entry.stateId === row.stateId);
         if (generation !== detailGeneration) return;
+        if (row.fields && fullRow.additionalReferences?.length) {
+            const fields = element("dl");
+            fields.append(...fieldsList(Object.fromEntries(fullRow.additionalReferences.map(item => [
+                `TBE / ${item.basis} (eV)`, fixed(item.energy),
+            ]))));
+            ref.append(fields);
+        }
         if (!row.fields) {
             const references = values.filter(entry => entry.method === "sCI");
             if (references.length) {

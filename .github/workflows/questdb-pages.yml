@@ -30,6 +30,7 @@ jobs:
       - run: python -m unittest discover -s website -p test_workbooks.py
       - run: node website/test_properties.cjs
       - run: python website/build.py --with-workbooks
+      - run: node website/test_energy_views.cjs
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

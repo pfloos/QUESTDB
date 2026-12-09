@@ -7,10 +7,13 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-BASIS = re.compile(r"(?:[dt]?AV[DTQ56]Z|(?:[dt]-)?aug-cc-pC?V[DTQ56]Z|cc-pV[DTQ56]Z|6-31\+G\(d\)|6-31\+G\*)", re.I)
+BASIS = re.compile(r"(?:[dt]?AV[DTQ56]Z|A[DTQ56]Z|(?:[dt]-)?aug-cc-pC?V[DTQ56]Z|cc-pV[DTQ56]Z|6-31\+G\(d\)|6-31\+G\*)", re.I)
 
 
 def basis_name(label):
+    shorthand = re.fullmatch(r"A([DTQ56]Z)", label, re.I)
+    if shorthand:
+        label = "AV" + shorthand[1]
     match = re.fullmatch(r"([dt]?)AV([DTQ56]Z)", label, re.I)
     if match:
         prefix, cardinal = match.groups()
@@ -168,7 +171,7 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
                 if any(transition[key] not in state_ids for key in ("initial_state_id", "final_state_id")):
                     raise ValueError(f"Unassigned state in {collection}/{molecule}")
                 for item in transition["references"] + transition["results"]:
-                    if not item["method"] or not item["basis"] or item["unit"] != "eV":
+                    if not item["method"] or (not item["basis"] and item.get("basis_status") != "unresolved") or item["unit"] != "eV":
                         raise ValueError(f"Incomplete energy metadata in {collection}/{molecule}: {item}")
             counts[collection] += len(record["transitions"])
             props = {s["id"]: s.get("properties", []) for s in record["states"]}

@@ -3,13 +3,14 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
+from decimal import Decimal
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from openpyxl import load_workbook
-from structured import measurement, split_level
+from structured import measurement, split_level, basis_name
 
 BOOKS = dict(MAIN="Main", RAD="Rad", CHROM="Chrom", BIO="Bio", TM="TM")
-SPIN = {"singlet": 1, "doublet": 2, "triplet": 3, "quartet": 4, "quintet": 5}
+SPIN = {"singlet": 1, "singulet": 1, "doublet": 2, "triplet": 3, "quartet": 4, "quintet": 5}
 NUMBER = r"[+-]?\d+(?:\.\d+)?"
 SHEET_ALIASES = {"Criegee inter.": "Criegee_intermediate", "Thioforma-S-oxide": "thioformaldehyde-S-oxide"}
 BLOCK_ALIASES = {"Bimanes": {"Anti": "bimane_anti", "Syn": "bimane_syn"}}
@@ -17,6 +18,7 @@ EXCLUDED_ROWS = {
     ("CHROM", "Indacene", 7): "D17",
     ("CHROM", "Indacene", 8): "D17",
 }
+BLOCK_HEADER = re.compile(r"(?:[A-Za-z0-9()@_-]+/)?(?:[dt]?AV[DTQ56]Z|6-31[^/\s]*)(?:/(?:TD|TDA|BSE))?", re.I)
 COMPONENT = re.compile(r"\[([12])\]")
 
 
@@ -39,23 +41,25 @@ def symmetry(label):
     return label
 
 
-def primary_rows(values, group, aliases, sheet_ids):
+def primary_rows(values, group, aliases, sheet_ids, method_row=3, data_start=None, declared_basis=None):
     """Read the primary table, including explicit species and geometry blocks."""
     state_column = 3 if values.cell(3, 3).value is None else 2
-    start = 5 if group == "RAD" else 4
+    start = data_start if data_start is not None else (5 if group == "RAD" else 4)
     end = next((n for n in range(start, values.max_row + 1)
                 if any(isinstance(values.cell(n, c).value, str)
-                       and re.fullmatch(r"(?:[dt]?AV[DTQ56]Z|6-31.*)", values.cell(n, c).value.strip(), re.I)
+                       and BLOCK_HEADER.fullmatch(values.cell(n, c).value.strip())
                        for c in range(1, state_column + 1))), values.max_row + 1)
     levels = {}
     for column in range(state_column + 1, values.max_column + 1):
-        heading = values.cell(3, column).value
-        basis = values.cell(4, column).value if group == "RAD" else None
+        heading = values.cell(method_row, column).value
+        basis = values.cell(4, column).value if group == "RAD" and method_row == 3 else None
         if basis:
             heading = str(heading) + "/" + str(basis) if heading else str(basis)
         single = re.fullmatch(r"%T1\s*\(([^)]+)\)", heading or "") if isinstance(heading, str) else None
-        levels[column] = (*split_level(single[1] if single else heading,
-                                      "aug-cc-pVTZ" if heading == "TBE" else None), bool(single))
+        orbital = re.fullmatch(r"MO\s*\((.+)\)", heading or "") if isinstance(heading, str) else None
+        level = single[1] if single else orbital[1] if orbital else heading
+        levels[column] = (*split_level(level,
+                                      "aug-cc-pVTZ" if heading == "TBE" else declared_basis), bool(single))
     anchors = [c for c, (method, basis, _) in levels.items()
                if basis == "aug-cc-pVTZ" and method == ("CC3" if group == "TM" else "TBE")]
     spin, context, fluorescence = None, None, False
@@ -69,8 +73,8 @@ def primary_rows(values, group, aliases, sheet_ids):
             if spin_token in SPIN:
                 spin = SPIN[spin_token]
                 fluorescence = "[F]" in spin_label
-            if "/" in spin_label:
-                context = spin_label.split("/", 1)[1].strip()
+                if "/" in spin_label:
+                    context = spin_label.split("/", 1)[1].strip()
         if state_column == 3 and isinstance(first, str):
             context = first.strip()
             alias = BLOCK_ALIASES.get(values.title, {}).get(context, context)
@@ -97,11 +101,58 @@ def row_measurements(values, row, levels, start, end, path):
     for column, (method, basis, singles) in levels.items():
         cell = values.cell(source["row"], column)
         value = cell.value
-        if value is None or not method or not basis:
+        if value is None:
             continue
-        origin = dict(source, cell=cell.coordinate, original=value)
+        header_row = 3 if start == 5 and "table_block" not in source else start - 1
+        header = values.cell(header_row, column)
+        origin = dict(source, cell=cell.coordinate, original=value,
+                      method_header=header.value, method_header_cell=header.coordinate)
         kind, unit = "energy", "eV"
         extra = {}
+        software_row = 2 if start == 5 and "table_block" not in source else start - 2
+        software = values.cell(software_row, column).value
+        if isinstance(software, str):
+            origin["software_label"] = software
+        if method == "SOS/ADC(2)" and software in {"TM", "QC"}:
+            method = f"SOS-ADC(2) [{software}]"
+        else:
+            method = {"SOS/CC2": "SOS-CC2", "SCS/CC2": "SCS-CC2"}.get(method, method)
+        if method == "ADC(2.5)":
+            parents = [(c, values.cell(source["row"], c).value) for c, level in levels.items()
+                       if level[0] in {"ADC(2)", "ADC(3)"} and level[1] == basis]
+            if len(parents) == 2 and all(finite(v) for _, v in parents):
+                value = float(sum(Decimal(str(v)) for _, v in parents) / 2)
+                extra["derivation"] = "Arithmetic mean of source ADC(2) and ADC(3)"
+                origin["parent_cells"] = [values.cell(source["row"], c).coordinate for c, _ in parents]
+        neighboring_diagnostic = ("table_block" not in source and column > 1
+            and values.cell(header_row, column - 1).value == header.value
+            and any(isinstance(values.cell(r, column - 1).value, str)
+                    and re.match(r"\s*<r\^?2>", values.cell(r, column - 1).value)
+                    for r in range(start, end)))
+        if neighboring_diagnostic:
+            items.append(measurement("source_diagnostic", value, None, origin, method, basis,
+                                     diagnostic_context="Column adjacent to a spatial-extent diagnostic"))
+            continue
+        symmetry_header = re.fullmatch(r"([CD]\d+[hv]?)\s+sym", str(header.value), re.I)
+        if symmetry_header:
+            items.append(measurement("computational_symmetry", value, None, origin,
+                                     point_group=symmetry_header[1]))
+            continue
+        if not method:
+            continue
+        if not basis:
+            raw_method, separator, raw_basis = method.rpartition("/")
+            if not separator or not re.match(r"(?:6-31|AVT2|VQZ|Pop)", raw_basis):
+                continue
+            method = {"CISPI": "CIPSI"}.get(raw_method, raw_method)
+            extra.update(basis_status="unresolved", basis_source_label=raw_basis)
+        core_variant = re.fullmatch(r"(.+) \((\d+) Cores\)", method)
+        if core_variant:
+            method = core_variant[1]
+            extra["settings"] = dict(frozen_core_orbitals=int(core_variant[2]))
+        if str(header.value).startswith("MO ("):
+            items.append(measurement("orbital_assignment", value, None, origin, method, basis, **extra))
+            continue
         if row["component"]:
             extra["component"] = row["component"]
         if singles and finite(value):
@@ -159,6 +210,14 @@ def match_rows(rows, candidates, group, values, levels):
     return matches, matching_labels, same_species, expected
 
 
+def row_assignment_key(row):
+    context = normalized(row["source"].get("geometry_or_species_label", ""))
+    if context not in {"planar", "twisted", "c2h", "d2h", "anti", "syn"}:
+        context = ""
+    return (tuple(sorted(row["molecule_ids"])), row["spin"], symmetry(row["label"]),
+            row["component"], row["fluorescence"], context)
+
+
 def finite(value):
     return type(value) in (float, int)
 
@@ -169,6 +228,8 @@ def import_workbooks(root, output, collections, molecules):
     issues = []
     skipped_sheets = []
     exclusions = []
+    benchmark_issues = []
+    benchmark_links = defaultdict(list)
     counts = defaultdict(int)
     aliases = defaultdict(set)
     for mid, molecule in molecules.items():
@@ -207,6 +268,7 @@ def import_workbooks(root, output, collections, molecules):
                 rows, levels, start, end = primary_rows(values, group, aliases, ids)
                 if rows and not any(r["molecule_ids"] for r in rows):
                     skipped_sheets.append(dict(path=path, sheet=sheet.title, reason="No molecular alias"))
+                resolved_rows = {}
                 index = 0
                 while index < len(rows):
                     sources = [rows[index]]
@@ -248,6 +310,67 @@ def import_workbooks(root, output, collections, molecules):
                     items = [item for row in sources
                              for item in row_measurements(values, row, levels, start, end, path)]
                     assignments[matches[0]["stateId"]].append((source, items))
+                    for row in sources:
+                        resolved_rows[row["source"]["row"]] = matches[0]["stateId"]
+                block_row = end
+                while block_row < values.max_row:
+                    marker = next((values.cell(block_row, c).value for c in range(1, 4)
+                                   if isinstance(values.cell(block_row, c).value, str)
+                                   and BLOCK_HEADER.fullmatch(values.cell(block_row, c).value.strip())), None)
+                    if marker is None:
+                        break
+                    parts = marker.strip().split("/")
+                    declared = next(part for part in parts if re.fullmatch(r"[dt]?AV[DTQ56]Z|6-31.*", part, re.I))
+                    benchmark_rows, benchmark_levels, benchmark_start, benchmark_end = primary_rows(
+                        values, group, aliases, ids, method_row=block_row + 1, data_start=block_row + 2,
+                        declared_basis=basis_name(declared))
+                    scheme = parts[-1] if parts[-1] in {"TD", "TDA", "BSE"} else None
+                    for column, (method, basis, single) in list(benchmark_levels.items()):
+                        if not method:
+                            continue
+                        method = {"STEOM": "STEOM-CCSD", "tHCTHHyb": "t-HCTHhyb", "CISPI": "CIPSI"}.get(method, method)
+                        if scheme == "TDA":
+                            method = "TDA-" + method
+                        elif scheme == "BSE":
+                            parent = values.cell(block_row, column).value
+                            for merged in values.merged_cells.ranges:
+                                if merged.min_row == block_row and merged.min_col <= column <= merged.max_col:
+                                    parent = values.cell(block_row, merged.min_col).value
+                            if not isinstance(parent, str) or "BSE/" not in parent:
+                                raise ValueError(f"Missing BSE parent in {path}, {sheet.title}, column {column}")
+                            method = parent + "@" + {"CAM": "CAM-B3LYP"}.get(method, method)
+                        elif len(parts) == 2 and parts[0] != declared:
+                            method = parts[0] + " (" + method + ")"
+                        benchmark_levels[column] = method, basis, single
+                    primary_keys = defaultdict(list)
+                    for row in rows:
+                        primary_keys[row_assignment_key(row)].append(row)
+                    occurrences = defaultdict(int)
+                    per_state = defaultdict(list)
+                    for row in benchmark_rows:
+                        key = row_assignment_key(row)
+                        occurrence = occurrences[key]
+                        occurrences[key] += 1
+                        primary = primary_keys.get(key, [])
+                        if occurrence >= len(primary):
+                            benchmark_issues.append(dict(path=path, **row["source"], reason="No matching primary row and occurrence"))
+                            continue
+                        primary_number = primary[occurrence]["source"]["row"]
+                        if (group, sheet.title, primary_number) in EXCLUDED_ROWS:
+                            continue
+                        sid = resolved_rows.get(primary_number)
+                        if sid is None:
+                            benchmark_issues.append(dict(path=path, **row["source"], reason="Primary row has no curated state assignment"))
+                            continue
+                        row["source"].update(table_block=marker, primary_row=primary_number)
+                        per_state[sid].extend(row_measurements(values, row, benchmark_levels, benchmark_start, benchmark_end, path))
+                        benchmark_links[sid].append(dict(path=path, **row["source"]))
+                        counts["linked_benchmark_rows"] += 1
+                    for sid, items in per_state.items():
+                        if len(assignments[sid]) != 1:
+                            raise ValueError(f"Ambiguous primary assignment for {sid}")
+                        assignments[sid][0][1].extend(items)
+                    block_row = benchmark_end
     linked = {}
     reviewed = []
     for sid, candidates in assignments.items():
@@ -255,7 +378,7 @@ def import_workbooks(root, output, collections, molecules):
             linked[sid] = candidates[0][1]
             counts["linked_rows"] += len(candidates[0][0])
             counts["linked_states"] += 1
-            reviewed.append(dict(state_id=sid, sources=candidates[0][0],
+            reviewed.append(dict(state_id=sid, sources=candidates[0][0], benchmark_sources=benchmark_links.get(sid, []),
                                  match="component pair and corroborating CC3 mean" if len(candidates[0][0]) == 2
                                  else "species, multiplicity, symmetry and reference energy"))
             counts["linked_measurements"] += len(linked[sid])
@@ -274,12 +397,23 @@ def import_workbooks(root, output, collections, molecules):
                 label_conflicts.append(dict(collection=group, path=row["source"], state_id=row["stateId"],
                                             label=row["state"], label_multiplicity=int(printed_spin[1]),
                                             spin_field=row["spin"], reference=row["energy"], workbook_sources=confirmed))
+    unverified_headers = {}
+    for items in linked.values():
+        for item in items:
+            if item.get("basis_status") == "unresolved":
+                source = item["source"]
+                key = source["path"], source["sheet"], source["method_header_cell"]
+                unverified_headers[key] = dict(path=source["path"], sheet=source["sheet"],
+                                               cell=source["method_header_cell"], label=source["method_header"],
+                                               basis_source_label=item["basis_source_label"])
+    counts["unresolved_basis_headers"] = len(unverified_headers)
     counts["unresolved_rows"] = len(issues)
+    counts["unresolved_benchmark_rows"] = len(benchmark_issues)
     counts["documented_exclusions"] = len(exclusions)
     counts["label_spin_conflicts"] = len(label_conflicts)
     (output / "workbook-reconciliation.json").write_text(json.dumps({
         "counts": dict(counts), "unresolved": issues, "unmatched_sheets": skipped_sheets, "assignments": reviewed,
-        "excluded_rows": exclusions, "label_spin_conflicts": label_conflicts,
+        "excluded_rows": exclusions, "label_spin_conflicts": label_conflicts, "unresolved_benchmark_rows": benchmark_issues, "unresolved_basis_headers": list(unverified_headers.values()),
     }, ensure_ascii=False, indent=2))
     print("Workbook import:", dict(counts))
     return linked

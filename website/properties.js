@@ -51,6 +51,7 @@ async function openProperties() {
         if (manifest.structured.workbooks) downloads.push(
             ["All workbook cells", "data/QUESTDB-workbook-cells.zip"],
             ["Assignment report", "data/workbook-reconciliation.json"],
+            ["Energy consistency report", "data/workbook-energy-conflicts.json"],
         );
         byId("property-downloads").replaceChildren(...downloads.map(([label, path]) => {
             const link = element("a", label);
@@ -167,8 +168,8 @@ async function loadStateProperties(row, generation) {
         const list = element("dl");
         for (const item of properties) {
             const labels = {oscillator_strength: "Oscillator strength", single_excitation_percent: "Single excitation character",
-                spatial_extent: "Spatial extent (source convention)", spin_squared: "Spin squared", orbital_assignment: "Orbital assignment"};
-            list.append(element("dt", `${labels[item.observable] ?? item.observable}${item.component ? ` · component ${item.component}` : ""} · ${item.method ?? "Unspecified method"}${item.basis ? ` / ${item.basis}` : ""}`));
+                spatial_extent: "Spatial extent (source convention)", computational_symmetry: "Computational symmetry", source_diagnostic: "Source diagnostic", spin_squared: "Spin squared", orbital_assignment: "Orbital assignment"};
+            list.append(element("dt", `${labels[item.observable] ?? item.observable}${item.point_group ? ` (${item.point_group})` : ""}${item.component ? ` · component ${item.component}` : ""} · ${item.method ?? "Unspecified method"}${item.basis ? ` / ${item.basis}` : ""}`));
             const value = element("dd", `${item.value}${item.unit && item.unit !== "1" ? ` ${item.unit}` : ""} `);
             const link = element("a", item.source.cell ? `${item.source.sheet} · ${item.source.cell}` : "Source");
             link.href = sourceLink(item.source.path);

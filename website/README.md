@@ -161,7 +161,19 @@ records unresolved rows and unsupported or unmatched sheets. These entries
 need scientific review before their data can be assigned to existing states.
 
 The detailed workbook energies are available in the structured molecular archive.
-The main energy Benchmark continues to use the curated collection exports.
+The energy Benchmark and state-detail matrices lazily load additional reviewed
+workbook calculations from `data/v2/<collection>-calculations.json`. Curated
+values have priority for existing method/basis pairs. Complete component pairs
+are averaged explicitly for energy comparisons, retaining both source cells.
+Conflicting source values are listed in `data/workbook-energy-conflicts.json`.
+Raw measurements and settings remain available in the molecular archive.
+TD, TDA, BSE starting points and explicit frozen-core counts are distinguished.
+TM and QC variants of SOS-ADC(2) retain separate labels. Unknown basis labels
+remain explicit in the archive with `basis_status: unresolved` and a source label.
+The basis-header inventory is part of the reconciliation report. Numeric source
+diagnostics beside spatial-extent columns retain their original meaning and
+are typed as source diagnostics. Calculation cells link to their workbook,
+and benchmark CSVs include value provenance and any averaging derivation.
 The published workflow performs the full build after validating reviewed data
 corrections. The schema manifest records coverage and property counts.
 

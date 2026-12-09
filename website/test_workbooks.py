@@ -1,7 +1,9 @@
 """Regressions for scientifically distinct workbook assignments."""
 import unittest
 from openpyxl import Workbook
-from workbooks import match_rows, primary_rows, symmetry
+from workbooks import match_rows, primary_rows, row_measurements, symmetry
+from structured import basis_name
+from detailed import combined_value
 
 
 class WorkbookAssignmentTests(unittest.TestCase):
@@ -63,6 +65,39 @@ class WorkbookAssignmentTests(unittest.TestCase):
         self.assertEqual(len(match_rows(sources, [candidate], "RAD", sheet, levels)[0]), 1)
         sheet.cell(6, 3, 4.0)
         self.assertEqual(match_rows(sources, [candidate], "RAD", sheet, levels)[0], [])
+
+    def test_numeric_diagnostic_is_not_an_excitation_energy(self):
+        sheet = Workbook().active
+        sheet.cell(3, 3, "ADC(3)/AVTZ")
+        sheet.cell(3, 4, "ADC(3)/AVTZ")
+        sheet.cell(4, 3, "<r2>=167")
+        sheet.cell(4, 4, 0)
+        row = dict(source=dict(row=4, sheet="Example"), component=None)
+        levels = {3: ("ADC(3)", "aug-cc-pVTZ", False), 4: ("ADC(3)", "aug-cc-pVTZ", False)}
+        items = row_measurements(sheet, row, levels, 4, 5, "source.xlsx")
+        self.assertEqual([item["observable"] for item in items], ["spatial_extent", "source_diagnostic"])
+        self.assertEqual(items[1]["value"], 0)
+
+    def test_adc_average_uses_parents_before_decimal_rounding(self):
+        sheet = Workbook().active
+        for column, heading, value in [(3, "ADC(2)", 6.837), (4, "ADC(3)", 3.162), (5, "ADC(2.5)", 4.999499999999999)]:
+            sheet.cell(3, column, heading)
+            sheet.cell(4, column, value)
+        levels = {c: (sheet.cell(3, c).value, "aug-cc-pVTZ", False) for c in [3, 4, 5]}
+        row = dict(source=dict(row=4, sheet="Example"), component=None)
+        item = row_measurements(sheet, row, levels, 4, 5, "source.xlsx")[-1]
+        self.assertEqual(item["printed_value"], "5.000")
+        self.assertEqual(item["source"]["original"], 4.999499999999999)
+        self.assertEqual(basis_name("ADZ"), "aug-cc-pVDZ")
+
+    def test_energy_comparison_requires_complete_components(self):
+        first = dict(value=3.516, component="1", source={"cell": "L5"})
+        second = dict(value=3.483, component="2", source={"cell": "L6"})
+        self.assertIsNone(combined_value([first]))
+        mean = combined_value([first, second])
+        self.assertAlmostEqual(mean["energy"], 3.4995)
+        self.assertEqual(len(mean["source"]), 2)
+        self.assertIsNone(combined_value([first, dict(first, value=4.0), second]))
 
 
 if __name__ == "__main__":

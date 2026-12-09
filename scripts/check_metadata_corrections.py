@@ -46,6 +46,11 @@ def main():
         count = sum(master['RAD'].cell(n, 6).value == spin for n in range(3, 284))
         if master['RAD'][cell].value != count:
             raise ValueError(f'Stale RAD spin count at {cell}')
+    header_ledger = json.loads((ROOT / 'data/audits/workbook-header-corrections-2026-12-09.json').read_text())
+    for correction in header_ledger['corrections']:
+        workbook = load_workbook(ROOT / correction['path'], data_only=True)
+        if workbook[correction['sheet']][correction['cell']].value != correction['new']:
+            raise ValueError('A reviewed benchmark multiplicity header changed')
     print(f"Validated {len(ledger['corrections'])} assignments, historical IDs, and master workbook metadata.")
 
 

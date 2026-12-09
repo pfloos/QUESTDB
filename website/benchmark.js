@@ -60,6 +60,11 @@ function benchmarkStates(data) {
         if (row.fields) {
             entry.refs.set("TBE/AVTZ", row.energy);
             if (Number.isFinite(row.referenceQZ)) entry.refs.set("TBE/AVQZ", row.referenceQZ);
+            for (const reference of row.additionalReferences ?? []) {
+                const key = reference.basis === "aug-cc-pVTZ" ? "TBE/AVTZ"
+                    : reference.basis === "aug-cc-pVQZ" ? "TBE/AVQZ" : `TBE/${reference.basis}`;
+                if (!entry.refs.has(key)) entry.refs.set(key, reference.energy);
+            }
         }
     }
     return [...states.values()];
@@ -82,7 +87,7 @@ async function loadBenchmark(params = new URLSearchParams()) {
     get("status").textContent = "Loading benchmark…";
     get("share-status").hidden = true;
     try {
-        const data = await loadCollection(group);
+        const data = await loadDetailedCollection(group);
         if (generation !== benchGeneration) return;
         benchRows = benchmarkStates(data);
         const neutral = Boolean(data[0]?.fields);
@@ -447,12 +452,14 @@ get("export").addEventListener("click", () => {
     const meta = benchmarkExportMeta();
     const records = [[...exportMetaColumns, "State ID", "Molecule", "Formula", "Site", "State", "Root",
         "Reference (eV)", "Method", "Basis", "Calculated (eV)", "Signed error (eV)",
-        "Source JSON"]];
+        "Source JSON", "Value sources", "Value provenance", "Derivation"]];
     for (const {row, calculations, reference, plotted} of benchData) {
         for (const key of plotted) {
-            const {method, basis, energy} = calculations.get(key);
+            const result = calculations.get(key);
+            const {method, basis, energy} = result;
             records.push([...meta, row.stateId, row.name, row.formula, row.site, row.state.trim(),
-                row.root ?? row.occurrence, reference, method, basis, energy, energy - reference, sourceLink(row.source)]);
+                row.root ?? row.occurrence, reference, method, basis, energy, energy - reference, sourceLink(row.source),
+                calculationSources(result, row), JSON.stringify(result.source ?? {path: row.source}), result.derivation ?? ""]);
         }
     }
     downloadCsv("benchmark", records);
