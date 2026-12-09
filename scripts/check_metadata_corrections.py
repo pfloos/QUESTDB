@@ -1,0 +1,53 @@
+"""Validate state assignments against the committed subset workbooks."""
+import json
+from collections import Counter
+from pathlib import Path
+import sys
+
+from openpyxl import load_workbook
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'website'))
+from catalog import state_id
+from workbooks import primary_rows, symmetry
+
+
+def main():
+    ledger = json.loads((ROOT / 'data/audits/metadata-corrections-2026-12-09.json').read_text())
+    workbooks = {}
+    for correction in ledger['corrections']:
+        path = correction['json_path']
+        data = json.loads((ROOT / path).read_text())
+        row = data[correction['record_index']]
+        for field, value in correction['new'].items():
+            if row[field] != value:
+                raise ValueError(f'{path}: wrong corrected {field}')
+        source = correction['source']
+        if source['path'] not in workbooks:
+            workbooks[source['path']] = load_workbook(ROOT / source['path'], data_only=True)
+        sheet = workbooks[source['path']][source['sheet']]
+        group = path.split('/')[2]
+        sources, _, _, _ = primary_rows(sheet, group, {}, {'species'})
+        parsed = next(r for r in sources if r['source']['row'] == source['row'])
+        if symmetry(row['State']) != symmetry(parsed['label']) or row['Spin'] != parsed['spin']:
+            raise ValueError(f'{path}: corrected metadata disagree with repository spreadsheet')
+        occurrences = Counter()
+        for item in data[:correction['record_index'] + 1]:
+            signature = item['Molecule'].strip(), item['State'].strip()
+            occurrences[signature] += 1
+        identifier = state_id(path, row['Molecule'].strip(), row['State'].strip(), occurrences[signature])
+        if identifier != correction['state_id']:
+            raise ValueError(f'{path}: changed a historical state ID')
+    master = load_workbook(ROOT / 'data/xlsx/QUEST-All.xlsx', data_only=True)
+    for edit in ledger['all_workbook_edits']:
+        if master[edit['sheet']][edit['cell']].value != edit['value']:
+            raise ValueError(f"Master workbook disagreement at {edit['sheet']} {edit['cell']}")
+    for spin, cell in [(2, 'F285'), (4, 'F286')]:
+        count = sum(master['RAD'].cell(n, 6).value == spin for n in range(3, 284))
+        if master['RAD'][cell].value != count:
+            raise ValueError(f'Stale RAD spin count at {cell}')
+    print(f"Validated {len(ledger['corrections'])} assignments, historical IDs, and master workbook metadata.")
+
+
+if __name__ == '__main__':
+    main()

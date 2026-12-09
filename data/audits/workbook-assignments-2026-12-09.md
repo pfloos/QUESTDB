@@ -1,5 +1,14 @@
 # Detailed-workbook assignment review, 9 December 2026
 
+The repository subset spreadsheets were confirmed as authoritative on
+9 December 2026. All seven assignment conflicts below and the 20 label/Spin
+conflicts have been reconciled. The corrections cover 23 distinct state
+records and are recorded in [the correction ledger](metadata-corrections-2026-12-09.json).
+Historical state IDs are retained through [explicit mappings](../state-id-aliases.json).
+The master workbook includes the same metadata and recalculated RAD spin counts.
+The following sections preserve the initial audit findings.
+
+
 The review used the curated data at revision `2aba43c` and the six QUEST
 workbooks. The updated importer links 1,543 primary worksheet rows to 1,527
 of the 1,534 neutral states, yielding 23,004 measurements. All 1,413 previously
@@ -28,7 +37,7 @@ Four of those 20 are the unresolved N2+ rows.
   with independent agreement of the average RO-CC3/aug-cc-pVTZ energy.
   Individual measurements retain their component labels, source rows and cells.
 
-## Seven assignments requiring scientific confirmation
+## Seven original assignment conflicts
 
 Energies in this table identify the records and are in eV at aug-cc-pVTZ.
 The source labels and values are retained in the reconciliation report.

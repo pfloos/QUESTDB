@@ -171,3 +171,9 @@ between a JSON state's printed multiplicity and its `Spin` field.
 
 The indacene worksheet explicitly excludes two mixed Ag states in cell D17.
 Their source rows appear under `excluded_rows` in the reconciliation report.
+
+State metadata corrections are checked against the subset XLSX files committed
+in this repository using `python -P scripts/check_metadata_corrections.py`.
+The dated ledger records the previous and corrected fields and source rows.
+`data/state-id-aliases.json` maps identifiers derived from corrected labels
+back to the historical identifiers, including affected repeated-label occurrences.

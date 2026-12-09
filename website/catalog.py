@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 import csv
+import json
 from hashlib import sha256
 from io import StringIO
 from pathlib import Path
@@ -64,8 +65,12 @@ def molecular_formula(path, species):
     )
 
 
+STATE_ID_ALIASES = json.loads((Path(__file__).resolve().parents[1] / "data/state-id-aliases.json").read_text())
+
+
 def state_id(*parts):
-    return sha256(repr(parts).encode("utf-8")).hexdigest()[:20]
+    identifier = sha256(repr(parts).encode("utf-8")).hexdigest()[:20]
+    return STATE_ID_ALIASES.get(identifier, identifier)
 
 
 def annotate(root, collections, geometries, registry):
