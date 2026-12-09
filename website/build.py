@@ -297,21 +297,24 @@ def main():
         structured.update(write_calculations(assets, collection_rows, detailed))
     for property_file in (ROOT / "data/properties").glob("*.json"):
         shutil.copyfile(property_file, assets / "v2" / property_file.name)
-    property_geometries = read_json(ROOT / "data/properties/esa-geometries.json")
+    from geometry_matching import BOHR_TO_ANGSTROM
     geometry_directory = assets / "v2/property-geometries"
     geometry_directory.mkdir(exist_ok=True)
-    with ZipFile(out / "downloads/QUESTDB-ESA-geometries.zip", "w", ZIP_DEFLATED) as archive:
-        for geometry in property_geometries["geometries"]:
-            # CODATA 2018 conversion, retaining the original bohr coordinates in JSON.
-            lines = [str(len(geometry["atoms"])),
-                     f"{geometry['molecule']} {geometry['label']}, angstrom, {geometry['optimization_level']}, corrected ESA SI {geometry['source_section']}"]
-            lines.extend(atom["element"] + " " + " ".join(f"{coordinate * 0.529177210903:.10f}" for coordinate in atom["coordinates"])
-                         for atom in geometry["atoms"])
-            text = "\n".join(lines) + "\n"
-            filename = geometry["id"] + ".xyz"
-            (geometry_directory / filename).write_text(text)
-            archive.writestr(filename, text)
-        archive.writestr("source-geometries.json", json.dumps(property_geometries, ensure_ascii=False, indent=2))
+    for source_name, archive_name in [("esa", "ESA"), ("fci", "FCI")]:
+        property_geometries = read_json(ROOT / f"data/properties/{source_name}-geometries.json")
+        with ZipFile(out / f"downloads/QUESTDB-{archive_name}-geometries.zip", "w", ZIP_DEFLATED) as archive:
+            for geometry in property_geometries["geometries"]:
+                factor = BOHR_TO_ANGSTROM if geometry["coordinate_unit"] == "bohr" else 1
+                source = geometry.get("source_section", "SI .s001")
+                lines = [str(len(geometry["atoms"])),
+                         f"{geometry['molecule']} {geometry['label']}, angstrom, {geometry['optimization_level']}, {archive_name} {source}"]
+                lines.extend(atom["element"] + " " + " ".join(f"{coordinate * factor:.10f}" for coordinate in atom["coordinates"])
+                             for atom in geometry["atoms"])
+                text = "\n".join(lines) + "\n"
+                filename = geometry["id"] + ".xyz"
+                (geometry_directory / filename).write_text(text)
+                archive.writestr(filename, text)
+            archive.writestr("source-geometries.json", json.dumps(property_geometries, ensure_ascii=False, indent=2))
     structured["workbooks"] = args.with_workbooks
     shutil.copyfile(ROOT / "data/schema/molecule-v2.schema.json", assets / "v2/molecule.schema.json")
     for group, rows in collection_rows.items():

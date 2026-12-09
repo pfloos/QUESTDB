@@ -15,8 +15,8 @@ function propertyRecords(data) {
     return data.molecules.flatMap(molecule => [
         ...molecule.states.map(state => ({id: state.id, molecule: molecule.molecule,
             stateLabel: `${state.label} (${state.kind === "ground_state" ? "GS" : "ES"})`,
-            geometry_label: "Source geometry", results: state.properties})),
-        ...molecule.transitions.map(t => ({...t, molecule: molecule.molecule, geometry_label: "Source geometry",
+            geometry_id: molecule.geometry_id, geometry_label: "GS geometry", results: state.properties})),
+        ...molecule.transitions.map(t => ({...t, molecule: molecule.molecule, geometry_label: "GS geometry",
             stateLabel: `${t.initial_state_label} → ${t.final_state_label}`})),
     ]);
 }
@@ -47,6 +47,8 @@ async function openProperties() {
             ["Coverage manifest", "data/v2/manifest.json"],
             ["JSON schema", "data/v2/molecule.schema.json"],
             ["ESA source geometries", "downloads/QUESTDB-ESA-geometries.zip"],
+            ["FCI source geometries", "downloads/QUESTDB-FCI-geometries.zip"],
+            ["FCI geometries and HF energies", "data/v2/fci-geometries.json"],
         ];
         if (manifest.structured.workbooks) downloads.push(
             ["All workbook cells", "data/QUESTDB-workbook-cells.zip"],
@@ -119,7 +121,7 @@ function renderProperties() {
         const tr = element("tr");
         tr.append(element("td", record.molecule), element("td", record.stateLabel));
         const geometry = element("td", record.geometry_label);
-        if (record.geometry_id?.startsWith("esa-")) {
+        if (record.geometry_id && /^(esa-|fci2023-)/.test(record.geometry_id)) {
             const link = element("a", record.geometry_label);
             link.href = snapshotUrl(`data/v2/property-geometries/${record.geometry_id}.xyz`);
             link.download = "";

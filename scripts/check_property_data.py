@@ -30,11 +30,31 @@ def main():
                     raise ValueError('Incomplete ESA provenance')
                 if result['value'] is not None and not math.isfinite(result['value']):
                     raise ValueError('Nonfinite property value')
+    # Verify original coordinate frames, source-to-canonical equivalence and GS defaults.
+    import sys
+    sys.path.insert(0, str(ROOT / 'website'))
+    from geometry_matching import annotate_geometries
+    registry = json.loads((ROOT / 'geometries/registry.json').read_text())['geometries']
+    fci_geometries = load('fci-geometries')['geometries']
+    if len(fci_geometries) != 11 or sum(len(g['hf_energies']) for g in fci_geometries) != 34:
+        raise ValueError('Incomplete original FCI coordinates or HF energies')
+    for group in [list(geometries.values()), fci_geometries]:
+        expected = [(g.get('canonical_geometry_id'), g.get('molecule_id')) for g in group]
+        if any(identifier is None or species is None for identifier, species in expected):
+            raise ValueError('Unverified property geometry link')
+        annotate_geometries(ROOT, group)
+        if expected != [(g.get('canonical_geometry_id'), g.get('molecule_id')) for g in group]:
+            raise ValueError('Property geometry differs from canonical assignment')
+    for species in ['carbon_monoxide', 'glyoxal', 'silylidene']:
+        if registry[species].get('variant') != 'GS' or registry[species].get('default') is not True:
+            raise ValueError('Original neutral ground-state geometry must stay the default')
     data = load('fci-2023')
     if len(data['molecules']) != 11 or sum(len(m['states']) for m in data['molecules']) != 26:
         raise ValueError('Incomplete FCI property state coverage')
     count = 0
     for molecule in data['molecules']:
+        if not molecule.get('canonical_geometry_id') or not molecule.get('molecule_id'):
+            raise ValueError('Missing canonical FCI molecule identity')
         states = {s['id'] for s in molecule['states']}
         for state in molecule['states']:
             for result in state['properties']:
@@ -61,7 +81,7 @@ def main():
                 errors.append(values[method] - values['QR-CC3'])
         if len(errors) != 53 or round(mean(errors), 3) != expected_mse or round(mean(map(abs, errors)), 3) != expected_mae:
             raise ValueError(f'ESA statistics disagree with corrected Table S44 for {method}')
-    print('Validated all primary ESA scopes, source geometries, 396 dipoles, and independent published statistics.')
+    print('Validated all primary ESA scopes, 41 source geometry links, 34 HF energies, 396 dipoles, and published statistics.')
 
 
 if __name__ == '__main__':

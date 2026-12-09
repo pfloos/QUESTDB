@@ -15,6 +15,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from structured import basis_name, split_level
+from geometry_matching import annotate_geometries
 
 TABLE_PAGES = {
     1: (15, 15), 2: (16, 16), 3: (17, 17), 4: (18, 18), 5: (19, 19), 6: (20, 20),
@@ -179,6 +180,7 @@ def extract_geometries(document, digest):
                                optimization_level=level, atoms=atoms, source_section='S1.' + number))
     if len(geometries) != 30:
         raise ValueError('Expected all 30 source geometries')
+    annotate_geometries(ROOT, geometries)
     return dict(schema_version=2, source_sha256=digest, source_doi='10.1021/acs.jctc.6c00505.s001', geometries=geometries)
 
 
@@ -261,6 +263,12 @@ def parse_document(path):
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     geometries = extract_geometries(document, digest)
     geometry_ids = {g['id'] for g in geometries['geometries']}
+    geometry_by_id = {g['id']: g for g in geometries['geometries']}
+    for dataset in datasets.values():
+        for transition in dataset.values():
+            match = geometry_by_id[transition['geometry_id']]
+            if 'molecule_id' in match:
+                transition['molecule_id'] = match['molecule_id']
     if any(t['geometry_id'] not in geometry_ids for dataset in datasets.values() for t in dataset.values()):
         raise ValueError('A property transition has no source geometry')
     (ROOT / 'data/properties/esa-geometries.json').write_text(json.dumps(geometries, ensure_ascii=False, indent=2) + '\n')

@@ -107,13 +107,19 @@ def import_pdf(path):
                 molecules.append(parse_table(text, roman, page.number + 1))
     if len(molecules) != 11 or sum(len(m['states']) for m in molecules) != 26:
         raise ValueError('Incomplete 11-molecule, 26-state property dataset')
+    geometry_path = ROOT / 'data/properties/fci-geometries.json'
+    if geometry_path.exists():
+        geometries = {g['molecule']: g for g in json.loads(geometry_path.read_text())['geometries']}
+        for molecule in molecules:
+            molecule['molecule_id'] = geometries[molecule['molecule']]['molecule_id']
+            molecule['canonical_geometry_id'] = geometries[molecule['molecule']]['canonical_geometry_id']
     return dict(schema_version=2, collection='FCI_PROPERTIES_2023', source=dict(
         publication_doi='10.1021/acs.jctc.2c01111', supplement_doi='10.1021/acs.jctc.2c01111.s002',
         download_url='https://ndownloader.figshare.com/files/38638534',
         sha256=hashlib.sha256(path.read_bytes()).hexdigest(), tables='I–XI',
         dipole_convention='Magnitude in Debye, as tabulated. CC dipoles are orbital-relaxed LR values.',
         state_convention='Printed leading 1 denotes singlet multiplicity. GS/ES IDs are local to this source.',
-        geometry_convention='Original study geometries. Canonical QUEST geometry equivalence requires coordinate verification.',
+        geometry_convention='Original .s001 coordinates and their verified canonical links are in fci-geometries.json.',
         missing_convention='Properties absent from the source table are omitted.'), molecules=molecules)
 
 

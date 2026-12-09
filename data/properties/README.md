@@ -64,9 +64,21 @@ There are 11 molecules, 26 ground/excited states, 396 dipole measurements, and
 in Debye. The CC dipoles are orbital-relaxed linear-response values, as described
 in the paper. Parenthesized exFCI extrapolation-error estimates are retained
 with their source meaning and precision. Comparisons use exFCI at the same
-basis. State IDs are local to this source. The original source geometries require
-coordinate verification before assignment to canonical QUEST geometries.
+basis. State IDs are local to this source. All 11 original geometries from SI .s001
+match the canonical neutral structures within 1e-5 angstrom using element-resolved
+interatomic-distance fingerprints (independent of translation, rotation, and
+atom order). The original coordinates and 34 HF energies in Hartree are retained
+in `fci-geometries.json`; source coordinate frames are preserved in XYZ downloads.
+This preserves reproducibility without introducing duplicate canonical structures.
 
 ```bash
+python -P scripts/import_fci_geometries.py /path/to/ct2c01111_si_001.txt
 python -P scripts/import_fci_properties.py /path/to/ct2c01111_si_002.pdf
 ```
+
+All 30 corrected ESA source structures have verified canonical geometry links.
+The four previously absent excited structures (CO S1, glyoxal S1, and silylidene
+S1/S2) are registered as documented ES variants with source sections and
+optimization levels. The original neutral ground-state geometry remains each
+molecule's default. Source-local geometry IDs and original coordinates are
+retained alongside the canonical IDs.
