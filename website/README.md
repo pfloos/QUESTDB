@@ -113,6 +113,8 @@ All five December 2026 CHROM geometries are now validated and registered, includ
 
 The build also creates `data/v2/QUESTDB-v2.zip`, containing one JSON file per
 molecule within each collection. Existing state IDs link records across exports.
+The [molecular contract](../docs/molecular-json-v2.md) describes canonical state notation,
+charge semantics, source preservation and the [worked examples](../docs/examples).
 Each molecular document holds explicit states and transitions, described by
 [`molecule-v2.schema.json`](../data/schema/molecule-v2.schema.json). Measurements
 record an observable, numeric value, method, basis, units, and source. Neutral
@@ -142,7 +144,7 @@ oscillator strengths and diagnostics from uniquely matched workbook rows.
 For detailed workbook data, use the full build.
 
 ```bash
-python -m pip install openpyxl==3.1.5
+python -m pip install -r website/requirements.txt
 python website/build.py --with-workbooks
 ```
 

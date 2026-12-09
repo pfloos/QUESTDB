@@ -5,6 +5,11 @@ Chat attachments were not used for these assignment corrections. Published
 papers and their identified corrected supplements supply additional properties.
 Existing curated numerical values take priority over conflicting imports.
 
+The ordered implementation work, including the complete JSON/website migration,
+is tracked in the [persistent working checklist](../../docs/data-migration-plan.md).
+The shared molecular contract and source-backed examples are in
+[the schema guide](../../docs/molecular-json-v2.md).
+
 ## Completed
 
 | Area | Result |

@@ -15,9 +15,10 @@ the prior values. Other methods and selected-CI references are unchanged.
 The [property-source registry](properties/sources.json) designates the
 corrected supplement to DOI
 [10.1021/acs.jctc.6c00505](https://doi.org/10.1021/acs.jctc.6c00505)
-for the ESA import. ESA numerical tables are not yet imported into the
-existing JSON schema. The original and corrected publications remain
-distinguishable in the source record.
+for the ESA import. The corrected primary numerical tables are now imported
+in the standalone property datasets, with the original and corrected
+publications distinguishable in provenance. Their complete integration into
+the common molecular schema remains in the migration checklist.
 
 ## CuCl and CuH
 

@@ -69,6 +69,11 @@ def load_geometry_registry():
     if (len(canonical) != len(entries) or len({key.casefold() for key in entries}) != len(entries)
             or any(not re.fullmatch(r"[A-Za-z0-9_+.-]+", key) for key in entries)):
         raise ValueError("Canonical geometry paths and IDs must be unique and valid")
+    for key, entry in entries.items():
+        if 'charge' in entry and (isinstance(entry['charge'], bool) or not isinstance(entry['charge'], int)):
+            raise ValueError(f'{key}: geometry charge must be an integer')
+        if entry['species'].endswith(('+', '-')) and 'charge' not in entry:
+            raise ValueError(f'{key}: an ionic species needs an explicit registry charge')
     by_species = {}
     for entry in entries.values():
         by_species.setdefault(entry["species"], []).append(entry)

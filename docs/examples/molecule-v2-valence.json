@@ -1,0 +1,205 @@
+{
+  "schema_version": 2,
+  "schema_revision": 1,
+  "collection": "valence_IPs",
+  "molecule_id": "water",
+  "reference_charge": 0,
+  "name": "Water",
+  "formula": "H2O",
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": []
+    },
+    {
+      "id": "22351fedb003f9154f8a",
+      "label": "1 ^2B_1",
+      "source": {
+        "path": "charged/valence_IPs/h2o.json",
+        "sector": "IP",
+        "root": 1,
+        "label": "1 ^2 B_1"
+      },
+      "charge": 1,
+      "spatial_symmetry": {
+        "symbol": "B",
+        "index": 1,
+        "inversion": null,
+        "reflection": null,
+        "primes": 0
+      },
+      "symmetry_root": 1,
+      "multiplicity": 2,
+      "properties": [],
+      "geometry_id": "water",
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "symmetry": "B_1",
+      "configuration": {
+        "label": "(1b_1)^-1",
+        "latex": "(1b_{1})^{-1}",
+        "occupations": [
+          {
+            "orbital": "1b_1",
+            "orbital_latex": "1b_{1}",
+            "electron_change": -1
+          }
+        ],
+        "electron_number_change": -1,
+        "character": "1h0p"
+      },
+      "assignment_source": {
+        "publication_doi": "10.1021/acs.jctc.4c00216",
+        "published_table": "1",
+        "arxiv_version": "2402.13877v2",
+        "arxiv_table_id": "S3.T1.2",
+        "state_latex": "1~^{2}\\mathrm{B}_{1}",
+        "configuration_latex": "(1b_{1})^{-1}"
+      },
+      "source_label_review_notes": []
+    },
+    {
+      "id": "6a624b54594fa89b3154",
+      "label": "2 ^2B_1",
+      "source": {
+        "path": "charged/valence_IPs/h2o.json",
+        "sector": "Satellite",
+        "root": 1,
+        "label": "2 ^2 B_1"
+      },
+      "charge": 1,
+      "spatial_symmetry": {
+        "symbol": "B",
+        "index": 1,
+        "inversion": null,
+        "reflection": null,
+        "primes": 0
+      },
+      "symmetry_root": 2,
+      "multiplicity": 2,
+      "properties": [],
+      "geometry_id": "water",
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "symmetry": "B_1",
+      "configuration": {
+        "label": "(3a_1)^-1(1b_1)^-1(4a_1)^1",
+        "latex": "(3a_{1})^{-1}(1b_{1})^{-1}(4a_{1})^{1}",
+        "occupations": [
+          {
+            "orbital": "3a_1",
+            "orbital_latex": "3a_{1}",
+            "electron_change": -1
+          },
+          {
+            "orbital": "1b_1",
+            "orbital_latex": "1b_{1}",
+            "electron_change": -1
+          },
+          {
+            "orbital": "4a_1",
+            "orbital_latex": "4a_{1}",
+            "electron_change": 1
+          }
+        ],
+        "electron_number_change": -1,
+        "character": "2h1p"
+      },
+      "assignment_source": {
+        "publication_doi": "10.1021/acs.jctc.4c00216",
+        "published_table": "1",
+        "arxiv_version": "2402.13877v2",
+        "arxiv_table_id": "S3.T1.2",
+        "state_latex": "2~^{2}\\mathrm{B}_{1}",
+        "configuration_latex": "(3a_{1})^{-1}(1b_{1})^{-1}(4a_{1})^{1}"
+      },
+      "source_label_review_notes": []
+    }
+  ],
+  "transitions": [
+    {
+      "id": "22351fedb003f9154f8a",
+      "initial_state_id": "gs",
+      "final_state_id": "22351fedb003f9154f8a",
+      "process": "valence_ionization",
+      "geometry_id": "water",
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 12.679,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/h2o.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "12.679"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 11.541,
+          "unit": "eV",
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/h2o.json",
+            "sector": "IP",
+            "root": 1
+          },
+          "printed_value": "11.541"
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "6a624b54594fa89b3154",
+      "initial_state_id": "gs",
+      "final_state_id": "6a624b54594fa89b3154",
+      "process": "satellite_ionization",
+      "geometry_id": "water",
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "references": [
+        {
+          "observable": "energy",
+          "value": 27.3,
+          "unit": "eV",
+          "method": "sCI",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/h2o.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "uncertainty": 0,
+          "printed_value": "27.300"
+        }
+      ],
+      "results": [
+        {
+          "observable": "energy",
+          "value": 26.075,
+          "unit": "eV",
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "charged/valence_IPs/h2o.json",
+            "sector": "Satellite",
+            "root": 1
+          },
+          "printed_value": "26.075"
+        }
+      ],
+      "properties": []
+    }
+  ],
+  "example_note": "Selected source-backed states and methods for schema documentation; not the complete molecular dataset."
+}

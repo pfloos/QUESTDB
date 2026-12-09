@@ -2,53 +2,629 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "QUESTDB molecular collection export, version 2",
   "type": "object",
-  "required": ["schema_version", "collection", "molecule_id", "name", "formula", "states", "transitions"],
+  "required": [
+    "schema_version",
+    "collection",
+    "molecule_id",
+    "name",
+    "formula",
+    "states",
+    "transitions",
+    "schema_revision",
+    "reference_charge"
+  ],
   "properties": {
-    "schema_version": {"const": 2},
-    "collection": {"type": "string"},
-    "molecule_id": {"type": "string"},
-    "name": {"type": "string"},
-    "formula": {"type": "string"},
-    "states": {"type": "array", "items": {"$ref": "#/$defs/state"}},
-    "transitions": {"type": "array", "items": {"$ref": "#/$defs/transition"}}
+    "schema_version": {
+      "const": 2
+    },
+    "collection": {
+      "enum": [
+        "MAIN",
+        "RAD",
+        "CHROM",
+        "BIO",
+        "TM",
+        "valence_IPs",
+        "core_IPs",
+        "DIPs"
+      ]
+    },
+    "molecule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/state"
+      },
+      "minItems": 2
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transition"
+      },
+      "minItems": 1
+    },
+    "schema_revision": {
+      "const": 1
+    },
+    "reference_charge": {
+      "type": "integer"
+    }
   },
   "$defs": {
     "measurement": {
       "type": "object",
-      "required": ["observable", "value", "unit", "method", "basis", "source"],
+      "required": [
+        "observable",
+        "value",
+        "unit",
+        "method",
+        "basis",
+        "source"
+      ],
       "properties": {
-        "observable": {"type": "string"},
-        "value": {"type": ["number", "string", "null"]},
-        "printed_value": {"type": "string"},
-        "method": {"type": ["string", "null"]},
-        "basis": {"type": ["string", "null"]},
-        "unit": {"type": ["string", "null"]},
-        "source": {"type": "object"}
+        "observable": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "printed_value": {
+          "type": "string"
+        },
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "settings": {
+          "$ref": "#/$defs/settings"
+        },
+        "basis_status": {
+          "enum": [
+            "unresolved"
+          ]
+        },
+        "basis_source_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uncertainty": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "quasiparticle_weight": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "observable": {
+                "const": "energy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "method": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unit": {
+                "const": "eV"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observable": {
+                "const": "oscillator_strength"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": {
+                "const": "1"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observable": {
+                "const": "single_excitation_percent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": {
+                "const": "%"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "basis": {
+                "type": "null"
+              },
+              "observable": {
+                "const": "energy"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "basis_status",
+              "basis_source_label"
+            ]
+          }
+        }
+      ]
+    },
+    "measurements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/measurement"
       }
     },
-    "measurements": {"type": "array", "items": {"$ref": "#/$defs/measurement"}},
     "state": {
       "type": "object",
-      "required": ["id", "label", "charge"],
+      "required": [
+        "id",
+        "label",
+        "charge",
+        "multiplicity",
+        "spatial_symmetry",
+        "symmetry_root",
+        "properties"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "label": {"type": "string"},
-        "charge": {"type": "integer"},
-        "properties": {"$ref": "#/$defs/measurements"}
-      }
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "charge": {
+          "type": "integer"
+        },
+        "properties": {
+          "$ref": "#/$defs/measurements"
+        },
+        "multiplicity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "spatial_symmetry": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/spatial_symmetry"
+            }
+          ]
+        },
+        "symmetry_root": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "character": {
+          "enum": [
+            "valence",
+            "rydberg",
+            "mixed",
+            null
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "ionization": {
+          "type": "object",
+          "required": [
+            "element",
+            "atomic_shell",
+            "hf_orbital_index",
+            "assignment_ambiguous"
+          ],
+          "properties": {
+            "element": {
+              "enum": [
+                "C",
+                "N",
+                "O",
+                "F",
+                "Si",
+                "P",
+                "S",
+                "Cl"
+              ]
+            },
+            "atomic_shell": {
+              "const": "1s"
+            },
+            "hf_orbital_index": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "assignment_ambiguous": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "spatial_symmetry": {
+                "type": "object"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "multiplicity": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "transition": {
       "type": "object",
-      "required": ["id", "initial_state_id", "final_state_id", "process", "references", "results", "properties"],
+      "required": [
+        "id",
+        "initial_state_id",
+        "final_state_id",
+        "process",
+        "references",
+        "results",
+        "properties",
+        "geometry_id"
+      ],
       "properties": {
-        "id": {"type": "string"},
-        "initial_state_id": {"type": "string"},
-        "final_state_id": {"type": "string"},
-        "process": {"type": "string"},
-        "references": {"$ref": "#/$defs/measurements"},
-        "results": {"$ref": "#/$defs/measurements"},
-        "properties": {"$ref": "#/$defs/measurements"}
+        "id": {
+          "type": "string"
+        },
+        "initial_state_id": {
+          "type": "string"
+        },
+        "final_state_id": {
+          "type": "string"
+        },
+        "process": {
+          "enum": [
+            "vertical_excitation",
+            "fluorescence",
+            "valence_ionization",
+            "satellite_ionization",
+            "core_ionization",
+            "double_ionization",
+            "excited_state_absorption",
+            "two_photon_absorption"
+          ]
+        },
+        "references": {
+          "$ref": "#/$defs/measurements"
+        },
+        "results": {
+          "$ref": "#/$defs/measurements"
+        },
+        "properties": {
+          "$ref": "#/$defs/measurements"
+        },
+        "geometry_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "orbital_character": {
+          "$ref": "#/$defs/orbital_character"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "process": {
+                "enum": [
+                  "vertical_excitation",
+                  "fluorescence"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "orbital_character"
+            ]
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cell": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sheet": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurrence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "root": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "srg_flow_parameter": {
+          "type": "number",
+          "minimum": 0
+        },
+        "eta_hartree": {
+          "type": "number",
+          "minimum": 0
+        },
+        "exact_exchange_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "frozen_core_orbitals": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "orbital_response": {
+          "enum": [
+            "relaxed",
+            "unrelaxed"
+          ]
+        }
+      }
+    },
+    "spatial_symmetry": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "index",
+        "inversion",
+        "reflection",
+        "primes"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "pattern": "^(?:Sigma|Pi|Delta|Phi|Gamma|[A-Z])$"
+        },
+        "index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "inversion": {
+          "enum": [
+            "g",
+            "u",
+            null
+          ]
+        },
+        "reflection": {
+          "enum": [
+            "+",
+            "-",
+            null
+          ]
+        },
+        "primes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        }
+      },
+      "additionalProperties": false
+    },
+    "orbital_character": {
+      "type": "object",
+      "required": [
+        "source_code",
+        "status",
+        "kind",
+        "components"
+      ],
+      "properties": {
+        "source_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "assigned",
+            "unreported",
+            "unresolved"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "orbital_transition",
+            "double_excitation",
+            "mixed",
+            null
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "initial_orbitals",
+              "final_orbitals"
+            ],
+            "properties": {
+              "initial_orbitals": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "final_orbitals": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "orbital_transition",
+                  "mixed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "components": {
+                "minItems": 1
+              },
+              "status": {
+                "const": "assigned"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "unreported",
+                  "unresolved"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "type": "null"
+              },
+              "components": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
     }
-  }
+  },
+  "$id": "https://pfloos.github.io/QUESTDB/data/v2/molecule.schema.json"
 }

@@ -7,6 +7,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from charged_metadata import core_targets
+from notation import state_notation, transition_character
+from validation import validate_molecule
 
 BASIS = re.compile(r"(?:[dt]?AV[DTQ56]Z|A[DTQ56]Z|(?:[dt]-)?aug-cc-pC?V[DTQ56]Z|cc-pV[DTQ56]Z|6-31\+G\(d\)|6-31\+G\*)", re.I)
 
@@ -41,18 +43,21 @@ def measurement(kind, value, unit, source, method=None, basis=None, **extra):
     return dict(observable=kind, value=value, unit=unit, method=method, basis=basis, source=source, **extra)
 
 
-def neutral_state(row, source):
+def neutral_state(row, source, reference_charge=0):
     fields = row["fields"]
     state = {
         "id": row["stateId"], "label": row["state"].strip(), "multiplicity": row["spin"],
         "character": {"V": "valence", "R": "rydberg", "M": "mixed"}.get(row["character"]),
         "transition_type": (row["type"] or "").strip() or None,
-        "geometry_id": row.get("geometryId"), "charge": 0, "source": source, "properties": [],
+        "geometry_id": row.get("geometryId"), "charge": reference_charge,
+        "source": dict(source, label=row["state"].strip(), occurrence=row["occurrence"]), "properties": [],
     }
+    state.update(state_notation(row["state"], row["spin"]))
     transition = dict(id=state["id"], final_state_id=state["id"],
                       initial_state_id=None if row["fluorescence"] else "gs",
                       process="fluorescence" if row["fluorescence"] else "vertical_excitation",
-                      geometry_id=state["geometry_id"], references=[], results=[], properties=[])
+                      geometry_id=state["geometry_id"], orbital_character=transition_character(row["type"]),
+                      references=[], results=[], properties=[])
     if row["fluorescence"]:
         transition.update(initial_state_id=state["id"], final_state_id="gs")
     for key, basis in [("energy", "aug-cc-pVTZ"), ("referenceQZ", "aug-cc-pVQZ")]:
@@ -91,7 +96,8 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
     def file_for(collection, molecule):
         key = (collection, molecule)
         return records.setdefault(key, {
-            "schema_version": 2, "collection": collection, "molecule_id": molecule,
+            "schema_version": 2, "schema_revision": 1, "collection": collection, "molecule_id": molecule,
+            "reference_charge": molecules[molecule]["charge"],
             "name": molecules[molecule]["name"], "formula": molecules[molecule]["formula"],
             "states": {}, "transitions": {},
         })
@@ -102,7 +108,7 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
             record = file_for(collection, row["moleculeId"])
             if "fields" in row:
                 source = dict(path=path, state_id=sid)
-                state, transition = neutral_state(row, source)
+                state, transition = neutral_state(row, source, record["reference_charge"])
                 record["states"][sid] = state
                 record["transitions"][sid] = transition
                 if detailed and sid in detailed:
@@ -118,13 +124,16 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
 
             geometry = dict(geometry_id=row["geometryId"], benchmark_xyz=row["benchmarkXyz"])
             source = dict(path=path, sector=row["state"], root=row["root"])
-            state = record["states"].setdefault(sid, dict(id=sid, label=row["state"], source=source, charge=2 if collection == "DIPs" else 1, **geometry))
+            state = record["states"].setdefault(sid, dict(id=sid, label=row["state"], source=source, charge=record["reference_charge"] + (2 if collection == "DIPs" else 1),
+                spatial_symmetry=None, symmetry_root=None, multiplicity=None, properties=[], **geometry))
             if collection == "valence_IPs" and row.get("stateDescription"):
                 description = row["stateDescription"]
                 state.update(label=description["electronic_state_label"], multiplicity=description["multiplicity"],
                              symmetry=description["symmetry"], symmetry_root=description["symmetry_root"],
                              configuration=description["configuration"], assignment_source=description["source"],
                              source_label_review_notes=description["source_label_review_notes"])
+                state["source"] = dict(source, label=description["electronic_state_label"])
+                state.update(state_notation(description["electronic_state_label"], description["multiplicity"]))
             if collection == "core_IPs":
                 state["ionization"] = core_targets(root)[Path(path).stem]
                 state["label"] = state["ionization"]["orbital_label"] + " core ionization"
@@ -165,7 +174,8 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
     summary = defaultdict(int)
     with ZipFile(target / "QUESTDB-v2.zip", "w", ZIP_DEFLATED) as archive:
         for (collection, molecule), record in sorted(records.items()):
-            record["states"] = [{"id": "gs", "label": "Ground state", "charge": 0}, *record["states"].values()]
+            record["states"] = [{"id": "gs", "label": "Ground state", "charge": record["reference_charge"],
+                "multiplicity": None, "spatial_symmetry": None, "symmetry_root": None, "properties": []}, *record["states"].values()]
             record["transitions"] = list(record["transitions"].values())
             state_ids = {state["id"] for state in record["states"]}
             if len(state_ids) != len(record["states"]):
@@ -176,6 +186,7 @@ def write_structured(root, assets, collections, molecules, revision, detailed=No
                 for item in transition["references"] + transition["results"]:
                     if not item["method"] or (not item["basis"] and item.get("basis_status") != "unresolved") or item["unit"] != "eV":
                         raise ValueError(f"Incomplete energy metadata in {collection}/{molecule}: {item}")
+            validate_molecule(record)
             counts[collection] += len(record["transitions"])
             props = {s["id"]: s.get("properties", []) for s in record["states"]}
             for t in record["transitions"]:

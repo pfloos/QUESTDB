@@ -54,15 +54,15 @@ REFERENCE_REVISIONS = {
 }
 
 
-def molecular_formula(path, species):
+def molecular_formula(path, species, charge=None):
     lines = path.read_text().splitlines()
     count = int(lines[0])
     elements = Counter(line.split()[0] for line in lines[2:2 + count])
     order = sorted(elements, key=lambda atom: ({"C": 0, "H": 1}.get(atom, 2), atom)
                    if "C" in elements else (0, atom))
-    return "".join(atom + (str(elements[atom]) if elements[atom] > 1 else "") for atom in order) + (
-        "+" if species.endswith("+") else ""
-    )
+    charge = (1 if species.endswith("+") else 0) if charge is None else charge
+    suffix = ((str(abs(charge)) if abs(charge) != 1 else "") + ("+" if charge > 0 else "-")) if charge else ""
+    return "".join(atom + (str(elements[atom]) if elements[atom] > 1 else "") for atom in order) + suffix
 
 
 STATE_ID_ALIASES = json.loads((Path(__file__).resolve().parents[1] / "data/state-id-aliases.json").read_text())
@@ -84,18 +84,21 @@ def annotate(root, collections, geometries, registry):
         species_index[species] = {
             "id": species, "name": entry["name"], "formula": entry["formula"],
             "aliases": {entry["formula"], *entry["labels"]}, "collections": set(),
-            "geometries": [], "geometryNote": entry["note"],
+            "geometries": [], "geometryNote": entry["note"], "charge": entry.get("charge", 0),
         }
     for geometry in geometries:
         entry = registry["geometries"][geometry["id"]]
         species = entry["species"]
         # Keep the registry's species IDs so formula isomers never get merged.
-        formula = molecular_formula(root / geometry["source"], species)
+        charge = entry.get("charge", 1 if species.endswith("+") else 0)
+        formula = molecular_formula(root / geometry["source"], species, charge)
         molecule = species_index.setdefault(species, {
             "id": species, "name": NAMES.get(species, species[0].upper() + species[1:].replace("_", " ")),
-            "formula": DISPLAY_FORMULAS.get(species, formula),
+            "formula": DISPLAY_FORMULAS.get(species, formula), "charge": charge,
             "aliases": {formula}, "collections": set(), "geometries": [],
         })
+        if molecule["charge"] != charge:
+            raise ValueError(f"Inconsistent geometry charge for {species}")
         geometry["variant"] = entry.get("variant")
         geometry["moleculeId"] = species
         molecule["geometries"].append(geometry["id"])

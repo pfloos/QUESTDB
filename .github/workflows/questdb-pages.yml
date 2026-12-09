@@ -24,16 +24,16 @@ jobs:
           python-version: '3.12'
       - name: Validate reviewed reference corrections
         run: python scripts/check_reference_corrections.py
-      - run: python -m pip install openpyxl==3.1.5
+      - run: python -m pip install -r website/requirements.txt
       - run: python -P scripts/check_metadata_corrections.py
       - run: python -P scripts/check_charged_metadata.py
       - run: python -P scripts/check_property_data.py
-      - run: python -m unittest discover -s website -p test_workbooks.py
-      - run: python -m unittest discover -s website -p test_geometry_matching.py
+      - run: python -m unittest discover -s website -p "test_*.py"
       - run: node website/test_properties.cjs
       - run: python website/build.py --with-workbooks
       - run: node website/test_energy_views.cjs
       - run: python -P scripts/check_structured_exports.py
+      - run: python -P scripts/write_schema_examples.py --check
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
