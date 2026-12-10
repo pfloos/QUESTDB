@@ -53,27 +53,22 @@
             "path": "data/json/MAIN/HPS.json",
             "state_id": "8120396d2a7ebe6ff1f6",
             "field": "%T1 [CC3/AVTZ]"
-          }
-        },
-        {
-          "observable": "single_excitation_percent",
-          "value": 90.3,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "HPS",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Y4",
-            "original": 90.3,
-            "method_header": "%T1 (CC3/AVTZ)",
-            "method_header_cell": "Y3",
-            "software_label": "Dalton"
-          }
+          },
+          "additional_sources": [
+            {
+              "path": "data/xlsx/QUEST-Main.xlsx",
+              "sheet": "HPS",
+              "row": 4,
+              "label": "A\" (Val, n-pi*)",
+              "multiplicity": 1,
+              "fluorescence": false,
+              "cell": "Y4",
+              "original": 90.3,
+              "method_header": "%T1 (CC3/AVTZ)",
+              "method_header_cell": "Y3",
+              "software_label": "Dalton"
+            }
+          ]
         },
         {
           "observable": "spatial_extent",

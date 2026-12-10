@@ -3,7 +3,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from molecular_data import AVTZ, read_json
-from property_publication import (add_water_basis_study, consolidate_main_strengths, finite_strengths,
+from property_publication import (add_water_basis_study, consolidate_property_sources, finite_strengths,
                                   publish_property_datasets, review_ground_absorption)
 
 
@@ -16,10 +16,20 @@ class PropertyPublicationTest(unittest.TestCase):
                       value=0, source={'path': 'data/json/MAIN/example.json'})
         workbook = dict(legacy, source={'path': 'data/xlsx/QUEST-Main.xlsx', 'cell': 'X4'})
         conflict = dict(workbook, value=0.001)
-        output = consolidate_main_strengths([legacy, workbook, conflict])
+        output = consolidate_property_sources([legacy, workbook, conflict])
         self.assertEqual([item['value'] for item in output], [0, 0.001])
         self.assertEqual(output[0]['additional_sources'], [workbook['source']])
         self.assertNotIn('additional_sources', legacy)
+
+    def test_diagnostics_keep_calculation_settings_and_source_precision(self):
+        legacy = dict(observable='single_excitation_percent', method='CC3', basis=AVTZ, unit='%',
+                      value=90.5, source={'path': 'data/json/BIO/example.json'})
+        workbook = dict(legacy, source={'path': 'data/xlsx/QUEST-Bio.xlsx', 'cell': 'X4'}, printed_value='90.50')
+        different_settings = dict(workbook, settings={'frozen_core': True})
+        output = consolidate_property_sources([legacy, workbook, different_settings])
+        self.assertEqual(len(output), 2)
+        self.assertEqual(output[0]['additional_sources'][0]['printed_value'], '90.50')
+        self.assertEqual(output[1], different_settings)
 
     def test_published_ground_absorption(self):
         sarkar = read_json(ROOT / 'data/properties/properties-2021-strengths.json')

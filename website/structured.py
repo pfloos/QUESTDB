@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from validation import validate_molecule
 from molecular_data import ENERGY_DECIMALS, curated, format_energy, state_transitions, workbook_measurement
 from notation import state_notation
-from property_publication import consolidate_main_strengths
+from property_publication import consolidate_property_sources
 
 BASIS = re.compile(r"(?:[dt]?AV[DTQ56]Z|A[DTQ56]Z|(?:[dt]-)?aug-cc-pC?V[DTQ56]Z|cc-pV[DTQ56]Z|6-31\+G\(d\)|6-31\+G\*)", re.I)
 
@@ -90,7 +90,7 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                                  assignment_source=annotation["source"],
                                  source_label_review_notes=annotation["source_label_review_notes"])
                 if detailed is not None:
-                    state["properties"] = list(curated(state["properties"]))
+                    state["properties"] = [refresh_property_sources(item) for item in curated(state["properties"])]
                     for key in ("references", "results", "properties"):
                         transition[key] = list(curated(transition[key]))
                     transition["properties"] = [refresh_property_sources(item) for item in transition["properties"]]
@@ -102,8 +102,8 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                             transition["properties"].append(item)
                         else:
                             state["properties"].append(item)
-                if collection == "MAIN":
-                    transition["properties"] = consolidate_main_strengths(transition["properties"])
+                state["properties"] = consolidate_property_sources(state["properties"])
+                transition["properties"] = consolidate_property_sources(transition["properties"])
                 for item in transition["references"] + transition["results"]:
                     if item["observable"] == "energy" and item["value"] is not None:
                         item["printed_value"] = format_energy(item["value"], ENERGY_DECIMALS[collection])

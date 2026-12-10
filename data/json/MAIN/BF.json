@@ -53,27 +53,22 @@
             "path": "data/json/MAIN/BF.json",
             "state_id": "575712c875ba4afb1c50",
             "field": "%T1 [CC3/AVTZ]"
-          }
-        },
-        {
-          "observable": "single_excitation_percent",
-          "value": 94,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "BF",
-            "row": 4,
-            "label": "Pi (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "V4",
-            "original": 94,
-            "method_header": "%T1 (CC3/AVTZ)",
-            "method_header_cell": "V3",
-            "software_label": "Dalton"
-          }
+          },
+          "additional_sources": [
+            {
+              "path": "data/xlsx/QUEST-Main.xlsx",
+              "sheet": "BF",
+              "row": 4,
+              "label": "Pi (Val, n-pi*)",
+              "multiplicity": 1,
+              "fluorescence": false,
+              "cell": "V4",
+              "original": 94,
+              "method_header": "%T1 (CC3/AVTZ)",
+              "method_header_cell": "V3",
+              "software_label": "Dalton"
+            }
+          ]
         },
         {
           "observable": "computational_symmetry",

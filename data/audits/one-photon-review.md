@@ -13,6 +13,23 @@ the 308 exact repeats. Their `additional_sources` entries preserve the workbook
 locators alongside the historical citations. The seven differing cases retain
 both values.
 
+## Molecular property audit across collections
+
+All 277 molecular files were compared on the attached state or transition,
+observable, method, basis, units, value and calculation metadata. The
+migration coalesced 1,562 matching historical/workbook pairs.
+
+| Collection | Oscillator strength | Single-excitation percentage |
+| --- | ---: | ---: |
+| MAIN | 308 | 893 |
+| BIO | 35 | 55 |
+| CHROM | 68 | 203 |
+
+Eleven RAD source diagnostics with equal printed values have distinct workbook
+cells. They remain independently traceable pending review of the calculation
+and component context. The comparison covers molecular property arrays. The
+standalone paper transcriptions preserve independent reported measurements.
+
 | Worksheet and cell | Historical JSON | Workbook |
 | --- | ---: | ---: |
 | BH V4 | 0.048 | 0.049 |

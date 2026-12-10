@@ -4,29 +4,35 @@ import json
 import shutil
 from itertools import product
 
-from molecular_data import AVTZ, read_json, workbook_measurement
+from molecular_data import read_json, workbook_measurement
 
 
-def consolidate_main_strengths(items):
-    """Coalesce equal legacy and workbook values on the same MAIN transition."""
+def measurement_fields(item):
+    return {key: value for key, value in item.items()
+            if key not in ('source', 'additional_sources', 'printed_value')}
+
+
+def consolidate_property_sources(items):
+    """Coalesce exact historical and workbook repeats on the same state or transition."""
     results = []
     legacy = []
     for item in items:
-        if (item['observable'], item['method'], item['basis']) != ('oscillator_strength', 'LR-CC3', AVTZ):
-            results.append(item)
-            continue
-        if not workbook_measurement(item):
+        if item['source'].get('path', '').startswith('data/json/'):
             copy = dict(item)
             legacy.append(copy)
             results.append(copy)
             continue
-        equal = [candidate for candidate in legacy if all(
-            candidate.get(field) == item.get(field)
-            for field in ('value', 'unit', 'gauge', 'settings', 'representation', 'component')
-        )]
-        if len(equal) == 1 and item['value'] is not None:
+        if not workbook_measurement(item) or item['value'] is None:
+            results.append(item)
+            continue
+        fields = measurement_fields(item)
+        equal = [candidate for candidate in legacy if measurement_fields(candidate) == fields]
+        if len(equal) == 1:
             prior = equal[0]
-            prior['additional_sources'] = [*prior.get('additional_sources', []), item['source']]
+            citation = dict(item['source'])
+            if 'printed_value' in item:
+                citation['printed_value'] = item['printed_value']
+            prior['additional_sources'] = [*prior.get('additional_sources', []), citation]
         else:
             results.append(item)
     return results

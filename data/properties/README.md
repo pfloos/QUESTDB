@@ -126,9 +126,10 @@ the OU–OR differences from S21 and the two disputed CCSDT values in S20. See t
 ## Published oscillator-strength review
 
 The maintained molecular JSON, its download archive, and the website state
-details store each of the 308 equal MAIN workbook and historical JSON strengths
-as one measurement with both source locators. The source workbook and historical
-revision preserve the original entries. Values that differ remain visible.
+details consolidate exact historical/workbook repeats on the same state or
+transition, with both source locators. These include 411 oscillator strengths
+and 1,151 single-excitation percentages across MAIN, BIO, and CHROM. Values
+that differ remain visible.
 
 For the Sarkar and Širůček datasets, the build uses the reviewed
 [state matches and exclusions](../audits/one-photon-review.json). Equal tabulated
