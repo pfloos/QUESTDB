@@ -141,6 +141,9 @@
             "$ref": "#/$defs/source"
           },
           "uniqueItems": true
+        },
+        "multireference_source": {
+          "$ref": "#/$defs/source"
         }
       },
       "allOf": [
@@ -492,6 +495,56 @@
             "relaxed",
             "unrelaxed"
           ]
+        },
+        "ipea_shift_hartree": {
+          "type": "number",
+          "minimum": 0
+        },
+        "level_shift_hartree": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frozen_core_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active_space": {
+          "type": "object",
+          "required": [
+            "electrons",
+            "orbitals",
+            "orbitals_by_irrep"
+          ],
+          "properties": {
+            "electrons": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "orbitals": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "orbitals_by_irrep": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "state_average_by_irrep": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
         }
       }
     },

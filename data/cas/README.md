@@ -53,3 +53,24 @@ All files follow a \`{molecule}_mrpt\` prefix convention to ensure consistency a
 - All \`.docx\` files are manually curated and serve as the primary source of information.
 - The \`.json\` files are intended for programmatic use (e.g., in workflows or pipelines).
 - The \`.tar.gz\` files contain raw MRPT outputs, suitable for reference or re-analysis.
+
+
+### QUESTDB website export
+
+The [Downloads section](https://pfloos.github.io/QUESTDB/#downloads) offers a
+ZIP of JSON tables generated directly from the DOCX files. Each table includes
+the original column headings, ordered symmetry counts, method and IPEA
+variants, frozen-core counts when given, and the original notes. For footnotes
+that report active-space sizes or numerical level shifts, the export carries
+those values as structured fields alongside the text. Alternate calculations
+stacked within a cell are retained in source order. Blank and dash cells carry
+no numerical energy.
+
+CuCl and CuH rows also carry QUESTDB transition IDs. The molecular JSON
+includes the individual CASSCF, CASPT2, and NEVPT2 results from these tables.
+The CuH five-frozen-orbital CASPT2 variants correlate the Cu 3s and 3p shells.
+For CuCl at aug-cc-pVDZ, the CASSCF and perturbation calculations use the
+reported 12- and 13-orbital active spaces, respectively. The copper CASPT2
+settings use the IPEA and intruder-state shift convention reported in
+[Jacquemin et al. (2023)](https://doi.org/10.1021/acs.jctc.3c01080).
+The other source tables are published with their source state labels.

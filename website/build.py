@@ -13,6 +13,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from structured import write_structured
 from validation import validate_property_records
 from molecular_views import collection_rows, write_collection_indexes
+from multireference import integrate_copper, publish_multireference
 from molecular_data import ENERGY_DECIMALS, molecular_documents, state_transitions, read_json
 from detailed import write_calculations
 
@@ -198,6 +199,7 @@ def main():
         ["git", "show", "-s", "--format=%H%n%cI", "HEAD"], cwd=ROOT, text=True
     ).splitlines()
     records = list(molecular_documents(ROOT))
+    integrate_copper(ROOT, records)
     rows = collection_rows(records)
     collections = [{"id": group, "name": label, "kind": "neutral" if group in NEUTRAL else "charged",
                     "rows": len(rows[group]), "files": len({row["source"] for row in rows[group]})}
@@ -230,6 +232,7 @@ def main():
     write_collection_indexes(assets, rows)
     from property_publication import publish_property_datasets
     publish_property_datasets(ROOT, assets / "v2")
+    publish_multireference(ROOT, assets / "v2")
     with (assets / "v2/naim-two-photon-comparison-audit.json").open("w", encoding="utf-8") as audit:
         subprocess.run([sys.executable, "-P", str(ROOT / "scripts/audit_two_photon_comparisons.py")],
                        stdout=audit, check=True, encoding="utf-8")

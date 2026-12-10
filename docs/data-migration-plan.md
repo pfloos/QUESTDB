@@ -46,9 +46,12 @@ inputs must come from the Git repository, not chat attachments.
   Formamide `nsp` component, and the original records needed to resolve
   eight valence-reference differences, six printed charged-state label
   issues, and the unassigned core-IP output.
-- [ ] **P6 — Multireference information.** Integrate active spaces, state
-  averaging, frozen-core choices, IPEA/level shifts and settings variants.
-  Complete CuCl/CuH integration beyond the selected cross-checked tables.
+- [x] **P6 — Multireference information.** Publish 88 group source tables
+  with active spaces, state averaging, frozen-core choices, IPEA variants, and
+  explicit level-shift footnotes. Link all 132 CuCl/CuH energies to their 15
+  QUESTDB transitions at aug-cc-pVDZ and aug-cc-pVTZ, with per-calculation
+  settings in the molecular JSON. The remaining systems retain their original
+  row assignments in the multireference download pending a transition crosswalk.
 - [ ] **P7 — Remaining one-photon/property tables.** The Sarkar CC/TBE blocks
   of S1–S5, S6 energies, S8 and S16 cross-code dipoles, and S18–S22 water
   data are integrated. The Chrayteh main-article calculated tables and

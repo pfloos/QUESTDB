@@ -36,10 +36,14 @@ def write_calculations(assets, collections):
         for transition in rows:
             state_id = transition['id']
             preferred = {}
+            verified_aliases = {}
             candidates = defaultdict(list)
             for item in transition['results'] + transition['references']:
                 if not workbook_measurement(item):
                     preferred[item['method'], item['basis']] = item['value']
+                    source = item.get('multireference_source', item['source'])
+                    if item['method'] == 'PC-NEVPT2' and source['path'] == 'data/cas/docx/cucl_mrpt.docx':
+                        verified_aliases['NEVPT2', item['basis']] = item['value']
                     continue
                 if not item['basis']:
                     continue
@@ -59,6 +63,9 @@ def write_calculations(assets, collections):
                         conflicts.append(dict(state_id=state_id, collection=group, method=method,
                                               basis=basis, reason='Workbook value differs from curated value',
                                               curated=preferred[method, basis], measurements=items))
+                    continue
+                alias = verified_aliases.get((method, basis))
+                if not settings and alias is not None and abs(merged['energy'] - alias) < TOLERANCE:
                     continue
                 label = method
                 if 'frozen_core_orbitals' in settings:

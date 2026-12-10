@@ -755,7 +755,38 @@
             "state_id": "056da7772900162f199b",
             "field": "CASPT2"
           },
-          "printed_value": "3.143"
+          "printed_value": "3.143",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 2,
+            "column": 6,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -768,7 +799,264 @@
             "state_id": "056da7772900162f199b",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "3.067"
+          "printed_value": "3.067",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 2,
+            "column": 5,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.642,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 2,
+            "column": 4,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.642",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.976,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 2,
+            "column": 7,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "2.976",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.068,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 2,
+            "column": 8,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "3.068",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.652,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 2,
+            "column": 4,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.652",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.031,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 2,
+            "column": 5,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "3.031",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.102,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 2,
+            "column": 6,
+            "label": "1Σ+(dz2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "3.102",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -1129,7 +1417,38 @@
             "state_id": "78d53388e3ea50301840",
             "field": "CASPT2"
           },
-          "printed_value": "3.614"
+          "printed_value": "3.614",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 4,
+            "column": 6,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -1142,7 +1461,264 @@
             "state_id": "78d53388e3ea50301840",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "3.642"
+          "printed_value": "3.642",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 4,
+            "column": 5,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.756,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 4,
+            "column": 4,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.756",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.56,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 4,
+            "column": 7,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "3.560",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.544,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 4,
+            "column": 8,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "3.544",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.798,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 4,
+            "column": 4,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.798",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.593,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 4,
+            "column": 5,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "3.593",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.558,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 4,
+            "column": 6,
+            "label": "1Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "3.558",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -1459,7 +2035,38 @@
             "state_id": "f388ed9c8d92eec4fd1e",
             "field": "CASPT2"
           },
-          "printed_value": "3.623"
+          "printed_value": "3.623",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 3,
+            "column": 6,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -1472,7 +2079,264 @@
             "state_id": "f388ed9c8d92eec4fd1e",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "3.652"
+          "printed_value": "3.652",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 3,
+            "column": 5,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.784,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 3,
+            "column": 4,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.784",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.569,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 3,
+            "column": 7,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "3.569",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.553,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 3,
+            "column": 8,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "3.553",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.803,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 3,
+            "column": 4,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.803",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.607,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 3,
+            "column": 5,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "3.607",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.571,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 3,
+            "column": 6,
+            "label": "1Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "3.571",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -1820,7 +2684,38 @@
             "state_id": "6abc1902940975c6912e",
             "field": "CASPT2"
           },
-          "printed_value": "5.449"
+          "printed_value": "5.449",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 5,
+            "column": 6,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -1833,7 +2728,264 @@
             "state_id": "6abc1902940975c6912e",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "5.260"
+          "printed_value": "5.260",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 5,
+            "column": 5,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 4.656,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 5,
+            "column": 4,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "4.656",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.192,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 5,
+            "column": 7,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "5.192",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.397,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 5,
+            "column": 8,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "5.397",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 4.683,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 5,
+            "column": 4,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "4.683",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.216,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 5,
+            "column": 5,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "5.216",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.408,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 5,
+            "column": 6,
+            "label": "1Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "5.408",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -2137,7 +3289,38 @@
             "state_id": "6d9fd1db77e85aee9a71",
             "field": "CASPT2"
           },
-          "printed_value": "6.038"
+          "printed_value": "6.038",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 6,
+            "column": 6,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -2150,7 +3333,264 @@
             "state_id": "6d9fd1db77e85aee9a71",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "5.932"
+          "printed_value": "5.932",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 6,
+            "column": 5,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.516,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 6,
+            "column": 4,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "5.516",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.878,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 6,
+            "column": 7,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "5.878",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.995,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 6,
+            "column": 8,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "5.995",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.521,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 6,
+            "column": 4,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "5.521",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.864,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 6,
+            "column": 5,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "5.864",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 5.971,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 6,
+            "column": 6,
+            "label": "1Σ+(dz2,4px/4py)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "5.971",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 3,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -2441,7 +3881,38 @@
             "state_id": "b43ea5ead4e4d3b1d373",
             "field": "CASPT2"
           },
-          "printed_value": "2.572"
+          "printed_value": "2.572",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 7,
+            "column": 6,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -2454,7 +3925,264 @@
             "state_id": "b43ea5ead4e4d3b1d373",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "2.507"
+          "printed_value": "2.507",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 7,
+            "column": 5,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.082,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 7,
+            "column": 4,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.082",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.409,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 7,
+            "column": 7,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "2.409",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.491,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 7,
+            "column": 8,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "2.491",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.101,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 7,
+            "column": 4,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.101",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.471,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 7,
+            "column": 5,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "2.471",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.536,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 7,
+            "column": 6,
+            "label": "3Σ+(dz2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "2.536",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -2726,7 +4454,38 @@
             "state_id": "c4b071dc5c287f817ae4",
             "field": "CASPT2"
           },
-          "printed_value": "3.393"
+          "printed_value": "3.393",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 8,
+            "column": 6,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -2739,7 +4498,264 @@
             "state_id": "c4b071dc5c287f817ae4",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "3.428"
+          "printed_value": "3.428",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 8,
+            "column": 5,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.523,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 8,
+            "column": 4,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.523",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.342,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 8,
+            "column": 7,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "3.342",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.321,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 8,
+            "column": 8,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "3.321",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.542,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 8,
+            "column": 4,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.542",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.374,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 8,
+            "column": 5,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "3.374",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.333,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 8,
+            "column": 6,
+            "label": "3Π(dxz/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "3.333",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 1,
+              "B2": 1,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -3011,7 +5027,38 @@
             "state_id": "404a82f885b9e143de29",
             "field": "CASPT2"
           },
-          "printed_value": "3.479"
+          "printed_value": "3.479",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 9,
+            "column": 6,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -3024,7 +5071,264 @@
             "state_id": "404a82f885b9e143de29",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "3.509"
+          "printed_value": "3.509",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 9,
+            "column": 5,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.611,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 9,
+            "column": 4,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.611",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.416,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 9,
+            "column": 7,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "3.416",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.401,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 9,
+            "column": 8,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "3.401",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 2.655,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 9,
+            "column": 4,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "2.655",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.457,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 9,
+            "column": 5,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "3.457",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.422,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 9,
+            "column": 6,
+            "label": "3Δ(dxy/dx2-y2,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "3.422",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 2,
+              "B1": 0,
+              "B2": 0,
+              "A2": 1
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -3252,7 +5556,38 @@
             "state_id": "82673597b780282fa54c",
             "field": "CASPT2"
           },
-          "printed_value": "4.746"
+          "printed_value": "4.746",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 10,
+            "column": 6,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
@@ -3265,7 +5600,264 @@
             "state_id": "82673597b780282fa54c",
             "field": "CASPT2 (No IPEA)"
           },
-          "printed_value": "4.651"
+          "printed_value": "4.651",
+          "multireference_source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 10,
+            "column": 5,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.973,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 10,
+            "column": 4,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "3.973",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 4.594,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA, 5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 10,
+            "column": 7,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASPT2C NOIPEA (5 core)c"
+          },
+          "printed_value": "4.594",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 4.702,
+          "unit": "eV",
+          "method": "CASPT2 (5 frozen core orbitals)",
+          "basis": "aug-cc-pVTZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 1,
+            "row": 10,
+            "column": 8,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASPT2C IPEA (5 core)c"
+          },
+          "printed_value": "4.702",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 5,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p of Cu (3,1,1,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 3.992,
+          "unit": "eV",
+          "method": "CASSCF",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 10,
+            "column": 4,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASSCFa"
+          },
+          "printed_value": "3.992",
+          "settings": {
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            }
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 4.601,
+          "unit": "eV",
+          "method": "CASPT2 (No IPEA)",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 10,
+            "column": 5,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 NOIPEA (9 core)b"
+          },
+          "printed_value": "4.601",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
+        },
+        {
+          "observable": "energy",
+          "value": 4.691,
+          "unit": "eV",
+          "method": "CASPT2",
+          "basis": "aug-cc-pVDZ",
+          "source": {
+            "path": "data/cas/docx/cuh_mrpt.docx",
+            "table": 2,
+            "row": 10,
+            "column": 6,
+            "label": "3Π(dz2/dyz,4s)",
+            "method_header": "CASPT2 IPEA (9 core)b"
+          },
+          "printed_value": "4.691",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "frozen_core_orbitals": 9,
+            "active_space": {
+              "electrons": 12,
+              "orbitals": 15,
+              "orbitals_by_irrep": {
+                "a1": 7,
+                "b1": 3,
+                "b2": 3,
+                "a2": 2
+              },
+              "description": "All calculations using a (12e,15o) active space including 4s, 3d, 4p, 4d of Cu and 1s of H."
+            },
+            "state_average_by_irrep": {
+              "A1": 1,
+              "B1": 2,
+              "B2": 2,
+              "A2": 0
+            },
+            "frozen_core_description": "Core orbitals not correlated at PT2 level: 1s, 2s, 2p, 3s, 3p of Cu (5,2,2,0)."
+          }
         },
         {
           "observable": "energy",
