@@ -59,6 +59,7 @@ async function openProperties() {
             ["FCI source geometries", "downloads/QUESTDB-FCI-geometries.zip"],
             ["2021 property geometries", "downloads/QUESTDB-Properties-2021-geometries.zip"],
             ["FCI geometries and HF energies", "data/v2/fci-geometries.json"],
+            ["Chrayteh 2021 basis-set series and references", "data/v2/chrayteh-2021-main.json"],
         ];
         if (manifest.structured.workbooks) downloads.push(
             ["All workbook cells", "data/QUESTDB-workbook-cells.zip"],

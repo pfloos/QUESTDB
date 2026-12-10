@@ -83,6 +83,30 @@ optimization levels. The original neutral ground-state geometry remains each
 molecule's default. Source-local geometry IDs and original coordinates are
 retained alongside the canonical IDs.
 
+## Chrayteh 2021 main article
+
+[`chrayteh-2021-main.json`](chrayteh-2021-main.json) archives the calculated
+basis-set series and TBE rows from Tables 1–12 of the
+[published article](https://doi.org/10.1021/acs.jctc.0c01111), with the
+open [author-hosted PDF](https://pfloos.github.io/WEB_LOOS/pub/95.pdf) as the
+transcription source. It includes 1,559 CC results, 100 aug-cc-pVTZ TBEs,
+and 99 CBS estimates. The three blank CC cells and the unreported CBS
+strength remain null. The archives for Tables 5 and 8 each have two parts,
+with source PDF pages and one-based value columns.
+
+The archive preserves source decimal strings, CBS uncertainties, source
+state labels, the original coordinates and units, and the distinction
+between ground- and excited-state geometries. Its 396 comparison links
+identify matching or differing values and pin the source revisions. The
+full printed tables are downloadable from Properties. The archive is
+independent of benchmark statistics, so overlapping values are never
+counted twice.
+
+CBS entries with table/prose disagreements carry both reports and an
+explicit status. This applies to both thioformaldehyde A₂ dipoles and the
+hydrogen sulfide A₂ dipole uncertainty. Literature and experimental
+comparison rows are outside this archive.
+
 ## 2021 property benchmark
 
 The primary benchmark tables of [Sarkar et al. (2021)](https://doi.org/10.1021/acs.jctc.0c01228)
