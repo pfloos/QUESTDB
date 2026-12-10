@@ -123,6 +123,18 @@ benchmark and cites the supplementary tables. The source transcription records
 the OU–OR differences from S21 and the two disputed CCSDT values in S20. See the
 [audit](../audits/one-photon-review.md) for the publication decisions.
 
+### Software comparisons
+
+`properties-2021-software-comparisons.json` preserves the signed source values and printed
+precision of the cross-code ground-state (S8) and excited-state (S16) dipoles,
+including six blank Psi4 cells in S16. Each row points to the corresponding
+primary dipole record and source geometry. The two tables are available as a
+single JSON download in both 2021 dipole views. The benchmark statistics
+continue to use the primary dipole datasets.
+
+The BH Π EOM-CCSD dipole differs by 0.304 D between CFOUR and Psi4 in S16.
+Both printed values are retained, and the S14 benchmark value is unchanged.
+
 ## Published oscillator-strength review
 
 The maintained molecular JSON, its download archive, and the website state

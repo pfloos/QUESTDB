@@ -60,6 +60,9 @@ async function openProperties() {
             ["2021 property geometries", "downloads/QUESTDB-Properties-2021-geometries.zip"],
             ["FCI geometries and HF energies", "data/v2/fci-geometries.json"],
         ];
+        if (dataset === "properties-2021-ground-dipoles" || dataset === "properties-2021-excited-dipoles") {
+            downloads.push(["2021 software comparisons (S8 and S16)", "data/v2/properties-2021-software-comparisons.json"]);
+        }
         if (manifest.structured.workbooks) downloads.push(
             ["All workbook cells", "data/QUESTDB-workbook-cells.zip"],
             ["Assignment report", "data/workbook-reconciliation.json"],

@@ -11,7 +11,37 @@ def load(name):
     return json.loads((ROOT / 'data/properties' / (name + '.json')).read_text())
 
 
+def check_software_comparisons():
+    archive = load('properties-2021-software-comparisons')
+    expected = (('S8', 16, 16, 16, 241, 0), ('S16', 27, 40, 14, 441, 6))
+    for table, (label, page, rows, columns, exact, blanks) in zip(archive['tables'], expected, strict=True):
+        if (table['table'], table['pdf_page'], len(table['rows']), len(table['columns'])) != (
+                label, page, rows, columns):
+            raise ValueError(f'Incomplete software comparison {label}')
+        primary = load(table['primary_dataset'].removesuffix('.json'))['records']
+        matches = missing = 0
+        for row, record in zip(table['rows'], primary, strict=True):
+            if row['primary_record_id'] != record['id'] or row['geometry_id'] != record['geometry_id']:
+                raise ValueError(f'Invalid primary record link for {label}')
+            for cell, column in zip(row['values'], table['columns'], strict=True):
+                if cell is None:
+                    missing += 1
+                    continue
+                method, _, response = column['method'].partition('/')
+                orbital_response = {'OR': 'relaxed', 'OU': 'unrelaxed', '': None}[response]
+                candidates = [result for result in record['results']
+                              if result['method'] == method and result['basis'] == table['basis']
+                              and result['unit'] == table['unit'] and result['observable'] == 'dipole_moment'
+                              and result.get('settings', {}).get('orbital_response') == orbital_response]
+                if len(candidates) != 1 or not math.isfinite(float(cell)):
+                    raise ValueError(f'Invalid software comparison datum in {label}')
+                matches += cell == candidates[0]['printed_value']
+        if (matches, missing) != (exact, blanks):
+            raise ValueError(f'Unexpected exact matches or blanks in {label}')
+
+
 def main():
+    check_software_comparisons()
     geometries = {g['id']: g for g in load('esa-geometries')['geometries']}
     for scope, expected in [('ground-absorption', 71), ('ground-geometry', 53),
                             ('relaxed-absorption', 16), ('relaxed-geometry', 14)]:
