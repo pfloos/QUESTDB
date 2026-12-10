@@ -125,10 +125,10 @@ the OU–OR differences from S21 and the two disputed CCSDT values in S20. See t
 
 ## Published oscillator-strength review
 
-The website folds equal MAIN workbook and historical JSON strengths for the same
-transition into one measurement with both source locators. Values that differ
-remain independently traceable. The source workbook and molecular JSON archive
-retain the original measurements.
+The maintained molecular JSON, its download archive, and the website state
+details store each of the 308 equal MAIN workbook and historical JSON strengths
+as one measurement with both source locators. The source workbook and historical
+revision preserve the original entries. Values that differ remain visible.
 
 For the Sarkar and Širůček datasets, the build uses the reviewed
 [state matches and exclusions](../audits/one-photon-review.json). Equal tabulated
@@ -138,3 +138,7 @@ verified electric-dipole-forbidden transitions are omitted from the published
 ground-state absorption dataset. The source files in this directory retain the
 transcriptions. See the [audit](../audits/one-photon-review.md) for counts and
 the additional data available in the supplement.
+
+Reviewed `property_records` links in the molecular JSON identify standalone
+paper records by source file, record ID, and geometry. The standalone published
+dataset contains the values and the original source citations.

@@ -8,9 +8,10 @@ JSON with the same numeric value and workbook cell locator. These cells span
 97 sheets and include 46 zeros. There are 315 transitions with both workbook
 and historical JSON values. Of these, 308 agree exactly and seven differ. One
 transition has a workbook value only and three have historical JSON values only.
-The website's state details combine the 308 exact repeats and link both source
-locators. The molecular archive preserves the original measurements. The state
-details also show both values in the seven differing cases.
+The maintained molecular files, download archive, and state details combine
+the 308 exact repeats. Their `additional_sources` entries preserve the workbook
+locators alongside the historical citations. The seven differing cases retain
+both values.
 
 | Worksheet and cell | Historical JSON | Workbook |
 | --- | ---: | ---: |
@@ -36,6 +37,15 @@ The ten differing values include eight ISR-ADC(2) length-gauge values, the
 Diazirine B1 LR-CC3 velocity-gauge value (0.002 vs 0.003), and the Formaldehyde
 first B2 LR-CC2 velocity-gauge value (0.021 vs 0.020). These remain independently
 reported.
+
+The molecular JSON links both sources for nine of these transitions. The
+assignments agree on canonical ground geometry, electronic symmetry, orbital
+character, and CC3/aug-cc-pVTZ energy at the available precision. The diazirine
+A1 records remain unlinked to a canonical state because Širůček reports a
+valence π→π* assignment and QUEST reports an n→3p assignment. Water also links
+the A1 oscillator strengths and the ground-state and three excited-state
+dipole records. The water assignments use the symmetries and CC3 energies in
+Sarkar Table S6. Each link resolves to a standalone property record.
 
 For the corrected ground-state absorption data, 1,009 reported zeros on 26
 transitions were excluded from publication. The source geometries verify the

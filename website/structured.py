@@ -6,7 +6,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from validation import validate_molecule
-from molecular_data import ENERGY_DECIMALS, curated, format_energy, state_transitions
+from molecular_data import ENERGY_DECIMALS, curated, format_energy, state_transitions, workbook_measurement
 from notation import state_notation
 from property_publication import consolidate_main_strengths
 
@@ -57,6 +57,17 @@ def measurement(kind, value, unit, source, method=None, basis=None, **extra):
     return dict(observable=kind, value=value, unit=unit, method=method, basis=basis, source=source, **extra)
 
 
+def refresh_property_sources(item):
+    """Leave workbook citations to be regenerated from the current workbook."""
+    if not item.get("additional_sources"):
+        return item
+    updated = {key: value for key, value in item.items() if key != "additional_sources"}
+    citations = [source for source in item["additional_sources"] if not workbook_measurement({"source": source})]
+    if citations:
+        updated["additional_sources"] = citations
+    return updated
+
+
 def write_structured(assets, records, revision, retired_sources, detailed=None, valence_annotations=None):
     """Package the maintained records, refreshing linked workbook measurements."""
     target = assets / "v2"
@@ -82,6 +93,7 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                     state["properties"] = list(curated(state["properties"]))
                     for key in ("references", "results", "properties"):
                         transition[key] = list(curated(transition[key]))
+                    transition["properties"] = [refresh_property_sources(item) for item in transition["properties"]]
                     for item in detailed.get(transition["id"], []):
                         if item["observable"] == "energy":
                             key = "references" if item["method"] == "TBE" else "results"
@@ -90,6 +102,8 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                             transition["properties"].append(item)
                         else:
                             state["properties"].append(item)
+                if collection == "MAIN":
+                    transition["properties"] = consolidate_main_strengths(transition["properties"])
                 for item in transition["references"] + transition["results"]:
                     if item["observable"] == "energy" and item["value"] is not None:
                         item["printed_value"] = format_energy(item["value"], ENERGY_DECIMALS[collection])
@@ -97,8 +111,6 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                 if items:
                     for item in items:
                         summary[item["observable"]] += 1
-                    if collection == "MAIN":
-                        items = state["properties"] + consolidate_main_strengths(transition["properties"])
                     linked_items = []
                     for item in items:
                         if item["source"].get("path") in retired_sources["file_sha256"]:

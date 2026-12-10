@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
-from molecular_data import ENERGY_DECIMALS, format_energy
+from molecular_data import ENERGY_DECIMALS, format_energy, read_json
 from notation import state_notation
 
 
@@ -14,6 +14,37 @@ def molecular_validator():
     schema = json.loads(path.read_text())
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
+
+
+def validate_property_records(root, records):
+    """Check that reviewed links resolve to source records at the assigned geometry."""
+    datasets = {}
+    for record in records:
+        state_geometries = {}
+        for transition in record['transitions']:
+            for key in ('initial_state_id', 'final_state_id'):
+                state_geometries.setdefault(transition[key], set()).add(transition['geometry_id'])
+        targets = [(state, state_geometries.get(state['id'], set())) for state in record['states']]
+        targets.extend((transition, {transition['geometry_id']}) for transition in record['transitions'])
+        seen = set()
+        for target, geometries in targets:
+            for link in target.get('property_records', []):
+                path, identifier = link['path'], link['record_id']
+                identifier_key = (path, identifier)
+                if identifier_key in seen or link['geometry_id'] not in geometries:
+                    raise ValueError(f'Invalid or repeated property record link: {identifier}')
+                seen.add(identifier_key)
+                if path not in datasets:
+                    dataset = read_json(root / path)
+                    entries = dataset['records'] if 'records' in dataset else dataset['transitions']
+                    source_geometries = {}
+                    if Path(path).name.startswith('esa-'):
+                        source_geometries = {item['id']: item['canonical_geometry_id'] for item in
+                                             read_json(root / 'data/properties/esa-geometries.json')['geometries']}
+                    datasets[path] = {item['id']: item.get('canonical_geometry_id') or
+                                      source_geometries.get(item['geometry_id']) for item in entries}
+                if datasets[path].get(identifier) != link['geometry_id']:
+                    raise ValueError(f'Property source record or geometry mismatch: {path}#{identifier}')
 
 
 def validate_molecule(record):

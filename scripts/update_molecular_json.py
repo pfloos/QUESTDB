@@ -22,7 +22,8 @@ from molecular_data import COLLECTIONS, NEUTRAL_COLLECTIONS, NEUTRAL_DIRECTORY, 
 DEPENDENCIES = ['geometries/registry.json', 'geometries/TeX/QUEST-geometries.tex',
                 'data/schema/molecule-v2.schema.json', 'data/state-id-aliases.json',
                 'data/valence-state-metadata.json', 'charged/core_IPs/gf2_provenance.csv',
-                'data/audits/retired-json-sources.json']
+                'data/audits/retired-json-sources.json', 'data/properties/esa-geometries.json',
+                'data/properties/properties-2021-water-s18.json', 'data/properties/properties-2021-water-s19-s22.json']
 
 
 def source_paths(value):

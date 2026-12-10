@@ -2361,27 +2361,22 @@
             "path": "data/json/MAIN/BH.json",
             "state_id": "77a433eddc48714b8a57",
             "field": "f [LR-CC3/AVTZ]"
-          }
-        },
-        {
-          "observable": "oscillator_strength",
-          "value": 0.05,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "BH",
-            "row": 5,
-            "label": "Pi (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": true,
-            "cell": "V5",
-            "original": "f=0.050",
-            "method_header": "LR-CC3/AVTZ",
-            "method_header_cell": "V3",
-            "software_label": "Dalton"
-          }
+          },
+          "additional_sources": [
+            {
+              "path": "data/xlsx/QUEST-Main.xlsx",
+              "sheet": "BH",
+              "row": 5,
+              "label": "Pi (Val, n-pi*)",
+              "multiplicity": 1,
+              "fluorescence": true,
+              "cell": "V5",
+              "original": "f=0.050",
+              "method_header": "LR-CC3/AVTZ",
+              "method_header_cell": "V3",
+              "software_label": "Dalton"
+            }
+          ]
         }
       ]
     }
