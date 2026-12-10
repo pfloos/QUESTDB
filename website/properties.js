@@ -43,6 +43,8 @@ async function openProperties() {
             ? "Ground-state absorption from the corrected Širůček supplement. Shared strengths appear in the Sarkar dataset with both citations. Confirmed symmetry-forbidden zeros are omitted."
             : dataset === "properties-2021-strengths"
             ? "The Sarkar oscillator-strength benchmark at aug-cc-pVTZ and the water basis study through aug-cc-pV5Z. Errors use the published length-gauge TBE at aug-cc-pVTZ."
+            : dataset === "properties-2021-excited-dipoles"
+            ? "The Sarkar excited-state dipole benchmark at aug-cc-pVTZ and the water basis study through aug-cc-pV5Z. Orbital-relaxed and unrelaxed values are selectable as signed components or magnitudes. Errors use the TBE at aug-cc-pVTZ."
             : dataset.startsWith("properties-2021")
             ? "The 2021 benchmark at aug-cc-pVTZ. Orbital-relaxed and unrelaxed results stay separate. Original signed dipoles and derived magnitudes are selectable; errors use the selected representation consistently. Oscillator-strength errors use the published length-gauge TBE for every gauge. State occurrences are local to the source tables."
             : dataset === "fci-2023"
@@ -154,9 +156,11 @@ function renderProperties() {
         const link = element("a", `${selected.source.table}, p. ${selected.source.pdf_page}`);
         link.href = `https://doi.org/${activePropertySource.supplement_doi}`;
         source.append(link);
-        for (const citation of selected.additional_sources ?? []) {
+        const supporting = [...(selected.additional_sources ?? []), ...(selected.reported_alternatives ?? [])];
+        for (const citation of supporting) {
             const study = citation.supplement_doi === activePropertySource.supplement_doi ? "" : " (Širůček et al.)";
-            const alternate = element("a", `${citation.table}, p. ${citation.pdf_page}${study}`);
+            const reported = citation.value === undefined ? "" : ` (reports ${citation.printed_value})`;
+            const alternate = element("a", `${citation.table}, p. ${citation.pdf_page}${study}${reported}`);
             alternate.href = `https://doi.org/${citation.supplement_doi}`;
             source.append(" · ", alternate);
         }

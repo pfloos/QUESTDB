@@ -63,9 +63,20 @@ benchmark and 12 equal aug-cc-pVDZ/aug-cc-pVQZ entries in the corrected Širůč
 ground-absorption set. This adds 90 distinct values across the two studies,
 including 30 aug-cc-pV5Z values. For example, the LR-CC3 length-gauge strength
 of the water B1 state is 0.055 at aug-cc-pVTZ and 0.052 at aug-cc-pV5Z.
-The text preceding Table S20 says that LR-CCSDT/aug-cc-pV5Z values were unavailable,
-while the corresponding table cells print values. That inconsistency needs
-resolution before importing those two cells. The footnotes to S4 and S5 flag
-oscillator-strength misprints in an earlier reference, so the cited literature
-values need to be traced before merging them into the QUEST data. The remaining
-tables are inventoried here for the next import.
+
+Tables S19–S22 add 16 distinct strengths across Sarkar and Širůček and 81 signed
+excited-state dipoles to the Sarkar data. Equal values share citations. The
+published values include derived dipole magnitudes. The S21 OU–OR differences
+are retained in the table transcription. The two one-unit differences in the
+last printed decimal remain visible as alternatives to the primary values.
+
+| Water observable, aug-cc-pVTZ | Primary table | Basis-study table |
+| --- | ---: | ---: |
+| A1 LR-CCSD strength, length gauge | S10, 0.099 | S20, 0.098 |
+| A2 LR-CC2 dipole, orbital-unrelaxed | S14, −1.265 D | S21, −1.264 D |
+
+The text preceding Table S20 says that LR-CCSDT/aug-cc-pV5Z values were unavailable.
+Its B1 and A1 rows print 0.052 and 0.092. The transcription retains those cells
+with an exclusion from publication pending confirmation. The footnotes to S4
+and S5 flag oscillator-strength misprints in an earlier reference. Trace the
+cited literature values when reviewing those tables.

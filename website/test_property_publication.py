@@ -1,9 +1,10 @@
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 from molecular_data import AVTZ, read_json
 from property_publication import (add_water_basis_study, consolidate_main_strengths, finite_strengths,
-                                  review_ground_absorption)
+                                  publish_property_datasets, review_ground_absorption)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,3 +58,27 @@ class PropertyPublicationTest(unittest.TestCase):
                                  for source in result.get('additional_sources', [])) for result in s18), 12)
         b1 = next(row for row in water if row['source_state_label'] == 'B1')
         self.assertEqual(finite_strengths(b1)[('LR-CC3', 'aug-cc-pV5Z', 'length', '1')]['printed_value'], '0.052')
+
+    def test_published_water_strengths_and_dipoles(self):
+        with TemporaryDirectory() as directory:
+            publish_property_datasets(ROOT, Path(directory))
+            strengths = read_json(Path(directory) / 'properties-2021-strengths.json')
+            dipoles = read_json(Path(directory) / 'properties-2021-excited-dipoles.json')
+
+        water_strengths = {row['source_state_label']: finite_strengths(row)
+                           for row in strengths['records'] if row['molecule'] == 'Water'}
+        b1 = water_strengths['B1']
+        self.assertNotIn(('LR-CCSDT', 'aug-cc-pV5Z', 'length', '1'), b1)
+        self.assertEqual(b1[('EOM-CC2', 'aug-cc-pVQZ', 'length', '1')]['value'], 0.056)
+        a1 = water_strengths['A1'][('LR-CCSD', AVTZ, 'length', '1')]
+        self.assertEqual(a1['value'], 0.099)
+        self.assertEqual(a1['reported_alternatives'][0]['printed_value'], '0.098')
+
+        results = [result for row in dipoles['records'] if row['molecule'] == 'Water'
+                   for result in row['results'] if result['observable'] == 'dipole_moment']
+        additions = [result for result in results if result['source']['table'] in ('S21', 'S22')]
+        self.assertEqual(len(additions), 81)
+        self.assertEqual({result['representation'] for result in additions}, {'signed_component'})
+        difference = next(result for result in results if result.get('reported_alternatives'))
+        self.assertEqual(difference['value'], -1.265)
+        self.assertEqual(difference['reported_alternatives'][0]['printed_value'], '-1.264')

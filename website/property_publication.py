@@ -1,4 +1,4 @@
-"""Publish reviewed oscillator strengths while retaining source-table provenance."""
+"""Publish reviewed spectroscopic properties with source-table provenance."""
 
 import json
 import shutil
@@ -41,29 +41,55 @@ def finite_strengths(record):
             if result['observable'] == 'oscillator_strength' and result['value'] is not None}
 
 
+def water_measurements(table):
+    strength = 'gauge' in table
+    labels = table['gauge'] if strength else table['orbital_response']
+    columns = list(product(table['basis'], labels))
+    for row_number, row in enumerate(table['rows'], 1):
+        for column, ((basis, label), printed) in enumerate(zip(columns, row['values'], strict=True), 1):
+            if printed is None or label == 'difference' or basis in row.get('excluded_basis', []):
+                continue
+            source = dict(table['source'], table_row=row_number, value_column=column)
+            if 'source_method' in row:
+                source['method_label'] = row['source_method']
+            state = row['state']
+            value = float(printed)
+            result = dict(method=row['method'], basis=basis, value=value, printed_value=printed, source=source)
+            if strength:
+                yield state, dict(result, gauge=label, observable='oscillator_strength', unit='1')
+            else:
+                result.update(observable='dipole_moment', unit='D', representation='signed_component')
+                response = row.get('orbital_response', label)
+                if response:
+                    result['settings'] = {'orbital_response': response}
+                yield state, result
+                yield state, dict(result, observable='dipole_moment_magnitude', value=abs(value),
+                                  printed_value=f'{abs(value):.3f}', original_source_value=value,
+                                  derivation='Absolute value of the signed source component')
+
+
+def water_measurement_key(result):
+    return (*strength_key(result), result['observable'], result.get('representation'),
+            result.get('settings', {}).get('orbital_response'))
+
+
 def add_water_basis_study(sarkar, table):
     water = {record['source_state_label']: record for record in sarkar['records']
              if record['molecule'] == 'Water'}
-    existing = {state: finite_strengths(record) for state, record in water.items()}
-    columns = list(product(table['basis'], table['gauge']))
-    for row_number, row in enumerate(table['rows'], 1):
-        state = row['state']
-        expected = len(columns) - len(table['gauge']) if row['method'] == 'EOM-CCSD' else len(columns)
-        if len(row['values']) != expected:
-            raise ValueError(f'Unexpected water S18 column count on row {row_number}')
-        for column, ((basis, gauge), printed) in enumerate(zip(columns, row['values']), 1):
-            source = dict(table['source'], table_row=row_number, value_column=column)
-            result = dict(method=row['method'], basis=basis, gauge=gauge, observable='oscillator_strength',
-                          unit='1', value=float(printed), printed_value=printed, source=source)
-            key = strength_key(result)
-            previous = existing[state].get(key)
-            if previous is None:
-                water[state]['results'].append(result)
-                existing[state][key] = result
-            elif previous['value'] == result['value']:
-                previous.setdefault('additional_sources', []).append(dict(source, printed_value=printed))
+    existing = {state: {water_measurement_key(result): result for result in record['results']}
+                for state, record in water.items()}
+    for state, result in water_measurements(table):
+        key = water_measurement_key(result)
+        previous = existing[state].get(key)
+        if previous is None:
+            water[state]['results'].append(result)
+            existing[state][key] = result
+        else:
+            entry = dict(result['source'], printed_value=result['printed_value'])
+            if previous['value'] == result['value']:
+                previous.setdefault('additional_sources', []).append(entry)
             else:
-                raise ValueError(f'Water {state}: conflicting oscillator strengths for {key} in S18')
+                previous.setdefault('reported_alternatives', []).append(dict(entry, value=result['value']))
 
 
 def review_ground_absorption(sarkar, sirucek, review):
@@ -94,13 +120,19 @@ def publish_property_datasets(root, target):
     sarkar_path = property_directory / 'properties-2021-strengths.json'
     sirucek_path = property_directory / 'esa-ground-absorption.json'
     water_path = property_directory / 'properties-2021-water-s18.json'
+    dipoles_path = property_directory / 'properties-2021-excited-dipoles.json'
+    extra_path = property_directory / 'properties-2021-water-s19-s22.json'
     sarkar, sirucek = read_json(sarkar_path), read_json(sirucek_path)
+    dipoles = read_json(dipoles_path)
     add_water_basis_study(sarkar, read_json(water_path))
+    for table in read_json(extra_path)['tables']:
+        add_water_basis_study(sarkar if 'gauge' in table else dipoles, table)
     review = read_json(root / 'data/audits/one-photon-review.json')
     review_ground_absorption(sarkar, sirucek, review)
+    published = {sarkar_path: sarkar, sirucek_path: sirucek, dipoles_path: dipoles}
     for path in property_directory.glob('*.json'):
-        if path not in (sarkar_path, sirucek_path, water_path):
+        if path not in published and path not in (water_path, extra_path):
             shutil.copyfile(path, target / path.name)
-    for path, data in ((sarkar_path, sarkar), (sirucek_path, sirucek)):
+    for path, data in published.items():
         (target / path.name).write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + '\n',
                                        encoding='utf-8')
