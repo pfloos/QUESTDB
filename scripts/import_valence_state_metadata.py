@@ -41,7 +41,7 @@ def scalars(cells):
 
 
 def references():
-    result = [record for _, record in valence_references(ROOT / 'data/molecular', BASES)]
+    result = [record for _, record in valence_references(ROOT, BASES)]
     if len(result) != 100:
         raise ValueError('Expected 58 valence IPs and 42 satellites')
     return result

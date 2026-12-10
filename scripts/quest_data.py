@@ -6,12 +6,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "website"))
-from molecular_data import (NEUTRAL_COLLECTIONS, NEUTRAL_PROCESSES, excitation_fields,
-                            read_json, state_transitions)
+from molecular_data import (CHARGED_COLLECTIONS, CHARGED_DIRECTORY, NEUTRAL_COLLECTIONS,
+                            NEUTRAL_PROCESSES, excitation_fields, molecular_paths, read_json,
+                            state_transitions)
 
 
 def input_files(path, *, neutral_only=True):
-    """Expand a file, a collection directory, or the molecular archive root."""
+    """Expand a file, a collection directory, or a dataset directory."""
     path = Path(path)
     if path.is_file() and path.suffix == ".json":
         return [path]
@@ -21,8 +22,13 @@ def input_files(path, *, neutral_only=True):
     if manifest.is_file():
         index = read_json(manifest)
         if index.get("schema_version") == 2:
+            # The repository manifest indexes both dataset directories. The ZIP
+            # retains its own collection-relative index.
+            neutral = neutral_only or "collection_paths" in index
             return [path / name for name in index["files"]
-                    if not neutral_only or name.split("/", 1)[0] in NEUTRAL_COLLECTIONS]
+                    if not neutral or name.split("/", 1)[0] in NEUTRAL_COLLECTIONS]
+    if path.name == CHARGED_DIRECTORY.name:
+        return [] if neutral_only else list(molecular_paths(path.parent, CHARGED_COLLECTIONS))
     return sorted(item for item in path.glob("*.json") if item.name != "manifest.json")
 
 

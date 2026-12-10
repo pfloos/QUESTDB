@@ -1,8 +1,8 @@
 # Molecular JSON v2
 
-This directory contains 277 validated molecular JSON files, organised by
-collection. It is the maintained repository dataset for neutral and charged
-excitation energies. The full [format contract](../../docs/molecular-json-v2.md) describes
+QUESTDB maintains 277 molecular JSON files across the neutral and charged
+collections. The neutral files are in this directory, and the charged files
+are in [`charged/`](../../charged/README.md). The full [format contract](../../docs/molecular-json-v2.md) describes
 states, transitions, measurements, charge, geometry and provenance. The
 [working checklist](../../docs/data-migration-plan.md) tracks the website cutover
 and remaining integration work.
@@ -10,10 +10,13 @@ and remaining integration work.
 ## Layout
 
 - `MAIN/`, `RAD/`, `CHROM/`, `BIO/`, `TM/`: charge-conserving excitations.
-- `valence_IPs/`: valence ionizations and satellites in one file per molecule.
-- `core_IPs/`: all core sites grouped into one file per molecule.
-- `DIPs/`: singlet and triplet double ionizations.
-- `manifest.json`: document hashes, source hashes and coverage counts.
+- [`charged/valence_IPs/`](../../charged/valence_IPs/): valence ionizations and satellites.
+- [`charged/core_IPs/`](../../charged/core_IPs/): all core sites grouped into one file per molecule.
+- [`charged/DIPs/`](../../charged/DIPs/): singlet and triplet double ionizations.
+- `manifest.json`: document hashes, source hashes and coverage counts for both sets.
+  Each entry in `files` has the form `collection/molecule.json`. Use `collection_paths`
+  to locate its directory from the repository root. The downloadable ZIP stores
+  the entries directly under their collection names.
 
 The manifest is deterministic. It contains no changing build timestamp or
 current Git revision. Git history identifies each version. The website archive
@@ -21,7 +24,7 @@ may additionally record its build revision.
 
 ## Source precedence during migration
 
-1. Reviewed values and assignments in these molecular files provide the
+1. Reviewed values and assignments in the molecular files provide the
    accepted references and curated method values. Documented correction
    ledgers and the reference checks apply to these records.
 2. The importer adds detailed measurements from the **repository XLSX files**,
@@ -40,7 +43,7 @@ may additionally record its build revision.
    symmetry roots. Standalone property-paper datasets retain their documented
    scopes until the common-schema integration stage.
 
-The scripts and website read these files. The website also generates flat
+The scripts and website read the molecular files from both locations. The website also generates flat
 collection JSON for older clients. Historical source paths refer to the Git
 revision recorded in the [retirement ledger](../audits/retired-json-sources.json).
 That ledger includes each retired file's SHA-256 checksum. Neutral row metadata
@@ -60,7 +63,7 @@ python -P scripts/update_molecular_json.py --check
 ```
 
 Both commands rebuild in a temporary directory using the committed workbooks
-and the curated measurements in these files. For a reviewed correction or
+and the curated measurements in the molecular files. For a reviewed correction or
 new charged result, edit the molecular record, then run `--write` to refresh
 the workbook measurements and manifest. Edit the corresponding repository
 workbook for a correction to a workbook measurement. Review the resulting diff

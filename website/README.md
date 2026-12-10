@@ -113,7 +113,7 @@ All five December 2026 CHROM geometries are now validated and registered, includ
 
 ## Structured data and properties
 
-The versioned [molecular documents](../data/molecular/README.md) feed the
+The versioned [molecular documents](../data/json/README.md) feed the
 website's `data/v2/collections/<collection>.json` indexes. Each index carries
 the curated measurements and state metadata needed for browsing. Shared
 method and basis entries are stored once per collection. Benchmark and state

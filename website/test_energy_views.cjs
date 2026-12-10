@@ -26,6 +26,7 @@ function install(source, start, end) {
     vm.runInContext(source.slice(source.indexOf(start), source.indexOf(end)), context);
 }
 
+install(app, "function sourceLink(", "function stateParts(");
 install(app, "function stateParts(", "function normal(");
 install(app, "function loadCollection(", "// Checkbox menus");
 install(benchmark, "function benchmarkStates(", "async function loadBenchmark(");
@@ -61,6 +62,7 @@ async function main() {
     for (const collection of manifest.collections) {
         const {id} = collection;
         const legacy = read(`data/${id}.json`);
+        const parent = collection.kind === "neutral" ? "data/json" : "charged";
         context.id = id;
         requests.length = 0;
         const rows = await vm.runInContext("loadCollection(id)", context);
@@ -69,6 +71,10 @@ async function main() {
 
         for (const [index, row] of rows.entries()) {
             const original = legacy[index];
+            assert.equal(row.source, `${parent}/${id}/${row.moleculeId}.json`);
+            context.source = row.source;
+            assert.equal(vm.runInContext("sourceLink(source)", context),
+                `${manifest.repository}/blob/${manifest.revision}/${row.source.split("/").map(encodeURIComponent).join("/")}`);
             for (const key of ["stateId", "moleculeId", "source", "geometryId", "benchmarkXyz", "method",
                 "basis", "energy", "referenceQZ", "uncertainty", "weight", "safe", "strength", "fluorescence"]) {
                 assert.equal(row[key] ?? null, original[key] ?? null, `${id} ${row.stateId}: ${key}`);
@@ -104,6 +110,13 @@ async function main() {
             }
         }
     }
+
+    const mainProperties = Object.values(read("data/v2/MAIN-properties.json")).flat();
+    context.historicalProperty = mainProperties.find(item => item.source.path.startsWith("data/json/"));
+    assert.equal(context.historicalProperty.sourceRevision, manifest.historicalSources);
+    assert(vm.runInContext('sourceLink(historicalProperty.source.path, "blob", historicalProperty.sourceRevision)', context)
+        .startsWith(`${manifest.repository}/blob/${manifest.historicalSources}/data/json/`));
+    assert(mainProperties.some(item => item.source.path.startsWith("data/xlsx/") && !item.sourceRevision));
 
     assert.equal(chargedDescriptions.size, 100);
     assert.equal(coreDescriptions.size, 84);

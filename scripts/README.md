@@ -31,14 +31,16 @@ python scripts/xlsx2json.py --check
 ```
 
 Analysis scripts accept a molecular file, a collection directory such as
-`data/molecular/MAIN`, or the molecular archive root. Neutral utilities also
+`data/json/`,
+`data/json/MAIN/`, `charged/` (for exports), a charged collection directory,
+or the extracted molecular archive. Neutral utilities also
 accept older flat excitation tables, including saved diet subsets. CSV and
 Parquet use one row per neutral excitation or per charged energy result.
 
 ```bash
-python scripts/print_excitations.py data/molecular/MAIN/water.json
-python scripts/filter_json.py data/molecular/MAIN singlets.json --spin 1
-python scripts/json2csv.py data/molecular/core_IPs
+python scripts/print_excitations.py data/json/MAIN/water.json
+python scripts/filter_json.py data/json/MAIN singlets.json --spin 1
+python scripts/json2csv.py charged/core_IPs
 ```
 
 ### 🔹 `json2parquet.py`

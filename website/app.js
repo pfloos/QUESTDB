@@ -99,9 +99,7 @@ function snapshotUrl(path) {
     return `${encoded}?v=${encodeURIComponent(manifest.revision)}`;
 }
 
-function sourceLink(path, type = "blob") {
-    const historical = /^(data\/json\/|charged\/(valence_IPs|core_IPs|DIPs)\/[^/]+\.json$)/.test(path);
-    const revision = historical ? manifest.historicalSources : manifest.revision;
+function sourceLink(path, type = "blob", revision = manifest.revision) {
     return `${manifest.repository}/${type}/${revision}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 

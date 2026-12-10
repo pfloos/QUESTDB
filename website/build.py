@@ -195,7 +195,7 @@ def main():
     revision, date = subprocess.check_output(
         ["git", "show", "-s", "--format=%H%n%cI", "HEAD"], cwd=ROOT, text=True
     ).splitlines()
-    records = list(molecular_documents(ROOT / "data/molecular"))
+    records = list(molecular_documents(ROOT))
     rows = collection_rows(records)
     collections = [{"id": group, "name": label, "kind": "neutral" if group in NEUTRAL else "charged",
                     "rows": len(rows[group]), "files": len({row["source"] for row in rows[group]})}
@@ -211,7 +211,8 @@ def main():
         detailed = import_workbooks(ROOT, assets, rows, molecules)
     valence_annotations = (read_json(ROOT / "data/valence-state-metadata.json")["states"]
                            if args.with_workbooks else None)
-    structured = write_structured(assets, records, revision, detailed, valence_annotations)
+    retired_sources = read_json(ROOT / "data/audits/retired-json-sources.json")
+    structured = write_structured(assets, records, revision, retired_sources, detailed, valence_annotations)
     if args.molecular_export_only:
         return
     neutral_transitions = {group: [] for group in NEUTRAL}
@@ -262,7 +263,7 @@ def main():
         "geometries": len(geometries),
         "geometryDownloads": downloads, "benchmarkPacks": packs,
         "structured": structured,
-        "historicalSources": read_json(ROOT / "data/audits/retired-json-sources.json")["revision"],
+        "historicalSources": retired_sources["revision"],
         "neutralStates": sum(c["rows"] for c in collections if c["kind"] == "neutral"),
         "chargedStates": sum(len({row["stateId"] for row in rows[c["id"]]})
                              for c in collections if c["kind"] == "charged"),

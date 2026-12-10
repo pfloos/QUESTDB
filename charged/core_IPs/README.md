@@ -1,6 +1,6 @@
 # Core Ionization Potentials
 
-The maintained molecular files are in [`data/molecular/core_IPs/`](../../data/molecular/core_IPs).
+This directory contains one [v2 JSON file](../../docs/molecular-json-v2.md) per molecule.
 
 ## GF2 core-IP benchmark
 

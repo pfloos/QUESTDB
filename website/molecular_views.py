@@ -4,7 +4,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 
-from molecular_data import AVTZ, AVQZ, NEUTRAL_PROCESSES, curated, excitation_fields, source_field, state_transitions
+from molecular_data import AVTZ, AVQZ, NEUTRAL_PROCESSES, collection_path, curated, excitation_fields, source_field, state_transitions
 
 
 def collection_rows(records):
@@ -12,7 +12,7 @@ def collection_rows(records):
     rows = defaultdict(list)
     for record in records:
         group = record["collection"]
-        document_path = f"data/molecular/{group}/{record['molecule_id']}.json"
+        document_path = str(collection_path(group) / f"{record['molecule_id']}.json")
         for state, transition in state_transitions(record):
             source = state["source"]
             base = {

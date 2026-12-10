@@ -94,7 +94,7 @@ def filter_excitations(
             table = Table(title=f"{icon} {title}", box=box.HEAVY)
             table.add_column("Category", style="cyan")
             table.add_column("Count", justify="right", style="magenta")
-            for key, count in sorted(counter.items()):
+            for key, count in sorted(counter.items(), key=lambda item: (item[0] is None, item[0])):
                 table.add_row(str(key), str(count))
             console.print(table)
 

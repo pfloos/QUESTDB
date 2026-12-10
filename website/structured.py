@@ -42,7 +42,7 @@ def measurement(kind, value, unit, source, method=None, basis=None, **extra):
     return dict(observable=kind, value=value, unit=unit, method=method, basis=basis, source=source, **extra)
 
 
-def write_structured(assets, records, revision, detailed=None, valence_annotations=None):
+def write_structured(assets, records, revision, retired_sources, detailed=None, valence_annotations=None):
     """Package the maintained records, refreshing linked workbook measurements."""
     target = assets / "v2"
     target.mkdir(exist_ok=True)
@@ -77,9 +77,13 @@ def write_structured(assets, records, revision, detailed=None, valence_annotatio
                             state["properties"].append(item)
                 items = state["properties"] + transition["properties"]
                 if items:
-                    properties[collection][transition["id"]] = items
+                    linked_items = []
                     for item in items:
+                        if item["source"].get("path") in retired_sources["file_sha256"]:
+                            item = {**item, "sourceRevision": retired_sources["revision"]}
+                        linked_items.append(item)
                         summary[item["observable"]] += 1
+                    properties[collection][transition["id"]] = linked_items
             validate_molecule(record)
             counts[collection] += len(record["transitions"])
             path = f"{collection}/{record['molecule_id']}.json"

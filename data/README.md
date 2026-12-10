@@ -1,6 +1,6 @@
 # 📊 Data Overview
 
-The [molecular JSON files](molecular/README.md) are the maintained inputs for the scripts and website. They record neutral and charged transitions, calculation settings and provenance.
+The [molecular JSON files](json/README.md) are the maintained inputs for the scripts and website. They record neutral and charged transitions, calculation settings and provenance.
 
 For these neutral-excitation collections, TBEs and method energies without an explicit basis label use **aug-cc-pVTZ (AVTZ)** by default. `TBE/AVTZ` is the reference at that basis. `TBE/AVQZ` is a separate reference at aug-cc-pVQZ. Explicit basis labels on energies and properties take precedence, including the aug-cc-pVDZ labels on some single-excitation percentages. All excitation energies are in eV. Charged collections specify their basis sets separately in [`charged/README.md`](../charged/README.md).
 

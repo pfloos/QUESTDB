@@ -182,7 +182,7 @@ async function loadStateProperties(row, generation) {
             list.append(element("dt", `${labels[item.observable] ?? item.observable}${item.point_group ? ` (${item.point_group})` : ""}${item.component ? ` · component ${item.component}` : ""} · ${item.method ?? "Unspecified method"}${item.basis ? ` / ${item.basis}` : ""}`));
             const value = element("dd", `${item.value}${item.unit && item.unit !== "1" ? ` ${item.unit}` : ""} `);
             const link = element("a", item.source.cell ? `${item.source.sheet} · ${item.source.cell}` : "Source");
-            link.href = sourceLink(item.source.path);
+            link.href = sourceLink(item.source.path, "blob", item.sourceRevision);
             value.append(link);
             list.append(value);
         }

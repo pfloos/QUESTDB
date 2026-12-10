@@ -17,11 +17,12 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'website'))
+from molecular_data import COLLECTIONS, NEUTRAL_COLLECTIONS, NEUTRAL_DIRECTORY, collection_path, molecular_paths
 DEPENDENCIES = ['geometries/registry.json', 'geometries/TeX/QUEST-geometries.tex',
                 'data/schema/molecule-v2.schema.json', 'data/state-id-aliases.json',
                 'data/valence-state-metadata.json', 'charged/core_IPs/gf2_provenance.csv',
                 'data/audits/retired-json-sources.json']
-COLLECTIONS = {'MAIN','RAD','CHROM','BIO','TM','core_IPs','valence_IPs','DIPs'}
 
 
 def source_paths(value):
@@ -81,7 +82,7 @@ def expected_documents(root, site):
             for geometry_id in {item.get('geometry_id') for item in record['states'] + record['transitions']} - {None}:
                 sources.add(registry['geometries'][geometry_id]['xyz'])
     if coverage['linked_states'] != sum(count for collection,count in index['transitions'].items()
-                                       if collection in {'MAIN','RAD','CHROM','BIO','TM'}):
+                                       if collection in NEUTRAL_COLLECTIONS):
         raise ValueError('Workbook assignments do not cover every neutral molecular state')
     if set(documents) != set(index['files']):
         raise ValueError('Archive manifest differs from molecular documents')
@@ -96,35 +97,44 @@ def expected_documents(root, site):
     manifest = dict(schema_version=2, schema_revision=1,
                     generated_by='scripts/update_molecular_json.py',
                     files=sorted(documents), transitions=index['transitions'], historical_source_revision=retired['revision'],
+                    collection_paths={group: str(collection_path(group)) for group in COLLECTIONS},
                     property_counts=index['property_counts'], source_coverage=coverage, source_sha256=hashes,
                     file_sha256={name:hashlib.sha256(payload).hexdigest() for name,payload in documents.items()})
     documents['manifest.json'] = (json.dumps(manifest,ensure_ascii=False,indent=2,sort_keys=True)+'\n').encode()
     return documents
 
 
-def synchronize(destination, expected, write=False):
+def repository_path(name):
+    if name == 'manifest.json':
+        return NEUTRAL_DIRECTORY / name
+    path = valid_document_path(name)
+    return collection_path(path.parts[0]) / path.name
+
+
+def synchronize(root, expected, write=False):
     """Compare bytes; replace/remove only files owned by the generated manifest."""
-    old_manifest = destination / 'manifest.json'
+    old_manifest = root / repository_path('manifest.json')
     previous = set(json.loads(old_manifest.read_text()).get('files', [])) if old_manifest.exists() else set()
     for name in previous:
         valid_document_path(name)
-    actual = {path.relative_to(destination).as_posix() for path in destination.rglob('*.json')} if destination.exists() else set()
+    expected_paths = {name: root / repository_path(name) for name in expected}
+    actual = {f'{path.parent.name}/{path.name}' for path in molecular_paths(root)}
     unknown = actual - set(expected) - previous
     if unknown:
         raise ValueError(f'Unmanaged JSON files in generated directory: {sorted(unknown)}')
     changed = [name for name,payload in expected.items()
-               if not (destination / name).exists() or (destination / name).read_bytes() != payload]
+               if not expected_paths[name].exists() or expected_paths[name].read_bytes() != payload]
     obsolete = sorted(previous - set(expected))
     if not write and (changed or obsolete):
         raise ValueError('Stale molecular JSON: ' + ', '.join(sorted(changed + obsolete)[:12]) +
                          '. Run python -P scripts/update_molecular_json.py --write.')
     if write:
         for name in changed:
-            path = destination / name
+            path = expected_paths[name]
             path.parent.mkdir(parents=True,exist_ok=True)
             path.write_bytes(expected[name])
         for name in obsolete:
-            path = destination / name
+            path = root / repository_path(name)
             if path.exists():
                 path.unlink()
     return len(changed), len(obsolete)
@@ -139,13 +149,12 @@ def main():
     args = parser.parse_args()
     if args.built_site and args.write:
         parser.error('--write always rebuilds; --built-site is available only with --check')
-    destination = ROOT / 'data/molecular'
     with TemporaryDirectory(prefix='questdb-molecular-') as temporary:
         site = args.built_site.resolve() if args.built_site else Path(temporary) / 'site'
         if not args.built_site:
             subprocess.run([sys.executable,str(ROOT/'website/build.py'),'--molecular-export-only','--out',str(site)],check=True,cwd=ROOT)
         expected = expected_documents(ROOT,site)
-        changed,obsolete = synchronize(destination,expected,args.write)
+        changed,obsolete = synchronize(ROOT,expected,args.write)
     print(f'{"Regenerated" if args.write else "Checked"} {len(expected)-1} molecular files; {changed} changed, {obsolete} obsolete.')
 
 

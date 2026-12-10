@@ -1,10 +1,14 @@
 """Read QUESTDB molecular records and adapt them for table-based consumers."""
 
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 
 NEUTRAL_COLLECTIONS = ("MAIN", "RAD", "CHROM", "BIO", "TM")
+CHARGED_COLLECTIONS = ("core_IPs", "valence_IPs", "DIPs")
+COLLECTIONS = NEUTRAL_COLLECTIONS + CHARGED_COLLECTIONS
+NEUTRAL_DIRECTORY = PurePosixPath("data/json")
+CHARGED_DIRECTORY = PurePosixPath("charged")
 NEUTRAL_PROCESSES = {"vertical_excitation", "fluorescence"}
 AVTZ = "aug-cc-pVTZ"
 AVQZ = "aug-cc-pVQZ"
@@ -14,15 +18,26 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"), parse_constant=lambda _: None)
 
 
-def molecular_documents(directory):
+def collection_path(collection):
+    """Return the repository-relative directory of a molecular collection."""
+    if collection in NEUTRAL_COLLECTIONS:
+        return NEUTRAL_DIRECTORY / collection
+    if collection in CHARGED_COLLECTIONS:
+        return CHARGED_DIRECTORY / collection
+    raise ValueError(f"Unknown molecular collection: {collection}")
+
+
+def molecular_paths(root, collections=COLLECTIONS):
+    for group in sorted(collections):
+        yield from sorted((root / collection_path(group)).glob("*.json"))
+
+
+def molecular_documents(root):
     """Read the maintained collection files, including newly added molecules."""
-    directory = Path(directory)
-    paths = sorted(path for group in (*NEUTRAL_COLLECTIONS, "core_IPs", "valence_IPs", "DIPs")
-                   for path in (directory / group).glob("*.json"))
-    for path in paths:
+    for path in molecular_paths(root):
         record = read_json(path)
-        expected = f"{record['collection']}/{record['molecule_id']}.json"
-        if record.get("schema_version") != 2 or path.relative_to(directory).as_posix() != expected:
+        expected = collection_path(record["collection"]) / f"{record['molecule_id']}.json"
+        if record.get("schema_version") != 2 or path.relative_to(root) != expected:
             raise ValueError(f"{path}: molecular identity differs from filename")
         yield record
 
@@ -80,9 +95,9 @@ def excitation_fields(record, state, transition):
     return fields
 
 
-def valence_references(directory, bases):
+def valence_references(root, bases):
     """Yield each valence reference vector with its original source identity."""
-    for path in sorted((Path(directory) / "valence_IPs").glob("*.json")):
+    for path in molecular_paths(root, ("valence_IPs",)):
         record = read_json(path)
         for state, transition in state_transitions(record):
             source = state["source"]

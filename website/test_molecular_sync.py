@@ -39,12 +39,29 @@ class MolecularSyncTests(unittest.TestCase):
             path=Path(temporary)
             sync.synchronize(path,expected(),True)
             sync.synchronize(path,expected('ammonia'),True)
-            self.assertFalse((path/'MAIN/water.json').exists())
-            self.assertTrue((path/'MAIN/ammonia.json').exists())
-            extra=path/'MAIN/private.json';extra.write_text('{}')
+            self.assertFalse((path/'data/json/MAIN/water.json').exists())
+            self.assertTrue((path/'data/json/MAIN/ammonia.json').exists())
+            extra=path/'data/json/MAIN/private.json';extra.write_text('{}')
             with self.assertRaisesRegex(ValueError,'Unmanaged JSON'):
                 sync.synchronize(path,expected('ammonia'),True)
             self.assertTrue(extra.exists())
+
+    def test_charged_files_are_created_and_removed_in_the_charged_collection(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            documents = expected()
+            key = "core_IPs/carbon_monoxide.json"
+            documents[key] = b'{}'
+            documents["manifest.json"] = json.dumps({"files": ["MAIN/water.json", key]}).encode()
+            self.assertEqual(sync.synchronize(root, documents, True), (3, 0))
+            core_file = root / "charged" / key
+            self.assertTrue(core_file.is_file())
+            provenance = root / "charged/core_IPs/geometries/review.json"
+            provenance.parent.mkdir()
+            provenance.write_text("{}")
+            self.assertEqual(sync.synchronize(root, expected(), True), (1, 1))
+            self.assertFalse(core_file.exists())
+            self.assertTrue(provenance.exists())
 
     def test_archive_paths_cannot_escape_collection(self):
         for name in ['../water.json','MAIN/../../water.json','/MAIN/water.json','MAIN/../water.json','unknown/water.json','MAIN/.json']:

@@ -1,6 +1,6 @@
 ## 💥 Double Ionization Potentials (DIPs)
 
-The maintained molecular files are in [`data/molecular/DIPs/`](../../data/molecular/DIPs).
+This directory contains one [v2 JSON file](../../docs/molecular-json-v2.md) per molecule.
 
 This directory contains the data from [Marie *et al.*](https://doi.org/10.1063/5.0250155) on **singlet and triplet valence double ionization potentials (DIPs)** for a set of 23 small molecules, computed using the **aug-cc-pVTZ** basis set.
 

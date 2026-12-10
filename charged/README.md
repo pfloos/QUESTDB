@@ -23,7 +23,7 @@ Additional basis sets are available with collection-dependent coverage. In parti
 
 ## 📂 Contents
 
-### [Valence molecular JSON](../data/molecular/valence_IPs)
+### [Valence molecular JSON](valence_IPs/)
 **Inner- and Outer-Valence Ionization Potentials & Satellite Transitions**  
 Based on the study by [Marie and Loos (2024)](https://pubs.acs.org/10.1021/acs.jctc.4c00216), this dataset focuses on:
 - **58 valence ionization potentials**
@@ -39,7 +39,7 @@ Each molecule’s `.json` file contains:
 
 ---
 
-### [Core molecular JSON](../data/molecular/core_IPs)
+### [Core molecular JSON](core_IPs/)
 **Core Ionization Potentials**  
 Based on the study by [Marie, Burth and Loos (2026)](https://arxiv.org/pdf/2604.05920), this dataset provides high-quality reference data for core-level ionization potentials. This new collection is intended to support benchmarking of methods that target deep core electrons and core spectroscopies (XPS-like transitions).
 
@@ -66,7 +66,7 @@ because equivalent sites could not be distinguished by their orbital populations
 
 ---
 
-### [Double-ionization molecular JSON](../data/molecular/DIPs)
+### [Double-ionization molecular JSON](DIPs/)
 **Valence Double Ionization Potentials (DIPs)**  
 From [Marie *et al.* (2024)](https://doi.org/10.1063/5.0250155), this set includes:
 - **Singlet and triplet DIPs** for 23 molecules

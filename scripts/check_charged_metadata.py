@@ -16,7 +16,7 @@ def main():
     seen = set()
     differences = []
     sectors = {'IP': 0, 'Satellite': 0}
-    for sid, source in valence_references(ROOT / 'data/molecular', BASES):
+    for sid, source in valence_references(ROOT, BASES):
         path, sector, root = (source[key] for key in ('path', 'sector', 'root'))
         values = source['values']
         state = data['states'][sid]

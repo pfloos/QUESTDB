@@ -17,7 +17,7 @@ def main():
     ledger = json.loads((ROOT / 'data/audits/metadata-corrections-2026-12-09.json').read_text())
     rows = {}
     counts_by_collection = {}
-    for record in molecular_documents(ROOT / 'data/molecular'):
+    for record in molecular_documents(ROOT):
         group = record['collection']
         if group not in NEUTRAL_COLLECTIONS:
             continue

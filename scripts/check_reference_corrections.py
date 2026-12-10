@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "website"))
-from molecular_data import NEUTRAL_COLLECTIONS, curated, state_transitions
+from molecular_data import NEUTRAL_COLLECTIONS, collection_path, curated, state_transitions
 
 STEP = Decimal("0.001")
 
@@ -21,7 +21,7 @@ def main():
     adc_count = 0
     dip_results = {}
     for group in (*NEUTRAL_COLLECTIONS, "DIPs"):
-        for path in sorted((ROOT / "data/molecular" / group).glob("*.json")):
+        for path in sorted((ROOT / collection_path(group)).glob("*.json")):
             for state, transition in state_transitions(load(path)):
                 if group == "DIPs":
                     for item in transition["results"]:
