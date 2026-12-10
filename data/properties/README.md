@@ -172,3 +172,8 @@ these values into one-photon statistics or infer state assignments across
 methods. For example, the ethylene Rydberg row appears as 1B₁g in the
 main tables and 1B₂g in S5 and S7. Both labels remain as printed. The
 source's statistical summary tables and figures remain in the supplement.
+
+The [method comparison audit](../audits/naim-two-photon-comparison.md) reconstructs
+S8–S10 from the printed source cells. The Properties download contains the
+published statistics, the reconstructed values and assignments, and results
+under a more conservative matching rule.

@@ -57,6 +57,7 @@ async function openProperties() {
             ["JSON schema", "data/v2/molecule.schema.json"],
             ["ESA source geometries", "downloads/QUESTDB-ESA-geometries.zip"],
             ["Two-photon strengths and geometries", "data/v2/naim-2024-two-photon.json"],
+            ["Two-photon method comparison audit", "data/v2/naim-two-photon-comparison-audit.json"],
             ["FCI source geometries", "downloads/QUESTDB-FCI-geometries.zip"],
             ["2021 property geometries", "downloads/QUESTDB-Properties-2021-geometries.zip"],
             ["FCI geometries and HF energies", "data/v2/fci-geometries.json"],
