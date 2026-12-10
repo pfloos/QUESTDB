@@ -54,27 +54,22 @@
             "path": "data/json/MAIN/Hydrogen_chloride.json",
             "state_id": "bbb99fa9ad5f3cb9101b",
             "field": "%T1 [CC3/AVTZ]"
-          }
-        },
-        {
-          "observable": "single_excitation_percent",
-          "value": 94.3,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "X4",
-            "original": 94.3,
-            "method_header": "%T1 (CC3/AVTZ)",
-            "method_header_cell": "X3",
-            "software_label": "Dalton"
-          }
+          },
+          "additional_sources": [
+            {
+              "path": "data/xlsx/QUEST-Main.xlsx",
+              "sheet": "Hydrogen chloride",
+              "row": 4,
+              "label": "Pi (Val, wCT, n-sigma*)",
+              "multiplicity": 1,
+              "fluorescence": false,
+              "cell": "X4",
+              "original": 94.3,
+              "method_header": "%T1 (CC3/AVTZ)",
+              "method_header_cell": "X3",
+              "software_label": "Dalton"
+            }
+          ]
         },
         {
           "observable": "computational_symmetry",
@@ -1292,27 +1287,22 @@
             "path": "data/json/MAIN/Hydrogen_chloride.json",
             "state_id": "bbb99fa9ad5f3cb9101b",
             "field": "f [LR-CC3/AVTZ]"
-          }
-        },
-        {
-          "observable": "oscillator_strength",
-          "value": 0.055,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Y4",
-            "original": "f=0.055",
-            "method_header": "LR-CC3/AVTZ",
-            "method_header_cell": "Y3",
-            "software_label": "Dalton"
-          }
+          },
+          "additional_sources": [
+            {
+              "path": "data/xlsx/QUEST-Main.xlsx",
+              "sheet": "Hydrogen chloride",
+              "row": 4,
+              "label": "Pi (Val, wCT, n-sigma*)",
+              "multiplicity": 1,
+              "fluorescence": false,
+              "cell": "Y4",
+              "original": "f=0.055",
+              "method_header": "LR-CC3/AVTZ",
+              "method_header_cell": "Y3",
+              "software_label": "Dalton"
+            }
+          ]
         }
       ]
     }

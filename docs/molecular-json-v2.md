@@ -97,6 +97,13 @@ basis takes precedence. TBE references retain their construction and safety
 annotations. Method results, references and transition properties remain
 separate. State properties describe the state rather than a transition.
 
+A measurement can carry `additional_sources` when the same value appears at
+multiple source locations. A state or transition can also carry `property_records`.
+Each link identifies a standalone record by its repository `path`, `record_id`,
+and canonical `geometry_id`. The published dataset is available under `data/v2/`
+using the same filename. Values derived from supplemental tables are included
+in that published dataset.
+
 `printed_value` and the website display neutral excitations and valence
 ionizations to three decimal places in eV, and core ionizations to two.
 DIPs are displayed to three decimal places. Presentation uses decimal

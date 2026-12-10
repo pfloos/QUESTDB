@@ -134,6 +134,13 @@
             "number",
             "null"
           ]
+        },
+        "additional_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "uniqueItems": true
         }
       },
       "allOf": [
@@ -324,6 +331,13 @@
               "type": "boolean"
             }
           }
+        },
+        "property_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property_record"
+          },
+          "uniqueItems": true
         }
       },
       "allOf": [
@@ -398,6 +412,13 @@
         },
         "orbital_character": {
           "$ref": "#/$defs/orbital_character"
+        },
+        "property_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/property_record"
+          },
+          "uniqueItems": true
         }
       },
       "allOf": [
@@ -623,6 +644,29 @@
           }
         }
       ],
+      "additionalProperties": false
+    },
+    "property_record": {
+      "type": "object",
+      "required": [
+        "path",
+        "record_id",
+        "geometry_id"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^data/properties/[a-z0-9-]+\\.json$"
+        },
+        "record_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
       "additionalProperties": false
     }
   },

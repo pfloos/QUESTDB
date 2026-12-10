@@ -10,6 +10,7 @@ import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from structured import write_structured
+from validation import validate_property_records
 from molecular_views import collection_rows, write_collection_indexes
 from molecular_data import ENERGY_DECIMALS, molecular_documents, state_transitions, read_json
 from detailed import write_calculations
@@ -213,6 +214,7 @@ def main():
                            if args.with_workbooks else None)
     retired_sources = read_json(ROOT / "data/audits/retired-json-sources.json")
     structured = write_structured(assets, records, revision, retired_sources, detailed, valence_annotations)
+    validate_property_records(ROOT, records)
     if args.molecular_export_only:
         return
     neutral_transitions = {group: [] for group in NEUTRAL}

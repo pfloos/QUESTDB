@@ -14,7 +14,14 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": []
+      "properties": [],
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-ground-dipoles.json",
+          "record_id": "properties2021-13415a1885a63150",
+          "geometry_id": "water"
+        }
+      ]
     },
     {
       "id": "3796fc1fe878f20367e1",
@@ -53,7 +60,22 @@
             "path": "data/json/MAIN/Water.json",
             "state_id": "3796fc1fe878f20367e1",
             "field": "%T1 [CC3/AVTZ]"
-          }
+          },
+          "additional_sources": [
+            {
+              "path": "data/xlsx/QUEST-Main.xlsx",
+              "sheet": "Water",
+              "row": 4,
+              "label": "B1 (Ryd, n-3s)",
+              "multiplicity": 1,
+              "fluorescence": false,
+              "cell": "X4",
+              "original": 93.4,
+              "method_header": "%T1 (CC3/AVTZ)",
+              "method_header_cell": "X3",
+              "software_label": "Dalton"
+            }
+          ]
         }
       ],
       "spatial_symmetry": {
@@ -63,7 +85,14 @@
         "reflection": null,
         "primes": 0
       },
-      "symmetry_root": null
+      "symmetry_root": null,
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-excited-dipoles.json",
+          "record_id": "properties2021-b1e53bad82afeb06",
+          "geometry_id": "water"
+        }
+      ]
     }
   ],
   "transitions": [
@@ -131,7 +160,34 @@
             "path": "data/json/MAIN/Water.json",
             "state_id": "3796fc1fe878f20367e1",
             "field": "f [LR-CC3/AVTZ]"
-          }
+          },
+          "additional_sources": [
+            {
+              "path": "data/xlsx/QUEST-Main.xlsx",
+              "sheet": "Water",
+              "row": 4,
+              "label": "B1 (Ryd, n-3s)",
+              "multiplicity": 1,
+              "fluorescence": false,
+              "cell": "Y4",
+              "original": "f=0.054",
+              "method_header": "LR-CC3/AVTZ",
+              "method_header_cell": "Y3",
+              "software_label": "Dalton"
+            }
+          ]
+        }
+      ],
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-strengths.json",
+          "record_id": "properties2021-2dd2098bcc08734d",
+          "geometry_id": "water"
+        },
+        {
+          "path": "data/properties/esa-ground-absorption.json",
+          "record_id": "esa-818fea81041fa21e",
+          "geometry_id": "water"
         }
       ]
     }
