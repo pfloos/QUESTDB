@@ -96,7 +96,7 @@ function updatePropertyLevels() {
     const levels = [...new Set(activePropertyRows.flatMap(t => t.results.filter(r => r.observable === observable).map(propertyLevel)))];
     byId("property-level").replaceChildren(...levels.map(key => {
         const [method, basis, response] = JSON.parse(key);
-        return option(`${method} / ${basis}${response ? ` · orbital-${response}` : ""}`, key);
+        return option(`${displayMethod(method)} / ${basis}${response ? ` · orbital-${response}` : ""}`, key);
     }));
     const dataset = byId("property-dataset").value;
     const preferred = activePropertyPreferred ?? (dataset === "fci-2023" ? ["CCSD", "aug-cc-pVTZ"]
@@ -216,7 +216,7 @@ async function loadStateProperties(row, generation) {
         for (const item of properties) {
             const labels = {oscillator_strength: "Oscillator strength", single_excitation_percent: "Single excitation character",
                 spatial_extent: "Spatial extent (source convention)", computational_symmetry: "Computational symmetry", source_diagnostic: "Source diagnostic", spin_squared: "Spin squared", orbital_assignment: "Orbital assignment"};
-            list.append(element("dt", `${labels[item.observable] ?? item.observable}${item.point_group ? ` (${item.point_group})` : ""}${item.component ? ` · component ${item.component}` : ""} · ${item.method ?? "Unspecified method"}${item.basis ? ` / ${item.basis}` : ""}`));
+            list.append(element("dt", `${labels[item.observable] ?? item.observable}${item.point_group ? ` (${item.point_group})` : ""}${item.component ? ` · component ${item.component}` : ""} · ${displayMethod(item.method) ?? "Unspecified method"}${item.basis ? ` / ${item.basis}` : ""}`));
             const value = element("dd", `${item.value}${item.unit && item.unit !== "1" ? ` ${item.unit}` : ""} `);
             const link = element("a", item.source.cell ? `${item.source.sheet} · ${item.source.cell}` : "Source");
             link.href = sourceLink(item.source.path, "blob", item.sourceRevision);

@@ -23,6 +23,12 @@ function element(tag, text) {
     return node;
 }
 
+function displayMethod(method) {
+    return typeof method === "string" ? method
+        .replace(/\bDelta\b/g, "Δ")
+        .replace(/G([01])W([01])/g, (_, g, w) => `G${"₀₁"[g]}W${"₀₁"[w]}`) : method;
+}
+
 function option(label, value) {
     const node = element("option", label);
     node.value = value;
@@ -40,6 +46,7 @@ function transitionTypeLabel(code) {
     const labels = {
         ppi: "π → π*", npi: "n → π*", spi: "σ → π*",
         nsi: "n → σ*", psi: "π → σ*", nspi: "(n/σ) → π*",
+        pis: "π → σ", ns: "n → σ",
         "n3p/ppi": "n → 3p / π → π* (mixed)",
         dou: "Double excitation", unspecified: "Unspecified",
     };
@@ -373,7 +380,7 @@ const facetValues = {
 const facetLabels = {collection: "Collection", method: "Method", basis: "Basis set", character: "Character",
     spin: "Multiplicity", type: "Transition type", transition: "Transition"};
 const facetFormats = {collection: collectionName, character: value => characterNames[value] ?? value,
-    spin: value => spinNames[value] ?? value, type: transitionTypeLabel};
+    spin: value => spinNames[value] ?? value, type: transitionTypeLabel, method: displayMethod};
 const exploreFilters = Object.fromEntries(Object.keys(facetValues).map(key =>
     [key, createFilter(byId(key), facetLabels[key], () => { page = 0; renderExplore(); })]));
 const columns = ["Molecule", "State", "Collection", "Character", "Method", "Basis", "Energy (eV)",
@@ -436,6 +443,7 @@ function renderExplore() {
             const td = element("td");
             if (index === 0) td.append(moleculeLink(row));
             else if (index === 1) td.append(stateButton(row));
+            else if (index === 4) td.textContent = displayMethod(value) || "—";
             else if (index >= 6 && index <= 8) td.textContent = energyText(row, value);
             else td.textContent = typeof value === "number" ? fixed(value) : value || "—";
             tr.append(td);
@@ -482,7 +490,7 @@ function energyMatrix(row, calculations) {
     const body = element("tbody");
     for (const method of methods) {
         const tr = element("tr");
-        tr.append(element("td", method));
+        tr.append(element("td", displayMethod(method)));
         for (const basis of bases) {
             const result = calculations.find(entry => entry.method === method && entry.basis === basis);
             const cell = element("td", energyText(row, result?.energy));
@@ -525,7 +533,7 @@ async function showDetails(row, benchmarkFields = null) {
         ...Object.fromEntries(["TBE/AVTZ", "TBE/AVQZ"]
             .filter(field => Number.isFinite(row.fields[field]))
             .map(field => [field, energyText(row, row.fields[field])])),
-        ...Object.fromEntries(row.curatedCalculations.map(result => [result.field, energyText(row, result.energy)])),
+        ...Object.fromEntries(row.curatedCalculations.map(result => [displayMethod(result.field), energyText(row, result.energy)])),
     } : {
         "Source state": row.state,
         ...(row.coreTarget ? {"Ionized element": row.coreTarget.element, "Atomic orbital character": row.coreTarget.atomic_shell,
@@ -533,9 +541,9 @@ async function showDetails(row, benchmarkFields = null) {
             "Site assignment": row.coreTarget.assignment_ambiguous ? "Ambiguous; see source provenance" : "Source-assigned",
             "Target provenance": row.coreTarget.provenance} : {}),
         ...(row.stateDescription ? {"Electronic state": stateOptionText(row.electronicStateLabel),
-            "Dominant configuration (source notation)": row.stateDescription.configuration.label,
+            "Dominant configuration": row.stateDescription.configuration.label,
             "Assignment source": `10.1021/acs.jctc.4c00216, Table ${row.stateDescription.source.published_table}`,
-            ...(row.stateDescription.source_label_review_notes.length ? {"Source label review": row.stateDescription.source_label_review_notes.join(" ")} : {})} : {}), Method: row.method, Basis: normalizedBasis(row.basis), Root: row.root,
+            ...(row.stateDescription.source_label_review_notes.length ? {"Source label review": row.stateDescription.source_label_review_notes.join(" ")} : {})} : {}), Method: displayMethod(row.method), Basis: normalizedBasis(row.basis), Root: row.root,
         "Energy (eV)": energyText(row, row.energy), Z: row.weight, "Uncertainty (eV)": row.uncertainty,
     };
     function fieldsList(fields) {
@@ -630,7 +638,7 @@ function loadExplore() {
         }
         exploreRows = data.flat().sort((a, b) => alphabetical.compare(a.name, b.name)).map(row => ({
             ...row, calculations: computations(row),
-            search: normal([systemText(row), row.state, row.electronicStateLabel, row.stateDescription?.configuration.label, row.coreTarget?.orbital_label, row.type, row.source, row.method,
+            search: normal([systemText(row), row.state, row.electronicStateLabel, row.stateDescription?.configuration.label, row.coreTarget?.orbital_label, row.type, row.source, row.method, displayMethod(row.method),
                 ...molecules[row.moleculeId].aliases].join(" ")),
         }));
         for (const [key, values] of Object.entries(facetValues)) {

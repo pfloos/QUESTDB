@@ -33,6 +33,7 @@ function install(source, start, end) {
     vm.runInContext(source.slice(source.indexOf(start), source.indexOf(end)), context);
 }
 
+install(app, "function displayMethod(", "function option(");
 install(app, "function sourceLink(", "function stateParts(");
 install(app, "function stateParts(", "function normal(");
 install(app, "function fixed(", "function systemText(");
@@ -64,6 +65,8 @@ async function main() {
     assert.equal(vm.runInContext('stateOptionText("1 ^2 B_1")', context), "1 ²B₁");
     assert.equal(vm.runInContext('stateOptionText("1 ^2 Σ_g^+")', context), "1 ²Σ(g)⁺");
     assert.equal(vm.runInContext('stateOptionText("^1 A_1")', context), "¹A₁");
+    assert.equal(vm.runInContext('displayMethod("Delta ROHF")', context), "Δ ROHF");
+    assert.equal(vm.runInContext('displayMethod("BSE/G0W0@HF")', context), "BSE/G₀W₀@HF");
     assert.equal(vm.runInContext('energyText({collection: "core_IPs"}, 539.865)', context), "539.87");
     assert.equal(vm.runInContext('energyText({collection: "valence_IPs"}, 15.2375)', context), "15.238");
     assert.equal(vm.runInContext('energyText({collection: "MAIN"}, 7.5)', context), "7.500");

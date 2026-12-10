@@ -51,7 +51,8 @@ def transition_character(code):
         return dict(result, kind='double_excitation')
     known = {'ppi': (['pi'], ['pi*']), 'npi': (['n'], ['pi*']),
              'spi': (['sigma'], ['pi*']), 'nsi': (['n'], ['sigma*']),
-             'psi': (['pi'], ['sigma*']), 'nspi': (['n', 'sigma'], ['pi*'])}
+             'psi': (['pi'], ['sigma*']), 'nspi': (['n', 'sigma'], ['pi*']),
+             'pis': (['pi'], ['sigma']), 'ns': (['n'], ['sigma'])}
     for component in code.split('/'):
         if component in known:
             initial, final = known[component]

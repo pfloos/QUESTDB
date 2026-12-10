@@ -14,6 +14,7 @@ const context=vm.createContext({console,byId:id=>ids[id],element:(tag,text)=>new
  snapshotUrl:path=>path,json:async path=>JSON.parse(fs.readFileSync('data/properties/'+path.split('/').pop(),'utf8'))});
 const app=fs.readFileSync('website/app.js','utf8');
 vm.runInContext(app.slice(app.indexOf("function stateParts("), app.indexOf("function normal(")),context);
+vm.runInContext(app.slice(app.indexOf("function displayMethod("), app.indexOf("function option(")),context);
 vm.runInContext(fs.readFileSync('website/properties.js','utf8'),context);
 (async()=>{
  await vm.runInContext('openProperties()',context);

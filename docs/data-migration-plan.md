@@ -38,21 +38,14 @@ inputs must come from the Git repository, not chat attachments.
   method labels, with the original headers preserved. The Properties view
   displays symmetry indices, reported multiplicities, source roots and
   geometry indices according to each dataset's convention.
-- [ ] **P5 — Resolve source ambiguities.** Four Pople basis headers were
-  resolved as `6-31+G*` (QUEST-Main, Carbon dimer&trimer U3,
-  Difluorodiazirine L3 and Furofuran C3, and QUEST-Chrom, Coumarin F3).
-  The workbook formulas confirm aug-cc-pVQZ for the HPO, HPS and HSiF
-  `TBE/VQZ` cells. Table 3 of the [QUEST#4 paper](https://doi.org/10.1021/acs.jctc.0c00227)
-  confirms `6-31+G*` for the CO⁺ `Pop` column and aug-cc-pVTZ for the H₂BO
-  and NH₂ `AVT2` columns. The HNC CCSDTQP, nitroxyl CCSDTQ, and naphthalimide
-  CCSD headers now resolve to `6-31+G*`. Indacene D3 remains unresolved.
-  The [workbook audit](../data/audits/detailed-workbook-import-2026-12-09.md)
-  records the basis evidence. The comparison
-  report includes nine differences exposed by matching the no-IPEA aliases
-  against the curated values. Also review eight valence-reference differences, nine
-  charged-label entries, neutral character codes `pis`, `ns` and `ppi/nsp`,
-  and the 2021 statistical conventions. Preserve uncertainty when the source
-  requires interpretation.
+- [ ] **P5 — Resolve source ambiguities.** The [P5 audit](../data/audits/p5-source-review.md)
+  records the published resolution of five no-IPEA differences, the review
+  of all 52 rows in the 2021 S13/S17 statistical tables, and the resolved
+  carbon-dimer character codes and C₃ᵥ configuration labels. The remaining
+  inputs are the Indacene D3 basis, four CNO no-IPEA values, the extra
+  Formamide `nsp` component, and the original records needed to resolve
+  eight valence-reference differences, six printed charged-state label
+  issues, and the unassigned core-IP output.
 - [ ] **P6 — Multireference information.** Integrate active spaces, state
   averaging, frozen-core choices, IPEA/level shifts and settings variants.
   Complete CuCl/CuH integration beyond the selected cross-checked tables.

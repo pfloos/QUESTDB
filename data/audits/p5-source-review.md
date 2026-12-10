@@ -1,0 +1,45 @@
+# P5 source review
+
+The basis set for Indacene D3 is still unverified. Its workbook describes
+the source calculations as unpublished. The small-basis header remains
+unresolved pending the original input or output.
+
+## CASPT2 and CASPT3 without IPEA
+
+[Table 1 of the doubles benchmark](https://doi.org/10.1021/acs.jctc.4c00410)
+corroborates three workbook energies and two curated energies at
+aug-cc-pVTZ. For cyclopentadienone, the former curated 5.018 eV is the
+published IPEA result. The original workbook cells and historical source
+locators are retained. The four CNO discrepancies require the original
+active spaces, state averaging, and root assignments for the compared
+calculations.
+
+| Molecule and state | Method | Historical curated (eV) | Workbook (eV) | Reviewed value (eV) |
+| --- | --- | ---: | ---: | ---: |
+| Cyclopentadiene singlet A₁ | CASPT2 | 6.130 | 6.249 (`V23`) | 6.249 |
+| Cyclopentadiene singlet A₁ | CASPT3 | 6.500 | 6.558 (`X23`) | 6.558 |
+| Cyclopentadienone singlet B₁ | CASPT3 | 5.018 | 5.008 (`X20`) | 5.008 |
+| Nitrous acid singlet A′ | CASPT2 | 7.970 | 7.978 (`V22`) | 7.970 |
+| Nitrous acid singlet A′ | CASPT3 | 7.945 | 7.969 (`X22`) | 7.945 |
+| CNO quartet Σ⁺ | CASPT2 | 5.484 | 5.263 (`L28`) | Pending |
+| CNO quartet Σ⁺ | CASPT3 | 5.756 | 5.766 (`P28`) | Pending |
+| CNO quartet Σ⁻ | CASPT2 | 5.916 | 7.006 (`L31`) | Pending |
+| CNO quartet Σ⁻ | CASPT3 | 6.580 | 7.343 (`P31`) | Pending |
+
+The online comparison retains the curated results for the outstanding
+disagreements, with the original workbook results present in the archive.
+
+## Neutral and charged labels
+
+The `Carbon dimer&trimer` worksheet identifies `pis` as π → σ in rows 4 and 7 (singlet and triplet Πᵤ), and `ns` as n → σ in row 8
+(triplet Σᵤ⁺). The Formamide row 9 workbook label and the original paper
+identify π → π* character. Corroboration is needed for the additional
+`nsp` component in the repository's `ppi/nsp` code.
+
+The [valence audit](valence-state-metadata-2026-12-09.md) records the
+eight unchanged reference differences, the three cleaned C₃ᵥ
+configurations, and the six remaining source-label issues. The unassigned
+core-IP output has insufficient provenance for a molecule/site/method
+assignment. The [S13 and S17 audit](property-statistics-2021-2026-12-09.md)
+documents the source statistical headings, missing EOM-CC3 values and
+the separate component and magnitude conventions.

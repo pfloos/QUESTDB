@@ -111,7 +111,7 @@ async function loadBenchmark(params = new URLSearchParams()) {
         filters.spin.options(sorted(benchRows.map(({row}) => row.spin)), value => spinNames[value] ?? value);
         filters.character.options(sorted(benchRows.map(({row}) => row.character)), value => characterNames[value] ?? value);
         filters.type.options(sorted(benchRows.map(({row}) => transitionType(row))), transitionTypeLabel);
-        filters["method-list"].options(methods);
+        filters["method-list"].options(methods, displayMethod);
         filters.basis.options(bases);
         filters.spec.options(methodOptions.map(spec => spec.key), methodLabel);
         get("safe-label").hidden = !neutral || !benchRows.some(({row}) => row.safe != null);
@@ -218,7 +218,7 @@ function renderBenchmark() {
     }));
     get("stats").replaceChildren(...benchStats.map(item => {
         const tr = element("tr");
-        for (const value of [`${item.method} · ${item.basis}`, `${item.coverage} / ${item.eligible}`, item.n,
+        for (const value of [`${displayMethod(item.method)} · ${item.basis}`, `${item.coverage} / ${item.eligible}`, item.n,
             fixed(item.bias), fixed(item.mae), fixed(item.rmse), fixed(item.median)]) tr.append(element("td", value));
         return tr;
     }));
@@ -234,7 +234,7 @@ function renderBenchmark() {
 
 function methodLabel(key) {
     const [method, basis] = JSON.parse(key);
-    return `${method} · ${basis}`;
+    return `${displayMethod(method)} · ${basis}`;
 }
 
 function inspectBenchmark(index) {

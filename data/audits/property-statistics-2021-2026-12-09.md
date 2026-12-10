@@ -16,4 +16,22 @@ Independent length-gauge oscillator-strength MSE/MAE values from Table S13 are a
 
 The source geometry heading “Ethylene (C2H2)” in Section S7.9 is retained in provenance. Its atom list contains two carbon and four hydrogen atoms and matches canonical ethylene. The database uses the coordinate composition, C2H4.
 
+## Full-table cross-check
+
+Recalculation from Tables S14–S15 reproduces the six statistics for all 17
+S17 rows within 0.001 D when using signed source-value differences for
+MAE, sample SDE and RMS, and differences of magnitudes for MSE and the
+extrema. The printed CCSD EOM and orbital-unrelaxed LR headings are swapped
+relative to the raw tables. S14 and the S16 software comparison identify
+the dipole columns independently. The archive follows the raw table labels.
+
+Recalculation of S13 uses each method's printed gauge and the length-gauge
+TBE. S13's four ADC(2) statistics rows cycle through the wrong method/gauge
+headings. The apparent order is LR length, LR velocity, LR mixed, and ISR
+length, while the printed headings start with ISR length. The raw S11
+headers determine the archived assignments. EOM-CC3 has three missing
+results in S11. Its S13 row is reproduced with the 31 finite values,
+despite the table's overall 34-transition caption. With these distinctions,
+the 35 S13 statistics rows agree within 0.001 using printed source precision.
+
 [Primary article](https://doi.org/10.1021/acs.jctc.0c01228) · [Supplement](https://doi.org/10.1021/acs.jctc.0c01228.s001) · [Import conventions](../properties/README.md).
