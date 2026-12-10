@@ -115,11 +115,13 @@ state without an independent energy/character match.
 python -P scripts/import_properties_2021.py /path/to/ct0c01228_si_001.pdf
 ```
 
-The website's oscillator-strength dataset also includes the
-[water basis study](properties-2021-water-s18.json) from Table S18. The study
-reports length, velocity and mixed gauges for two water states and spans
+The website's oscillator-strength and excited-state dipole datasets include
+the water basis study from [Table S18](properties-2021-water-s18.json) and
+[Tables S19–S22](properties-2021-water-s19-s22.json). The study spans
 aug-cc-pVDZ through aug-cc-pV5Z. The publication build joins it to the primary
-benchmark. The remaining tables are inventoried in `sources.json`.
+benchmark and cites the supplementary tables. The source transcription records
+the OU–OR differences from S21 and the two disputed CCSDT values in S20. See the
+[audit](../audits/one-photon-review.md) for the publication decisions.
 
 ## Published oscillator-strength review
 
