@@ -11,6 +11,64 @@ def load(name):
     return json.loads((ROOT / 'data/properties' / (name + '.json')).read_text())
 
 
+def check_reference_construction(geometry_ids):
+    scopes = ('ground-dipoles', 'excited-dipoles', 'strengths', 'excitation-energies')
+    datasets = {f'properties-2021-{scope}': {
+        record['id']: record for record in load(f'properties-2021-{scope}')['records']
+    } for scope in scopes}
+    energies = datasets['properties-2021-excitation-energies']
+    if len(energies) != 46 or len({record['molecule'] for record in energies.values()}) != 18:
+        raise ValueError('Incomplete Table S6 state coverage')
+    for number, record in enumerate(energies.values(), 1):
+        results = record['results']
+        if (len(results) != 12 or len({result['method'] for result in results}) != 12
+                or record['geometry_id'] not in geometry_ids):
+            raise ValueError('Incomplete S6 method or geometry coverage')
+        for column, value in enumerate(results, 1):
+            expected = dict(table='S6', pdf_page=13, table_row=number, value_column=column)
+            if (value['source'] != expected or value['basis'] != 'aug-cc-pVTZ'
+                    or value['unit'] != 'eV' or value['observable'] != 'energy'
+                    or value['value'] != float(value['printed_value'])):
+                raise ValueError('Invalid Table S6 value or provenance')
+    checks = {'properties2021-energy-s6-01': '6.410', 'properties2021-energy-s6-15': '8.037',
+              'properties2021-energy-s6-46': '9.966'}
+    for identifier, printed in checks.items():
+        if next(r['printed_value'] for r in energies[identifier]['results'] if r['method'] == 'CC3') != printed:
+            raise ValueError(f'Unexpected CC3 anchor for {identifier}')
+
+    study = load('properties-2021-reference-construction')
+    counts = dict(same_as=0, compare_with=0, numeric=0, cbs=0)
+    for table, expected_rows in zip(study['tables'], (14, 9, 9, 14, 14), strict=True):
+        if len(table['rows']) != expected_rows or table['geometry_id'] not in geometry_ids:
+            raise ValueError('Incomplete reference-construction table')
+        for row in table['rows']:
+            for column, cell in zip(table['columns'], row['cells'], strict=True):
+                if cell is None:
+                    continue
+                if isinstance(cell, str):
+                    kind = 'cbs' if row['basis'] == 'CBS' else 'numeric'
+                    numbers = cell.split('±')
+                    if len(numbers) != (2 if kind == 'cbs' else 1) or not all(math.isfinite(float(v)) for v in numbers):
+                        raise ValueError('Invalid printed value in reference construction')
+                    counts[kind] += 1
+                    continue
+                kind = 'same_as' if 'same_as' in cell else 'compare_with'
+                counts[kind] += 1
+                link = cell[kind]
+                record = datasets[link['dataset']][link['record_id']]
+                if (record['geometry_id'] != table['geometry_id'] or record['source_state_label'] != column['state']
+                        or record['source_symmetry_occurrence'] != column['occurrence']):
+                    raise ValueError('Reference-construction link points to a different property state')
+                options = [r for r in record['results'] if r['observable'] == column['observable']
+                           and r['source']['table'] == link['table'] and r['source']['value_column'] == link['value_column']]
+                if len(options) != 1 or options[0]['basis'] != row['basis'] or options[0]['unit'] != column['unit']:
+                    raise ValueError('Reference-construction link does not resolve uniquely')
+                if kind == 'compare_with' and float(cell['printed_value']) == options[0]['value']:
+                    raise ValueError('An exact repeat was classified as a source difference')
+    if counts != dict(same_as=126, compare_with=3, numeric=314, cbs=10):
+        raise ValueError(f'Unexpected reference-construction coverage: {counts}')
+
+
 def main():
     geometries = {g['id']: g for g in load('esa-geometries')['geometries']}
     for scope, expected in [('ground-absorption', 71), ('ground-geometry', 53),
@@ -86,6 +144,7 @@ def main():
             raise ValueError(f'ESA statistics disagree with corrected Table S44 for {method}')
     # Independent primary table counts, source frames and orbital-response/gauge identities.
     geometry_ids = {g['id'] for g in properties_2021_geometries}
+    check_reference_construction(geometry_ids)
     for scope, rows, measurements in [('ground-dipoles', 16, 568), ('excited-dipoles', 40, 1440), ('strengths', 34, 1224)]:
         dataset = load('properties-2021-' + scope)
         records = dataset['records']

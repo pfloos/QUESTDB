@@ -41,6 +41,8 @@ async function openProperties() {
         byId("property-observable").value = data.default_observable ?? (dataset === "fci-2023" ? "dipole_moment_magnitude" : "oscillator_strength");
         byId("property-description").textContent = dataset === "esa-ground-absorption"
             ? "Ground-state absorption from the corrected Širůček supplement. Shared strengths appear in the Sarkar dataset with both citations. Confirmed symmetry-forbidden zeros are omitted."
+            : dataset === "properties-2021-excitation-energies"
+            ? "Vertical excitation energies from Sarkar et al., Table S6. Errors use the theoretical best estimates printed in the same table. Repeated state symmetries are numbered by their order in the table."
             : dataset === "properties-2021-strengths"
             ? "The Sarkar oscillator-strength benchmark at aug-cc-pVTZ and the water basis study through aug-cc-pV5Z. Errors use the published length-gauge TBE at aug-cc-pVTZ."
             : dataset === "properties-2021-excited-dipoles"
@@ -60,6 +62,9 @@ async function openProperties() {
             ["2021 property geometries", "downloads/QUESTDB-Properties-2021-geometries.zip"],
             ["FCI geometries and HF energies", "data/v2/fci-geometries.json"],
         ];
+        if (dataset.startsWith("properties-2021")) downloads.push(
+            ["Reference calculations (Tables S1–S5)", "data/v2/properties-2021-reference-construction.json"],
+        );
         if (manifest.structured.workbooks) downloads.push(
             ["All workbook cells", "data/QUESTDB-workbook-cells.zip"],
             ["Assignment report", "data/workbook-reconciliation.json"],

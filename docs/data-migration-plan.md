@@ -53,11 +53,12 @@ inputs must come from the Git repository, not chat attachments.
 - [ ] **P6 — Multireference information.** Integrate active spaces, state
   averaging, frozen-core choices, IPEA/level shifts and settings variants.
   Complete CuCl/CuH integration beyond the selected cross-checked tables.
-- [ ] **P7 — Remaining one-photon/property tables.** Import the 2021
-  reference-construction and software comparisons (S1–S6, S8, S16) and
-  additional Chrayteh reference-paper data. The water strengths and dipoles
-  from S18–S22 are integrated and source-matched. Two disputed S20 cells are
-  pending confirmation. See the [one-photon audit](../data/audits/one-photon-review.md).
+- [ ] **P7 — Remaining one-photon/property tables.** Import Sarkar S8 and S16
+  software comparisons and additional Chrayteh reference-paper data. Review the
+  CASPT2 and literature rows of S1–S5. The CC/TBE blocks of those tables, S6
+  vertical excitation energies, and S18–S22 water data are integrated. Two
+  disputed S20 cells are pending confirmation. See the
+  [one-photon audit](../data/audits/one-photon-review.md).
 - [ ] **P8 — Corrected two-photon absorption.** Verify primary reference values,
   polarization/normalization and units, then import with resonance, assignment,
   combined-state and non-Hermitian sign flags; expose reviewed comparisons.
@@ -65,7 +66,7 @@ inputs must come from the Git repository, not chat attachments.
   model to standalone property datasets. Bind paper-local electronic states to
   canonical QUEST states only with corroborated quantum numbers, energies and
   character. Preserve alternative geometries and source frames explicitly.
-  The molecular JSON now links 23 reviewed property records for water,
+  The molecular JSON now links 26 reviewed property records for water,
   diazirine, diazomethane, formaldehyde, and ketene. The remaining records still
   need individual review. See the [one-photon audit](../data/audits/one-photon-review.md).
 - [ ] **P10 — Exhaustive coverage inventory.** Account for every source

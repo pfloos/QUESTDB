@@ -93,9 +93,11 @@ are transcribed from the published supplement with original printed precision:
 | `properties-2021-ground-dipoles.json` | S7 and S9 | 16 GS dipoles |
 | `properties-2021-excited-dipoles.json` | S14–S15 | 40 ES dipoles |
 | `properties-2021-strengths.json` | S10–S12 | 34 oscillator strengths |
+| `properties-2021-excitation-energies.json` | S6 | 46 excited states, 552 energies |
+| `properties-2021-reference-construction.json` | S1–S5, coupled-cluster and TBE blocks | Five molecules, 453 populated cells |
 | `properties-2021-geometries.json` | S7.1–S7.18 | 18 source structures |
 
-Every calculation has an explicit aug-cc-pVTZ basis, as specified by main-article
+The primary benchmark calculations use aug-cc-pVTZ as specified by main-article
 Sections 3.1–3.3. The TBE construction includes incremental CCSDTQ corrections.
 Orbital relaxation (OR/OU), LR/EOM/ISR formalisms, and gauges remain distinct.
 Source dipole signs follow the original coordinate frame; HCF and nitroxyl use
@@ -122,6 +124,13 @@ aug-cc-pVDZ through aug-cc-pV5Z. The publication build joins it to the primary
 benchmark and cites the supplementary tables. The source transcription records
 the OU–OR differences from S21 and the two disputed CCSDT values in S20. See the
 [audit](../audits/one-photon-review.md) for the publication decisions.
+
+Select **Excitation energies (Sarkar et al., 2021)** to compare the S6 calculations
+against the theoretical best estimates printed in S6. The S1–S5 reference
+calculations are downloadable from the Sarkar views. Their CC and TBE blocks
+preserve the printed precision, missing cells, and CBS uncertainties. A
+`same_as` entry points to the exact value in a primary table. A `compare_with`
+entry preserves the printed alternative and its corresponding primary value.
 
 ## Published oscillator-strength review
 
