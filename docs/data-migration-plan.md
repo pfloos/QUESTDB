@@ -60,8 +60,8 @@ inputs must come from the Git repository, not chat attachments.
   of S1–S5, S6 energies, S8 and S16 cross-code dipoles, and S18–S22 water
   data are integrated. The Chrayteh main-article calculated tables and
   supplement are archived, with comparison links and flagged CBS source
-  differences. Review the literature and CASPT2 comparison rows in Sarkar
-  S1–S5 and the two disputed Sarkar S20 strengths. See the
+  differences. Review the group’s CASPT2 calculations in Sarkar S1–S5
+  and the two disputed Sarkar S20 strengths. See the
   [one-photon audit](../data/audits/one-photon-review.md) and
   [Chrayteh audit](../data/audits/chrayteh-main-article-review.md).
 - [x] **P8 — Corrected two-photon absorption.** The Q-CC3 references,
@@ -87,6 +87,11 @@ inputs must come from the Git repository, not chat attachments.
 
 ## Scientific invariants
 
+- Include numerical calculations originating from the Loos and/or Jacquemin
+  groups, including their collaborative work. Third-party calculations and
+  experimental numbers cited in source papers are bibliography or provenance
+  context. The coverage audit records any such values already present so they
+  can be reviewed and removed from the benchmark datasets.
 - Existing reviewed references, energy values, uncertainties and historical
   state IDs must remain traceable. Metadata changes do not authorize replacing
   conflicting energies.
