@@ -129,6 +129,37 @@ class WorkbookAssignmentTests(unittest.TestCase):
         other, = row_measurements(sheet, row, levels, 4, 5, "other.xlsx")
         self.assertIsNone(other["basis"])
 
+    def test_reviewed_pople_headers_preserve_workbook_values(self):
+        root = Path(__file__).resolve().parents[1]
+        cases = {
+            "QUEST-Main.xlsx": [
+                ("HNC", "T3", "CCSDTQP/6-31+G©", "6-31+G*", 8.354),
+                ("Nitroxyl", "Q3", "CCSDTQ/6-31+G()", "6-31+G*", 1.799),
+            ],
+            "QUEST-Chrom.xlsx": [
+                ("Naphthalimide", "C3", "CCSD/6-31+G(s)", "6-31+G*", 4.261),
+                ("Indacene", "D3", "CCSD/6-31+G(s)", None, 1.963),
+            ],
+        }
+        for book, entries in cases.items():
+            path = f"data/xlsx/{book}"
+            workbook = load_workbook(root / path, data_only=True)
+            try:
+                for name, cell, heading, basis, energy in entries:
+                    with self.subTest(sheet=name):
+                        sheet = workbook[name]
+                        header = sheet[cell]
+                        self.assertEqual(header.value, heading)
+                        levels = {header.column: (*split_level(heading), False)}
+                        row = dict(source=dict(row=4, sheet=name), component=None)
+                        item, = row_measurements(sheet, row, levels, 4, 5, path)
+                        self.assertEqual(item["basis"], basis)
+                        self.assertEqual(item["value"], energy)
+                        self.assertEqual(item["source"]["method_header"], heading)
+                        self.assertEqual(item.get("basis_status"), "unresolved" if basis is None else None)
+            finally:
+                workbook.close()
+
     def test_energy_comparison_requires_complete_components(self):
         first = dict(value=3.516, component="1", source={"cell": "L5"})
         second = dict(value=3.483, component="2", source={"cell": "L6"})

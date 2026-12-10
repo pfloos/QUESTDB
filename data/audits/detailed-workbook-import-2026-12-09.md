@@ -47,6 +47,24 @@ ADC(2.5) values are computed from the spreadsheet ADC(2) and ADC(3) parent cells
 when both are available, followed by decimal half-up rounding to three places.
 This avoids incorrect rounding from binary floating-point formula caches.
 
+## Basis-header review
+
+Three workbook columns now resolve to `6-31+G*` (6-31+G(d)). The importer
+keeps the original header and basis label, the workbook cell, and the original
+numerical value.
+
+| Workbook sheet and header | Evidence |
+| --- | --- |
+| QUEST-Main, HNC T3 | Every aug-cc-pVTZ TBE formula in U4:U13 uses the difference between CCSDTQP in T and the explicitly labelled CCSDTQ/6-31+G(d) in Q. The formulas use this same-basis increment to add quintuple excitations. |
+| QUEST-Main, Nitroxyl Q3 | Q5 is 4.535 eV. [Table 1 of the doubles benchmark](https://pfloos.github.io/WEB_LOOS/pub/142.pdf#page=8) identifies 4.535 eV at CCSDTQ/6-31+G*. Workbook formulas X4 and X6 also pair Q with the explicitly labelled CCSDTQP/6-31+G(d) column T. |
+| QUEST-Chrom, Naphthalimide C3 | [Section 2.3 of the chromophore paper](https://doi.org/10.1021/acs.jctc.4c00906) specifies 6-31+G(d), aug-cc-pVDZ, and aug-cc-pVTZ for the coupled-cluster series. The adjacent CCSD columns are explicitly AVDZ and AVTZ. |
+
+QUEST-Chrom, Indacene D3, still has the raw label `CCSD/6-31+G(s)`.
+The repeated spelling suggests the same typographical error as in
+Naphthalimide, but the Indacene sheet identifies the calculations as
+unpublished. The measurements retain an unresolved basis pending direct
+confirmation.
+
 ## Checks
 
 The build runs assignment regression tests, validates the previously reviewed

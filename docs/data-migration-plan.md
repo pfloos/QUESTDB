@@ -44,7 +44,10 @@ inputs must come from the Git repository, not chat attachments.
   The workbook formulas confirm aug-cc-pVQZ for the HPO, HPS and HSiF
   `TBE/VQZ` cells. Table 3 of the [QUEST#4 paper](https://doi.org/10.1021/acs.jctc.0c00227)
   confirms `6-31+G*` for the CO⁺ `Pop` column and aug-cc-pVTZ for the H₂BO
-  and NH₂ `AVT2` columns. Four headers remain unresolved. The comparison
+  and NH₂ `AVT2` columns. The HNC CCSDTQP, nitroxyl CCSDTQ, and naphthalimide
+  CCSD headers now resolve to `6-31+G*`. Indacene D3 remains unresolved.
+  The [workbook audit](../data/audits/detailed-workbook-import-2026-12-09.md)
+  records the basis evidence. The comparison
   report includes nine differences exposed by matching the no-IPEA aliases
   against the curated values. Also review eight valence-reference differences, nine
   charged-label entries, neutral character codes `pis`, `ns` and `ppi/nsp`,
