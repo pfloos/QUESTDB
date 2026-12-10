@@ -2,7 +2,8 @@ from pathlib import Path
 import unittest
 
 from molecular_data import AVTZ, read_json
-from property_publication import consolidate_main_strengths, finite_strengths, review_ground_absorption
+from property_publication import (add_water_basis_study, consolidate_main_strengths, finite_strengths,
+                                  review_ground_absorption)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,3 +38,22 @@ class PropertyPublicationTest(unittest.TestCase):
         different = finite_strengths(rows['Diazirine', '1B1'])[('LR-CC3', AVTZ, 'velocity', '1')]
         self.assertEqual(different['value'], 0.003)
         self.assertTrue(any(result['observable'] == 'energy' for result in rows['Water', '1A2']['results']))
+
+    def test_water_basis_study_retains_all_source_cells(self):
+        sarkar = read_json(ROOT / 'data/properties/properties-2021-strengths.json')
+        sirucek = read_json(ROOT / 'data/properties/esa-ground-absorption.json')
+        table = read_json(ROOT / 'data/properties/properties-2021-water-s18.json')
+        review = read_json(ROOT / 'data/audits/one-photon-review.json')
+        add_water_basis_study(sarkar, table)
+        review_ground_absorption(sarkar, sirucek, review)
+        water = [row for row in sarkar['records'] if row['molecule'] == 'Water']
+        s18 = [result for row in water for result in row['results'] if result['source']['table'] == 'S18']
+        repeated = [result for row in water for result in row['results']
+                    if any(source['table'] == 'S18' for source in result.get('additional_sources', []))]
+        self.assertEqual(len(s18), 102)
+        self.assertEqual(len(repeated), 36)
+        self.assertEqual(sum(result['basis'] == 'aug-cc-pV5Z' for result in s18), 30)
+        self.assertEqual(sum(any(source['supplement_doi'] == sirucek['source']['supplement_doi']
+                                 for source in result.get('additional_sources', [])) for result in s18), 12)
+        b1 = next(row for row in water if row['source_state_label'] == 'B1')
+        self.assertEqual(finite_strengths(b1)[('LR-CC3', 'aug-cc-pV5Z', 'length', '1')]['printed_value'], '0.052')

@@ -55,12 +55,17 @@ The [Sarkar supplement](https://doi.org/10.1021/acs.jctc.0c01228.s001) includes
 reference-construction results for CF2, cyclopropene, diazirine, diazomethane and
 ketene (S1–S5), vertical excitation energies for state assignment (S6),
 additional dipole and software comparisons (S8, S16), and water basis studies
-through aug-cc-pV5Z (S18–S22). The water tables repeat several aug-cc-pVTZ results
-from the primary benchmark. Table S18, for example, repeats the LR-CC3 result of
-0.055 for the B1 state in the length gauge and also reports 0.052 at aug-cc-pV5Z.
+through aug-cc-pV5Z (S18–S22).
+
+The build now imports all 138 populated oscillator-strength cells from Table
+S18. It attaches S18 citations to 36 equal aug-cc-pVTZ entries in the primary
+benchmark and 12 equal aug-cc-pVDZ/aug-cc-pVQZ entries in the corrected Širůček
+ground-absorption set. This adds 90 distinct values across the two studies,
+including 30 aug-cc-pV5Z values. For example, the LR-CC3 length-gauge strength
+of the water B1 state is 0.055 at aug-cc-pVTZ and 0.052 at aug-cc-pV5Z.
 The text preceding Table S20 says that LR-CCSDT/aug-cc-pV5Z values were unavailable,
 while the corresponding table cells print values. That inconsistency needs
 resolution before importing those two cells. The footnotes to S4 and S5 flag
 oscillator-strength misprints in an earlier reference, so the cited literature
-values need to be traced before merging them into the QUEST data. These tables
-are inventoried here and have not yet been imported.
+values need to be traced before merging them into the QUEST data. The remaining
+tables are inventoried here for the next import.
