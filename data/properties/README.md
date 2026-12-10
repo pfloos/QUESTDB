@@ -115,9 +115,11 @@ state without an independent energy/character match.
 python -P scripts/import_properties_2021.py /path/to/ct0c01228_si_001.pdf
 ```
 
-The additional reference-construction, software-comparison and water basis-study
-tables remain outside this primary benchmark import. Their scope is recorded in
-`sources.json`.
+The website's oscillator-strength dataset also includes the
+[water basis study](properties-2021-water-s18.json) from Table S18. The study
+reports length, velocity and mixed gauges for two water states and spans
+aug-cc-pVDZ through aug-cc-pV5Z. The publication build joins it to the primary
+benchmark. The remaining tables are inventoried in `sources.json`.
 
 ## Published oscillator-strength review
 

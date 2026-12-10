@@ -40,7 +40,9 @@ async function openProperties() {
         byId("property-observable").replaceChildren(...observables.map(name => option(propertyNames[name] ?? name, name)));
         byId("property-observable").value = data.default_observable ?? (dataset === "fci-2023" ? "dipole_moment_magnitude" : "oscillator_strength");
         byId("property-description").textContent = dataset === "esa-ground-absorption"
-            ? "Ground-state absorption from the corrected Širůček supplement. Identical aug-cc-pVTZ strengths shared with Sarkar et al. appear in the 2021 dataset with both citations. Confirmed symmetry-forbidden zeros are omitted."
+            ? "Ground-state absorption from the corrected Širůček supplement. Shared strengths appear in the Sarkar dataset with both citations. Confirmed symmetry-forbidden zeros are omitted."
+            : dataset === "properties-2021-strengths"
+            ? "The Sarkar oscillator-strength benchmark at aug-cc-pVTZ and the water basis study through aug-cc-pV5Z. Errors use the published length-gauge TBE at aug-cc-pVTZ."
             : dataset.startsWith("properties-2021")
             ? "The 2021 benchmark at aug-cc-pVTZ. Orbital-relaxed and unrelaxed results stay separate. Original signed dipoles and derived magnitudes are selectable; errors use the selected representation consistently. Oscillator-strength errors use the published length-gauge TBE for every gauge. State occurrences are local to the source tables."
             : dataset === "fci-2023"
@@ -153,7 +155,8 @@ function renderProperties() {
         link.href = `https://doi.org/${activePropertySource.supplement_doi}`;
         source.append(link);
         for (const citation of selected.additional_sources ?? []) {
-            const alternate = element("a", `${citation.table}, p. ${citation.pdf_page} (Širůček et al.)`);
+            const study = citation.supplement_doi === activePropertySource.supplement_doi ? "" : " (Širůček et al.)";
+            const alternate = element("a", `${citation.table}, p. ${citation.pdf_page}${study}`);
             alternate.href = `https://doi.org/${citation.supplement_doi}`;
             source.append(" · ", alternate);
         }

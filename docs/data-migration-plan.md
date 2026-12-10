@@ -55,7 +55,9 @@ inputs must come from the Git repository, not chat attachments.
   Complete CuCl/CuH integration beyond the selected cross-checked tables.
 - [ ] **P7 — Remaining one-photon/property tables.** Import the 2021
   reference-construction/software/water basis studies (S1–S6, S8, S16,
-  S18–S22) and additional Chrayteh reference-paper data.
+  S19–S22) and additional Chrayteh reference-paper data. The water strengths
+  from S18 are integrated and source-matched. See the
+  [one-photon audit](../data/audits/one-photon-review.md).
 - [ ] **P8 — Corrected two-photon absorption.** Verify primary reference values,
   polarization/normalization and units, then import with resonance, assignment,
   combined-state and non-Hermitian sign flags; expose reviewed comparisons.
