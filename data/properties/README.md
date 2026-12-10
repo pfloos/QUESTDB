@@ -143,3 +143,32 @@ the additional data available in the supplement.
 Reviewed `property_records` links in the molecular JSON identify standalone
 paper records by source file, record ID, and geometry. The standalone published
 dataset contains the values and the original source citations.
+
+## Two-photon transition strengths
+
+[`naim-2024-two-photon.json`](naim-2024-two-photon.json) archives the
+Q-CC3 reference tables (1, 2 and 4) from
+[Naim et al.](https://doi.org/10.1021/acs.jctc.4c01090),
+Tables S1–S7 from the
+[corrected supplement](https://doi.org/10.1021/acs.jctc.6c01763.s001),
+and the 25 ground-state geometries from its Section S7. The
+[correction](https://doi.org/10.1021/acs.jctc.6c01763) specifies the
+TD-DFT velocity gauge and the mixed-state sums for pyridine. Table 1
+uses references to Table 2 for 24 repeated aug-cc-pVTZ entries, including
+the singles weights. Each row has a source table locator.
+
+The reported observable is the two-photon transition strength δTPA in
+atomic units for degenerate, linearly polarized photons, using the
+orientation average in Eq. 2 of the article. The archive retains the
+printed degenerate-component values and does not apply the article's
+experimental comparison factor. It preserves the reported zeros,
+non-Hermitian sign exclusions, resonance exclusions, uncertain state
+assignments, and state-sum components. Divergent strengths are flagged
+explicitly. State-sum metadata lists the component rows and affected
+method columns. Table S5 labels its shared energy column CCSD.
+
+The Properties download provides the source tables. It does not feed
+these values into one-photon statistics or infer state assignments across
+methods. For example, the ethylene Rydberg row appears as 1B₁g in the
+main tables and 1B₂g in S5 and S7. Both labels remain as printed. The
+source's statistical summary tables and figures remain in the supplement.
