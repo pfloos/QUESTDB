@@ -223,7 +223,7 @@ function renderBenchmark() {
         return tr;
     }));
     get("inspect").replaceChildren(option("Select a state", ""), ...benchData.map(({row, reference}, i) =>
-        option(`${systemText(row, true)} · ${stateText(row)} · ${fixed(reference)} eV`, i)));
+        option(`${systemText(row, true)} · ${stateText(row)} · ${energyText(row, reference)} eV`, i)));
     get("export").disabled = !benchData.length;
     get("export-stats").disabled = !benchStats.length;
     get("share").disabled = !benchMethods.length;
@@ -241,10 +241,10 @@ function inspectBenchmark(index) {
     const item = benchData[index];
     if (!item) return;
     const {row, reference, calculations, plotted} = item;
-    const fields = {[`${get("reference").selectedOptions[0].textContent} (eV)`]: fixed(reference)};
+    const fields = {[`${get("reference").selectedOptions[0].textContent} (eV)`]: energyText(row, reference)};
     for (const key of plotted) {
         const energy = calculations.get(key).energy;
-        fields[`${methodLabel(key)} (eV)`] = fixed(energy);
+        fields[`${methodLabel(key)} (eV)`] = energyText(row, energy);
         fields[`${methodLabel(key)} error (eV)`] = fixed(energy - reference);
     }
     showDetails(row, fields);

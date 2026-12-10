@@ -71,7 +71,7 @@ function geometryItem(record, tag) {
     actions.append(download, preview);
     const title = element("strong");
     title.append(moleculeLabel({name: record.displayName, formula: record.formula}, false));
-    if (record.variant) title.append(` · ${record.variant}`);
+    if (record.variant) title.append(" · ", geometryLabel(record.variant));
     item.append(title, element("small", record.groups.join(" · ")), actions);
     if (record.note) item.append(element("p", record.note));
     return item;
@@ -145,7 +145,7 @@ async function openStructure(record) {
     const dialog = byId("structure");
     const id = ++structureGeneration;
     byId("structure-title").replaceChildren(moleculeLabel({name: record.displayName, formula: record.formula}));
-    if (record.variant) byId("structure-title").append(` · ${record.variant}`);
+    if (record.variant) byId("structure-title").append(" · ", geometryLabel(record.variant));
     byId("structure-download").href = snapshotUrl(record.file);
     byId("structure-download").download = `${record.name}.xyz`;
     byId("structure-source").href = sourceLink(record.source);

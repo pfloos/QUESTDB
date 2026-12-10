@@ -1,6 +1,7 @@
 """Read QUESTDB molecular records and adapt them for table-based consumers."""
 
 import json
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path, PurePosixPath
 
 
@@ -12,6 +13,11 @@ CHARGED_DIRECTORY = PurePosixPath("charged")
 NEUTRAL_PROCESSES = {"vertical_excitation", "fluorescence"}
 AVTZ = "aug-cc-pVTZ"
 AVQZ = "aug-cc-pVQZ"
+ENERGY_DECIMALS = {collection: 2 if collection == "core_IPs" else 3 for collection in COLLECTIONS}
+
+
+def format_energy(value, digits=3):
+    return str(Decimal(str(value)).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
 
 
 def read_json(path):

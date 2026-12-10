@@ -18,6 +18,16 @@ EXCLUDED_ROWS = {
     ("CHROM", "Indacene", 7): "D17",
     ("CHROM", "Indacene", 8): "D17",
 }
+REVIEWED_BASIS_HEADERS = {
+    # X4 = W4 + F4 - E4, where F3 is CC3/AVQZ and E3 is CC3/AVTZ.
+    ("data/xlsx/QUEST-Main.xlsx", "HPO", "X3", "VQZ"): "aug-cc-pVQZ",
+    ("data/xlsx/QUEST-Main.xlsx", "HPS", "X3", "VQZ"): "aug-cc-pVQZ",
+    ("data/xlsx/QUEST-Main.xlsx", "HSiF", "X3", "VQZ"): "aug-cc-pVQZ",
+    # FCI columns in Table 3, doi:10.1021/acs.jctc.0c00227.
+    ("data/xlsx/QUEST-Rad.xlsx", "CO+", "P3", "Pop"): "6-31+G*",
+    ("data/xlsx/QUEST-Rad.xlsx", "H2BO", "Q3", "AVT2"): "aug-cc-pVTZ",
+    ("data/xlsx/QUEST-Rad.xlsx", "NH2", "T3", "AVT2"): "aug-cc-pVTZ",
+}
 BLOCK_HEADER = re.compile(r"(?:[A-Za-z0-9()@_-]+/)?(?:[dt]?AV[DTQ56]Z|6-31[^/\s]*)(?:/(?:TD|TDA|BSE))?", re.I)
 COMPONENT = re.compile(r"\[([12])\]")
 
@@ -145,7 +155,10 @@ def row_measurements(values, row, levels, start, end, path):
             if not separator or not re.match(r"(?:6-31|AVT2|VQZ|Pop)", raw_basis):
                 continue
             method = {"CISPI": "CIPSI"}.get(raw_method, raw_method)
-            extra.update(basis_status="unresolved", basis_source_label=raw_basis)
+            extra["basis_source_label"] = raw_basis
+            basis = REVIEWED_BASIS_HEADERS.get((path, values.title, header.coordinate, raw_basis))
+            if basis is None:
+                extra["basis_status"] = "unresolved"
         core_variant = re.fullmatch(r"(.+) \((\d+) Cores\)", method)
         if core_variant:
             method = core_variant[1]

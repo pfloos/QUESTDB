@@ -10,8 +10,15 @@ const benchmark = fs.readFileSync("website/benchmark.js", "utf8");
 const read = file => JSON.parse(fs.readFileSync(path.join(directory, file)));
 const manifest = read("data/manifest.json");
 const requests = [];
+function element(tag, textContent) {
+    return {tag, textContent, children: [],
+        append(...nodes) { this.children.push(...nodes); },
+        replaceChildren(...nodes) { this.children = nodes; }};
+}
 const context = vm.createContext({
     manifest,
+    element,
+    sorted: values => [...new Set(values)].sort(),
     cache: new Map(),
     defaultNeutralBasis: "aug-cc-pVTZ",
     snapshotUrl: file => file,
@@ -28,6 +35,8 @@ function install(source, start, end) {
 
 install(app, "function sourceLink(", "function stateParts(");
 install(app, "function stateParts(", "function normal(");
+install(app, "function fixed(", "function systemText(");
+install(app, "function calculationSources(", "let detailGeneration");
 install(app, "function loadCollection(", "// Checkbox menus");
 install(benchmark, "function benchmarkStates(", "async function loadBenchmark(");
 
@@ -55,6 +64,17 @@ async function main() {
     assert.equal(vm.runInContext('stateOptionText("1 ^2 B_1")', context), "1 ²B₁");
     assert.equal(vm.runInContext('stateOptionText("1 ^2 Σ_g^+")', context), "1 ²Σ(g)⁺");
     assert.equal(vm.runInContext('stateOptionText("^1 A_1")', context), "¹A₁");
+    assert.equal(vm.runInContext('energyText({collection: "core_IPs"}, 539.865)', context), "539.87");
+    assert.equal(vm.runInContext('energyText({collection: "valence_IPs"}, 15.2375)', context), "15.238");
+    assert.equal(vm.runInContext('energyText({collection: "MAIN"}, 7.5)', context), "7.500");
+    assert.equal(vm.runInContext('energyText({collection: "MAIN"}, null)', context), "—");
+
+    const coreRow = read("data/core_IPs.json")[0];
+    context.coreRow = coreRow;
+    const table = vm.runInContext("energyMatrix(coreRow, [coreRow])", context).children[0];
+    const link = table.children[1].children[0].children[1].children[0];
+    assert.match(link.textContent, /^\d+\.\d{2}$/);
+    assert.equal(link.href, `${manifest.repository}/blob/${manifest.revision}/${coreRow.source}`);
 
     let added = 0;
     const chargedDescriptions = new Set();

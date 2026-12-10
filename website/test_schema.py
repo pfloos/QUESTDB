@@ -7,6 +7,7 @@ import re
 from jsonschema import ValidationError
 from notation import state_notation, transition_character
 from validation import validate_molecule
+from molecular_data import ENERGY_DECIMALS, format_energy
 
 
 def molecule():
@@ -79,6 +80,15 @@ class MolecularValidationTests(unittest.TestCase):
             validate_molecule(data)
         data['states'][1]['charge'] = 2
         validate_molecule(data)
+
+    def test_collection_energy_precision_and_decimal_ties(self):
+        self.assertEqual(format_energy(539.865, ENERGY_DECIMALS["core_IPs"]), "539.87")
+        self.assertEqual(format_energy(15.2375, ENERGY_DECIMALS["valence_IPs"]), "15.238")
+        self.assertEqual(format_energy(7.5, ENERGY_DECIMALS["RAD"]), "7.500")
+        data = molecule()
+        data["transitions"][0]["results"][0]["printed_value"] = "7.12"
+        with self.assertRaisesRegex(ValueError, "3 decimals"):
+            validate_molecule(data)
 
     def test_missing_basis_needs_explicit_review_status(self):
         data = molecule()

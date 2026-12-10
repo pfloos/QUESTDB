@@ -97,18 +97,25 @@ basis takes precedence. TBE references retain their construction and safety
 annotations. Method results, references and transition properties remain
 separate. State properties describe the state rather than a transition.
 
-`printed_value` provides the neutral energy's three-decimal presentation;
-`value` and the archived source preserve available numerical precision.
-ADC(2.5) uses the agreed decimal average and half-up rounding. Presentation
-formatting does not change the original source workbook or an unrelated
-measurement. The full cross-format precision audit remains a later checklist
-item.
+`printed_value` and the website display neutral excitations and valence
+ionizations to three decimal places in eV, and core ionizations to two.
+DIPs are displayed to three decimal places. Presentation uses decimal
+half-up rounding. ADC(2.5) values are the arithmetic mean of the corresponding
+ADC(2) and ADC(3) values, rounded to three decimal places. The numerical
+`value`, machine-readable CSV/Parquet exports and benchmark calculations
+retain the stored precision. Original workbook headings and values remain
+available under `source`.
+
+No-IPEA variants use the common names `CASPT2 (No IPEA)` and
+`CASPT3 (No IPEA)`. The original workbook method name remains in
+`source.method_header`. The presentation convention does not apply to
+reported uncertainties, quasiparticle weights or benchmark error statistics.
 
 The current export retains accepted curated references and all linked source
 measurements. Conflicting workbook combinations remain explicit review items.
 These are not alternative calculations to mix automatically into a benchmark.
 The existing comparison-selection audit remains in force during migration;
-The repository-visible molecular directory documents source precedence and
+the repository-visible molecular directory documents source precedence and
 provides deterministic regeneration and freshness checks.
 
 ## Examples and checks

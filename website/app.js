@@ -103,22 +103,29 @@ function sourceLink(path, type = "blob", revision = manifest.revision) {
     return `${manifest.repository}/${type}/${revision}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
-function stateParts(value) {
-    const match = String(value ?? "").trim().replaceAll('"', "''").match(/^(?:(\d+)\s+)?\^\s*(\d+)\s*\\*(Sigma|Pi|Delta|Phi|Gamma|[ΣΠΔΦΓA-Z])(?:_(?:\{([\da-z]+)\}|([\da-z]+)))?\^?([+'-]*)(\s*\[F\])?$/);
+function stateParts(value, leadingIndex = "multiplicity") {
+    const text = String(value ?? "").trim().replace(/["“”]/g, "″").replace(/’/g, "′");
+    const match = /^(?:(\d+)\s+(?=\^))?(?:\^\s*(\d+)\s*|(\d+)\s*)?\\*(Sigma|Pi|Delta|Phi|Gamma|[ΣΠΔΦΓA-Z])(?:_(?:\{([\da-z]+)\}|([\da-z]+))|(\d*[gu]?))\^?([+\-'′″−]*)([gu]?)(\s*(?:\[F\]|\(.*\)))?$/.exec(text);
     if (!match) return null;
-    const [, root, multiplicity, label, braced, bare, signs, note] = match;
+    const [, root, spin, leading, label, braced, bare, compact, signs, trailingParity, note] = match;
     const symbol = {Sigma: "Σ", Pi: "Π", Delta: "Δ", Phi: "Φ", Gamma: "Γ"}[label] ?? label;
-    return [multiplicity, symbol, braced ?? bare ?? "", signs.replace(/''/g, "″").replace(/'/g, "′").replace(/-/g, "−"), note ? " [F]" : "", root ?? ""];
+    const subscript = (braced ?? bare ?? compact) + trailingParity;
+    const superscript = signs.replace(/['′]{2}/g, "″").replace(/'/g, "′").replace(/-/g, "−");
+    // Compact indices in the ESA source denote symmetry roots.
+    const multiplicity = spin ?? (leadingIndex === "multiplicity" ? leading : "");
+    return [multiplicity ?? "", symbol, subscript, superscript, note ? " " + note.trim() : "",
+        root ?? (leadingIndex === "root" ? leading ?? "" : "")];
 }
 
-function stateLabel(value) {
-    const parts = stateParts(value);
+function stateLabel(value, leadingIndex) {
+    const parts = stateParts(value, leadingIndex);
     const label = element("span", parts ? "" : value ?? "—");
     if (parts) {
         const [multiplicity, symbol, subscript, superscript, note, root] = parts;
         label.className = "state-label";
         if (root) label.append(root + " ");
-        label.append(element("sup", multiplicity), symbol);
+        if (multiplicity) label.append(element("sup", multiplicity));
+        label.append(symbol);
         if (subscript) label.append(element("sub", subscript));
         if (superscript) label.append(element("sup", superscript));
         if (note) label.append(note);
@@ -130,11 +137,20 @@ function stateOptionText(value) {
     const parts = stateParts(value);
     if (!parts) return value;
     const [multiplicity, symbol, subscript, superscript, note, root] = parts;
-    const sub = {"0":"₀","1":"₁","2":"₂","3":"₃",a:"ₐ",e:"ₑ",i:"ᵢ",o:"ₒ",u:"ᵤ",v:"ᵥ"};
+    const sub = {"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉",a:"ₐ",e:"ₑ",i:"ᵢ",o:"ₒ",u:"ᵤ",v:"ᵥ"};
     const suffix = [...subscript].every(char => Object.hasOwn(sub, char))
         ? [...subscript].map(char => sub[char]).join("") : (subscript ? `(${subscript})` : "");
     return (root ? root + " " : "") + [...multiplicity].map(digit => "⁰¹²³⁴⁵⁶⁷⁸⁹"[digit]).join("") + symbol + suffix
         + superscript.replace(/\+/g, "⁺").replace(/−/g, "⁻") + note;
+}
+
+function geometryLabel(value) {
+    const match = /^(ES|[ST])(\d+)$|^([CDS])(\d+[dhv]?)$/.exec(value ?? "");
+    if (!match) return element("span", value ?? "—");
+    const label = element("span", match[1] ?? match[3]);
+    label.className = "state-label";
+    label.append(element("sub", match[2] ?? match[4]));
+    return label;
 }
 
 function normal(value) {
@@ -149,6 +165,13 @@ function moleculeSearchKey(value) {
 
 function fixed(value, digits = 3) {
     return Number.isFinite(value) ? value.toFixed(digits) : "—";
+}
+
+const energyFormat = Object.fromEntries([2, 3].map(digits =>
+    [digits, new Intl.NumberFormat("en-US", {minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false})]));
+
+function energyText(row, value) {
+    return Number.isFinite(value) ? energyFormat[manifest.energyDecimals[row.collection]].format(value) : "—";
 }
 
 function systemText(row, formatted = false) {
@@ -413,6 +436,7 @@ function renderExplore() {
             const td = element("td");
             if (index === 0) td.append(moleculeLink(row));
             else if (index === 1) td.append(stateButton(row));
+            else if (index >= 6 && index <= 8) td.textContent = energyText(row, value);
             else td.textContent = typeof value === "number" ? fixed(value) : value || "—";
             tr.append(td);
         });
@@ -440,10 +464,10 @@ ui.export.addEventListener("click", () => {
 
 function calculationSources(result, row) {
     const sources = result?.source ? (Array.isArray(result.source) ? result.source : [result.source]) : [{path: row.source}];
-    return sources.map(source => sourceLink(source.path)).join(" | ");
+    return sources.map(source => sourceLink(source.path ?? source)).join(" | ");
 }
 
-function energyMatrix(calculations) {
+function energyMatrix(row, calculations) {
     const methods = sorted(calculations.map(entry => entry.method));
     const bases = sorted(calculations.map(entry => entry.basis));
     const table = element("table");
@@ -461,12 +485,13 @@ function energyMatrix(calculations) {
         tr.append(element("td", method));
         for (const basis of bases) {
             const result = calculations.find(entry => entry.method === method && entry.basis === basis);
-            const cell = element("td", fixed(result?.energy));
+            const cell = element("td", energyText(row, result?.energy));
             if (result?.source) {
                 const sources = Array.isArray(result.source) ? result.source : [result.source];
-                const link = element("a", fixed(result.energy));
-                link.href = sourceLink(sources[0].path);
-                link.title = sources.map(source => `${source.sheet}, ${source.cell}`).join("\n");
+                const link = element("a", energyText(row, result.energy));
+                const first = sources[0];
+                link.href = sourceLink(first.path ?? first);
+                if (first.cell) link.title = sources.map(source => `${source.sheet}, ${source.cell}`).join("\n");
                 cell.replaceChildren(link);
             }
             tr.append(cell);
@@ -497,7 +522,10 @@ async function showDetails(row, benchmarkFields = null) {
     const matrix = byId("detail-matrix");
     const entries = row.fields ? {
         ...row.fields,
-        ...Object.fromEntries(row.curatedCalculations.map(result => [result.field, result.energy])),
+        ...Object.fromEntries(["TBE/AVTZ", "TBE/AVQZ"]
+            .filter(field => Number.isFinite(row.fields[field]))
+            .map(field => [field, energyText(row, row.fields[field])])),
+        ...Object.fromEntries(row.curatedCalculations.map(result => [result.field, energyText(row, result.energy)])),
     } : {
         "Source state": row.state,
         ...(row.coreTarget ? {"Ionized element": row.coreTarget.element, "Atomic orbital character": row.coreTarget.atomic_shell,
@@ -508,7 +536,7 @@ async function showDetails(row, benchmarkFields = null) {
             "Dominant configuration (source notation)": row.stateDescription.configuration.label,
             "Assignment source": `10.1021/acs.jctc.4c00216, Table ${row.stateDescription.source.published_table}`,
             ...(row.stateDescription.source_label_review_notes.length ? {"Source label review": row.stateDescription.source_label_review_notes.join(" ")} : {})} : {}), Method: row.method, Basis: normalizedBasis(row.basis), Root: row.root,
-        "Energy (eV)": row.energy, Z: row.weight, "Uncertainty (eV)": row.uncertainty,
+        "Energy (eV)": energyText(row, row.energy), Z: row.weight, "Uncertainty (eV)": row.uncertainty,
     };
     function fieldsList(fields) {
         return Object.entries(fields).flatMap(([key, value]) => [element("dt", key), element("dd", value ?? "—")]);
@@ -526,8 +554,8 @@ async function showDetails(row, benchmarkFields = null) {
     if (benchmarkFields) section.append(...fieldsList(benchmarkFields));
     if (row.fields) {
         section.append(...fieldsList({
-            [`${referenceLabel("TBE/AVTZ")} (eV)`]: fixed(row.energy), "Reference method": row.fields.Method ?? row.fields["Method (all in RO)"],
-            ...(Number.isFinite(row.referenceQZ) ? {[`${referenceLabel("TBE/AVQZ")} (eV)`]: fixed(row.referenceQZ),
+            [`${referenceLabel("TBE/AVTZ")} (eV)`]: energyText(row, row.energy), "Reference method": row.fields.Method ?? row.fields["Method (all in RO)"],
+            ...(Number.isFinite(row.referenceQZ) ? {[`${referenceLabel("TBE/AVQZ")} (eV)`]: energyText(row, row.referenceQZ),
                 "Basis correction method": row.fields["Corr. Method"]} : {}),
             "Reliability": row.safe === "Y" ? "Safe (~50 meV)" : row.safe === "N" ? "Flagged by the dataset" : "Unreported",
             ...(row.fields["Special ?"] ? {"Source annotation": String(row.fields["Special ?"]).split(/\s+/)
@@ -541,7 +569,7 @@ async function showDetails(row, benchmarkFields = null) {
         const link = element("a", "Source correction");
         link.href = `${manifest.repository}/commit/${revision.commit}`;
         const name = referenceLabel(revision.field === "energy" ? "TBE/AVTZ" : "TBE/AVQZ");
-        const note = element("p", `${name} changed from ${fixed(revision.previous)} to ${fixed(revision.value)} eV. ${revision.reason} `);
+        const note = element("p", `${name} changed from ${energyText(row, revision.previous)} to ${energyText(row, revision.value)} eV. ${revision.reason} `);
         note.append(link);
         ref.append(note);
     }
@@ -553,7 +581,7 @@ async function showDetails(row, benchmarkFields = null) {
         if (row.fields && fullRow.additionalReferences?.length) {
             const fields = element("dl");
             fields.append(...fieldsList(Object.fromEntries(fullRow.additionalReferences.map(item => [
-                `TBE / ${item.basis} (eV)`, fixed(item.energy),
+                `TBE / ${item.basis} (eV)`, energyText(row, item.energy),
             ]))));
             ref.append(fields);
         }
@@ -562,7 +590,7 @@ async function showDetails(row, benchmarkFields = null) {
             if (references.length) {
                 const fields = element("dl");
                 fields.append(...fieldsList(Object.fromEntries(references.map(entry => [
-                    `sCI · ${entry.basis} (eV)`, fixed(entry.energy)
+                    `sCI · ${entry.basis} (eV)`, energyText(row, entry.energy)
                     + (Number.isFinite(entry.uncertainty) ? ` ± ${fixed(entry.uncertainty)}` : ""),
                 ]))));
                 ref.append(fields);
@@ -570,7 +598,7 @@ async function showDetails(row, benchmarkFields = null) {
         }
         matrix.replaceChildren();
         if (values.length) {
-            matrix.append(element("h3", "Calculated energies (eV)"), energyMatrix(values));
+            matrix.append(element("h3", "Calculated energies (eV)"), energyMatrix(row, values));
         }
     } catch (error) {
         if (generation === detailGeneration) matrix.textContent = error.message;

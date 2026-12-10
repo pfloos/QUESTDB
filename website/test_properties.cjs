@@ -12,10 +12,27 @@ ids['property-dataset'].value='esa-ground-geometry';ids['property-gauge'].value=
 const context=vm.createContext({console,byId:id=>ids[id],element:(tag,text)=>new Element(tag,text),
  option:(label,value)=>Object.assign(new Element('option',label),{value}),manifest:{structured:{workbooks:true}},
  snapshotUrl:path=>path,json:async path=>JSON.parse(fs.readFileSync('data/properties/'+path.split('/').pop(),'utf8'))});
+const app=fs.readFileSync('website/app.js','utf8');
+vm.runInContext(app.slice(app.indexOf("function stateParts("), app.indexOf("function normal(")),context);
 vm.runInContext(fs.readFileSync('website/properties.js','utf8'),context);
 (async()=>{
  await vm.runInContext('openProperties()',context);
  assert.equal(ids['property-rows'].children.length,53);assert.match(ids['property-benchmark'].textContent,/MAE 0.000/);
+ const ammonia = ids['property-rows'].children.find(row => row.children[0].textContent === 'Ammonia');
+ const [initial, arrow, final] = ammonia.children[1].children;
+ const scriptParts = node => node.children.filter(child => child.tag === 'sup' || child.tag === 'sub').map(child => [child.tag, child.textContent]);
+ assert.deepEqual(initial.children.slice(0, 2), ['1 ', 'A']);
+ assert.deepEqual(scriptParts(initial), [['sub', '2']]);
+ assert.equal(arrow, ' → ');
+ assert.deepEqual(final.children, ['1 ', 'E']);
+ const geometryLink = ammonia.children[2].children[0];
+ assert.match(geometryLink.href, /esa-ammonia-S0\.xyz$/);
+ assert.equal(geometryLink.children[0].textContent, 'S');
+ assert.deepEqual(scriptParts(geometryLink.children[0]), [['sub', '0']]);
+ assert.deepEqual(scriptParts(vm.runInContext('stateLabel("1A2")',context)), [['sup','1'],['sub','2']]);
+ assert.deepEqual(scriptParts(vm.runInContext('stateLabel("Σ+u")',context)), [['sub','u'],['sup','+']]);
+ assert.deepEqual(scriptParts(vm.runInContext('geometryLabel("D2h")',context)), [['sub','2h']]);
+ assert.deepEqual(scriptParts(vm.runInContext('geometryLabel("ES1")',context)), [['sub','1']]);
  ids['property-observable'].value='transition_dipole_moment';vm.runInContext('updatePropertyLevels()',context);
  assert.equal(ids['property-rows'].children.length,11);
  ids['property-dataset'].value='fci-2023';await vm.runInContext('openProperties()',context);

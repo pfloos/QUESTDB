@@ -66,7 +66,7 @@ async function openMolecule(id) {
                 const li = element("li");
                 if (row.site) li.append(`${row.site} · `);
                 li.append(stateButton(row));
-                if (row.fields && Number.isFinite(row.energy)) li.append(` · ${fixed(row.energy)} eV`);
+                if (row.fields && Number.isFinite(row.energy)) li.append(` · ${energyText(row, row.energy)} eV`);
                 list.append(li);
             }
             group.append(list);
@@ -176,7 +176,7 @@ function drawSpectrum() {
         ctx.setLineDash([]);
     }
     const fText = row => row.strength == null ? "f unreported" : `f = ${row.strength}`;
-    const pointLabel = row => `${stateText(row)} · ${fixed(row.energy)} eV · ${fText(row)}`;
+    const pointLabel = row => `${stateText(row)} · ${energyText(row, row.energy)} eV · ${fText(row)}`;
     spectrum("points").replaceChildren(...rows.flatMap(row => {
         if (!markers && row.strength != null) return [];
         const button = element("button");

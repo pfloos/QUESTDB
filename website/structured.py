@@ -6,13 +6,19 @@ from decimal import Decimal, ROUND_HALF_UP
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from validation import validate_molecule
-from molecular_data import curated, state_transitions
+from molecular_data import ENERGY_DECIMALS, curated, format_energy, state_transitions
 from notation import state_notation
 
 BASIS = re.compile(r"(?:[dt]?AV[DTQ56]Z|A[DTQ56]Z|(?:[dt]-)?aug-cc-pC?V[DTQ56]Z|cc-pV[DTQ56]Z|6-31\+G\(d\)|6-31\+G\*)", re.I)
 
 
+# Source headers with unambiguous missing punctuation or a missing G.
+BASIS_ALIASES = dict.fromkeys(("6-31+(d)", "6-31+gd)", "6-31+g(d"), "6-31+G*")
+
+
 def basis_name(label):
+    if label.casefold() in BASIS_ALIASES:
+        return BASIS_ALIASES[label.casefold()]
     shorthand = re.fullmatch(r"A([DTQ56]Z)", label, re.I)
     if shorthand:
         label = "AV" + shorthand[1]
@@ -29,16 +35,24 @@ def split_level(label, default=None):
     if not isinstance(label, str):
         return None, default
     method, sep, basis = label.strip().rpartition("/")
-    if sep and BASIS.fullmatch(basis.strip()):
-        return method.strip(), basis_name(basis.strip())
+    basis = basis.strip()
+    if sep and (BASIS.fullmatch(basis) or basis.casefold() in BASIS_ALIASES):
+        return method.strip(), basis_name(basis)
     return label.strip(), default
 
 
+METHOD_ALIASES = {
+    "CASPT2 (NOIPEA)": "CASPT2 (No IPEA)", "CASPT2 NOIPEA": "CASPT2 (No IPEA)",
+    "CASPT3 (NOIPEA)": "CASPT3 (No IPEA)", "CASPT3 NOIPEA": "CASPT3 (No IPEA)",
+}
+
+
 def measurement(kind, value, unit, source, method=None, basis=None, **extra):
+    method = METHOD_ALIASES.get(method, method)
     if kind == "energy" and isinstance(value, (int, float)):
         if method and "ADC(2.5)" in method:
             value = float(Decimal(str(value)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
-        extra["printed_value"] = f"{value:.3f}"
+        extra["printed_value"] = format_energy(value)
     return dict(observable=kind, value=value, unit=unit, method=method, basis=basis, source=source, **extra)
 
 
@@ -75,6 +89,9 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                             transition["properties"].append(item)
                         else:
                             state["properties"].append(item)
+                for item in transition["references"] + transition["results"]:
+                    if item["observable"] == "energy" and item["value"] is not None:
+                        item["printed_value"] = format_energy(item["value"], ENERGY_DECIMALS[collection])
                 items = state["properties"] + transition["properties"]
                 if items:
                     linked_items = []

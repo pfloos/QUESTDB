@@ -17,6 +17,10 @@ The molecular JSON collections contain the charged excitation energies. This dir
 
 Counts refer to distinct transitions with finite selected-CI reference energies at the listed basis. Core references use the core-valence separation (CVS) approximation. The total of 51 molecules is the union across the canonical species in the geometry registry; molecules shared by several subsets are counted once. All energies are in eV.
 
+Valence IPs and satellites are displayed to three decimal places in eV,
+and core IPs to two, following their reference papers. The JSON `value`
+fields retain the stored precision.
+
 Additional basis sets are available with collection-dependent coverage. In particular, aug-cc-pVQZ provides 56 valence IPs and 35 satellites, while aug-cc-pCVQZ provides 34 core IPs. The [website explorer and benchmark](https://pfloos.github.io/QUESTDB/) expose the method and basis coverage of each collection.
 
 ---

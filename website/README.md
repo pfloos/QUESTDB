@@ -113,6 +113,12 @@ All five December 2026 CHROM geometries are now validated and registered, includ
 
 ## Structured data and properties
 
+State labels distinguish leading symmetry-root numbers from multiplicities.
+In the ESA tables, a leading numeral is a root number. In FCI property
+labels, a multiplicity is shown as a superscript. Symmetry indices, parity,
+and geometry indices such as S₀ are typeset on the site. Downloaded source
+labels retain the original notation.
+
 The versioned [molecular documents](../data/json/README.md) feed the
 website's `data/v2/collections/<collection>.json` indexes. Each index carries
 the curated measurements and state metadata needed for browsing. Shared

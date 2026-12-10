@@ -12,14 +12,12 @@ let activePropertyPreferred;
 
 function propertyRecords(data) {
     if (data.records) return data.records;
-    if (data.transitions) return data.transitions.map(t => ({...t,
-        stateLabel: `${t.initial_state_label} → ${t.final_state_label}`}));
+    if (data.transitions) return data.transitions;
     return data.molecules.flatMap(molecule => [
         ...molecule.states.map(state => ({id: state.id, molecule: molecule.molecule,
             stateLabel: `${state.label} (${state.kind === "ground_state" ? "GS" : "ES"})`,
             geometry_id: molecule.geometry_id, geometry_label: "GS geometry", results: state.properties})),
-        ...molecule.transitions.map(t => ({...t, molecule: molecule.molecule, geometry_label: "GS geometry",
-            stateLabel: `${t.initial_state_label} → ${t.final_state_label}`})),
+        ...molecule.transitions.map(t => ({...t, molecule: molecule.molecule, geometry_label: "GS geometry"})),
     ]);
 }
 
@@ -110,6 +108,7 @@ function renderProperties() {
     const observable = byId("property-observable").value;
     const gauge = observable === "oscillator_strength" ? byId("property-gauge").value : undefined;
     const dataset = byId("property-dataset").value;
+    const leadingIndex = dataset.startsWith("esa-") ? "root" : "multiplicity";
     const referenceMethod = activePropertySource.reference_method ?? (dataset === "fci-2023" ? "exFCI" : dataset.includes("absorption") ? "LR-CC3" : "QR-CC3");
     const referenceBasis = activePropertySource.reference_basis ?? (dataset === "fci-2023" ? basis : "d-aug-cc-pVTZ");
     const errors = [];
@@ -127,13 +126,23 @@ function renderProperties() {
         const error = Number.isFinite(reference?.value) ? selected.value - reference.value : null;
         if (error !== null) errors.push(error);
         const tr = element("tr");
-        tr.append(element("td", record.molecule), element("td", record.stateLabel));
-        const geometry = element("td", record.geometry_label);
+        const state = element("td");
+        if (record.initial_state_label && record.final_state_label) {
+            state.append(stateLabel(record.initial_state_label, leadingIndex), " → ", stateLabel(record.final_state_label, leadingIndex));
+        } else {
+            state.append(stateLabel(record.stateLabel));
+        }
+        tr.append(element("td", record.molecule), state);
+        const geometry = element("td");
+        const geometryName = geometryLabel(record.geometry_label);
         if (record.geometry_id && /^(esa-|fci2023-|properties2021-)/.test(record.geometry_id)) {
-            const link = element("a", record.geometry_label);
+            const link = element("a");
+            link.append(geometryName);
             link.href = snapshotUrl(`data/v2/property-geometries/${record.geometry_id}.xyz`);
             link.download = "";
-            geometry.replaceChildren(link);
+            geometry.append(link);
+        } else {
+            geometry.append(geometryName);
         }
         tr.append(geometry, element("td", selected.printed_value ?? selected.value.toFixed(3)),
             element("td", reference?.printed_value ?? "—"), element("td", error === null ? "—" : error.toFixed(3)));

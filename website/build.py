@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from structured import write_structured
 from molecular_views import collection_rows, write_collection_indexes
-from molecular_data import molecular_documents, state_transitions, read_json
+from molecular_data import ENERGY_DECIMALS, molecular_documents, state_transitions, read_json
 from detailed import write_calculations
 
 from catalog import EXCLUDED_LABELS, annotate, benchmark_packs
@@ -263,7 +263,7 @@ def main():
         "geometries": len(geometries),
         "geometryDownloads": downloads, "benchmarkPacks": packs,
         "structured": structured,
-        "historicalSources": retired_sources["revision"],
+        "historicalSources": retired_sources["revision"], "energyDecimals": ENERGY_DECIMALS,
         "neutralStates": sum(c["rows"] for c in collections if c["kind"] == "neutral"),
         "chargedStates": sum(len({row["stateId"] for row in rows[c["id"]]})
                              for c in collections if c["kind"] == "charged"),

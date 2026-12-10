@@ -1,8 +1,9 @@
 """Regressions for scientifically distinct workbook assignments."""
 import unittest
-from openpyxl import Workbook
+from pathlib import Path
+from openpyxl import Workbook, load_workbook
 from workbooks import match_rows, primary_rows, row_measurements, symmetry
-from structured import basis_name
+from structured import basis_name, split_level
 from detailed import combined_value
 
 
@@ -89,6 +90,44 @@ class WorkbookAssignmentTests(unittest.TestCase):
         self.assertEqual(item["printed_value"], "5.000")
         self.assertEqual(item["source"]["original"], 4.999499999999999)
         self.assertEqual(basis_name("ADZ"), "aug-cc-pVDZ")
+
+    def test_reviewed_label_aliases_keep_workbook_provenance(self):
+        sheet = Workbook().active
+        headers = ["CASPT2 (NOIPEA)/AVTZ", "CASPT3 NOIPEA/AVTZ",
+                   "CC3/6-31+G(d", "CC3/6-31+G(s)"]
+        for column, heading in enumerate(headers, 3):
+            sheet.cell(3, column, heading)
+            sheet.cell(4, column, 5.678)
+        levels = {column: (*split_level(heading), False) for column, heading in enumerate(headers, 3)}
+        row = dict(source=dict(row=4, sheet="Example"), component=None)
+        items = row_measurements(sheet, row, levels, 4, 5, "source.xlsx")
+        self.assertEqual([(item["method"], item["basis"]) for item in items], [
+            ("CASPT2 (No IPEA)", "aug-cc-pVTZ"), ("CASPT3 (No IPEA)", "aug-cc-pVTZ"),
+            ("CC3", "6-31+G*"), ("CC3", None)])
+        self.assertEqual([item["source"]["method_header"] for item in items], headers)
+        self.assertEqual(items[-1]["basis_status"], "unresolved")
+
+    def test_reviewed_vqz_headers_follow_the_repository_workbook_formulas(self):
+        path = "data/xlsx/QUEST-Main.xlsx"
+        root = Path(__file__).resolve().parents[1]
+        workbook = load_workbook(root / path, read_only=True)
+        for name in ("HPO", "HPS", "HSiF"):
+            sheet = workbook[name]
+            self.assertEqual([sheet[cell].value for cell in ["X4", "W3", "F3", "E3"]],
+                             ["=W4+F4-E4", "TBE/AVTZ", "CC3/AVQZ", "CC3/AVTZ"])
+        workbook.close()
+        sheet = Workbook().active
+        sheet.title = "HPO"
+        sheet["X3"] = "TBE/VQZ"
+        sheet["X4"] = 2.472
+        row = dict(source=dict(row=4, sheet="HPO"), component=None)
+        levels = {24: (*split_level("TBE/VQZ"), False)}
+        item, = row_measurements(sheet, row, levels, 4, 5, path)
+        self.assertEqual((item["method"], item["basis"], item["basis_source_label"]),
+                         ("TBE", "aug-cc-pVQZ", "VQZ"))
+        self.assertNotIn("basis_status", item)
+        other, = row_measurements(sheet, row, levels, 4, 5, "other.xlsx")
+        self.assertIsNone(other["basis"])
 
     def test_energy_comparison_requires_complete_components(self):
         first = dict(value=3.516, component="1", source={"cell": "L5"})

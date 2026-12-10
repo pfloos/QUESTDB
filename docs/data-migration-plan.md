@@ -31,15 +31,25 @@ inputs must come from the Git repository, not chat attachments.
   Evidence: [website guide](../website/README.md#structured-data-and-properties),
   data-loading tests across all eight collections and matching benchmark
   case IDs, energies, uncertainties and XYZ files across all ten packs.
-- [ ] **P4 — Consistent labels and precision throughout.** Centralize method,
-  basis and orbital labels. Apply the agreed neutral-energy display/serialization
-  policy consistently across molecular files and exports, retaining original
-  precision separately. Keep ADC(2.5) decimal arithmetic checks.
-- [ ] **P5 — Resolve source ambiguities.** Review 14 basis headers, 226 energy
-  comparisons, eight valence-reference differences and nine charged-label
-  entries, plus unresolved neutral character codes `pis`, `ns` and `ppi/nsp`.
-  Record each decision, source and reason; preserve uncertainty where
-  author interpretation is needed. Review the 2021 statistical conventions.
+- [x] **P4 — Consistent labels and energy presentation.** The molecular JSON
+  and website present neutral and valence energies to three decimal places
+  and core energies to two. The numerical values and machine-readable
+  exports retain stored precision. CASPT2 and CASPT3 no-IPEA aliases now share
+  method labels, with the original headers preserved. The Properties view
+  displays symmetry indices, reported multiplicities, source roots and
+  geometry indices according to each dataset's convention.
+- [ ] **P5 — Resolve source ambiguities.** Four Pople basis headers were
+  resolved as `6-31+G*` (QUEST-Main, Carbon dimer&trimer U3,
+  Difluorodiazirine L3 and Furofuran C3, and QUEST-Chrom, Coumarin F3).
+  The workbook formulas confirm aug-cc-pVQZ for the HPO, HPS and HSiF
+  `TBE/VQZ` cells. Table 3 of the [QUEST#4 paper](https://doi.org/10.1021/acs.jctc.0c00227)
+  confirms `6-31+G*` for the CO⁺ `Pop` column and aug-cc-pVTZ for the H₂BO
+  and NH₂ `AVT2` columns. Four headers remain unresolved. The comparison
+  report includes nine differences exposed by matching the no-IPEA aliases
+  against the curated values. Also review eight valence-reference differences, nine
+  charged-label entries, neutral character codes `pis`, `ns` and `ppi/nsp`,
+  and the 2021 statistical conventions. Preserve uncertainty when the source
+  requires interpretation.
 - [ ] **P6 — Multireference information.** Integrate active spaces, state
   averaging, frozen-core choices, IPEA/level shifts and settings variants.
   Complete CuCl/CuH integration beyond the selected cross-checked tables.

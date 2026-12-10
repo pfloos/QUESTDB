@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from molecular_data import ENERGY_DECIMALS, format_energy
 from notation import state_notation
 
 
@@ -42,3 +43,8 @@ def validate_molecule(record):
             raise ValueError(f'Incorrect charge change for {transition["process"]}')
         if transition['process'] == 'core_ionization' and not final.get('ionization'):
             raise ValueError('Core-ionization target has no orbital/site description')
+        digits = ENERGY_DECIMALS[record['collection']]
+        for item in transition['references'] + transition['results']:
+            if item['observable'] == 'energy' and item['value'] is not None:
+                if item.get('printed_value') != format_energy(item['value'], digits):
+                    raise ValueError(f'Incorrect energy presentation ({digits} decimals): {transition["id"]}')
