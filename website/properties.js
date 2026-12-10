@@ -41,6 +41,8 @@ async function openProperties() {
         byId("property-observable").value = data.default_observable ?? (dataset === "fci-2023" ? "dipole_moment_magnitude" : "oscillator_strength");
         byId("property-description").textContent = dataset === "esa-ground-absorption"
             ? "Ground-state absorption from the corrected Širůček supplement. Shared strengths appear in the Sarkar dataset with both citations. Confirmed symmetry-forbidden zeros are omitted."
+            : dataset === "properties-2021-excitation-energies"
+            ? "Vertical excitation energies from Sarkar et al., Table S6. Errors use the theoretical best estimates printed in the same table. Repeated state symmetries are numbered by their order in the table."
             : dataset === "properties-2021-strengths"
             ? "The Sarkar oscillator-strength benchmark at aug-cc-pVTZ and the water basis study through aug-cc-pV5Z. Errors use the published length-gauge TBE at aug-cc-pVTZ."
             : dataset === "properties-2021-excited-dipoles"
@@ -56,15 +58,27 @@ async function openProperties() {
             ["Coverage manifest", "data/v2/manifest.json"],
             ["JSON schema", "data/v2/molecule.schema.json"],
             ["ESA source geometries", "downloads/QUESTDB-ESA-geometries.zip"],
+            ["Two-photon strengths and geometries", "data/v2/naim-2024-two-photon.json"],
+            ["Two-photon method comparison audit", "data/v2/naim-two-photon-comparison-audit.json"],
             ["FCI source geometries", "downloads/QUESTDB-FCI-geometries.zip"],
             ["2021 property geometries", "downloads/QUESTDB-Properties-2021-geometries.zip"],
             ["FCI geometries and HF energies", "data/v2/fci-geometries.json"],
+            ["Chrayteh 2021 basis-set series and references", "data/v2/chrayteh-2021-main.json"],
         ];
+        if (dataset.startsWith("properties-2021")) downloads.push(
+            ["Reference calculations (Tables S1–S5)", "data/v2/properties-2021-reference-construction.json"],
+        );
+        if (dataset === "properties-2021-ground-dipoles" || dataset === "properties-2021-excited-dipoles") {
+            downloads.push(["2021 software comparisons (S8 and S16)", "data/v2/properties-2021-software-comparisons.json"]);
+        }
         if (manifest.structured.workbooks) downloads.push(
             ["All workbook cells", "data/QUESTDB-workbook-cells.zip"],
             ["Assignment report", "data/workbook-reconciliation.json"],
             ["Energy consistency report", "data/workbook-energy-conflicts.json"],
         );
+        if (dataset === "properties-2021-strengths") {
+            downloads.push(["Chrayteh 2021 supplement (S1–S7)", "data/v2/chrayteh-2021-supplement.json"]);
+        }
         byId("property-downloads").replaceChildren(...downloads.map(([label, path]) => {
             const link = element("a", label);
             link.href = snapshotUrl(path);

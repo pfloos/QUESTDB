@@ -57,9 +57,11 @@ reported.
 
 The molecular JSON links both sources for nine of these transitions. The
 assignments agree on canonical ground geometry, electronic symmetry, orbital
-character, and CC3/aug-cc-pVTZ energy at the available precision. The diazirine
-A1 records remain unlinked to a canonical state because Širůček reports a
-valence π→π* assignment and QUEST reports an n→3p assignment. Water also links
+character, and CC3/aug-cc-pVTZ energy at the available precision. Sarkar S3
+identifies diazirine A1 as n→3p, consistent with the QUEST character and the
+8.037 eV CC3/aug-cc-pVTZ energy in both S6 and QUEST. The Sarkar energy, dipole,
+and strength records now link to that QUEST state. The Širůček label gives
+valence π→π*, so its state assignment remains open. Water also links
 the A1 oscillator strengths and the ground-state and three excited-state
 dipole records. The water assignments use the symmetries and CC3 energies in
 Sarkar Table S6. Each link resolves to a standalone property record.
@@ -76,13 +78,31 @@ The filters apply to exact numeric zeros only. Diazirine B2 is allowed in C2v,
 so its printed zeros remain represented. The MAIN workbook zeros were kept
 because none was established here to be an exact symmetry zero.
 
-## Additional 2021 supplement data
+## 2021 reference construction and excitation energies
 
 The [Sarkar supplement](https://doi.org/10.1021/acs.jctc.0c01228.s001) includes
 reference-construction results for CF2, cyclopropene, diazirine, diazomethane and
 ketene (S1–S5), vertical excitation energies for state assignment (S6),
 additional dipole and software comparisons (S8, S16), and water basis studies
 through aug-cc-pV5Z (S18–S22).
+
+Table S6 is available in Properties with all 552 energies, covering 46 states
+across 18 molecules. Reference comparisons use the theoretical best estimates
+from S6. The S1–S5 coupled-cluster and TBE blocks account for 453 populated
+cells. Of these, 126 point to exact repeats already in the benchmark tables,
+317 retain their own printed values, and 10 are CBS estimates with reported
+uncertainties. The 317 values include these three source differences.
+
+| Observable and state | Reference construction | Primary table |
+| --- | ---: | ---: |
+| Cyclopropene B₂ CCSD excitation energy | S2, 6.857 eV | S6, 6.856 eV |
+| Diazirine B₁ CCSD excitation energy | S3, 4.185 eV | S6, 4.184 eV |
+| Ketene B₁ orbital-relaxed CCSD dipole | S5, −0.865 D | S14, −0.960 D |
+
+All three comparisons use aug-cc-pVTZ. The literature, experimental, and
+CASPT2 comparison rows remain outside this import.
+
+## Water basis studies
 
 The build now imports all 138 populated oscillator-strength cells from Table
 S18. It attaches S18 citations to 36 equal aug-cc-pVTZ entries in the primary
