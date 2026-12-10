@@ -58,17 +58,21 @@
         "data/properties/properties-2021-ground-dipoles.json",
         "data/properties/properties-2021-excited-dipoles.json",
         "data/properties/properties-2021-strengths.json",
+        "data/properties/properties-2021-excitation-energies.json",
+        "data/properties/properties-2021-reference-construction.json",
         "data/properties/properties-2021-water-s18.json",
         "data/properties/properties-2021-water-s19-s22.json",
-        "data/properties/properties-2021-geometries.json"
+        "data/properties/properties-2021-geometries.json",
+        "data/properties/properties-2021-software-comparisons.json"
       ],
-      "imported_tables": "S7, S9, S10–S12, S14–S15, S18–S22; all 18 original geometries",
-      "remaining_scope": "Additional reference construction and software comparisons in S1–S6, S8 and S16; resolve the two disputed LR-CCSDT/aug-cc-pV5Z strengths from S20.",
+      "imported_tables": "Coupled-cluster and TBE blocks of S1–S5; S6–S12, S14–S16, S18–S22; all 18 original geometries",
+      "remaining_scope": "Review the literature and CASPT2 comparison rows in S1–S5 and resolve the two disputed LR-CCSDT/aug-cc-pV5Z strengths from S20.",
       "notes": [
         "All primary benchmark results and TBEs use aug-cc-pVTZ.",
         "Orbital relaxation and gauge are explicit; signed dipoles and derived magnitudes are separate observables.",
         "All 18 source geometries match canonical neutral geometries; source atom order and frame are retained.",
-        "Source statistical conventions are checked and documented in data/audits/property-statistics-2021-2026-12-09.md."
+        "Source statistical conventions are checked and documented in data/audits/property-statistics-2021-2026-12-09.md.",
+        "S8 and S16 cross-code dipole comparisons are archived with links to the primary records."
       ]
     },
     {
@@ -77,11 +81,19 @@
       "preferred_supplement_doi": "10.1021/acs.jctc.0c01111.s001",
       "preferred_deposit_url": "https://acs.figshare.com/articles/journal_contribution/13311541",
       "preferred_file": "ct0c01111_si_001.pdf",
-      "status": "reviewed_not_separately_transcribed",
+      "status": "main_article_calculations_and_supplement_imported",
       "notes": [
-        "Many aug-cc-pVTZ reference values are already represented in the imported Sarkar benchmark tables.",
-        "Additional basis, geometry, core-correlation and formalism studies remain outside that import.",
-        "Do not identify a relaxed excited geometry with a vertical transition at the canonical ground geometry."
+        "S1 values are cross-code comparisons and do not enter the primary benchmark statistics.",
+        "S2 preserves the frozen-core and full-correlation calculations as separate settings.",
+        "S3–S7 retain their relaxed excited-state geometry IDs.",
+        "Main-article overlaps and source differences are documented in data/audits/chrayteh-main-article-review.md."
+      ],
+      "data_file": "data/properties/chrayteh-2021-supplement.json",
+      "imported_tables": "Main Tables 1–12 (calculated rows and references); S1–S7 and 22 geometries from Section S4",
+      "remaining_scope": "Review literature and experimental comparisons and the flagged CBS disagreements.",
+      "data_files": [
+        "data/properties/chrayteh-2021-supplement.json",
+        "data/properties/chrayteh-2021-main.json"
       ]
     },
     {
@@ -92,13 +104,17 @@
       "preferred_file": "ct6c01763_si_001.pdf",
       "download_url": "https://ndownloader.figshare.com/files/68049233",
       "source_sha256": "ea9f90a3f5c5514f952a85d74ae3734368acc64c577b2e321109405e02cf6974",
-      "status": "reviewed_not_transcribed",
+      "status": "reference_and_corrected_method_tables_imported",
       "notes": [
-        "Use the corrected 52-page supplement. No two-photon dataset is yet exposed in the Properties view.",
-        "Keep non-Hermitian left/right-sign exclusions, resonance exclusions, state-assignment flags and combined-state sums explicit.",
-        "Some source strengths are infinite; do not convert these to ordinary finite benchmark values.",
-        "The primary Q-CC3 references from the main article and the polarization/normalization convention must be checked before combining method tables."
-      ]
+        "The archive preserves source moments and printed precision, with explicit state-sum and exclusion flags.",
+        "The correction specifies the velocity gauge for the TD-DFT strengths in S7.",
+        "Divergent values are explicitly marked and the published component convention is preserved.",
+        "The website publishes a reproducible audit of S8–S10 alongside the source archive."
+      ],
+      "publication_doi": "10.1021/acs.jctc.4c01090",
+      "data_file": "data/properties/naim-2024-two-photon.json",
+      "imported_tables": "Main Tables 1, 2 and 4; corrected Tables S1–S7 and 25 geometries",
+      "remaining_scope": "The comparison audit records inferred alignments for manual review. Statistical tables S11 onward remain in the supplement."
     }
   ]
 }

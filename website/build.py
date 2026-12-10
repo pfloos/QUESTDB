@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -229,6 +230,9 @@ def main():
     write_collection_indexes(assets, rows)
     from property_publication import publish_property_datasets
     publish_property_datasets(ROOT, assets / "v2")
+    with (assets / "v2/naim-two-photon-comparison-audit.json").open("w", encoding="utf-8") as audit:
+        subprocess.run([sys.executable, "-P", str(ROOT / "scripts/audit_two_photon_comparisons.py")],
+                       stdout=audit, check=True, encoding="utf-8")
     from geometry_matching import BOHR_TO_ANGSTROM
     geometry_directory = assets / "v2/property-geometries"
     geometry_directory.mkdir(exist_ok=True)

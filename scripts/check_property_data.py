@@ -11,7 +11,95 @@ def load(name):
     return json.loads((ROOT / 'data/properties' / (name + '.json')).read_text())
 
 
+def check_reference_construction(geometry_ids):
+    scopes = ('ground-dipoles', 'excited-dipoles', 'strengths', 'excitation-energies')
+    datasets = {f'properties-2021-{scope}': {
+        record['id']: record for record in load(f'properties-2021-{scope}')['records']
+    } for scope in scopes}
+    energies = datasets['properties-2021-excitation-energies']
+    if len(energies) != 46 or len({record['molecule'] for record in energies.values()}) != 18:
+        raise ValueError('Incomplete Table S6 state coverage')
+    for number, record in enumerate(energies.values(), 1):
+        results = record['results']
+        if (len(results) != 12 or len({result['method'] for result in results}) != 12
+                or record['geometry_id'] not in geometry_ids):
+            raise ValueError('Incomplete S6 method or geometry coverage')
+        for column, value in enumerate(results, 1):
+            expected = dict(table='S6', pdf_page=13, table_row=number, value_column=column)
+            if (value['source'] != expected or value['basis'] != 'aug-cc-pVTZ'
+                    or value['unit'] != 'eV' or value['observable'] != 'energy'
+                    or value['value'] != float(value['printed_value'])):
+                raise ValueError('Invalid Table S6 value or provenance')
+    checks = {'properties2021-energy-s6-01': '6.410', 'properties2021-energy-s6-15': '8.037',
+              'properties2021-energy-s6-46': '9.966'}
+    for identifier, printed in checks.items():
+        if next(r['printed_value'] for r in energies[identifier]['results'] if r['method'] == 'CC3') != printed:
+            raise ValueError(f'Unexpected CC3 anchor for {identifier}')
+
+    study = load('properties-2021-reference-construction')
+    counts = dict(same_as=0, compare_with=0, numeric=0, cbs=0)
+    for table, expected_rows in zip(study['tables'], (14, 9, 9, 14, 14), strict=True):
+        if len(table['rows']) != expected_rows or table['geometry_id'] not in geometry_ids:
+            raise ValueError('Incomplete reference-construction table')
+        for row in table['rows']:
+            for column, cell in zip(table['columns'], row['cells'], strict=True):
+                if cell is None:
+                    continue
+                if isinstance(cell, str):
+                    kind = 'cbs' if row['basis'] == 'CBS' else 'numeric'
+                    numbers = cell.split('±')
+                    if len(numbers) != (2 if kind == 'cbs' else 1) or not all(math.isfinite(float(v)) for v in numbers):
+                        raise ValueError('Invalid printed value in reference construction')
+                    counts[kind] += 1
+                    continue
+                kind = 'same_as' if 'same_as' in cell else 'compare_with'
+                counts[kind] += 1
+                link = cell[kind]
+                record = datasets[link['dataset']][link['record_id']]
+                if (record['geometry_id'] != table['geometry_id'] or record['source_state_label'] != column['state']
+                        or record['source_symmetry_occurrence'] != column['occurrence']):
+                    raise ValueError('Reference-construction link points to a different property state')
+                options = [r for r in record['results'] if r['observable'] == column['observable']
+                           and r['source']['table'] == link['table'] and r['source']['value_column'] == link['value_column']]
+                if len(options) != 1 or options[0]['basis'] != row['basis'] or options[0]['unit'] != column['unit']:
+                    raise ValueError('Reference-construction link does not resolve uniquely')
+                if kind == 'compare_with' and float(cell['printed_value']) == options[0]['value']:
+                    raise ValueError('An exact repeat was classified as a source difference')
+    if counts != dict(same_as=126, compare_with=3, numeric=314, cbs=10):
+        raise ValueError(f'Unexpected reference-construction coverage: {counts}')
+
+
+def check_software_comparisons():
+    archive = load('properties-2021-software-comparisons')
+    expected = (('S8', 16, 16, 16, 241, 0), ('S16', 27, 40, 14, 441, 6))
+    for table, (label, page, rows, columns, exact, blanks) in zip(archive['tables'], expected, strict=True):
+        if (table['table'], table['pdf_page'], len(table['rows']), len(table['columns'])) != (
+                label, page, rows, columns):
+            raise ValueError(f'Incomplete software comparison {label}')
+        primary = load(table['primary_dataset'].removesuffix('.json'))['records']
+        matches = missing = 0
+        for row, record in zip(table['rows'], primary, strict=True):
+            if row['primary_record_id'] != record['id'] or row['geometry_id'] != record['geometry_id']:
+                raise ValueError(f'Invalid primary record link for {label}')
+            for cell, column in zip(row['values'], table['columns'], strict=True):
+                if cell is None:
+                    missing += 1
+                    continue
+                method, _, response = column['method'].partition('/')
+                orbital_response = {'OR': 'relaxed', 'OU': 'unrelaxed', '': None}[response]
+                candidates = [result for result in record['results']
+                              if result['method'] == method and result['basis'] == table['basis']
+                              and result['unit'] == table['unit'] and result['observable'] == 'dipole_moment'
+                              and result.get('settings', {}).get('orbital_response') == orbital_response]
+                if len(candidates) != 1 or not math.isfinite(float(cell)):
+                    raise ValueError(f'Invalid software comparison datum in {label}')
+                matches += cell == candidates[0]['printed_value']
+        if (matches, missing) != (exact, blanks):
+            raise ValueError(f'Unexpected exact matches or blanks in {label}')
+
+
 def main():
+    check_software_comparisons()
     geometries = {g['id']: g for g in load('esa-geometries')['geometries']}
     for scope, expected in [('ground-absorption', 71), ('ground-geometry', 53),
                             ('relaxed-absorption', 16), ('relaxed-geometry', 14)]:
@@ -86,6 +174,7 @@ def main():
             raise ValueError(f'ESA statistics disagree with corrected Table S44 for {method}')
     # Independent primary table counts, source frames and orbital-response/gauge identities.
     geometry_ids = {g['id'] for g in properties_2021_geometries}
+    check_reference_construction(geometry_ids)
     for scope, rows, measurements in [('ground-dipoles', 16, 568), ('excited-dipoles', 40, 1440), ('strengths', 34, 1224)]:
         dataset = load('properties-2021-' + scope)
         records = dataset['records']
@@ -129,5 +218,65 @@ def main():
     print('Validated primary ESA/FCI/2021 properties, 59 source geometries, orbital/gauge settings and published checks.')
 
 
+def check_chrayteh_supplement():
+    archive = load('chrayteh-2021-supplement')
+    geometry_by_id = {geometry['id']: geometry for geometry in archive['geometries']}
+    if len(archive['geometries']) != 22 or len(geometry_by_id) != 22:
+        raise ValueError('Incomplete Chrayteh coordinate coverage')
+    source_geometries = {geometry['id']: geometry
+                         for name in ('properties-2021-geometries', 'esa-geometries')
+                         for geometry in load(name)['geometries']}
+    linked = [geometry for geometry in geometry_by_id.values() if 'equivalent_geometry_id' in geometry]
+    if len(linked) != 15:
+        raise ValueError('Unexpected Chrayteh geometry overlap')
+    for geometry in linked:
+        other = source_geometries[geometry['equivalent_geometry_id']]
+        if (geometry['atoms'] != other['atoms'] or geometry['coordinate_unit'] != other['coordinate_unit']
+                or geometry['canonical_geometry_id'] != other['canonical_geometry_id']):
+            raise ValueError('Chrayteh geometry cross-reference changed')
+
+    expected = ((24, 5, 120), (3, 8, 24), (16, 1, 16), (16, 9, 144),
+                (15, 5, 74), (15, 5, 75), (15, 1, 15))
+    for number, (table, (rows, columns, populated)) in enumerate(zip(archive['tables'], expected, strict=True), 1):
+        if (table['table'], table['pdf_page'], len(table['rows']), len(table['columns'])) != (
+                f'S{number}', number + 1, rows, columns):
+            raise ValueError('Incomplete Chrayteh table coverage')
+        values = [value for row in table['rows']
+                  for value, _ in zip(row['values'], table['columns'], strict=True) if value is not None]
+        if len(values) != populated or not all(math.isfinite(float(value)) for value in values):
+            raise ValueError('Incomplete Chrayteh numeric transcription')
+        if number >= 2:
+            for column in table['columns']:
+                geometry = geometry_by_id[column['geometry_id']]
+                if geometry['molecule'] != table['molecule'] or (number >= 3 and geometry['geometry_label'] == 'GS'):
+                    raise ValueError('Incorrect geometry for Chrayteh property')
+
+    strengths = {record['id']: record for record in load('properties-2021-strengths')['records']}
+    table = archive['tables'][0]
+    equal = different = 0
+    unresolved = []
+    for row in table['rows']:
+        geometry = geometry_by_id[row['geometry_id']]
+        if geometry['molecule'] != row['molecule'] or geometry['geometry_label'] != 'GS':
+            raise ValueError('Incorrect Chrayteh S1 geometry')
+        if 'sarkar_strength_record_id' not in row:
+            unresolved.append((row['molecule'], row['symmetry']))
+            continue
+        record = strengths[row['sarkar_strength_record_id']]
+        if (record['geometry_id'] != geometry['equivalent_geometry_id'] or
+                record['source_state_label'] != row['symmetry'] or
+                record['source_symmetry_occurrence'] != row['source_symmetry_occurrence']):
+            raise ValueError('Incorrect Chrayteh S1 state link')
+        for value, column in zip(row['values'], table['columns'], strict=True):
+            reference, = [result for result in record['results']
+                          if result['method'] == column['method'] and result['basis'] == table['basis']
+                          and result.get('gauge') == table['gauge'] and result['source']['table'] in ('S10', 'S11')]
+            equal += value == reference['printed_value']
+            different += value != reference['printed_value']
+    if (equal, different, unresolved) != (107, 8, [('Thioformaldehyde', 'B2')]):
+        raise ValueError('Chrayteh S1 reconciliation changed')
+
+
 if __name__ == '__main__':
     main()
+    check_chrayteh_supplement()

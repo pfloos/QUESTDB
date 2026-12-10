@@ -53,19 +53,25 @@ inputs must come from the Git repository, not chat attachments.
 - [ ] **P6 — Multireference information.** Integrate active spaces, state
   averaging, frozen-core choices, IPEA/level shifts and settings variants.
   Complete CuCl/CuH integration beyond the selected cross-checked tables.
-- [ ] **P7 — Remaining one-photon/property tables.** Import the 2021
-  reference-construction and software comparisons (S1–S6, S8, S16) and
-  additional Chrayteh reference-paper data. The water strengths and dipoles
-  from S18–S22 are integrated and source-matched. Two disputed S20 cells are
-  pending confirmation. See the [one-photon audit](../data/audits/one-photon-review.md).
-- [ ] **P8 — Corrected two-photon absorption.** Verify primary reference values,
-  polarization/normalization and units, then import with resonance, assignment,
-  combined-state and non-Hermitian sign flags; expose reviewed comparisons.
+- [ ] **P7 — Remaining one-photon/property tables.** The Sarkar CC/TBE blocks
+  of S1–S5, S6 energies, S8 and S16 cross-code dipoles, and S18–S22 water
+  data are integrated. The Chrayteh main-article calculated tables and
+  supplement are archived, with comparison links and flagged CBS source
+  differences. Review the literature and CASPT2 comparison rows in Sarkar
+  S1–S5 and the two disputed Sarkar S20 strengths. See the
+  [one-photon audit](../data/audits/one-photon-review.md) and
+  [Chrayteh audit](../data/audits/chrayteh-main-article-review.md).
+- [x] **P8 — Corrected two-photon absorption.** The Q-CC3 references,
+  corrected Tables S1–S7, and all 25 source geometries are available in
+  Properties with the source conventions and exclusion flags. The
+  [S8–S10 comparison audit](../data/audits/naim-two-photon-comparison.md)
+  records the inferred assignments and the results under conservative
+  matching.
 - [ ] **P9 — Common property/state integration.** Apply the shared measurement
   model to standalone property datasets. Bind paper-local electronic states to
   canonical QUEST states only with corroborated quantum numbers, energies and
   character. Preserve alternative geometries and source frames explicitly.
-  The molecular JSON now links 23 reviewed property records for water,
+  The molecular JSON now links 26 reviewed property records for water,
   diazirine, diazomethane, formaldehyde, and ketene. The remaining records still
   need individual review. See the [one-photon audit](../data/audits/one-photon-review.md).
 - [ ] **P10 — Exhaustive coverage inventory.** Account for every source
