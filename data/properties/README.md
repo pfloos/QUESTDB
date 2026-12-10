@@ -118,3 +118,19 @@ python -P scripts/import_properties_2021.py /path/to/ct0c01228_si_001.pdf
 The additional reference-construction, software-comparison and water basis-study
 tables remain outside this primary benchmark import. Their scope is recorded in
 `sources.json`.
+
+## Published oscillator-strength review
+
+The website folds equal MAIN workbook and historical JSON strengths for the same
+transition into one measurement with both source locators. Values that differ
+remain independently traceable. The source workbook and molecular JSON archive
+retain the original measurements.
+
+For the Sarkar and Širůček datasets, the build uses the reviewed
+[state matches and exclusions](../audits/one-photon-review.json). Equal tabulated
+strengths at matching method, basis, gauge and settings are published once in the
+Sarkar dataset with citations to both tables. Strengths reported as zero for
+verified electric-dipole-forbidden transitions are omitted from the published
+ground-state absorption dataset. The source files in this directory retain the
+transcriptions. See the [audit](../audits/one-photon-review.md) for counts and
+the additional data available in the supplement.
