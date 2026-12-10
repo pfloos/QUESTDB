@@ -9,7 +9,7 @@ errors relative to Q-CC3. The audit uses sample standard deviations and
 squared Pearson correlations. The corrected TD-DFT values use velocity
 gauge. No experimental degeneracy multiplier is applied.
 
-`python scripts/audit_two_photon_comparisons.py` reproduces the JSON that
+`python -P scripts/audit_two_photon_comparisons.py` reproduces the JSON that
 the site publishes. Each reconstructed pair includes its source row and
 column, and each unmatched row has its exclusion reason. The reconstruction
 uses the source's method-specific flags and the explicitly marked pyridine
