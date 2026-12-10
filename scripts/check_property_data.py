@@ -129,5 +129,65 @@ def main():
     print('Validated primary ESA/FCI/2021 properties, 59 source geometries, orbital/gauge settings and published checks.')
 
 
+def check_chrayteh_supplement():
+    archive = load('chrayteh-2021-supplement')
+    geometry_by_id = {geometry['id']: geometry for geometry in archive['geometries']}
+    if len(archive['geometries']) != 22 or len(geometry_by_id) != 22:
+        raise ValueError('Incomplete Chrayteh coordinate coverage')
+    source_geometries = {geometry['id']: geometry
+                         for name in ('properties-2021-geometries', 'esa-geometries')
+                         for geometry in load(name)['geometries']}
+    linked = [geometry for geometry in geometry_by_id.values() if 'equivalent_geometry_id' in geometry]
+    if len(linked) != 15:
+        raise ValueError('Unexpected Chrayteh geometry overlap')
+    for geometry in linked:
+        other = source_geometries[geometry['equivalent_geometry_id']]
+        if (geometry['atoms'] != other['atoms'] or geometry['coordinate_unit'] != other['coordinate_unit']
+                or geometry['canonical_geometry_id'] != other['canonical_geometry_id']):
+            raise ValueError('Chrayteh geometry cross-reference changed')
+
+    expected = ((24, 5, 120), (3, 8, 24), (16, 1, 16), (16, 9, 144),
+                (15, 5, 74), (15, 5, 75), (15, 1, 15))
+    for number, (table, (rows, columns, populated)) in enumerate(zip(archive['tables'], expected, strict=True), 1):
+        if (table['table'], table['pdf_page'], len(table['rows']), len(table['columns'])) != (
+                f'S{number}', number + 1, rows, columns):
+            raise ValueError('Incomplete Chrayteh table coverage')
+        values = [value for row in table['rows']
+                  for value, _ in zip(row['values'], table['columns'], strict=True) if value is not None]
+        if len(values) != populated or not all(math.isfinite(float(value)) for value in values):
+            raise ValueError('Incomplete Chrayteh numeric transcription')
+        if number >= 2:
+            for column in table['columns']:
+                geometry = geometry_by_id[column['geometry_id']]
+                if geometry['molecule'] != table['molecule'] or (number >= 3 and geometry['geometry_label'] == 'GS'):
+                    raise ValueError('Incorrect geometry for Chrayteh property')
+
+    strengths = {record['id']: record for record in load('properties-2021-strengths')['records']}
+    table = archive['tables'][0]
+    equal = different = 0
+    unresolved = []
+    for row in table['rows']:
+        geometry = geometry_by_id[row['geometry_id']]
+        if geometry['molecule'] != row['molecule'] or geometry['geometry_label'] != 'GS':
+            raise ValueError('Incorrect Chrayteh S1 geometry')
+        if 'sarkar_strength_record_id' not in row:
+            unresolved.append((row['molecule'], row['symmetry']))
+            continue
+        record = strengths[row['sarkar_strength_record_id']]
+        if (record['geometry_id'] != geometry['equivalent_geometry_id'] or
+                record['source_state_label'] != row['symmetry'] or
+                record['source_symmetry_occurrence'] != row['source_symmetry_occurrence']):
+            raise ValueError('Incorrect Chrayteh S1 state link')
+        for value, column in zip(row['values'], table['columns'], strict=True):
+            reference, = [result for result in record['results']
+                          if result['method'] == column['method'] and result['basis'] == table['basis']
+                          and result.get('gauge') == table['gauge'] and result['source']['table'] in ('S10', 'S11')]
+            equal += value == reference['printed_value']
+            different += value != reference['printed_value']
+    if (equal, different, unresolved) != (107, 8, [('Thioformaldehyde', 'B2')]):
+        raise ValueError('Chrayteh S1 reconciliation changed')
+
+
 if __name__ == '__main__':
     main()
+    check_chrayteh_supplement()

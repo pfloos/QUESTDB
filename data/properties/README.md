@@ -143,3 +143,36 @@ the additional data available in the supplement.
 Reviewed `property_records` links in the molecular JSON identify standalone
 paper records by source file, record ID, and geometry. The standalone published
 dataset contains the values and the original source citations.
+
+## Chrayteh 2021 supplement
+
+[`chrayteh-2021-supplement.json`](chrayteh-2021-supplement.json) transcribes
+Tables S1–S7 and all geometries in Section S4 of the
+[Chrayteh et al. supplement](https://doi.org/10.1021/acs.jctc.0c01111.s001).
+It is available as a download from the Sarkar oscillator-strength view.
+
+| Scope | Populated cells |
+| --- | ---: |
+| S1, LR and EOM cross-code length-gauge strengths | 120 |
+| S2, BH frozen-core and full-correlation comparison | 24 |
+| S3–S7, vertical properties at excited-state geometries | 324 |
+
+Table rows and value columns follow the source order. The only blank numeric
+cell is the CCSDTQP/6-31+G(d) dipole for formaldehyde's valence state in S5.
+The two printed CO strengths of 0.000 in S4 are for a symmetry-allowed
+transition and remain in the archive. Signed dipoles retain their source
+coordinates and response settings. S3–S7 describe vertical transitions
+evaluated at relaxed excited-state geometries. Their geometry labels identify
+the optimized structures.
+
+All 13 GS geometries reproduce the Sarkar coordinates exactly. CO and
+formaldehyde S1 reproduce the corrected ESA coordinates exactly. All 22
+coordinate blocks are preserved in bohr, including the seven other relaxed
+geometries. These coordinate links assert geometry equivalence only.
+
+In S1, 23 rows link to the corresponding Sarkar strengths at matching state
+and geometry. Across the five program columns, 107 entries equal the
+corresponding Sarkar LR or EOM result at printed precision and eight differ
+by 0.001. The thioformaldehyde B₂ row remains unlinked because the candidate
+Sarkar row is labelled B₁. The archive retains all per-code entries without
+adding duplicate values to the primary benchmark statistics.

@@ -65,6 +65,9 @@ async function openProperties() {
             ["Assignment report", "data/workbook-reconciliation.json"],
             ["Energy consistency report", "data/workbook-energy-conflicts.json"],
         );
+        if (dataset === "properties-2021-strengths") {
+            downloads.push(["Chrayteh 2021 supplement (S1–S7)", "data/v2/chrayteh-2021-supplement.json"]);
+        }
         byId("property-downloads").replaceChildren(...downloads.map(([label, path]) => {
             const link = element("a", label);
             link.href = snapshotUrl(path);
