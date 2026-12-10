@@ -63,8 +63,11 @@ class NotationTests(unittest.TestCase):
         self.assertEqual(value['kind'], 'mixed')
         self.assertEqual(len(value['components']), 2)
         self.assertEqual(transition_character('p3s ')['components'][0]['initial_orbitals'], ['pi'])
-        for code in ['pis', 'ns', 'ppi/nsp']:
-            self.assertEqual(transition_character(code)['status'], 'unresolved')
+        for code, initial in [('pis', 'pi'), ('ns', 'n')]:
+            self.assertEqual(transition_character(code)['components'], [
+                dict(initial_orbitals=[initial], final_orbitals=['sigma']),
+            ])
+        self.assertEqual(transition_character('ppi/nsp')['status'], 'unresolved')
         self.assertEqual(transition_character(None)['status'], 'unreported')
         self.assertEqual(transition_character('n.d.')['status'], 'unreported')
 
