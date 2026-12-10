@@ -225,8 +225,8 @@ def main():
         rows = collection_rows(records)
         annotate(ROOT, rows, geometries, registry)
     write_collection_indexes(assets, rows)
-    for property_file in (ROOT / "data/properties").glob("*.json"):
-        shutil.copyfile(property_file, assets / "v2" / property_file.name)
+    from property_publication import publish_property_datasets
+    publish_property_datasets(ROOT, assets / "v2")
     from geometry_matching import BOHR_TO_ANGSTROM
     geometry_directory = assets / "v2/property-geometries"
     geometry_directory.mkdir(exist_ok=True)

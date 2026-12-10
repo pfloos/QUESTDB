@@ -8,6 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 from validation import validate_molecule
 from molecular_data import ENERGY_DECIMALS, curated, format_energy, state_transitions
 from notation import state_notation
+from property_publication import consolidate_main_strengths
 
 BASIS = re.compile(r"(?:[dt]?AV[DTQ56]Z|A[DTQ56]Z|(?:[dt]-)?aug-cc-pC?V[DTQ56]Z|cc-pV[DTQ56]Z|6-31\+G\(d\)|6-31\+G\*)", re.I)
 
@@ -94,12 +95,15 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                         item["printed_value"] = format_energy(item["value"], ENERGY_DECIMALS[collection])
                 items = state["properties"] + transition["properties"]
                 if items:
+                    for item in items:
+                        summary[item["observable"]] += 1
+                    if collection == "MAIN":
+                        items = state["properties"] + consolidate_main_strengths(transition["properties"])
                     linked_items = []
                     for item in items:
                         if item["source"].get("path") in retired_sources["file_sha256"]:
                             item = {**item, "sourceRevision": retired_sources["revision"]}
                         linked_items.append(item)
-                        summary[item["observable"]] += 1
                     properties[collection][transition["id"]] = linked_items
             validate_molecule(record)
             counts[collection] += len(record["transitions"])

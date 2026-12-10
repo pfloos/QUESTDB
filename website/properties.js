@@ -39,7 +39,9 @@ async function openProperties() {
         const observables = [...new Set(activePropertyRows.flatMap(t => t.results.map(r => r.observable)))];
         byId("property-observable").replaceChildren(...observables.map(name => option(propertyNames[name] ?? name, name)));
         byId("property-observable").value = data.default_observable ?? (dataset === "fci-2023" ? "dipole_moment_magnitude" : "oscillator_strength");
-        byId("property-description").textContent = dataset.startsWith("properties-2021")
+        byId("property-description").textContent = dataset === "esa-ground-absorption"
+            ? "Ground-state absorption from the corrected Širůček supplement. Identical aug-cc-pVTZ strengths shared with Sarkar et al. appear in the 2021 dataset with both citations. Confirmed symmetry-forbidden zeros are omitted."
+            : dataset.startsWith("properties-2021")
             ? "The 2021 benchmark at aug-cc-pVTZ. Orbital-relaxed and unrelaxed results stay separate. Original signed dipoles and derived magnitudes are selectable; errors use the selected representation consistently. Oscillator-strength errors use the published length-gauge TBE for every gauge. State occurrences are local to the source tables."
             : dataset === "fci-2023"
             ? "Ground- and excited-state dipole magnitudes, energies, and strengths from the FCI benchmark. Dipoles are in Debye. Parentheses give the source extrapolation-error estimate."
@@ -150,6 +152,11 @@ function renderProperties() {
         const link = element("a", `${selected.source.table}, p. ${selected.source.pdf_page}`);
         link.href = `https://doi.org/${activePropertySource.supplement_doi}`;
         source.append(link);
+        for (const citation of selected.additional_sources ?? []) {
+            const alternate = element("a", `${citation.table}, p. ${citation.pdf_page} (Širůček et al.)`);
+            alternate.href = `https://doi.org/${citation.supplement_doi}`;
+            source.append(" · ", alternate);
+        }
         tr.append(source);
         rows.push(tr);
     }
@@ -193,6 +200,11 @@ async function loadStateProperties(row, generation) {
             const link = element("a", item.source.cell ? `${item.source.sheet} · ${item.source.cell}` : "Source");
             link.href = sourceLink(item.source.path, "blob", item.sourceRevision);
             value.append(link);
+            for (const citation of item.additional_sources ?? []) {
+                const alternate = element("a", `${citation.sheet} · ${citation.cell}`);
+                alternate.href = sourceLink(citation.path, "blob");
+                value.append(" · ", alternate);
+            }
             list.append(value);
         }
         panel.append(list);

@@ -1,0 +1,66 @@
+# One-photon oscillator strengths
+
+## MAIN workbook coverage
+
+At `f3574c2`, all 316 `f=…` cells under `LR-CC3/AVTZ` in
+[`QUEST-Main.xlsx`](../xlsx/QUEST-Main.xlsx) are present in the MAIN molecular
+JSON with the same numeric value and workbook cell locator. These cells span
+97 sheets and include 46 zeros. There are 315 transitions with both workbook
+and historical JSON values. Of these, 308 agree exactly and seven differ. One
+transition has a workbook value only and three have historical JSON values only.
+The website's state details combine the 308 exact repeats and link both source
+locators. The molecular archive preserves the original measurements. The state
+details also show both values in the seven differing cases.
+
+| Worksheet and cell | Historical JSON | Workbook |
+| --- | ---: | ---: |
+| BH V4 | 0.048 | 0.049 |
+| Chlorobenzene K6 | 0.0044 | 0.0807 |
+| Chlorobenzene K7 | 0.0036 | 0.0044 |
+| Cyclopentadiene Q9 | 0.010 | 0.001 |
+| Furan Q9 | 0.0083 | 0.008 |
+| Nitrous oxide X7 | 0.514 | 0.541 |
+| Pyridazine N6 | 0.016 | 0.017 |
+
+## Cross-study overlap and zeros
+
+The Sarkar oscillator-strength benchmark consists of 34 ground-state
+transitions at aug-cc-pVTZ, with length-gauge theoretical best estimates.
+The corrected Širůček ground-state absorption supplement contains 71 transitions
+and a wider basis series. Published geometries share eight canonical IDs.
+Sarkar Table S6 and the corrected Širůček LR-CC3/aug-cc-pVTZ energies corroborate
+ten common states, supported by symmetry and orbital character where available.
+The [review records](one-photon-review.json) identify the exact source records.
+For these states, 90 of 100 comparable strengths agree at the tabulated precision.
+The ten differing values include eight ISR-ADC(2) length-gauge values, the
+Diazirine B1 LR-CC3 velocity-gauge value (0.002 vs 0.003), and the Formaldehyde
+first B2 LR-CC2 velocity-gauge value (0.021 vs 0.020). These remain independently
+reported.
+
+For the corrected ground-state absorption data, 1,009 reported zeros on 26
+transitions were excluded from publication. The source geometries verify the
+relevant symmetries. The reviewed channels are A1 to A2 in C2v, same inversion
+parity in centrosymmetric molecules, and A1g to E2u in D6h benzene. For C2v,
+the two perpendicular mirror planes were checked on the published coordinates;
+for the parity tests, inversion was checked. The benzene coordinates also have
+the necessary sixfold rotation. The selection rule uses the Cartesian dipole
+components, as summarized by [Newcastle University](https://www.staff.ncl.ac.uk/j.p.goss/symmetry/Dipole.html).
+The filters apply to exact numeric zeros only. Diazirine B2 is allowed in C2v,
+so its printed zeros remain represented. The MAIN workbook zeros were kept
+because none was established here to be an exact symmetry zero.
+
+## Additional 2021 supplement data
+
+The [Sarkar supplement](https://doi.org/10.1021/acs.jctc.0c01228.s001) includes
+reference-construction results for CF2, cyclopropene, diazirine, diazomethane and
+ketene (S1–S5), vertical excitation energies for state assignment (S6),
+additional dipole and software comparisons (S8, S16), and water basis studies
+through aug-cc-pV5Z (S18–S22). The water tables repeat several aug-cc-pVTZ results
+from the primary benchmark. Table S18, for example, repeats the LR-CC3 result of
+0.055 for the B1 state in the length gauge and also reports 0.052 at aug-cc-pV5Z.
+The text preceding Table S20 says that LR-CCSDT/aug-cc-pV5Z values were unavailable,
+while the corresponding table cells print values. That inconsistency needs
+resolution before importing those two cells. The footnotes to S4 and S5 flag
+oscillator-strength misprints in an earlier reference, so the cited literature
+values need to be traced before merging them into the QUEST data. These tables
+are inventoried here and have not yet been imported.
