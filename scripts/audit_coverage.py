@@ -21,7 +21,7 @@ from molecular_data import (COLLECTIONS, NEUTRAL_COLLECTIONS, excitation_fields,
                             molecular_paths, normalized_molecule, state_transitions)
 from molecular_v3 import measurement_counts
 from workbooks import normalized, symmetry
-from openpyxl.utils.cell import column_index_from_string
+from openpyxl.utils.cell import column_index_from_string, get_column_letter, range_boundaries
 
 AUDIT = ROOT / 'data/audits'
 TOL = 0.000510001
@@ -208,10 +208,27 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
             assigned.add((src['path'],src['sheet'],src['row']))
     for src in report['excluded_rows']:excluded.add((src['path'],src['sheet'],src['row']))
     sheets=[]; gaps=[]; master_diffs=[]; unmatched=[]; master_counts=Counter(); seen=set()
+    master_ids=defaultdict(set); scf_blocks=[]
     with ZipFile(site/'data/QUESTDB-workbook-cells.zip') as archive:
         for name in sorted(archive.namelist()):
             d=json.loads(archive.read(name));path=d['path'];sheet=d['sheet'];cells=d['cells']
             counts=Counter()
+            scf_cells=set()
+            if path.endswith('QUEST-TM.xlsx'):
+                for coordinate,cell in cells.items():
+                    if cell.get('value')!='SCF energies':continue
+                    column,row=CELL.fullmatch(coordinate).groups();col_index=column_index_from_string(column);row=int(row)
+                    for r in range(row+1,row+3):
+                        basis=cells.get(f'{column}{r}',{}).get('value')
+                        if not isinstance(basis,str) or not re.fullmatch(r'AV[DT]Z',basis):continue
+                        for col in range(col_index+1,col_index+8):
+                            software=cells.get(f'{get_column_letter(col)}{row}',{}).get('value')
+                            if not isinstance(software,str) or software not in ('Cfour','MRCC','Psi4'):break
+                            coord=f'{get_column_letter(col)}{r}';value=cells.get(coord,{}).get('value')
+                            if finite(value):
+                                scf_cells.add(coord)
+                                scf_blocks.append(dict(path=path,sheet=sheet,cell=coord,source_basis=basis,
+                                    software=software,value=value,scope='absolute SCF energy, not excitation; source unit not explicitly printed'))
             for coordinate,cell in cells.items():
                 loc=(path,sheet,coordinate);seen.add(loc)
                 col,row=CELL.fullmatch(coordinate).groups();row=int(row)
@@ -219,6 +236,7 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                 if loc in linked: status='molecular_measurement'
                 elif loc in parents:status='derived_measurement_input'
                 elif loc in headers:status='method_header'
+                elif coordinate in scf_cells:status='absolute_scf_energy_archive_only'
                 elif (path,sheet,row) in excluded:status='documented_exclusion_row'
                 elif path.endswith('QUEST-All.xlsx'):status='master_summary_cell'
                 elif (path,sheet,row) in assigned and numeric:
@@ -245,19 +263,40 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                 if v in ('Molecule','State','Spin','TBE/AVTZ'):primary.setdefault(v,col)
             if set(primary)!={'Molecule','State','Spin','TBE/AVTZ'}:continue
             rows=sorted({int(CELL.fullmatch(c).group(2)) for c in cells if int(CELL.fullmatch(c).group(2))>=3})
+            # Master molecule names are merged vertically over multiple transitions.
+            # Resolve documented merges and corroborate explicit numbered continuations.
+            mol_col=column_index_from_string(primary['Molecule'])
+            merged_molecules={}
+            for region in d['merged_ranges']:
+                mincol,minrow,maxcol,maxrow=range_boundaries(region)
+                if mincol==maxcol==mol_col and maxrow>minrow:
+                    name=cells.get(f'{primary["Molecule"]}{minrow}',{}).get('value')
+                    for rr in range(minrow,maxrow+1):merged_molecules[rr]=name
+            previous_name=None;previous_number=None
             for row in rows:
                 val=lambda col:cells.get(f'{col}{row}',{}).get('value')
                 mol,label,spin,anchor=(val(primary[k]) for k in ('Molecule','State','Spin','TBE/AVTZ'))
-                if not isinstance(mol,str) or not isinstance(label,str) or spin not in (1,2,3,4,5) or not finite(anchor): continue
+                number=val('A')
+                if not finite(number) or not isinstance(label,str) or spin not in (1,2,3,4,5):
+                    previous_name=None;previous_number=None;continue
+                if mol is None:mol=merged_molecules.get(row)
+                inherited=False
+                if mol is None and previous_name is not None and number==previous_number+1:
+                    # The master leaves subsequent molecule-name cells blank.
+                    # Continue a numbered block only with independent state, spin and TBE evidence.
+                    mol=previous_name;inherited=True
+                if not isinstance(mol,str):continue
+                previous_name=mol;previous_number=number
                 key=(sheet,normalized(mol),symmetry(label),spin)
                 candidates=master.get(key,[])
                 exact=[(sid,f) for sid,f in candidates if same(f.get('TBE/AVTZ'),anchor)]
-                options=exact if exact else candidates
+                options=exact if exact or inherited else candidates
                 if len(options)!=1:
                     unmatched.append(dict(sheet=sheet,row=row,molecule=mol,state=label,spin=spin,tbe=anchor,
                                           candidates=[sid for sid,_ in options]))
                     master_counts['unmatched_rows']+=1;continue
                 sid,fields=options[0];master_counts['mapped_rows']+=1
+                master_ids[sheet].add(sid)
                 for col,field in hdr.items():
                     if not isinstance(field,str) or not field.strip() or field in META:continue
                     value=val(col)
@@ -280,9 +319,15 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                     master_diffs.append(dict(sheet=sheet,cell=f'{col}{row}',state_id=sid,molecule=mol,state=label,
                                              field=field,source_value=value,curated_value=expected,status=kind))
     dangling=sorted(linked-seen)
+    expected=defaultdict(set)
+    for key,options in master.items():
+        expected[key[0]].update(sid for sid,_ in options)
+    coverage={g:dict(expected=len(ids),matched=len(master_ids[g]),not_matched=sorted(ids-master_ids[g]))
+              for g,ids in expected.items()}
     return dict(reconciliation=report['counts'],unresolved_basis_headers=report['unresolved_basis_headers'],
                 exclusions=report['excluded_rows'],sheets=sheets,source_cell_links_not_in_archive=dangling,
-                assigned_row_unlinked_numeric=gaps,master_comparison=dict(counts=master_counts,unmatched_rows=unmatched,
+                assigned_row_unlinked_numeric=gaps,absolute_scf_energies_archive_only=scf_blocks,
+                master_comparison=dict(counts=master_counts,coverage=coverage,unmatched_rows=unmatched,
                                                                         review_cells=master_diffs))
 
 
@@ -482,10 +527,13 @@ def markdown(d):
             f"- {w['reconciliation']['linked_states']:,} canonical transitions linked to workbook rows; {w['reconciliation']['linked_benchmark_rows']:,} benchmark rows.",
             f"- {len(w['unresolved_basis_headers'])} unresolved basis headers; {len(w['exclusions'])} explicitly excluded primary rows.",
             f"- {len(w['source_cell_links_not_in_archive'])} molecular workbook locators not present in the cell archive.",
+            f"- {len(w['absolute_scf_energies_archive_only'])} absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.",
             f"- {len(w['assigned_row_unlinked_numeric']):,} numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows lack a direct measurement locator (may be absolute energies, derived diagnostics or unlabelled source measurements).",
             f"- {d['workbook_energy_conflicts']:,} consistency report entries retained with source values.",
             '', 'Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):','']
     for k,v in sorted(m.items()):lines.append(f"- {k.replace('_',' ')}: {v:,}.")
+    for g,c in sorted(w['master_comparison']['coverage'].items()):
+        lines.append(f"- {g}: {c['matched']}/{c['expected']} distinct canonical transition references matched to master rows.")
     lines+=['','## Property source inventory','', '| Source file | Publication | Direct measurement objects | Tables or parts | Geometries |','|---|---|---:|---:|---:|']
     for n,f in p['files'].items():
         lines.append(f"| {n} | {f['publication'].replace('_',' ')} | {f['measurements']} | {len(f['tables'])} | {f['geometries']} |")
