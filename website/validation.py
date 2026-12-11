@@ -16,6 +16,15 @@ def molecular_validator():
     return Draft202012Validator(schema)
 
 
+def property_dataset_entries(dataset):
+    """Flatten a source archive without modifying its scientific values."""
+    if "molecules" in dataset:
+        return [{**entry, "canonical_geometry_id": molecule["canonical_geometry_id"]}
+                for molecule in dataset["molecules"]
+                for entry in molecule["states"] + molecule["transitions"]]
+    return dataset["records"] if "records" in dataset else dataset["transitions"]
+
+
 def validate_property_records(root, records):
     """Check that reviewed links resolve to source records at the assigned geometry."""
     datasets = {}
@@ -36,7 +45,7 @@ def validate_property_records(root, records):
                 seen.add(identifier_key)
                 if path not in datasets:
                     dataset = read_json(root / path)
-                    entries = dataset['records'] if 'records' in dataset else dataset['transitions']
+                    entries = property_dataset_entries(dataset)
                     source_geometries = {}
                     if Path(path).name.startswith('esa-'):
                         source_geometries = {item['id']: item['canonical_geometry_id'] for item in

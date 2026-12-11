@@ -41,6 +41,7 @@ def neutral_view(record, state, transition, base):
         "occurrence": state["source"].get("occurrence", 1), "fields": fields,
         "curatedCalculations": [(item["method"], item["basis"], source_field(item), item["value"])
                                 for item in curated(transition["results"])],
+        "propertyRecords": state.get("property_records", []) + transition.get("property_records", []),
         "fluorescence": transition["process"] == "fluorescence", "strength": strength.get("value"),
         "strengthSource": source_field(strength) if strength else None,
         "energy": refs.get(AVTZ, {}).get("value"), "referenceQZ": refs.get(AVQZ, {}).get("value"),

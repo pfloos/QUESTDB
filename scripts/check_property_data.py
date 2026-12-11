@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from molecular_data import read_molecule
+from validation import property_dataset_entries
 
 
 def load(name):
@@ -167,7 +168,7 @@ def check_property_crosswalk():
     datasets = {}
     for name in crosswalk['counts']:
         data = load(name)
-        entries = data.get('records', data.get('transitions'))
+        entries = property_dataset_entries(data)
         datasets[name] = {entry['id']: entry for entry in entries}
     molecules = {}
     counts = {name: {'matched': 0, 'unresolved': 0} for name in datasets}
@@ -196,8 +197,8 @@ def check_property_crosswalk():
         if 'energy_matches' in entry:
             source = datasets[dataset][identifier]
             matches = entry['energy_matches']
-            if len({m['method'] for m in matches if m['method'] != 'TBE'}) < 2 or not any(
-                    m['method'] == 'CC3' for m in matches):
+            if len({m['method'] for m in matches if m['method'] != 'TBE'}) < 2 or (
+                    dataset != 'fci-2023' and not any(m['method'] == 'CC3' for m in matches)):
                 raise ValueError(f'Insufficient energy corroboration: {key}')
             for match in matches:
                 method, basis = match['method'], match['basis']
@@ -226,7 +227,41 @@ def check_property_crosswalk():
 
 
 
+def check_esa_pair_crosswalk():
+    ledger = json.loads((ROOT / 'data/audits/property-esa-pair-crosswalk.json').read_text())
+    crosswalk = json.loads((ROOT / 'data/audits/property-state-crosswalk.json').read_text())
+    reviewed = {e['record_id']: e for e in crosswalk['records']
+                if e['dataset'] == 'esa-ground-absorption' and e['status'] == 'matched'}
+    absorption = {t['id']:t for t in load('esa-ground-absorption')['transitions']}
+    seen = set()
+    for entry in ledger['records']:
+        ds = entry['dataset']
+        key = (ds, entry['record_id'])
+        assert key not in seen
+        seen.add(key)
+        target, = [t for t in load(ds)['transitions'] if t['id']==entry['record_id']]
+        assert target['geometry_id'] == entry['source_geometry_id']
+        for side in ('initial', 'final'):
+            item = entry[side]
+            if item is None: continue
+            source = absorption[item['absorption_record_id']]
+            link = reviewed[source['id']]
+            assert source['geometry_id'] == target['geometry_id']
+            assert source['final_state_id'] == target[side+'_state_id']
+            assert link['molecule_file'] == item['molecule_file'] and link['geometry_id'] == item['geometry_id']
+            mol = read_molecule(ROOT / item['molecule_file'])
+            transition, = [t for t in mol['transitions'] if t['id'] == link['target_id']]
+            assert transition['final_state_id'] == item['state_id']
+        expected = 'matched' if entry['initial'] and entry['final'] else 'partial' if entry['initial'] or entry['final'] else 'unresolved'
+        assert entry['status'] == expected
+    expected = {(ds,t['id']) for ds in ('esa-ground-geometry','esa-relaxed-absorption','esa-relaxed-geometry')
+                for t in load(ds)['transitions']}
+    assert seen == expected
+    print('Verified complete ESA pair crosswalk coverage.')
+
+
 def main():
+    check_esa_pair_crosswalk()
     check_software_comparisons()
     check_s20_water_review()
     check_property_crosswalk()

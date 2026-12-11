@@ -200,6 +200,18 @@ for (const id of ["property-molecule", "property-gauge"]) byId(id).addEventListe
 async function loadStateProperties(row, generation) {
     const panel = byId("detail-properties");
     panel.replaceChildren();
+    if (row.propertyRecords?.length) {
+        panel.append(element("h3", "Source-linked property records"));
+        const links = element("ul");
+        for (const record of row.propertyRecords) {
+            const li = element("li");
+            const link = element("a", record.path.split("/").at(-1));
+            link.href = sourceLink(record.path);
+            li.append(link, ` · ${record.record_id} · ${record.geometry_id}`);
+            links.append(li);
+        }
+        panel.append(links);
+    }
     if (!manifest.structured?.property_files?.includes(row.collection)) return;
     try {
         if (!statePropertyCache.has(row.collection)) {
