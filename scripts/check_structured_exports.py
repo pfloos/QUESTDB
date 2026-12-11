@@ -8,6 +8,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from charged_metadata import core_targets
+from molecular_v3 import to_v2
 
 
 def main():
@@ -15,11 +16,11 @@ def main():
     core_states, valence_states = set(), set()
     exchange, flows = Counter(), Counter()
     known_core = core_targets(ROOT)
-    with ZipFile(site / 'data/v2/QUESTDB-v2.zip') as archive:
+    with ZipFile(site / 'data/v3/QUESTDB-v3.zip') as archive:
         for name in archive.namelist():
             if not name.startswith(('core_IPs/', 'valence_IPs/')):
                 continue
-            molecule = json.loads(archive.read(name))
+            molecule = to_v2(json.loads(archive.read(name)))
             states = {state['id']: state for state in molecule['states'][1:]}
             if name.startswith('core_IPs/'):
                 core_states.update(states)

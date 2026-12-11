@@ -1,0 +1,147 @@
+{
+  "schema_version": 3,
+  "schema_revision": 0,
+  "collection": "DIPs",
+  "molecule_id": "water",
+  "reference_charge": 0,
+  "name": "Water",
+  "formula": "H2O",
+  "example_note": "Selected source-backed states and methods for schema documentation; not the complete molecular dataset.",
+  "geometries": {"water": {"species": "water", "xyz": "geometries/xyz/water.xyz", "texLine": 2476}},
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": {},
+      "transitions": []
+    },
+    {
+      "id": "f687f924d0194dcbfe32",
+      "label": "singlet",
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 1,
+      "geometry_id": "water",
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "source_ref": "source1",
+      "properties": {},
+      "transitions": [
+        {
+          "id": "f687f924d0194dcbfe32",
+          "process": "double_ionization",
+          "geometry_id": "water",
+          "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+          "from": "gs",
+          "to": "f687f924d0194dcbfe32",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 41.43,
+                "method": "sCI",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "41.430",
+                "sources": [{"position": 0, "source": "source1"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 38.31,
+                "method": "TDA dynBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "dynamic_correction_factor": 0.73,
+                "printed_value": "38.310",
+                "settings_ref": "settings1",
+                "sources": [{"position": 0, "source": "source3"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "id": "666f5ecab7e338cf5d4a",
+      "label": "triplet",
+      "charge": 2,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": 3,
+      "geometry_id": "water",
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "source_ref": "source2",
+      "properties": {},
+      "transitions": [
+        {
+          "id": "666f5ecab7e338cf5d4a",
+          "process": "double_ionization",
+          "geometry_id": "water",
+          "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+          "from": "gs",
+          "to": "666f5ecab7e338cf5d4a",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 40.29,
+                "method": "sCI",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "40.290",
+                "sources": [{"position": 0, "source": "source2"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 38.73,
+                "method": "TDA dynBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "dynamic_correction_factor": 0.78,
+                "printed_value": "38.730",
+                "settings_ref": "settings1",
+                "sources": [{"position": 0, "source": "source4"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {"settings1": {"eta_hartree": 0.1}}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {"path": "charged/DIPs/h2o.json", "sector": "singlet", "root": 1},
+      "context2": {"path": "charged/DIPs/h2o.json", "sector": "triplet", "root": 1},
+      "context3": {
+        "path": "charged/DIPs/h2o.json",
+        "sector": "singlet",
+        "root": 1,
+        "doi": "10.1063/5.0315355",
+        "table": "I",
+        "supersedes_doi": "10.1063/5.0250155"
+      },
+      "context4": {
+        "path": "charged/DIPs/h2o.json",
+        "sector": "triplet",
+        "root": 1,
+        "doi": "10.1063/5.0315355",
+        "table": "I",
+        "supersedes_doi": "10.1063/5.0250155"
+      }
+    },
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2"},
+      "source3": {"context": "context3"},
+      "source4": {"context": "context4"}
+    }
+  },
+  "source_schema": {"version": 2, "revision": 1}
+}

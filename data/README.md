@@ -85,9 +85,9 @@ Dedicated files for subsets (see below) also include:
 
 ### Example
 
-The [water example](../docs/examples/molecule-v2-neutral.json) shows a state,
+The [water example](../docs/examples/molecule-v3-neutral.json) shows a state,
 transition and separate reference and calculation entries. The
-[format guide](../docs/molecular-json-v2.md) describes the fields.
+[format guide](../docs/molecular-json-v3.md) describes the fields.
 
 ## 📂 Files in This Directory
 

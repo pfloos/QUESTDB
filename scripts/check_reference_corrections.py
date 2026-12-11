@@ -8,13 +8,13 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "website"))
-from molecular_data import NEUTRAL_COLLECTIONS, collection_path, curated, state_transitions
+from molecular_data import NEUTRAL_COLLECTIONS, collection_path, curated, state_transitions, normalized_molecule
 
 STEP = Decimal("0.001")
 
 
 def load(path):
-    return json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
+    return normalized_molecule(json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal))
 
 
 def main():

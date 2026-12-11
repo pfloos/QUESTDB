@@ -1,11 +1,12 @@
 {
-  "schema_version": 2,
-  "schema_revision": 1,
+  "schema_version": 3,
+  "schema_revision": 0,
   "collection": "MAIN",
   "molecule_id": "hydrogen_chloride",
   "reference_charge": 0,
   "name": "Hydrogen chloride",
   "formula": "HCl",
+  "geometries": {"hydrogen_chloride": {"species": "hydrogen_chloride", "xyz": "geometries/xyz/hydrogen_chloride.xyz", "texLine": 1358}},
   "states": [
     {
       "id": "gs",
@@ -14,24 +15,405 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": [],
       "property_records": [
         {
           "path": "data/properties/properties-2021-ground-dipoles.json",
           "record_id": "properties2021-2b1558336a16c26f",
           "geometry_id": "hydrogen_chloride"
         }
-      ]
+      ],
+      "properties": {},
+      "transitions": []
     },
     {
       "id": "bbb99fa9ad5f3cb9101b",
-      "label": "^1\\Pi",
+      "label": "¹Π",
       "multiplicity": 1,
       "character": "valence",
       "transition_type": "nsi",
       "geometry_id": "hydrogen_chloride",
       "charge": 0,
-      "source": {
+      "spatial_symmetry": {"symbol": "Pi", "index": null, "inversion": null, "reflection": null, "primes": 0},
+      "symmetry_root": null,
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-excited-dipoles.json",
+          "record_id": "properties2021-5ac43db2d9f9c9fc",
+          "geometry_id": "hydrogen_chloride"
+        }
+      ],
+      "source_ref": "source1",
+      "label_latex": "^1\\Pi",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 94.3,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source2", "additional_sources": ["source3"]}]
+            }
+          ]
+        },
+        "computational_symmetry": {
+          "unit": null,
+          "measurements": [{"value": "B1, B2", "method": null, "basis": null, "point_group": "C2v", "sources": [{"position": 1, "source": "source4"}]}]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 47.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source5"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 13,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 3, "source": "source6"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "9=>10/9=>14 & Sym", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 4, "source": "source7"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "bbb99fa9ad5f3cb9101b",
+          "process": "vertical_excitation",
+          "geometry_id": "hydrogen_chloride",
+          "orbital_character": {
+            "source_code": "nsi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["sigma*"]}]
+          },
+          "property_records": [
+            {
+              "path": "data/properties/properties-2021-excitation-energies.json",
+              "record_id": "properties2021-energy-s6-31",
+              "geometry_id": "hydrogen_chloride"
+            },
+            {
+              "path": "data/properties/properties-2021-strengths.json",
+              "record_id": "properties2021-11660c7d43cb3ad7",
+              "geometry_id": "hydrogen_chloride"
+            }
+          ],
+          "from": "gs",
+          "to": "bbb99fa9ad5f3cb9101b",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 7.837,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "exFCI/AVTZ",
+                "safe": true,
+                "printed_value": "7.837",
+                "sources": [{"position": 0, "source": "source8"}]
+              },
+              {
+                "value": 7.883,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CCSDT",
+                "printed_value": "7.883",
+                "sources": [{"position": 1, "source": "source9"}]
+              },
+              {
+                "value": 7.837,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.837",
+                "sources": [{"position": 2, "source": "source10"}]
+              },
+              {
+                "value": 7.883,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "7.883",
+                "sources": [{"position": 3, "source": "source11"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 7.982,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.982",
+                "sources": [{"position": 0, "source": "source12"}, {"position": 36, "source": "source48"}]
+              },
+              {
+                "value": 7.958,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.958",
+                "sources": [{"position": 1, "source": "source13"}, {"position": 37, "source": "source49"}]
+              },
+              {
+                "value": 7.726,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.726",
+                "sources": [{"position": 2, "source": "source14"}, {"position": 38, "source": "source50"}]
+              },
+              {
+                "value": 7.908,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.908",
+                "sources": [{"position": 3, "source": "source15"}, {"position": 39, "source": "source51"}]
+              },
+              {
+                "value": 7.906,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.906",
+                "sources": [{"position": 4, "source": "source16"}, {"position": 40, "source": "source52"}]
+              },
+              {
+                "value": 7.823,
+                "method": "CCSD(T)(a)*",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.823",
+                "sources": [{"position": 5, "source": "source17"}, {"position": 41, "source": "source53"}]
+              },
+              {
+                "value": 7.836,
+                "method": "CCSDR(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.836",
+                "sources": [{"position": 6, "source": "source18"}, {"position": 42, "source": "source54"}]
+              },
+              {
+                "value": 7.852,
+                "method": "CCSDT-3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.852",
+                "sources": [{"position": 7, "source": "source19"}, {"position": 43, "source": "source55"}]
+              },
+              {
+                "value": 7.84,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.840",
+                "sources": [{"position": 8, "source": "source20"}, {"position": 18, "source": "source30"}, {"position": 44, "source": "source56"}]
+              },
+              {
+                "value": 7.834,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.834",
+                "sources": [{"position": 9, "source": "source21"}, {"position": 27, "source": "source39"}, {"position": 45, "source": "source57"}]
+              },
+              {
+                "value": 7.981,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.981",
+                "sources": [{"position": 10, "source": "source22"}, {"position": 46, "source": "source58"}]
+              },
+              {
+                "value": 7.978,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.978",
+                "sources": [{"position": 11, "source": "source23"}, {"position": 47, "source": "source59"}]
+              },
+              {
+                "value": 7.972,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.972",
+                "sources": [{"position": 12, "source": "source24"}, {"position": 48, "source": "source60"}]
+              },
+              {
+                "value": 7.87,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.870",
+                "sources": [{"position": 13, "source": "source25"}, {"position": 49, "source": "source61"}]
+              },
+              {
+                "value": 7.972,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.972",
+                "sources": [{"position": 14, "source": "source26"}, {"position": 50, "source": "source62"}]
+              },
+              {
+                "value": 7.792,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.792",
+                "sources": [{"position": 15, "source": "source27"}, {"position": 51, "source": "source63"}]
+              },
+              {
+                "value": 7.882,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.882",
+                "sources": [{"position": 16, "source": "source28"}]
+              },
+              {
+                "value": 7.819,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "7.819",
+                "sources": [{"position": 17, "source": "source29"}]
+              },
+              {
+                "value": 7.888,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "7.888",
+                "sources": [{"position": 19, "source": "source31"}]
+              },
+              {
+                "value": 7.893,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "7.893",
+                "sources": [{"position": 20, "source": "source32"}]
+              },
+              {
+                "value": 7.828,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVTZ",
+                "printed_value": "7.828",
+                "sources": [{"position": 21, "source": "source33"}]
+              },
+              {
+                "value": 7.884,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVQZ",
+                "printed_value": "7.884",
+                "sources": [{"position": 22, "source": "source34"}]
+              },
+              {
+                "value": 7.891,
+                "method": "CC3",
+                "basis": "d-aug-cc-pV5Z",
+                "printed_value": "7.891",
+                "sources": [{"position": 23, "source": "source35"}]
+              },
+              {
+                "value": 7.883,
+                "method": "CC3",
+                "basis": "t-aug-cc-pVQZ",
+                "printed_value": "7.883",
+                "sources": [{"position": 24, "source": "source36"}]
+              },
+              {
+                "value": 7.872,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "7.872",
+                "sources": [{"position": 25, "source": "source37"}]
+              },
+              {
+                "value": 7.815,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "7.815",
+                "sources": [{"position": 26, "source": "source38"}]
+              },
+              {
+                "value": 7.88,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "7.880",
+                "sources": [{"position": 28, "source": "source40"}]
+              },
+              {
+                "value": 7.822,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "7.822",
+                "sources": [{"position": 29, "source": "source41"}]
+              },
+              {
+                "value": 7.837,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.837",
+                "sources": [{"position": 30, "source": "source42"}]
+              },
+              {
+                "value": 7.822,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "7.822",
+                "sources": [{"position": 31, "source": "source43"}]
+              },
+              {
+                "value": 7.837,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.837",
+                "sources": [{"position": 32, "source": "source44"}]
+              },
+              {
+                "value": 7.823,
+                "method": "CCSDTQP",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "7.823",
+                "sources": [{"position": 33, "source": "source45"}]
+              },
+              {
+                "value": 7.823,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.001,
+                "printed_value": "7.823",
+                "sources": [{"position": 34, "source": "source46"}]
+              },
+              {
+                "value": 7.837,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVTZ",
+                "uncertainty": 0.001,
+                "printed_value": "7.837",
+                "sources": [{"position": 35, "source": "source47"}]
+              },
+              {
+                "value": 7.882,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "7.882",
+                "sources": [{"position": 52, "source": "source64"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [
+                {
+                  "value": 0.055,
+                  "method": "LR-CC3",
+                  "basis": "aug-cc-pVTZ",
+                  "sources": [{"position": 0, "source": "source65", "additional_sources": ["source66"]}]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {
         "path": "data/json/MAIN/Hydrogen_chloride.json",
         "state_id": "bbb99fa9ad5f3cb9101b",
         "label": "^1\\Pi",
@@ -50,1287 +432,236 @@
           "Corr. Method": "CCSDT"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 94.3,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Hydrogen chloride",
-              "row": 4,
-              "label": "Pi (Val, wCT, n-sigma*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "X4",
-              "original": 94.3,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "X3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "computational_symmetry",
-          "value": "B1, B2",
-          "unit": null,
-          "method": null,
-          "basis": null,
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Z4",
-            "original": "B1, B2",
-            "method_header": "C2v sym",
-            "method_header_cell": "Z3"
-          },
-          "point_group": "C2v"
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 47.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AA4",
-            "original": "<r2>=47",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AA3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 13,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AB4",
-            "original": 13,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AB3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "9=>10/9=>14 & Sym",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AC4",
-            "original": "9=>10/9=>14 & Sym",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "AC3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "Pi",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 0
+      "context2": {"path": "data/json/MAIN/Hydrogen_chloride.json", "state_id": "bbb99fa9ad5f3cb9101b"},
+      "context3": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null,
-      "property_records": [
-        {
-          "path": "data/properties/properties-2021-excited-dipoles.json",
-          "record_id": "properties2021-5ac43db2d9f9c9fc",
-          "geometry_id": "hydrogen_chloride"
-        }
-      ]
-    }
-  ],
-  "transitions": [
-    {
-      "id": "bbb99fa9ad5f3cb9101b",
-      "final_state_id": "bbb99fa9ad5f3cb9101b",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "hydrogen_chloride",
-      "orbital_character": {
-        "source_code": "nsi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "sigma*"
-            ]
-          }
-        ]
+      "context4": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false
       },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 7.837,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "exFCI/AVTZ",
-          "safe": true,
-          "printed_value": "7.837"
-        },
-        {
-          "observable": "energy",
-          "value": 7.883,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CCSDT",
-          "printed_value": "7.883"
-        },
-        {
-          "observable": "energy",
-          "value": 7.837,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "V4",
-            "original": 7.837,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "V3"
-          },
-          "printed_value": "7.837"
-        },
-        {
-          "observable": "energy",
-          "value": 7.883,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "W4",
-            "original": 7.883,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "W3"
-          },
-          "printed_value": "7.883"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 7.982,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CIS(D)"
-          },
-          "printed_value": "7.982"
-        },
-        {
-          "observable": "energy",
-          "value": 7.958,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CC2"
-          },
-          "printed_value": "7.958"
-        },
-        {
-          "observable": "energy",
-          "value": 7.726,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "7.726"
-        },
-        {
-          "observable": "energy",
-          "value": 7.908,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "7.908"
-        },
-        {
-          "observable": "energy",
-          "value": 7.906,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CCSD"
-          },
-          "printed_value": "7.906"
-        },
-        {
-          "observable": "energy",
-          "value": 7.823,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CCSD(T)(a)*"
-          },
-          "printed_value": "7.823"
-        },
-        {
-          "observable": "energy",
-          "value": 7.836,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CCSDR(3)"
-          },
-          "printed_value": "7.836"
-        },
-        {
-          "observable": "energy",
-          "value": 7.852,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CCSDT-3"
-          },
-          "printed_value": "7.852"
-        },
-        {
-          "observable": "energy",
-          "value": 7.84,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CC3"
-          },
-          "printed_value": "7.840"
-        },
-        {
-          "observable": "energy",
-          "value": 7.834,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "CCSDT"
-          },
-          "printed_value": "7.834"
-        },
-        {
-          "observable": "energy",
-          "value": 7.981,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "7.981"
-        },
-        {
-          "observable": "energy",
-          "value": 7.978,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "7.978"
-        },
-        {
-          "observable": "energy",
-          "value": 7.972,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "7.972"
-        },
-        {
-          "observable": "energy",
-          "value": 7.87,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "7.870"
-        },
-        {
-          "observable": "energy",
-          "value": 7.972,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "ADC(2)"
-          },
-          "printed_value": "7.972"
-        },
-        {
-          "observable": "energy",
-          "value": 7.792,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "ADC(3)"
-          },
-          "printed_value": "7.792"
-        },
-        {
-          "observable": "energy",
-          "value": 7.882,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "7.882"
-        },
-        {
-          "observable": "energy",
-          "value": 7.819,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C4",
-            "original": 7.819,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "C3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.819"
-        },
-        {
-          "observable": "energy",
-          "value": 7.84,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D4",
-            "original": 7.84,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "D3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.840"
-        },
-        {
-          "observable": "energy",
-          "value": 7.888,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E4",
-            "original": 7.888,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "E3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.888"
-        },
-        {
-          "observable": "energy",
-          "value": 7.893,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F4",
-            "original": 7.893,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.893"
-        },
-        {
-          "observable": "energy",
-          "value": 7.828,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G4",
-            "original": 7.828,
-            "method_header": "CC3/dAVTZ",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.828"
-        },
-        {
-          "observable": "energy",
-          "value": 7.884,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H4",
-            "original": 7.884,
-            "method_header": "CC3/dAVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.884"
-        },
-        {
-          "observable": "energy",
-          "value": 7.891,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I4",
-            "original": 7.891,
-            "method_header": "CC3/dAV5Z",
-            "method_header_cell": "I3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.891"
-        },
-        {
-          "observable": "energy",
-          "value": 7.883,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "t-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J4",
-            "original": 7.883,
-            "method_header": "CC3/tAVQZ",
-            "method_header_cell": "J3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.883"
-        },
-        {
-          "observable": "energy",
-          "value": 7.872,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K4",
-            "original": 7.872,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "K3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.872"
-        },
-        {
-          "observable": "energy",
-          "value": 7.815,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L4",
-            "original": 7.815,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "7.815"
-        },
-        {
-          "observable": "energy",
-          "value": 7.834,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M4",
-            "original": 7.834,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "7.834"
-        },
-        {
-          "observable": "energy",
-          "value": 7.88,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N4",
-            "original": 7.88,
-            "method_header": "CCSDT/AVQZ",
-            "method_header_cell": "N3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "7.880"
-        },
-        {
-          "observable": "energy",
-          "value": 7.822,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O4",
-            "original": 7.822,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "O3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "7.822"
-        },
-        {
-          "observable": "energy",
-          "value": 7.837,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P4",
-            "original": 7.837,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "P3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "7.837"
-        },
-        {
-          "observable": "energy",
-          "value": 7.822,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q4",
-            "original": 7.822,
-            "method_header": "CCSDTQ/AVDZ",
-            "method_header_cell": "Q3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "7.822"
-        },
-        {
-          "observable": "energy",
-          "value": 7.837,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "R4",
-            "original": 7.837,
-            "method_header": "CCSDTQ/AVTZ",
-            "method_header_cell": "R3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "7.837"
-        },
-        {
-          "observable": "energy",
-          "value": 7.823,
-          "unit": "eV",
-          "method": "CCSDTQP",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "S4",
-            "original": 7.823,
-            "method_header": "CCSDTQP/AVDZ",
-            "method_header_cell": "S3",
-            "software_label": "MRCC"
-          },
-          "printed_value": "7.823"
-        },
-        {
-          "observable": "energy",
-          "value": 7.823,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "T4",
-            "original": "7.823(1)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "T3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.001,
-          "printed_value": "7.823"
-        },
-        {
-          "observable": "energy",
-          "value": 7.837,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 4,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "U4",
-            "original": "7.837(1)",
-            "method_header": "CIPSI/AVTZ",
-            "method_header_cell": "U3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.001,
-          "printed_value": "7.837"
-        },
-        {
-          "observable": "energy",
-          "value": 7.982,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "C9",
-            "original": 7.982,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C8",
-            "software_label": "TM"
-          },
-          "printed_value": "7.982"
-        },
-        {
-          "observable": "energy",
-          "value": 7.958,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "D9",
-            "original": 7.958,
-            "method_header": "CC2",
-            "method_header_cell": "D8",
-            "software_label": "TM/Cfour"
-          },
-          "printed_value": "7.958"
-        },
-        {
-          "observable": "energy",
-          "value": 7.726,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "E9",
-            "original": 7.726,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E8",
-            "software_label": "QC"
-          },
-          "printed_value": "7.726"
-        },
-        {
-          "observable": "energy",
-          "value": 7.908,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "F9",
-            "original": 7.908,
-            "method_header": "STEOM",
-            "method_header_cell": "F8",
-            "software_label": "Orca"
-          },
-          "printed_value": "7.908"
-        },
-        {
-          "observable": "energy",
-          "value": 7.906,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "G9",
-            "original": 7.906,
-            "method_header": "CCSD",
-            "method_header_cell": "G8",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.906"
-        },
-        {
-          "observable": "energy",
-          "value": 7.823,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "H9",
-            "original": 7.823,
-            "method_header": "CCSD(T)(a)*",
-            "method_header_cell": "H8",
-            "software_label": "Cfour"
-          },
-          "printed_value": "7.823"
-        },
-        {
-          "observable": "energy",
-          "value": 7.836,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "I9",
-            "original": 7.836,
-            "method_header": "CCSDR(3)",
-            "method_header_cell": "I8",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.836"
-        },
-        {
-          "observable": "energy",
-          "value": 7.852,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "J9",
-            "original": 7.852,
-            "method_header": "CCSDT-3",
-            "method_header_cell": "J8",
-            "software_label": "Cfour"
-          },
-          "printed_value": "7.852"
-        },
-        {
-          "observable": "energy",
-          "value": 7.84,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "K9",
-            "original": 7.84,
-            "method_header": "CC3",
-            "method_header_cell": "K8",
-            "software_label": "Dalton"
-          },
-          "printed_value": "7.840"
-        },
-        {
-          "observable": "energy",
-          "value": 7.834,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "L9",
-            "original": 7.834,
-            "method_header": "CCSDT",
-            "method_header_cell": "L8",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "7.834"
-        },
-        {
-          "observable": "energy",
-          "value": 7.981,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "M9",
-            "original": 7.981,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M8",
-            "software_label": "TM"
-          },
-          "printed_value": "7.981"
-        },
-        {
-          "observable": "energy",
-          "value": 7.978,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "N9",
-            "original": 7.978,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N8",
-            "software_label": "TM"
-          },
-          "printed_value": "7.978"
-        },
-        {
-          "observable": "energy",
-          "value": 7.972,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "O9",
-            "original": 7.972,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O8",
-            "software_label": "TM"
-          },
-          "printed_value": "7.972"
-        },
-        {
-          "observable": "energy",
-          "value": 7.87,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "P9",
-            "original": 7.87,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P8",
-            "software_label": "QC"
-          },
-          "printed_value": "7.870"
-        },
-        {
-          "observable": "energy",
-          "value": 7.972,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "Q9",
-            "original": 7.972,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q8",
-            "software_label": "QC"
-          },
-          "printed_value": "7.972"
-        },
-        {
-          "observable": "energy",
-          "value": 7.792,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "R9",
-            "original": 7.792,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R8",
-            "software_label": "QC"
-          },
-          "printed_value": "7.792"
-        },
-        {
-          "observable": "energy",
-          "value": 7.882,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Hydrogen chloride",
-            "row": 9,
-            "label": "Pi (Val, wCT, n-sigma*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "S9",
-            "original": 7.882,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S8",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q9",
-              "R9"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "7.882"
-        }
-      ],
-      "properties": [
-        {
-          "observable": "oscillator_strength",
-          "value": 0.055,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Hydrogen_chloride.json",
-            "state_id": "bbb99fa9ad5f3cb9101b",
-            "field": "f [LR-CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Hydrogen chloride",
-              "row": 4,
-              "label": "Pi (Val, wCT, n-sigma*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "Y4",
-              "original": "f=0.055",
-              "method_header": "LR-CC3/AVTZ",
-              "method_header_cell": "Y3",
-              "software_label": "Dalton"
-            }
-          ]
-        }
-      ],
-      "property_records": [
-        {
-          "path": "data/properties/properties-2021-excitation-energies.json",
-          "record_id": "properties2021-energy-s6-31",
-          "geometry_id": "hydrogen_chloride"
-        },
-        {
-          "path": "data/properties/properties-2021-strengths.json",
-          "record_id": "properties2021-11660c7d43cb3ad7",
-          "geometry_id": "hydrogen_chloride"
-        }
-      ]
+      "context5": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
+      },
+      "context6": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context7": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context8": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context9": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MRCC"
+      },
+      "context10": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 4,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context11": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "TM"
+      },
+      "context12": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "TM/Cfour"
+      },
+      "context13": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "QC"
+      },
+      "context14": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Orca"
+      },
+      "context15": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton"
+      },
+      "context16": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour"
+      },
+      "context17": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour/MRCC"
+      },
+      "context18": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Hydrogen chloride",
+        "row": 9,
+        "label": "Pi (Val, wCT, n-sigma*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "JPCL",
+        "parent_cells": ["Q9", "R9"]
+      }
+    },
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "field": "%T1 [CC3/AVTZ]"},
+      "source3": {"context": "context3", "cell": "X4", "original": 94.3, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "X3"},
+      "source4": {"context": "context4", "cell": "Z4", "original": "B1, B2", "method_header": "C2v sym", "method_header_cell": "Z3"},
+      "source5": {"context": "context5", "cell": "AA4", "original": "<r2>=47", "method_header": "ADC(3)/AVTZ", "method_header_cell": "AA3"},
+      "source6": {"context": "context5", "cell": "AB4", "original": 13, "method_header": "ADC(3)/AVTZ", "method_header_cell": "AB3"},
+      "source7": {"context": "context6", "cell": "AC4", "original": "9=>10/9=>14 & Sym", "method_header": "CCSD/AVTZ", "method_header_cell": "AC3"},
+      "source8": {"context": "context2", "field": "TBE/AVTZ"},
+      "source9": {"context": "context2", "field": "TBE/AVQZ"},
+      "source10": {"context": "context4", "cell": "V4", "original": 7.837, "method_header": "TBE/AVTZ", "method_header_cell": "V3"},
+      "source11": {"context": "context4", "cell": "W4", "original": 7.883, "method_header": "TBE/AVQZ", "method_header_cell": "W3"},
+      "source12": {"context": "context2", "field": "CIS(D)"},
+      "source13": {"context": "context2", "field": "CC2"},
+      "source14": {"context": "context2", "field": "EOM-MP2"},
+      "source15": {"context": "context2", "field": "STEOM-CCSD"},
+      "source16": {"context": "context2", "field": "CCSD"},
+      "source17": {"context": "context2", "field": "CCSD(T)(a)*"},
+      "source18": {"context": "context2", "field": "CCSDR(3)"},
+      "source19": {"context": "context2", "field": "CCSDT-3"},
+      "source20": {"context": "context2", "field": "CC3"},
+      "source21": {"context": "context2", "field": "CCSDT"},
+      "source22": {"context": "context2", "field": "SOS-ADC(2) [TM]"},
+      "source23": {"context": "context2", "field": "SOS-CC2"},
+      "source24": {"context": "context2", "field": "SCS-CC2"},
+      "source25": {"context": "context2", "field": "SOS-ADC(2) [QC]"},
+      "source26": {"context": "context2", "field": "ADC(2)"},
+      "source27": {"context": "context2", "field": "ADC(3)"},
+      "source28": {"context": "context2", "field": "ADC(2.5)"},
+      "source29": {"context": "context3", "cell": "C4", "original": 7.819, "method_header": "CC3/AVDZ", "method_header_cell": "C3"},
+      "source30": {"context": "context3", "cell": "D4", "original": 7.84, "method_header": "CC3/AVTZ", "method_header_cell": "D3"},
+      "source31": {"context": "context3", "cell": "E4", "original": 7.888, "method_header": "CC3/AVQZ", "method_header_cell": "E3"},
+      "source32": {"context": "context3", "cell": "F4", "original": 7.893, "method_header": "CC3/AV5Z", "method_header_cell": "F3"},
+      "source33": {"context": "context3", "cell": "G4", "original": 7.828, "method_header": "CC3/dAVTZ", "method_header_cell": "G3"},
+      "source34": {"context": "context3", "cell": "H4", "original": 7.884, "method_header": "CC3/dAVQZ", "method_header_cell": "H3"},
+      "source35": {"context": "context3", "cell": "I4", "original": 7.891, "method_header": "CC3/dAV5Z", "method_header_cell": "I3"},
+      "source36": {"context": "context3", "cell": "J4", "original": 7.883, "method_header": "CC3/tAVQZ", "method_header_cell": "J3"},
+      "source37": {"context": "context3", "cell": "K4", "original": 7.872, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "K3"},
+      "source38": {"context": "context7", "cell": "L4", "original": 7.815, "method_header": "CCSDT/AVDZ", "method_header_cell": "L3"},
+      "source39": {"context": "context7", "cell": "M4", "original": 7.834, "method_header": "CCSDT/AVTZ", "method_header_cell": "M3"},
+      "source40": {"context": "context7", "cell": "N4", "original": 7.88, "method_header": "CCSDT/AVQZ", "method_header_cell": "N3"},
+      "source41": {"context": "context8", "cell": "O4", "original": 7.822, "method_header": "CC4/AVDZ", "method_header_cell": "O3"},
+      "source42": {"context": "context8", "cell": "P4", "original": 7.837, "method_header": "CC4/AVTZ", "method_header_cell": "P3"},
+      "source43": {"context": "context7", "cell": "Q4", "original": 7.822, "method_header": "CCSDTQ/AVDZ", "method_header_cell": "Q3"},
+      "source44": {"context": "context7", "cell": "R4", "original": 7.837, "method_header": "CCSDTQ/AVTZ", "method_header_cell": "R3"},
+      "source45": {"context": "context9", "cell": "S4", "original": 7.823, "method_header": "CCSDTQP/AVDZ", "method_header_cell": "S3"},
+      "source46": {"context": "context10", "cell": "T4", "original": "7.823(1)", "method_header": "CIPSI/AVDZ", "method_header_cell": "T3"},
+      "source47": {"context": "context10", "cell": "U4", "original": "7.837(1)", "method_header": "CIPSI/AVTZ", "method_header_cell": "U3"},
+      "source48": {"context": "context11", "cell": "C9", "original": 7.982, "method_header": "CIS(D)", "method_header_cell": "C8"},
+      "source49": {"context": "context12", "cell": "D9", "original": 7.958, "method_header": "CC2", "method_header_cell": "D8"},
+      "source50": {"context": "context13", "cell": "E9", "original": 7.726, "method_header": "EOM-MP2", "method_header_cell": "E8"},
+      "source51": {"context": "context14", "cell": "F9", "original": 7.908, "method_header": "STEOM", "method_header_cell": "F8"},
+      "source52": {"context": "context15", "cell": "G9", "original": 7.906, "method_header": "CCSD", "method_header_cell": "G8"},
+      "source53": {"context": "context16", "cell": "H9", "original": 7.823, "method_header": "CCSD(T)(a)*", "method_header_cell": "H8"},
+      "source54": {"context": "context15", "cell": "I9", "original": 7.836, "method_header": "CCSDR(3)", "method_header_cell": "I8"},
+      "source55": {"context": "context16", "cell": "J9", "original": 7.852, "method_header": "CCSDT-3", "method_header_cell": "J8"},
+      "source56": {"context": "context15", "cell": "K9", "original": 7.84, "method_header": "CC3", "method_header_cell": "K8"},
+      "source57": {"context": "context17", "cell": "L9", "original": 7.834, "method_header": "CCSDT", "method_header_cell": "L8"},
+      "source58": {"context": "context11", "cell": "M9", "original": 7.981, "method_header": "SOS/ADC(2)", "method_header_cell": "M8"},
+      "source59": {"context": "context11", "cell": "N9", "original": 7.978, "method_header": "SOS/CC2", "method_header_cell": "N8"},
+      "source60": {"context": "context11", "cell": "O9", "original": 7.972, "method_header": "SCS/CC2", "method_header_cell": "O8"},
+      "source61": {"context": "context13", "cell": "P9", "original": 7.87, "method_header": "SOS/ADC(2)", "method_header_cell": "P8"},
+      "source62": {"context": "context13", "cell": "Q9", "original": 7.972, "method_header": "ADC(2)", "method_header_cell": "Q8"},
+      "source63": {"context": "context13", "cell": "R9", "original": 7.792, "method_header": "ADC(3)", "method_header_cell": "R8"},
+      "source64": {"context": "context18", "cell": "S9", "original": 7.882, "method_header": "ADC(2.5)", "method_header_cell": "S8"},
+      "source65": {"context": "context2", "field": "f [LR-CC3/AVTZ]"},
+      "source66": {"context": "context3", "cell": "Y4", "original": "f=0.055", "method_header": "LR-CC3/AVTZ", "method_header_cell": "Y3"}
     }
-  ]
+  },
+  "source_schema": {"version": 2, "revision": 1}
 }

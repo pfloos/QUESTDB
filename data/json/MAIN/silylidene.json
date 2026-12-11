@@ -1,11 +1,12 @@
 {
-  "schema_version": 2,
-  "schema_revision": 1,
+  "schema_version": 3,
+  "schema_revision": 0,
   "collection": "MAIN",
   "molecule_id": "silylidene",
   "reference_charge": 0,
   "name": "Silylidene",
   "formula": "CH2Si",
+  "geometries": {"silylidene": {"species": "silylidene", "xyz": "geometries/xyz/silylidene.xyz", "texLine": 2173, "variant": "GS", "default": true}},
   "states": [
     {
       "id": "gs",
@@ -14,24 +15,780 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": [],
       "property_records": [
         {
           "path": "data/properties/properties-2021-ground-dipoles.json",
           "record_id": "properties2021-fed5341ee90183d4",
           "geometry_id": "silylidene"
         }
-      ]
+      ],
+      "properties": {},
+      "transitions": []
     },
     {
       "id": "c7b1d0768654d0fae0cb",
-      "label": "^1A_2",
+      "label": "¹A₂",
       "multiplicity": 1,
       "character": "valence",
       "transition_type": "ppi",
       "geometry_id": "silylidene",
       "charge": 0,
-      "source": {
+      "spatial_symmetry": {"symbol": "A", "index": 2, "inversion": null, "reflection": null, "primes": 0},
+      "symmetry_root": null,
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-excited-dipoles.json",
+          "record_id": "properties2021-55ee0c36024f1c7b",
+          "geometry_id": "silylidene"
+        }
+      ],
+      "source_ref": "source1",
+      "label_latex": "^1A_2",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 88.0,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source2", "additional_sources": ["source3"]}]
+            }
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 118.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source4"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 1,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 2, "source": "source5"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "11=>12/11=>17", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source6"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "c7b1d0768654d0fae0cb",
+          "process": "vertical_excitation",
+          "geometry_id": "silylidene",
+          "orbital_character": {
+            "source_code": "ppi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["pi"], "final_orbitals": ["pi*"]}]
+          },
+          "property_records": [
+            {
+              "path": "data/properties/properties-2021-excitation-energies.json",
+              "record_id": "properties2021-energy-s6-39",
+              "geometry_id": "silylidene"
+            },
+            {"path": "data/properties/esa-ground-absorption.json", "record_id": "esa-dae1719a8c76af92", "geometry_id": "silylidene"}
+          ],
+          "from": "gs",
+          "to": "c7b1d0768654d0fae0cb",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 2.118,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQP/6-31+G(d) + [CCSDTQ/AVTZ - CCSDTQ/6-31+G(d)]",
+                "safe": true,
+                "printed_value": "2.118",
+                "sources": [{"position": 0, "source": "source13"}]
+              },
+              {
+                "value": 2.125,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "2.125",
+                "sources": [{"position": 1, "source": "source14"}]
+              },
+              {
+                "value": 2.1179999999999994,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.118",
+                "sources": [{"position": 2, "source": "source15"}]
+              },
+              {
+                "value": 2.125,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "2.125",
+                "sources": [{"position": 3, "source": "source16"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 2.385,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.385",
+                "sources": [{"position": 0, "source": "source17"}, {"position": 37, "source": "source54"}]
+              },
+              {
+                "value": 2.366,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.366",
+                "sources": [{"position": 1, "source": "source18"}, {"position": 38, "source": "source55"}]
+              },
+              {
+                "value": 2.086,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.086",
+                "sources": [{"position": 2, "source": "source19"}, {"position": 39, "source": "source56"}]
+              },
+              {
+                "value": 2.212,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.212",
+                "sources": [{"position": 3, "source": "source20"}, {"position": 40, "source": "source57"}]
+              },
+              {
+                "value": 2.286,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.286",
+                "sources": [{"position": 4, "source": "source21"}, {"position": 41, "source": "source58"}]
+              },
+              {
+                "value": 2.154,
+                "method": "CCSD(T)(a)*",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.154",
+                "sources": [{"position": 5, "source": "source22"}, {"position": 42, "source": "source59"}]
+              },
+              {
+                "value": 2.156,
+                "method": "CCSDR(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.156",
+                "sources": [{"position": 6, "source": "source23"}, {"position": 43, "source": "source60"}]
+              },
+              {
+                "value": 2.167,
+                "method": "CCSDT-3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.167",
+                "sources": [{"position": 7, "source": "source24"}, {"position": 44, "source": "source61"}]
+              },
+              {
+                "value": 2.154,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.154",
+                "sources": [{"position": 8, "source": "source25"}, {"position": 19, "source": "source36"}, {"position": 45, "source": "source62"}]
+              },
+              {
+                "value": 2.128,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.128",
+                "sources": [{"position": 9, "source": "source26"}, {"position": 27, "source": "source44"}, {"position": 46, "source": "source63"}]
+              },
+              {
+                "value": 2.351,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.351",
+                "sources": [{"position": 10, "source": "source27"}, {"position": 47, "source": "source64"}]
+              },
+              {
+                "value": 2.346,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.346",
+                "sources": [{"position": 11, "source": "source28"}, {"position": 48, "source": "source65"}]
+              },
+              {
+                "value": 2.352,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.352",
+                "sources": [{"position": 12, "source": "source29"}, {"position": 49, "source": "source66"}]
+              },
+              {
+                "value": 2.241,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.241",
+                "sources": [{"position": 13, "source": "source30"}, {"position": 50, "source": "source67"}]
+              },
+              {
+                "value": 2.371,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.371",
+                "sources": [{"position": 14, "source": "source31"}, {"position": 51, "source": "source68"}]
+              },
+              {
+                "value": 1.875,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "1.875",
+                "sources": [{"position": 15, "source": "source32"}, {"position": 52, "source": "source69"}]
+              },
+              {
+                "value": 2.123,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.123",
+                "sources": [{"position": 16, "source": "source33"}]
+              },
+              {
+                "value": 2.141,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "2.141",
+                "sources": [{"position": 17, "source": "source34"}]
+              },
+              {
+                "value": 2.179,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.179",
+                "sources": [{"position": 18, "source": "source35"}]
+              },
+              {
+                "value": 2.161,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "2.161",
+                "sources": [{"position": 20, "source": "source37"}]
+              },
+              {
+                "value": 2.161,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "2.161",
+                "sources": [{"position": 21, "source": "source38"}]
+              },
+              {
+                "value": 2.161,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVQZ",
+                "printed_value": "2.161",
+                "sources": [{"position": 22, "source": "source39"}]
+              },
+              {
+                "value": 2.164,
+                "method": "CC3",
+                "basis": "d-aug-cc-pV5Z",
+                "printed_value": "2.164",
+                "sources": [{"position": 23, "source": "source40"}]
+              },
+              {
+                "value": 2.156,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "2.156",
+                "sources": [{"position": 24, "source": "source41"}]
+              },
+              {
+                "value": 2.107,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "2.107",
+                "sources": [{"position": 25, "source": "source42"}]
+              },
+              {
+                "value": 2.146,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.146",
+                "sources": [{"position": 26, "source": "source43"}]
+              },
+              {
+                "value": 2.1,
+                "method": "CC4",
+                "basis": "6-31+G*",
+                "printed_value": "2.100",
+                "sources": [{"position": 28, "source": "source45"}]
+              },
+              {
+                "value": 2.139,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.139",
+                "sources": [{"position": 29, "source": "source46"}]
+              },
+              {
+                "value": 2.116,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.116",
+                "sources": [{"position": 30, "source": "source47"}]
+              },
+              {
+                "value": 2.101,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "2.101",
+                "sources": [{"position": 31, "source": "source48"}]
+              },
+              {
+                "value": 2.14,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.140",
+                "sources": [{"position": 32, "source": "source49"}]
+              },
+              {
+                "value": 2.118,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.118",
+                "sources": [{"position": 33, "source": "source50"}]
+              },
+              {
+                "value": 2.101,
+                "method": "CCSDTQP",
+                "basis": "6-31+G*",
+                "printed_value": "2.101",
+                "sources": [{"position": 34, "source": "source51"}]
+              },
+              {
+                "value": 2.14,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.0,
+                "printed_value": "2.140",
+                "sources": [{"position": 35, "source": "source52"}]
+              },
+              {
+                "value": 2.11,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVTZ",
+                "uncertainty": 0.0,
+                "printed_value": "2.110",
+                "sources": [{"position": 36, "source": "source53"}]
+              },
+              {
+                "value": 2.123,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "2.123",
+                "sources": [{"position": 53, "source": "source70"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "id": "27794913929963900098",
+      "label": "¹B₂",
+      "multiplicity": 1,
+      "character": "valence",
+      "transition_type": "npi",
+      "geometry_id": "silylidene",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "B", "index": 2, "inversion": null, "reflection": null, "primes": 0},
+      "symmetry_root": null,
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-excited-dipoles.json",
+          "record_id": "properties2021-12bb1b50ad1ef144",
+          "geometry_id": "silylidene"
+        }
+      ],
+      "source_ref": "source7",
+      "label_latex": "^1B_2",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 92.3,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source8", "additional_sources": ["source9"]}]
+            }
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 117.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source10"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 0,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 2, "source": "source11"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "10=>12/10=>17", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source12"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "27794913929963900098",
+          "process": "vertical_excitation",
+          "geometry_id": "silylidene",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "property_records": [
+            {
+              "path": "data/properties/properties-2021-excitation-energies.json",
+              "record_id": "properties2021-energy-s6-40",
+              "geometry_id": "silylidene"
+            },
+            {"path": "data/properties/esa-ground-absorption.json", "record_id": "esa-409ef7e256829371", "geometry_id": "silylidene"},
+            {
+              "path": "data/properties/properties-2021-strengths.json",
+              "record_id": "properties2021-026a9c00dc54e9e1",
+              "geometry_id": "silylidene"
+            }
+          ],
+          "from": "gs",
+          "to": "27794913929963900098",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 3.78,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQP/6-31+G(d) + [CCSDTQ/AVTZ - CCSDTQ/6-31+G(d)]",
+                "safe": true,
+                "printed_value": "3.780",
+                "sources": [{"position": 0, "source": "source71"}]
+              },
+              {
+                "value": 3.788,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "3.788",
+                "sources": [{"position": 1, "source": "source72"}]
+              },
+              {
+                "value": 3.78,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.780",
+                "sources": [{"position": 2, "source": "source73"}]
+              },
+              {
+                "value": 3.788,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "3.788",
+                "sources": [{"position": 3, "source": "source74"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 3.911,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.911",
+                "sources": [{"position": 0, "source": "source75"}, {"position": 37, "source": "source112"}]
+              },
+              {
+                "value": 3.852,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.852",
+                "sources": [{"position": 1, "source": "source76"}, {"position": 38, "source": "source113"}]
+              },
+              {
+                "value": 3.656,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.656",
+                "sources": [{"position": 2, "source": "source77"}, {"position": 39, "source": "source114"}]
+              },
+              {
+                "value": 3.819,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.819",
+                "sources": [{"position": 3, "source": "source78"}, {"position": 40, "source": "source115"}]
+              },
+              {
+                "value": 3.877,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.877",
+                "sources": [{"position": 4, "source": "source79"}, {"position": 41, "source": "source116"}]
+              },
+              {
+                "value": 3.787,
+                "method": "CCSD(T)(a)*",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.787",
+                "sources": [{"position": 5, "source": "source80"}, {"position": 42, "source": "source117"}]
+              },
+              {
+                "value": 3.789,
+                "method": "CCSDR(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.789",
+                "sources": [{"position": 6, "source": "source81"}, {"position": 43, "source": "source118"}]
+              },
+              {
+                "value": 3.799,
+                "method": "CCSDT-3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.799",
+                "sources": [{"position": 7, "source": "source82"}, {"position": 44, "source": "source119"}]
+              },
+              {
+                "value": 3.78,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.780",
+                "sources": [{"position": 8, "source": "source83"}, {"position": 19, "source": "source94"}, {"position": 45, "source": "source120"}]
+              },
+              {
+                "value": 3.779,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.779",
+                "sources": [{"position": 9, "source": "source84"}, {"position": 27, "source": "source102"}, {"position": 46, "source": "source121"}]
+              },
+              {
+                "value": 3.976,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.976",
+                "sources": [{"position": 10, "source": "source85"}, {"position": 47, "source": "source122"}]
+              },
+              {
+                "value": 3.941,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.941",
+                "sources": [{"position": 11, "source": "source86"}, {"position": 48, "source": "source123"}]
+              },
+              {
+                "value": 3.912,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.912",
+                "sources": [{"position": 12, "source": "source87"}, {"position": 49, "source": "source124"}]
+              },
+              {
+                "value": 3.867,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.867",
+                "sources": [{"position": 13, "source": "source88"}, {"position": 50, "source": "source125"}]
+              },
+              {
+                "value": 3.886,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.886",
+                "sources": [{"position": 14, "source": "source89"}, {"position": 51, "source": "source126"}]
+              },
+              {
+                "value": 3.646,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.646",
+                "sources": [{"position": 15, "source": "source90"}, {"position": 52, "source": "source127"}]
+              },
+              {
+                "value": 3.766,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.766",
+                "sources": [{"position": 16, "source": "source91"}]
+              },
+              {
+                "value": 3.878,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "3.878",
+                "sources": [{"position": 17, "source": "source92"}]
+              },
+              {
+                "value": 3.802,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.802",
+                "sources": [{"position": 18, "source": "source93"}]
+              },
+              {
+                "value": 3.788,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "3.788",
+                "sources": [{"position": 20, "source": "source95"}]
+              },
+              {
+                "value": 3.797,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "3.797",
+                "sources": [{"position": 21, "source": "source96"}]
+              },
+              {
+                "value": 3.787,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVQZ",
+                "printed_value": "3.787",
+                "sources": [{"position": 22, "source": "source97"}]
+              },
+              {
+                "value": 3.797,
+                "method": "CC3",
+                "basis": "d-aug-cc-pV5Z",
+                "printed_value": "3.797",
+                "sources": [{"position": 23, "source": "source98"}]
+              },
+              {
+                "value": 3.78,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "3.780",
+                "sources": [{"position": 24, "source": "source99"}]
+              },
+              {
+                "value": 3.874,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "3.874",
+                "sources": [{"position": 25, "source": "source100"}]
+              },
+              {
+                "value": 3.795,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.795",
+                "sources": [{"position": 26, "source": "source101"}]
+              },
+              {
+                "value": 3.873,
+                "method": "CC4",
+                "basis": "6-31+G*",
+                "printed_value": "3.873",
+                "sources": [{"position": 28, "source": "source103"}]
+              },
+              {
+                "value": 3.796,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.796",
+                "sources": [{"position": 29, "source": "source104"}]
+              },
+              {
+                "value": 3.776,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.776",
+                "sources": [{"position": 30, "source": "source105"}]
+              },
+              {
+                "value": 3.876,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "3.876",
+                "sources": [{"position": 31, "source": "source106"}]
+              },
+              {
+                "value": 3.798,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.798",
+                "sources": [{"position": 32, "source": "source107"}]
+              },
+              {
+                "value": 3.779,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.779",
+                "sources": [{"position": 33, "source": "source108"}]
+              },
+              {
+                "value": 3.877,
+                "method": "CCSDTQP",
+                "basis": "6-31+G*",
+                "printed_value": "3.877",
+                "sources": [{"position": 34, "source": "source109"}]
+              },
+              {
+                "value": 3.79,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.01,
+                "printed_value": "3.790",
+                "sources": [{"position": 35, "source": "source110"}]
+              },
+              {
+                "value": 3.78,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVTZ",
+                "uncertainty": 0.01,
+                "printed_value": "3.780",
+                "sources": [{"position": 36, "source": "source111"}]
+              },
+              {
+                "value": 3.766,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "3.766",
+                "sources": [{"position": 53, "source": "source128"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [
+                {
+                  "value": 0.033,
+                  "method": "LR-CC3",
+                  "basis": "aug-cc-pVTZ",
+                  "sources": [{"position": 0, "source": "source129", "additional_sources": ["source130"]}]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {
         "path": "data/json/MAIN/Silylidene.json",
         "state_id": "c7b1d0768654d0fae0cb",
         "label": "^1A_2",
@@ -49,121 +806,35 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 88.0,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Silylidene",
-              "row": 4,
-              "label": "A2 (Val, pi-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "Y4",
-              "original": 88,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "Y3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 118.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AA4",
-            "original": "<r2>=118",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AA3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 1,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AB4",
-            "original": 1,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AB3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "11=>12/11=>17",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AC4",
-            "original": "11=>12/11=>17",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "AC3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "A",
-        "index": 2,
-        "inversion": null,
-        "reflection": null,
-        "primes": 0
+      "context2": {"path": "data/json/MAIN/Silylidene.json", "state_id": "c7b1d0768654d0fae0cb"},
+      "context3": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 4,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null,
-      "property_records": [
-        {
-          "path": "data/properties/properties-2021-excited-dipoles.json",
-          "record_id": "properties2021-55ee0c36024f1c7b",
-          "geometry_id": "silylidene"
-        }
-      ]
-    },
-    {
-      "id": "27794913929963900098",
-      "label": "^1B_2",
-      "multiplicity": 1,
-      "character": "valence",
-      "transition_type": "npi",
-      "geometry_id": "silylidene",
-      "charge": 0,
-      "source": {
+      "context4": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 4,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
+      },
+      "context5": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 4,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context6": {
         "path": "data/json/MAIN/Silylidene.json",
         "state_id": "27794913929963900098",
         "label": "^1B_2",
@@ -181,2440 +852,415 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 92.3,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Silylidene",
-              "row": 5,
-              "label": "B2 (Val, n-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "Y5",
-              "original": 92.3,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "Y3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 117.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AA5",
-            "original": "<r2>=117",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AA3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AB5",
-            "original": 0,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AB3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "10=>12/10=>17",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AC5",
-            "original": "10=>12/10=>17",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "AC3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "B",
-        "index": 2,
-        "inversion": null,
-        "reflection": null,
-        "primes": 0
+      "context7": {"path": "data/json/MAIN/Silylidene.json", "state_id": "27794913929963900098"},
+      "context8": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 5,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null,
-      "property_records": [
-        {
-          "path": "data/properties/properties-2021-excited-dipoles.json",
-          "record_id": "properties2021-12bb1b50ad1ef144",
-          "geometry_id": "silylidene"
-        }
-      ]
-    }
-  ],
-  "transitions": [
-    {
-      "id": "c7b1d0768654d0fae0cb",
-      "final_state_id": "c7b1d0768654d0fae0cb",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "silylidene",
-      "orbital_character": {
-        "source_code": "ppi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "pi"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
+      "context9": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 5,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
       },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 2.118,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQP/6-31+G(d) + [CCSDTQ/AVTZ - CCSDTQ/6-31+G(d)]",
-          "safe": true,
-          "printed_value": "2.118"
-        },
-        {
-          "observable": "energy",
-          "value": 2.125,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "2.125"
-        },
-        {
-          "observable": "energy",
-          "value": 2.1179999999999994,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "W4",
-            "original": 2.1179999999999994,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "W3"
-          },
-          "printed_value": "2.118"
-        },
-        {
-          "observable": "energy",
-          "value": 2.125,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "X4",
-            "original": 2.125,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "X3"
-          },
-          "printed_value": "2.125"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 2.385,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CIS(D)"
-          },
-          "printed_value": "2.385"
-        },
-        {
-          "observable": "energy",
-          "value": 2.366,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CC2"
-          },
-          "printed_value": "2.366"
-        },
-        {
-          "observable": "energy",
-          "value": 2.086,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "2.086"
-        },
-        {
-          "observable": "energy",
-          "value": 2.212,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "2.212"
-        },
-        {
-          "observable": "energy",
-          "value": 2.286,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CCSD"
-          },
-          "printed_value": "2.286"
-        },
-        {
-          "observable": "energy",
-          "value": 2.154,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CCSD(T)(a)*"
-          },
-          "printed_value": "2.154"
-        },
-        {
-          "observable": "energy",
-          "value": 2.156,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CCSDR(3)"
-          },
-          "printed_value": "2.156"
-        },
-        {
-          "observable": "energy",
-          "value": 2.167,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CCSDT-3"
-          },
-          "printed_value": "2.167"
-        },
-        {
-          "observable": "energy",
-          "value": 2.154,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CC3"
-          },
-          "printed_value": "2.154"
-        },
-        {
-          "observable": "energy",
-          "value": 2.128,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "CCSDT"
-          },
-          "printed_value": "2.128"
-        },
-        {
-          "observable": "energy",
-          "value": 2.351,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "2.351"
-        },
-        {
-          "observable": "energy",
-          "value": 2.346,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "2.346"
-        },
-        {
-          "observable": "energy",
-          "value": 2.352,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "2.352"
-        },
-        {
-          "observable": "energy",
-          "value": 2.241,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "2.241"
-        },
-        {
-          "observable": "energy",
-          "value": 2.371,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "ADC(2)"
-          },
-          "printed_value": "2.371"
-        },
-        {
-          "observable": "energy",
-          "value": 1.875,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "ADC(3)"
-          },
-          "printed_value": "1.875"
-        },
-        {
-          "observable": "energy",
-          "value": 2.123,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "c7b1d0768654d0fae0cb",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "2.123"
-        },
-        {
-          "observable": "energy",
-          "value": 2.141,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C4",
-            "original": 2.141,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.141"
-        },
-        {
-          "observable": "energy",
-          "value": 2.179,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D4",
-            "original": 2.179,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.179"
-        },
-        {
-          "observable": "energy",
-          "value": 2.154,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E4",
-            "original": 2.154,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.154"
-        },
-        {
-          "observable": "energy",
-          "value": 2.161,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F4",
-            "original": 2.161,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "2.161"
-        },
-        {
-          "observable": "energy",
-          "value": 2.161,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G4",
-            "original": 2.161,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "2.161"
-        },
-        {
-          "observable": "energy",
-          "value": 2.161,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H4",
-            "original": 2.161,
-            "method_header": "CC3/dAVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "2.161"
-        },
-        {
-          "observable": "energy",
-          "value": 2.164,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I4",
-            "original": 2.164,
-            "method_header": "CC3/dAV5Z",
-            "method_header_cell": "I3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "2.164"
-        },
-        {
-          "observable": "energy",
-          "value": 2.156,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J4",
-            "original": 2.156,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "J3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "2.156"
-        },
-        {
-          "observable": "energy",
-          "value": 2.107,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K4",
-            "original": 2.107,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "K3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.107"
-        },
-        {
-          "observable": "energy",
-          "value": 2.146,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L4",
-            "original": 2.146,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.146"
-        },
-        {
-          "observable": "energy",
-          "value": 2.128,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M4",
-            "original": 2.128,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.128"
-        },
-        {
-          "observable": "energy",
-          "value": 2.1,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N4",
-            "original": 2.1,
-            "method_header": "CC4/6-31+G(d)",
-            "method_header_cell": "N3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.100"
-        },
-        {
-          "observable": "energy",
-          "value": 2.139,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O4",
-            "original": 2.139,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "O3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.139"
-        },
-        {
-          "observable": "energy",
-          "value": 2.116,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P4",
-            "original": 2.116,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "P3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.116"
-        },
-        {
-          "observable": "energy",
-          "value": 2.101,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q4",
-            "original": 2.101,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "Q3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.101"
-        },
-        {
-          "observable": "energy",
-          "value": 2.14,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "R4",
-            "original": 2.14,
-            "method_header": "CCSDTQ/ADZ",
-            "method_header_cell": "R3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.140"
-        },
-        {
-          "observable": "energy",
-          "value": 2.118,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "S4",
-            "original": 2.118,
-            "method_header": "CCSDTQ/ATZ",
-            "method_header_cell": "S3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.118"
-        },
-        {
-          "observable": "energy",
-          "value": 2.101,
-          "unit": "eV",
-          "method": "CCSDTQP",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "T4",
-            "original": 2.101,
-            "method_header": "CCSDTQP/6-31+G(d)",
-            "method_header_cell": "T3",
-            "software_label": "MRCC"
-          },
-          "printed_value": "2.101"
-        },
-        {
-          "observable": "energy",
-          "value": 2.14,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "U4",
-            "original": "2.14(0)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "U3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.0,
-          "printed_value": "2.140"
-        },
-        {
-          "observable": "energy",
-          "value": 2.11,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 4,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "V4",
-            "original": "2.11(0)",
-            "method_header": "CIPSI/AVTZ",
-            "method_header_cell": "V3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.0,
-          "printed_value": "2.110"
-        },
-        {
-          "observable": "energy",
-          "value": 2.385,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "C10",
-            "original": 2.385,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "2.385"
-        },
-        {
-          "observable": "energy",
-          "value": 2.366,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "D10",
-            "original": 2.366,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.366"
-        },
-        {
-          "observable": "energy",
-          "value": 2.086,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "E10",
-            "original": 2.086,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "2.086"
-        },
-        {
-          "observable": "energy",
-          "value": 2.212,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "F10",
-            "original": 2.212,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "2.212"
-        },
-        {
-          "observable": "energy",
-          "value": 2.286,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "G10",
-            "original": 2.286,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.286"
-        },
-        {
-          "observable": "energy",
-          "value": 2.154,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "H10",
-            "original": 2.154,
-            "method_header": "CCSD(T)(a)*",
-            "method_header_cell": "H9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.154"
-        },
-        {
-          "observable": "energy",
-          "value": 2.156,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "I10",
-            "original": 2.156,
-            "method_header": "CCSDR(3)",
-            "method_header_cell": "I9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "2.156"
-        },
-        {
-          "observable": "energy",
-          "value": 2.167,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "J10",
-            "original": 2.167,
-            "method_header": "CCSDT-3",
-            "method_header_cell": "J9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "2.167"
-        },
-        {
-          "observable": "energy",
-          "value": 2.154,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "K10",
-            "original": 2.154,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "2.154"
-        },
-        {
-          "observable": "energy",
-          "value": 2.128,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "L10",
-            "original": 2.128,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "2.128"
-        },
-        {
-          "observable": "energy",
-          "value": 2.351,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "M10",
-            "original": 2.351,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "2.351"
-        },
-        {
-          "observable": "energy",
-          "value": 2.346,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "N10",
-            "original": 2.346,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "2.346"
-        },
-        {
-          "observable": "energy",
-          "value": 2.352,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "O10",
-            "original": 2.352,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "2.352"
-        },
-        {
-          "observable": "energy",
-          "value": 2.241,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "P10",
-            "original": 2.241,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "2.241"
-        },
-        {
-          "observable": "energy",
-          "value": 2.371,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "Q10",
-            "original": 2.371,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "2.371"
-        },
-        {
-          "observable": "energy",
-          "value": 1.875,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "R10",
-            "original": 1.875,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "1.875"
-        },
-        {
-          "observable": "energy",
-          "value": 2.123,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 10,
-            "label": "A2 (Val, pi-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "S10",
-            "original": 2.123,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q10",
-              "R10"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "2.123"
-        }
-      ],
-      "properties": [],
-      "property_records": [
-        {
-          "path": "data/properties/properties-2021-excitation-energies.json",
-          "record_id": "properties2021-energy-s6-39",
-          "geometry_id": "silylidene"
-        },
-        {
-          "path": "data/properties/esa-ground-absorption.json",
-          "record_id": "esa-dae1719a8c76af92",
-          "geometry_id": "silylidene"
-        }
-      ]
+      "context10": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 5,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context11": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 4,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false
+      },
+      "context12": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 4,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context13": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 4,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MRCC"
+      },
+      "context14": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 4,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context15": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "TM"
+      },
+      "context16": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour"
+      },
+      "context17": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "QC"
+      },
+      "context18": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Orca"
+      },
+      "context19": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton"
+      },
+      "context20": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton/Cfour"
+      },
+      "context21": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour/MRCC"
+      },
+      "context22": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 10,
+        "label": "A2 (Val, pi-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "JPCL",
+        "parent_cells": ["Q10", "R10"]
+      },
+      "context23": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 5,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false
+      },
+      "context24": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 5,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context25": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 5,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MRCC"
+      },
+      "context26": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 5,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context27": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "TM"
+      },
+      "context28": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Cfour"
+      },
+      "context29": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "QC"
+      },
+      "context30": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Orca"
+      },
+      "context31": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton"
+      },
+      "context32": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton/Cfour"
+      },
+      "context33": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Cfour/MRCC"
+      },
+      "context34": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Silylidene",
+        "row": 11,
+        "label": "B2 (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "JPCL",
+        "parent_cells": ["Q11", "R11"]
+      }
     },
-    {
-      "id": "27794913929963900098",
-      "final_state_id": "27794913929963900098",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "silylidene",
-      "orbital_character": {
-        "source_code": "npi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 3.78,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQP/6-31+G(d) + [CCSDTQ/AVTZ - CCSDTQ/6-31+G(d)]",
-          "safe": true,
-          "printed_value": "3.780"
-        },
-        {
-          "observable": "energy",
-          "value": 3.788,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "3.788"
-        },
-        {
-          "observable": "energy",
-          "value": 3.78,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "W5",
-            "original": 3.78,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "W3"
-          },
-          "printed_value": "3.780"
-        },
-        {
-          "observable": "energy",
-          "value": 3.788,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "X5",
-            "original": 3.788,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "X3"
-          },
-          "printed_value": "3.788"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 3.911,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CIS(D)"
-          },
-          "printed_value": "3.911"
-        },
-        {
-          "observable": "energy",
-          "value": 3.852,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CC2"
-          },
-          "printed_value": "3.852"
-        },
-        {
-          "observable": "energy",
-          "value": 3.656,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "3.656"
-        },
-        {
-          "observable": "energy",
-          "value": 3.819,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "3.819"
-        },
-        {
-          "observable": "energy",
-          "value": 3.877,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CCSD"
-          },
-          "printed_value": "3.877"
-        },
-        {
-          "observable": "energy",
-          "value": 3.787,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CCSD(T)(a)*"
-          },
-          "printed_value": "3.787"
-        },
-        {
-          "observable": "energy",
-          "value": 3.789,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CCSDR(3)"
-          },
-          "printed_value": "3.789"
-        },
-        {
-          "observable": "energy",
-          "value": 3.799,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CCSDT-3"
-          },
-          "printed_value": "3.799"
-        },
-        {
-          "observable": "energy",
-          "value": 3.78,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CC3"
-          },
-          "printed_value": "3.780"
-        },
-        {
-          "observable": "energy",
-          "value": 3.779,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "CCSDT"
-          },
-          "printed_value": "3.779"
-        },
-        {
-          "observable": "energy",
-          "value": 3.976,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "3.976"
-        },
-        {
-          "observable": "energy",
-          "value": 3.941,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "3.941"
-        },
-        {
-          "observable": "energy",
-          "value": 3.912,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "3.912"
-        },
-        {
-          "observable": "energy",
-          "value": 3.867,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "3.867"
-        },
-        {
-          "observable": "energy",
-          "value": 3.886,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "ADC(2)"
-          },
-          "printed_value": "3.886"
-        },
-        {
-          "observable": "energy",
-          "value": 3.646,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "ADC(3)"
-          },
-          "printed_value": "3.646"
-        },
-        {
-          "observable": "energy",
-          "value": 3.766,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "3.766"
-        },
-        {
-          "observable": "energy",
-          "value": 3.878,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C5",
-            "original": 3.878,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.878"
-        },
-        {
-          "observable": "energy",
-          "value": 3.802,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D5",
-            "original": 3.802,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.802"
-        },
-        {
-          "observable": "energy",
-          "value": 3.78,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E5",
-            "original": 3.78,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.780"
-        },
-        {
-          "observable": "energy",
-          "value": 3.788,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F5",
-            "original": 3.788,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.788"
-        },
-        {
-          "observable": "energy",
-          "value": 3.797,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G5",
-            "original": 3.797,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.797"
-        },
-        {
-          "observable": "energy",
-          "value": 3.787,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H5",
-            "original": 3.787,
-            "method_header": "CC3/dAVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.787"
-        },
-        {
-          "observable": "energy",
-          "value": 3.797,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I5",
-            "original": 3.797,
-            "method_header": "CC3/dAV5Z",
-            "method_header_cell": "I3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.797"
-        },
-        {
-          "observable": "energy",
-          "value": 3.78,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J5",
-            "original": 3.78,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "J3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.780"
-        },
-        {
-          "observable": "energy",
-          "value": 3.874,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K5",
-            "original": 3.874,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "K3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.874"
-        },
-        {
-          "observable": "energy",
-          "value": 3.795,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L5",
-            "original": 3.795,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.795"
-        },
-        {
-          "observable": "energy",
-          "value": 3.779,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M5",
-            "original": 3.779,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.779"
-        },
-        {
-          "observable": "energy",
-          "value": 3.873,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N5",
-            "original": 3.873,
-            "method_header": "CC4/6-31+G(d)",
-            "method_header_cell": "N3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.873"
-        },
-        {
-          "observable": "energy",
-          "value": 3.796,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O5",
-            "original": 3.796,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "O3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.796"
-        },
-        {
-          "observable": "energy",
-          "value": 3.776,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P5",
-            "original": 3.776,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "P3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.776"
-        },
-        {
-          "observable": "energy",
-          "value": 3.876,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q5",
-            "original": 3.876,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "Q3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.876"
-        },
-        {
-          "observable": "energy",
-          "value": 3.798,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "R5",
-            "original": 3.798,
-            "method_header": "CCSDTQ/ADZ",
-            "method_header_cell": "R3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.798"
-        },
-        {
-          "observable": "energy",
-          "value": 3.779,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "S5",
-            "original": 3.779,
-            "method_header": "CCSDTQ/ATZ",
-            "method_header_cell": "S3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.779"
-        },
-        {
-          "observable": "energy",
-          "value": 3.877,
-          "unit": "eV",
-          "method": "CCSDTQP",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "T5",
-            "original": 3.877,
-            "method_header": "CCSDTQP/6-31+G(d)",
-            "method_header_cell": "T3",
-            "software_label": "MRCC"
-          },
-          "printed_value": "3.877"
-        },
-        {
-          "observable": "energy",
-          "value": 3.79,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "U5",
-            "original": "3.79(1)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "U3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.01,
-          "printed_value": "3.790"
-        },
-        {
-          "observable": "energy",
-          "value": 3.78,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 5,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "V5",
-            "original": "3.78(1)",
-            "method_header": "CIPSI/AVTZ",
-            "method_header_cell": "V3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.01,
-          "printed_value": "3.780"
-        },
-        {
-          "observable": "energy",
-          "value": 3.911,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "C11",
-            "original": 3.911,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "3.911"
-        },
-        {
-          "observable": "energy",
-          "value": 3.852,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "D11",
-            "original": 3.852,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.852"
-        },
-        {
-          "observable": "energy",
-          "value": 3.656,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "E11",
-            "original": 3.656,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.656"
-        },
-        {
-          "observable": "energy",
-          "value": 3.819,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "F11",
-            "original": 3.819,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "3.819"
-        },
-        {
-          "observable": "energy",
-          "value": 3.877,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "G11",
-            "original": 3.877,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.877"
-        },
-        {
-          "observable": "energy",
-          "value": 3.787,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "H11",
-            "original": 3.787,
-            "method_header": "CCSD(T)(a)*",
-            "method_header_cell": "H9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.787"
-        },
-        {
-          "observable": "energy",
-          "value": 3.789,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "I11",
-            "original": 3.789,
-            "method_header": "CCSDR(3)",
-            "method_header_cell": "I9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.789"
-        },
-        {
-          "observable": "energy",
-          "value": 3.799,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "J11",
-            "original": 3.799,
-            "method_header": "CCSDT-3",
-            "method_header_cell": "J9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.799"
-        },
-        {
-          "observable": "energy",
-          "value": 3.78,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "K11",
-            "original": 3.78,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "3.780"
-        },
-        {
-          "observable": "energy",
-          "value": 3.779,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "L11",
-            "original": 3.779,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "3.779"
-        },
-        {
-          "observable": "energy",
-          "value": 3.976,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "M11",
-            "original": 3.976,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "3.976"
-        },
-        {
-          "observable": "energy",
-          "value": 3.941,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "N11",
-            "original": 3.941,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "3.941"
-        },
-        {
-          "observable": "energy",
-          "value": 3.912,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "O11",
-            "original": 3.912,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "3.912"
-        },
-        {
-          "observable": "energy",
-          "value": 3.867,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "P11",
-            "original": 3.867,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.867"
-        },
-        {
-          "observable": "energy",
-          "value": 3.886,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "Q11",
-            "original": 3.886,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.886"
-        },
-        {
-          "observable": "energy",
-          "value": 3.646,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "R11",
-            "original": 3.646,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.646"
-        },
-        {
-          "observable": "energy",
-          "value": 3.766,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Silylidene",
-            "row": 11,
-            "label": "B2 (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "S11",
-            "original": 3.766,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q11",
-              "R11"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "3.766"
-        }
-      ],
-      "properties": [
-        {
-          "observable": "oscillator_strength",
-          "value": 0.033,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Silylidene.json",
-            "state_id": "27794913929963900098",
-            "field": "f [LR-CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Silylidene",
-              "row": 5,
-              "label": "B2 (Val, n-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "Z5",
-              "original": "f=0.033",
-              "method_header": "LR-CC3/AVTZ",
-              "method_header_cell": "Z3",
-              "software_label": "Dalton"
-            }
-          ]
-        }
-      ],
-      "property_records": [
-        {
-          "path": "data/properties/properties-2021-excitation-energies.json",
-          "record_id": "properties2021-energy-s6-40",
-          "geometry_id": "silylidene"
-        },
-        {
-          "path": "data/properties/esa-ground-absorption.json",
-          "record_id": "esa-409ef7e256829371",
-          "geometry_id": "silylidene"
-        },
-        {
-          "path": "data/properties/properties-2021-strengths.json",
-          "record_id": "properties2021-026a9c00dc54e9e1",
-          "geometry_id": "silylidene"
-        }
-      ]
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "field": "%T1 [CC3/AVTZ]"},
+      "source3": {"context": "context3", "cell": "Y4", "original": 88, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "Y3"},
+      "source4": {"context": "context4", "cell": "AA4", "original": "<r2>=118", "method_header": "ADC(3)/AVTZ", "method_header_cell": "AA3"},
+      "source5": {"context": "context4", "cell": "AB4", "original": 1, "method_header": "ADC(3)/AVTZ", "method_header_cell": "AB3"},
+      "source6": {"context": "context5", "cell": "AC4", "original": "11=>12/11=>17", "method_header": "CCSD/AVTZ", "method_header_cell": "AC3"},
+      "source7": {"context": "context6"},
+      "source8": {"context": "context7", "field": "%T1 [CC3/AVTZ]"},
+      "source9": {"context": "context8", "cell": "Y5", "original": 92.3, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "Y3"},
+      "source10": {"context": "context9", "cell": "AA5", "original": "<r2>=117", "method_header": "ADC(3)/AVTZ", "method_header_cell": "AA3"},
+      "source11": {"context": "context9", "cell": "AB5", "original": 0, "method_header": "ADC(3)/AVTZ", "method_header_cell": "AB3"},
+      "source12": {"context": "context10", "cell": "AC5", "original": "10=>12/10=>17", "method_header": "CCSD/AVTZ", "method_header_cell": "AC3"},
+      "source13": {"context": "context2", "field": "TBE/AVTZ"},
+      "source14": {"context": "context2", "field": "TBE/AVQZ"},
+      "source15": {"context": "context11", "cell": "W4", "original": 2.1179999999999994, "method_header": "TBE/AVTZ", "method_header_cell": "W3"},
+      "source16": {"context": "context11", "cell": "X4", "original": 2.125, "method_header": "TBE/AVQZ", "method_header_cell": "X3"},
+      "source17": {"context": "context2", "field": "CIS(D)"},
+      "source18": {"context": "context2", "field": "CC2"},
+      "source19": {"context": "context2", "field": "EOM-MP2"},
+      "source20": {"context": "context2", "field": "STEOM-CCSD"},
+      "source21": {"context": "context2", "field": "CCSD"},
+      "source22": {"context": "context2", "field": "CCSD(T)(a)*"},
+      "source23": {"context": "context2", "field": "CCSDR(3)"},
+      "source24": {"context": "context2", "field": "CCSDT-3"},
+      "source25": {"context": "context2", "field": "CC3"},
+      "source26": {"context": "context2", "field": "CCSDT"},
+      "source27": {"context": "context2", "field": "SOS-ADC(2) [TM]"},
+      "source28": {"context": "context2", "field": "SOS-CC2"},
+      "source29": {"context": "context2", "field": "SCS-CC2"},
+      "source30": {"context": "context2", "field": "SOS-ADC(2) [QC]"},
+      "source31": {"context": "context2", "field": "ADC(2)"},
+      "source32": {"context": "context2", "field": "ADC(3)"},
+      "source33": {"context": "context2", "field": "ADC(2.5)"},
+      "source34": {"context": "context12", "cell": "C4", "original": 2.141, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source35": {"context": "context12", "cell": "D4", "original": 2.179, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source36": {"context": "context12", "cell": "E4", "original": 2.154, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source37": {"context": "context3", "cell": "F4", "original": 2.161, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source38": {"context": "context3", "cell": "G4", "original": 2.161, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source39": {"context": "context3", "cell": "H4", "original": 2.161, "method_header": "CC3/dAVQZ", "method_header_cell": "H3"},
+      "source40": {"context": "context3", "cell": "I4", "original": 2.164, "method_header": "CC3/dAV5Z", "method_header_cell": "I3"},
+      "source41": {"context": "context3", "cell": "J4", "original": 2.156, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "J3"},
+      "source42": {"context": "context12", "cell": "K4", "original": 2.107, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "K3"},
+      "source43": {"context": "context12", "cell": "L4", "original": 2.146, "method_header": "CCSDT/AVDZ", "method_header_cell": "L3"},
+      "source44": {"context": "context12", "cell": "M4", "original": 2.128, "method_header": "CCSDT/AVTZ", "method_header_cell": "M3"},
+      "source45": {"context": "context12", "cell": "N4", "original": 2.1, "method_header": "CC4/6-31+G(d)", "method_header_cell": "N3"},
+      "source46": {"context": "context12", "cell": "O4", "original": 2.139, "method_header": "CC4/AVDZ", "method_header_cell": "O3"},
+      "source47": {"context": "context12", "cell": "P4", "original": 2.116, "method_header": "CC4/AVTZ", "method_header_cell": "P3"},
+      "source48": {"context": "context12", "cell": "Q4", "original": 2.101, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "Q3"},
+      "source49": {"context": "context12", "cell": "R4", "original": 2.14, "method_header": "CCSDTQ/ADZ", "method_header_cell": "R3"},
+      "source50": {"context": "context12", "cell": "S4", "original": 2.118, "method_header": "CCSDTQ/ATZ", "method_header_cell": "S3"},
+      "source51": {"context": "context13", "cell": "T4", "original": 2.101, "method_header": "CCSDTQP/6-31+G(d)", "method_header_cell": "T3"},
+      "source52": {"context": "context14", "cell": "U4", "original": "2.14(0)", "method_header": "CIPSI/AVDZ", "method_header_cell": "U3"},
+      "source53": {"context": "context14", "cell": "V4", "original": "2.11(0)", "method_header": "CIPSI/AVTZ", "method_header_cell": "V3"},
+      "source54": {"context": "context15", "cell": "C10", "original": 2.385, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source55": {"context": "context16", "cell": "D10", "original": 2.366, "method_header": "CC2", "method_header_cell": "D9"},
+      "source56": {"context": "context17", "cell": "E10", "original": 2.086, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source57": {"context": "context18", "cell": "F10", "original": 2.212, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source58": {"context": "context16", "cell": "G10", "original": 2.286, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source59": {"context": "context16", "cell": "H10", "original": 2.154, "method_header": "CCSD(T)(a)*", "method_header_cell": "H9"},
+      "source60": {"context": "context19", "cell": "I10", "original": 2.156, "method_header": "CCSDR(3)", "method_header_cell": "I9"},
+      "source61": {"context": "context16", "cell": "J10", "original": 2.167, "method_header": "CCSDT-3", "method_header_cell": "J9"},
+      "source62": {"context": "context20", "cell": "K10", "original": 2.154, "method_header": "CC3", "method_header_cell": "K9"},
+      "source63": {"context": "context21", "cell": "L10", "original": 2.128, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source64": {"context": "context15", "cell": "M10", "original": 2.351, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source65": {"context": "context15", "cell": "N10", "original": 2.346, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source66": {"context": "context15", "cell": "O10", "original": 2.352, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source67": {"context": "context17", "cell": "P10", "original": 2.241, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source68": {"context": "context17", "cell": "Q10", "original": 2.371, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source69": {"context": "context17", "cell": "R10", "original": 1.875, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source70": {"context": "context22", "cell": "S10", "original": 2.123, "method_header": "ADC(2.5)", "method_header_cell": "S9"},
+      "source71": {"context": "context7", "field": "TBE/AVTZ"},
+      "source72": {"context": "context7", "field": "TBE/AVQZ"},
+      "source73": {"context": "context23", "cell": "W5", "original": 3.78, "method_header": "TBE/AVTZ", "method_header_cell": "W3"},
+      "source74": {"context": "context23", "cell": "X5", "original": 3.788, "method_header": "TBE/AVQZ", "method_header_cell": "X3"},
+      "source75": {"context": "context7", "field": "CIS(D)"},
+      "source76": {"context": "context7", "field": "CC2"},
+      "source77": {"context": "context7", "field": "EOM-MP2"},
+      "source78": {"context": "context7", "field": "STEOM-CCSD"},
+      "source79": {"context": "context7", "field": "CCSD"},
+      "source80": {"context": "context7", "field": "CCSD(T)(a)*"},
+      "source81": {"context": "context7", "field": "CCSDR(3)"},
+      "source82": {"context": "context7", "field": "CCSDT-3"},
+      "source83": {"context": "context7", "field": "CC3"},
+      "source84": {"context": "context7", "field": "CCSDT"},
+      "source85": {"context": "context7", "field": "SOS-ADC(2) [TM]"},
+      "source86": {"context": "context7", "field": "SOS-CC2"},
+      "source87": {"context": "context7", "field": "SCS-CC2"},
+      "source88": {"context": "context7", "field": "SOS-ADC(2) [QC]"},
+      "source89": {"context": "context7", "field": "ADC(2)"},
+      "source90": {"context": "context7", "field": "ADC(3)"},
+      "source91": {"context": "context7", "field": "ADC(2.5)"},
+      "source92": {"context": "context24", "cell": "C5", "original": 3.878, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source93": {"context": "context24", "cell": "D5", "original": 3.802, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source94": {"context": "context24", "cell": "E5", "original": 3.78, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source95": {"context": "context8", "cell": "F5", "original": 3.788, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source96": {"context": "context8", "cell": "G5", "original": 3.797, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source97": {"context": "context8", "cell": "H5", "original": 3.787, "method_header": "CC3/dAVQZ", "method_header_cell": "H3"},
+      "source98": {"context": "context8", "cell": "I5", "original": 3.797, "method_header": "CC3/dAV5Z", "method_header_cell": "I3"},
+      "source99": {"context": "context8", "cell": "J5", "original": 3.78, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "J3"},
+      "source100": {"context": "context24", "cell": "K5", "original": 3.874, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "K3"},
+      "source101": {"context": "context24", "cell": "L5", "original": 3.795, "method_header": "CCSDT/AVDZ", "method_header_cell": "L3"},
+      "source102": {"context": "context24", "cell": "M5", "original": 3.779, "method_header": "CCSDT/AVTZ", "method_header_cell": "M3"},
+      "source103": {"context": "context24", "cell": "N5", "original": 3.873, "method_header": "CC4/6-31+G(d)", "method_header_cell": "N3"},
+      "source104": {"context": "context24", "cell": "O5", "original": 3.796, "method_header": "CC4/AVDZ", "method_header_cell": "O3"},
+      "source105": {"context": "context24", "cell": "P5", "original": 3.776, "method_header": "CC4/AVTZ", "method_header_cell": "P3"},
+      "source106": {"context": "context24", "cell": "Q5", "original": 3.876, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "Q3"},
+      "source107": {"context": "context24", "cell": "R5", "original": 3.798, "method_header": "CCSDTQ/ADZ", "method_header_cell": "R3"},
+      "source108": {"context": "context24", "cell": "S5", "original": 3.779, "method_header": "CCSDTQ/ATZ", "method_header_cell": "S3"},
+      "source109": {"context": "context25", "cell": "T5", "original": 3.877, "method_header": "CCSDTQP/6-31+G(d)", "method_header_cell": "T3"},
+      "source110": {"context": "context26", "cell": "U5", "original": "3.79(1)", "method_header": "CIPSI/AVDZ", "method_header_cell": "U3"},
+      "source111": {"context": "context26", "cell": "V5", "original": "3.78(1)", "method_header": "CIPSI/AVTZ", "method_header_cell": "V3"},
+      "source112": {"context": "context27", "cell": "C11", "original": 3.911, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source113": {"context": "context28", "cell": "D11", "original": 3.852, "method_header": "CC2", "method_header_cell": "D9"},
+      "source114": {"context": "context29", "cell": "E11", "original": 3.656, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source115": {"context": "context30", "cell": "F11", "original": 3.819, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source116": {"context": "context28", "cell": "G11", "original": 3.877, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source117": {"context": "context28", "cell": "H11", "original": 3.787, "method_header": "CCSD(T)(a)*", "method_header_cell": "H9"},
+      "source118": {"context": "context31", "cell": "I11", "original": 3.789, "method_header": "CCSDR(3)", "method_header_cell": "I9"},
+      "source119": {"context": "context28", "cell": "J11", "original": 3.799, "method_header": "CCSDT-3", "method_header_cell": "J9"},
+      "source120": {"context": "context32", "cell": "K11", "original": 3.78, "method_header": "CC3", "method_header_cell": "K9"},
+      "source121": {"context": "context33", "cell": "L11", "original": 3.779, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source122": {"context": "context27", "cell": "M11", "original": 3.976, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source123": {"context": "context27", "cell": "N11", "original": 3.941, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source124": {"context": "context27", "cell": "O11", "original": 3.912, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source125": {"context": "context29", "cell": "P11", "original": 3.867, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source126": {"context": "context29", "cell": "Q11", "original": 3.886, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source127": {"context": "context29", "cell": "R11", "original": 3.646, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source128": {"context": "context34", "cell": "S11", "original": 3.766, "method_header": "ADC(2.5)", "method_header_cell": "S9"},
+      "source129": {"context": "context7", "field": "f [LR-CC3/AVTZ]"},
+      "source130": {"context": "context8", "cell": "Z5", "original": "f=0.033", "method_header": "LR-CC3/AVTZ", "method_header_cell": "Z3"}
     }
-  ]
+  },
+  "source_schema": {"version": 2, "revision": 1}
 }

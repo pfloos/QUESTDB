@@ -219,9 +219,15 @@ def main():
     retired_sources = read_json(ROOT / "data/audits/retired-json-sources.json")
     structured = write_structured(assets, records, revision, retired_sources, detailed, valence_annotations)
     validate_property_records(ROOT, records)
+    # The v2 ZIP is a private intermediate for exact scientific round-trip checks.
+    # The maintained source and published molecular archive are exclusively v3.
+    v3_index = publish_v3(assets, ROOT / "data/schema/molecule-v3.schema.json", registry["geometries"])
+    (assets / "v2/QUESTDB-v2.zip").unlink()
+    (assets / "v2/manifest.json").unlink()
+    (assets / "v2/molecule.schema.json").unlink(missing_ok=True)
+    structured = {**v3_index, "property_files": structured["property_files"]}
     if args.molecular_export_only:
         return
-    publish_v3(assets, ROOT / "data/schema/molecule-v3.schema.json", registry["geometries"])
     neutral_transitions = {group: [] for group in NEUTRAL}
     for record in records:
         if record["collection"] in NEUTRAL:
@@ -258,7 +264,6 @@ def main():
             archive.writestr("source-geometries.json", json.dumps(property_geometries, ensure_ascii=False, indent=2))
     shutil.copyfile(ROOT / "data/valence-state-metadata.json", assets / "v2/valence-state-metadata.json")
     structured["workbooks"] = args.with_workbooks
-    shutil.copyfile(ROOT / "data/schema/molecule-v2.schema.json", assets / "v2/molecule.schema.json")
     for group, group_rows in rows.items():
         compatibility = [
             {key: value for key, value in row.items()

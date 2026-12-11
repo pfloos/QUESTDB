@@ -11,6 +11,8 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from validation import validate_molecule
+from molecular_v3 import to_v2, to_v3, readable_json
+from jsonschema import Draft202012Validator
 
 
 def example(record, scope):
@@ -37,7 +39,10 @@ def example(record, scope):
     record['transitions'] = transitions
     record['example_note'] = 'Selected source-backed states and methods for schema documentation; not the complete molecular dataset.'
     validate_molecule(record)
-    return json.dumps(record, ensure_ascii=False, indent=2) + '\n'
+    geometry = json.loads((ROOT / 'geometries/registry.json').read_text())['geometries']
+    v3 = to_v3(record, geometry)
+    Draft202012Validator(json.loads((ROOT / 'data/schema/molecule-v3.schema.json').read_text())).validate(v3)
+    return readable_json(v3) + '\n'
 
 
 def main():
@@ -46,10 +51,10 @@ def main():
     destination.mkdir(exist_ok=True)
     files = [('MAIN/water.json', 'neutral'), ('valence_IPs/water.json', 'valence'),
              ('core_IPs/carbon_monoxide.json', 'core'), ('DIPs/water.json', 'dip')]
-    with ZipFile(ROOT / 'site/data/v2/QUESTDB-v2.zip') as archive:
+    with ZipFile(ROOT / 'site/data/v3/QUESTDB-v3.zip') as archive:
         for source, scope in files:
-            text = example(json.loads(archive.read(source)), scope)
-            path = destination / f'molecule-v2-{scope}.json'
+            text = example(to_v2(json.loads(archive.read(source))), scope)
+            path = destination / f'molecule-v3-{scope}.json'
             if check:
                 if not path.exists() or path.read_text() != text:
                     raise ValueError(f'Stale schema example: run python -P scripts/write_schema_examples.py ({path.name})')

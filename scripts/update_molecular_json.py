@@ -19,8 +19,10 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from molecular_data import COLLECTIONS, NEUTRAL_COLLECTIONS, NEUTRAL_DIRECTORY, collection_path, molecular_paths
+from molecular_v3 import to_v2
+
 DEPENDENCIES = ['geometries/registry.json', 'geometries/TeX/QUEST-geometries.tex',
-                'data/schema/molecule-v2.schema.json', 'data/state-id-aliases.json',
+                'data/schema/molecule-v2.schema.json', 'data/schema/molecule-v3.schema.json', 'data/state-id-aliases.json',
                 'data/valence-state-metadata.json', 'charged/core_IPs/gf2_provenance.csv',
                 'data/audits/retired-json-sources.json', 'data/properties/esa-geometries.json',
                 'data/properties/properties-2021-water-s18.json', 'data/properties/properties-2021-water-s19-s22.json']
@@ -66,7 +68,7 @@ def expected_documents(root, site):
     sources = set(DEPENDENCIES)
     registry = json.loads((root / 'geometries/registry.json').read_text())
     sources.update(path.relative_to(root).as_posix() for path in (root / 'data/xlsx').glob('QUEST-*.xlsx'))
-    with ZipFile(site / 'data/v2/QUESTDB-v2.zip') as archive:
+    with ZipFile(site / 'data/v3/QUESTDB-v3.zip') as archive:
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError('Duplicate molecular archive member')
@@ -74,8 +76,9 @@ def expected_documents(root, site):
         for name in sorted(name for name in names if name != 'manifest.json'):
             path = valid_document_path(name)
             payload = archive.read(name)
-            record = json.loads(payload)
-            if (record['schema_version'] != 2 or record['schema_revision'] != 1
+            v3 = json.loads(payload)
+            record = to_v2(v3)
+            if (v3['schema_version'] != 3 or v3['schema_revision'] != 0
                     or record['collection'] != path.parts[0] or record['molecule_id'] != path.stem):
                 raise ValueError(f'Molecular identity differs from archive path: {name}')
             documents[name] = payload.rstrip(b'\n') + b'\n'
@@ -95,7 +98,7 @@ def expected_documents(root, site):
             raise ValueError(f'Invalid/missing repository source: {name}')
         with (root / name).open('rb') as stream:
             hashes[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
-    manifest = dict(schema_version=2, schema_revision=1,
+    manifest = dict(schema_version=3, schema_revision=0,
                     generated_by='scripts/update_molecular_json.py',
                     files=sorted(documents), transitions=index['transitions'], historical_source_revision=retired['revision'],
                     collection_paths={group: str(collection_path(group)) for group in COLLECTIONS},

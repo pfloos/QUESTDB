@@ -1,0 +1,197 @@
+{
+  "schema_version": 3,
+  "schema_revision": 0,
+  "collection": "core_IPs",
+  "molecule_id": "carbon_monoxide",
+  "reference_charge": 0,
+  "name": "Carbon monoxide",
+  "formula": "CO",
+  "example_note": "Selected source-backed states and methods for schema documentation; not the complete molecular dataset.",
+  "geometries": {
+    "carbon_monoxide": {"species": "carbon_monoxide", "xyz": "geometries/xyz/carbon_monoxide.xyz", "texLine": 561, "variant": "GS", "default": true}
+  },
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": {},
+      "transitions": []
+    },
+    {
+      "id": "831a69a710b611393c68",
+      "label": "C 1s core ionization",
+      "charge": 1,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": null,
+      "geometry_id": "carbon_monoxide",
+      "benchmark_xyz": "charged/core_IPs/geometries/CO.xyz",
+      "ionization": {
+        "element": "C",
+        "atomic_shell": "1s",
+        "orbital_label": "C 1s",
+        "source_site": "1",
+        "mapped_xyz_site": "1",
+        "hf_orbital_index": 2,
+        "assignment_ambiguous": false,
+        "provenance": "charged/core_IPs/gf2_provenance.csv",
+        "source_key": "co_c",
+        "atomic_shell_source": {"publication_doi": "10.1021/acs.jctc.6c00713", "location": "Core-ionization targets, main article and SI Tables S1–S2"}
+      },
+      "source_ref": "source1",
+      "properties": {},
+      "transitions": [
+        {
+          "id": "831a69a710b611393c68",
+          "process": "core_ionization",
+          "geometry_id": "carbon_monoxide",
+          "benchmark_xyz": "charged/core_IPs/geometries/CO.xyz",
+          "from": "gs",
+          "to": "831a69a710b611393c68",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 296.26,
+                "method": "sCI",
+                "basis": "aug-cc-pCVTZ",
+                "uncertainty": 0,
+                "approximation": "CVS",
+                "printed_value": "296.26",
+                "sources": [{"position": 0, "source": "source1"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 296.14,
+                "method": "G0W0@PBEh",
+                "basis": "aug-cc-pCVTZ",
+                "quasiparticle_weight": 0.7,
+                "printed_value": "296.14",
+                "settings_ref": "settings1",
+                "sources": [{"position": 0, "source": "source1"}]
+              },
+              {
+                "value": 296.410643,
+                "method": "evGF2@HF",
+                "basis": "aug-cc-pCVTZ",
+                "quasiparticle_weight": 0.873156,
+                "printed_value": "296.41",
+                "settings_ref": "settings2",
+                "sources": [{"position": 1, "source": "source1"}]
+              },
+              {
+                "value": 294.040458,
+                "method": "qsGF2",
+                "basis": "aug-cc-pCVTZ",
+                "printed_value": "294.04",
+                "settings_ref": "settings2",
+                "sources": [{"position": 2, "source": "source1"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "id": "9e81c2af7efd42bd4b1f",
+      "label": "O 1s core ionization",
+      "charge": 1,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "multiplicity": null,
+      "geometry_id": "carbon_monoxide",
+      "benchmark_xyz": "charged/core_IPs/geometries/CO.xyz",
+      "ionization": {
+        "element": "O",
+        "atomic_shell": "1s",
+        "orbital_label": "O 1s",
+        "source_site": "1",
+        "mapped_xyz_site": "1",
+        "hf_orbital_index": 1,
+        "assignment_ambiguous": false,
+        "provenance": "charged/core_IPs/gf2_provenance.csv",
+        "source_key": "co_o",
+        "atomic_shell_source": {"publication_doi": "10.1021/acs.jctc.6c00713", "location": "Core-ionization targets, main article and SI Tables S1–S2"}
+      },
+      "source_ref": "source2",
+      "properties": {},
+      "transitions": [
+        {
+          "id": "9e81c2af7efd42bd4b1f",
+          "process": "core_ionization",
+          "geometry_id": "carbon_monoxide",
+          "benchmark_xyz": "charged/core_IPs/geometries/CO.xyz",
+          "from": "gs",
+          "to": "9e81c2af7efd42bd4b1f",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 542.47,
+                "method": "sCI",
+                "basis": "aug-cc-pCVTZ",
+                "uncertainty": 0,
+                "approximation": "CVS",
+                "printed_value": "542.47",
+                "sources": [{"position": 0, "source": "source2"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 541.76,
+                "method": "G0W0@PBEh",
+                "basis": "aug-cc-pCVTZ",
+                "quasiparticle_weight": 0.66,
+                "printed_value": "541.76",
+                "settings_ref": "settings1",
+                "sources": [{"position": 0, "source": "source2"}]
+              },
+              {
+                "value": 531.154982,
+                "method": "evGF2@HF",
+                "basis": "aug-cc-pCVTZ",
+                "quasiparticle_weight": 0.755931,
+                "printed_value": "531.15",
+                "settings_ref": "settings2",
+                "sources": [{"position": 1, "source": "source2"}]
+              },
+              {
+                "value": 529.755478,
+                "method": "qsGF2",
+                "basis": "aug-cc-pCVTZ",
+                "printed_value": "529.76",
+                "settings_ref": "settings2",
+                "sources": [{"position": 2, "source": "source2"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {
+    "profiles": {
+      "settings1": {"exact_exchange_fraction": 0.45, "eta_hartree": 0, "quasiparticle_equation": "nonlinear"},
+      "settings2": {"srg_flow_parameter": 1}
+    },
+    "active_spaces": {},
+    "state_averages": {}
+  },
+  "source_registry": {
+    "contexts": {
+      "context1": {"path": "charged/core_IPs/co_c.json", "sector": "Core IP", "root": 1},
+      "context2": {"path": "charged/core_IPs/co_o.json", "sector": "Core IP", "root": 1}
+    },
+    "locators": {"source1": {"context": "context1"}, "source2": {"context": "context2"}}
+  },
+  "source_schema": {"version": 2, "revision": 1}
+}

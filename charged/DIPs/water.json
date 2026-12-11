@@ -1,11 +1,12 @@
 {
-  "schema_version": 2,
-  "schema_revision": 1,
+  "schema_version": 3,
+  "schema_revision": 0,
   "collection": "DIPs",
   "molecule_id": "water",
   "reference_charge": 0,
   "name": "Water",
   "formula": "H2O",
+  "geometries": {"water": {"species": "water", "xyz": "geometries/xyz/water.xyz", "texLine": 2476}},
   "states": [
     {
       "id": "gs",
@@ -14,367 +15,258 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": []
+      "properties": {},
+      "transitions": []
     },
     {
       "id": "f687f924d0194dcbfe32",
       "label": "singlet",
-      "source": {
-        "path": "charged/DIPs/h2o.json",
-        "sector": "singlet",
-        "root": 1
-      },
       "charge": 2,
       "spatial_symmetry": null,
       "symmetry_root": null,
       "multiplicity": 1,
-      "properties": [],
       "geometry_id": "water",
-      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz"
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "source_ref": "source1",
+      "properties": {},
+      "transitions": [
+        {
+          "id": "f687f924d0194dcbfe32",
+          "process": "double_ionization",
+          "geometry_id": "water",
+          "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+          "from": "gs",
+          "to": "f687f924d0194dcbfe32",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 41.43,
+                "method": "sCI",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "41.430",
+                "sources": [{"position": 0, "source": "source1"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 42.04,
+                "method": "DIP-EOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "42.040",
+                "sources": [{"position": 0, "source": "source1"}]
+              },
+              {
+                "value": 47.0,
+                "method": "ppRPA@HF",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "47.000",
+                "sources": [{"position": 1, "source": "source1"}]
+              },
+              {
+                "value": 45.01,
+                "method": "ppRPA@GW",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "45.010",
+                "sources": [{"position": 2, "source": "source1"}]
+              },
+              {
+                "value": 42.39,
+                "method": "ppRPA@GF2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "42.390",
+                "sources": [{"position": 3, "source": "source1"}]
+              },
+              {
+                "value": 43.94,
+                "method": "ppRPA@GT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "43.940",
+                "sources": [{"position": 4, "source": "source1"}]
+              },
+              {
+                "value": 40.3,
+                "method": "ppBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "40.300",
+                "sources": [{"position": 5, "source": "source1"}]
+              },
+              {
+                "value": 40.48,
+                "method": "TDA ppBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "40.480",
+                "sources": [{"position": 6, "source": "source1"}]
+              },
+              {
+                "value": 38.31,
+                "method": "TDA dynBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "dynamic_correction_factor": 0.73,
+                "printed_value": "38.310",
+                "settings_ref": "settings1",
+                "sources": [{"position": 7, "source": "source3"}]
+              },
+              {
+                "value": 36.54,
+                "method": "ppBSE@GF2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "36.540",
+                "sources": [{"position": 8, "source": "source1"}]
+              },
+              {
+                "value": 41.51,
+                "method": "ppBSE@GT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "41.510",
+                "sources": [{"position": 9, "source": "source1"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
     },
     {
       "id": "666f5ecab7e338cf5d4a",
       "label": "triplet",
-      "source": {
-        "path": "charged/DIPs/h2o.json",
-        "sector": "triplet",
-        "root": 1
-      },
       "charge": 2,
       "spatial_symmetry": null,
       "symmetry_root": null,
       "multiplicity": 3,
-      "properties": [],
       "geometry_id": "water",
-      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz"
+      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+      "source_ref": "source2",
+      "properties": {},
+      "transitions": [
+        {
+          "id": "666f5ecab7e338cf5d4a",
+          "process": "double_ionization",
+          "geometry_id": "water",
+          "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
+          "from": "gs",
+          "to": "666f5ecab7e338cf5d4a",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 40.29,
+                "method": "sCI",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "40.290",
+                "sources": [{"position": 0, "source": "source2"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 41.06,
+                "method": "DIP-EOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "41.060",
+                "sources": [{"position": 0, "source": "source2"}]
+              },
+              {
+                "value": 46.18,
+                "method": "ppRPA@HF",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "46.180",
+                "sources": [{"position": 1, "source": "source2"}]
+              },
+              {
+                "value": 44.37,
+                "method": "ppRPA@GW",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "44.370",
+                "sources": [{"position": 2, "source": "source2"}]
+              },
+              {
+                "value": 41.8,
+                "method": "ppRPA@GF2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "41.800",
+                "sources": [{"position": 3, "source": "source2"}]
+              },
+              {
+                "value": 43.27,
+                "method": "ppRPA@GT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "43.270",
+                "sources": [{"position": 4, "source": "source2"}]
+              },
+              {
+                "value": 40.25,
+                "method": "ppBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "40.250",
+                "sources": [{"position": 5, "source": "source2"}]
+              },
+              {
+                "value": 40.3,
+                "method": "TDA ppBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "40.300",
+                "sources": [{"position": 6, "source": "source2"}]
+              },
+              {
+                "value": 38.73,
+                "method": "TDA dynBSE@GW",
+                "basis": "aug-cc-pVTZ",
+                "dynamic_correction_factor": 0.78,
+                "printed_value": "38.730",
+                "settings_ref": "settings1",
+                "sources": [{"position": 7, "source": "source4"}]
+              },
+              {
+                "value": 35.9,
+                "method": "ppBSE@GF2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "35.900",
+                "sources": [{"position": 8, "source": "source2"}]
+              },
+              {
+                "value": 40.93,
+                "method": "ppBSE@GT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "40.930",
+                "sources": [{"position": 9, "source": "source2"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
     }
   ],
-  "transitions": [
-    {
-      "id": "f687f924d0194dcbfe32",
-      "initial_state_id": "gs",
-      "final_state_id": "f687f924d0194dcbfe32",
-      "process": "double_ionization",
-      "geometry_id": "water",
-      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
-      "references": [
-        {
-          "observable": "energy",
-          "value": 41.43,
-          "unit": "eV",
-          "method": "sCI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "41.430"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 42.04,
-          "unit": "eV",
-          "method": "DIP-EOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "42.040"
-        },
-        {
-          "observable": "energy",
-          "value": 47.0,
-          "unit": "eV",
-          "method": "ppRPA@HF",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "47.000"
-        },
-        {
-          "observable": "energy",
-          "value": 45.01,
-          "unit": "eV",
-          "method": "ppRPA@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "45.010"
-        },
-        {
-          "observable": "energy",
-          "value": 42.39,
-          "unit": "eV",
-          "method": "ppRPA@GF2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "42.390"
-        },
-        {
-          "observable": "energy",
-          "value": 43.94,
-          "unit": "eV",
-          "method": "ppRPA@GT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "43.940"
-        },
-        {
-          "observable": "energy",
-          "value": 40.3,
-          "unit": "eV",
-          "method": "ppBSE@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "40.300"
-        },
-        {
-          "observable": "energy",
-          "value": 40.48,
-          "unit": "eV",
-          "method": "TDA ppBSE@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "40.480"
-        },
-        {
-          "observable": "energy",
-          "value": 38.31,
-          "unit": "eV",
-          "method": "TDA dynBSE@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1,
-            "doi": "10.1063/5.0315355",
-            "table": "I",
-            "supersedes_doi": "10.1063/5.0250155"
-          },
-          "settings": {
-            "eta_hartree": 0.1
-          },
-          "dynamic_correction_factor": 0.73,
-          "printed_value": "38.310"
-        },
-        {
-          "observable": "energy",
-          "value": 36.54,
-          "unit": "eV",
-          "method": "ppBSE@GF2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "36.540"
-        },
-        {
-          "observable": "energy",
-          "value": 41.51,
-          "unit": "eV",
-          "method": "ppBSE@GT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "singlet",
-            "root": 1
-          },
-          "printed_value": "41.510"
-        }
-      ],
-      "properties": []
+  "calculation_settings": {"profiles": {"settings1": {"eta_hartree": 0.1}}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {"path": "charged/DIPs/h2o.json", "sector": "singlet", "root": 1},
+      "context2": {"path": "charged/DIPs/h2o.json", "sector": "triplet", "root": 1},
+      "context3": {
+        "path": "charged/DIPs/h2o.json",
+        "sector": "singlet",
+        "root": 1,
+        "doi": "10.1063/5.0315355",
+        "table": "I",
+        "supersedes_doi": "10.1063/5.0250155"
+      },
+      "context4": {
+        "path": "charged/DIPs/h2o.json",
+        "sector": "triplet",
+        "root": 1,
+        "doi": "10.1063/5.0315355",
+        "table": "I",
+        "supersedes_doi": "10.1063/5.0250155"
+      }
     },
-    {
-      "id": "666f5ecab7e338cf5d4a",
-      "initial_state_id": "gs",
-      "final_state_id": "666f5ecab7e338cf5d4a",
-      "process": "double_ionization",
-      "geometry_id": "water",
-      "benchmark_xyz": "charged/valence_IPs/geometries/H2O.xyz",
-      "references": [
-        {
-          "observable": "energy",
-          "value": 40.29,
-          "unit": "eV",
-          "method": "sCI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "40.290"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 41.06,
-          "unit": "eV",
-          "method": "DIP-EOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "41.060"
-        },
-        {
-          "observable": "energy",
-          "value": 46.18,
-          "unit": "eV",
-          "method": "ppRPA@HF",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "46.180"
-        },
-        {
-          "observable": "energy",
-          "value": 44.37,
-          "unit": "eV",
-          "method": "ppRPA@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "44.370"
-        },
-        {
-          "observable": "energy",
-          "value": 41.8,
-          "unit": "eV",
-          "method": "ppRPA@GF2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "41.800"
-        },
-        {
-          "observable": "energy",
-          "value": 43.27,
-          "unit": "eV",
-          "method": "ppRPA@GT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "43.270"
-        },
-        {
-          "observable": "energy",
-          "value": 40.25,
-          "unit": "eV",
-          "method": "ppBSE@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "40.250"
-        },
-        {
-          "observable": "energy",
-          "value": 40.3,
-          "unit": "eV",
-          "method": "TDA ppBSE@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "40.300"
-        },
-        {
-          "observable": "energy",
-          "value": 38.73,
-          "unit": "eV",
-          "method": "TDA dynBSE@GW",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1,
-            "doi": "10.1063/5.0315355",
-            "table": "I",
-            "supersedes_doi": "10.1063/5.0250155"
-          },
-          "settings": {
-            "eta_hartree": 0.1
-          },
-          "dynamic_correction_factor": 0.78,
-          "printed_value": "38.730"
-        },
-        {
-          "observable": "energy",
-          "value": 35.9,
-          "unit": "eV",
-          "method": "ppBSE@GF2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "35.900"
-        },
-        {
-          "observable": "energy",
-          "value": 40.93,
-          "unit": "eV",
-          "method": "ppBSE@GT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "charged/DIPs/h2o.json",
-            "sector": "triplet",
-            "root": 1
-          },
-          "printed_value": "40.930"
-        }
-      ],
-      "properties": []
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2"},
+      "source3": {"context": "context3"},
+      "source4": {"context": "context4"}
     }
-  ]
+  },
+  "source_schema": {"version": 2, "revision": 1}
 }

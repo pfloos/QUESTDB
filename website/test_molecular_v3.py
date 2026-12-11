@@ -20,11 +20,13 @@ class MolecularV3Tests(unittest.TestCase):
         cls.validator = Draft202012Validator(schema)
 
     def convert(self, path):
-        source = json.loads((ROOT / path).read_text())
-        v3 = to_v3(source, self.geometries)
+        v3 = json.loads((ROOT / path).read_text())
+        self.assertEqual(v3["schema_version"], 3)
+        source = to_v2(v3)
         self.validator.validate(v3)
         decoded = json.loads(readable_json(v3))
         self.assertEqual(canonical_key(to_v2(decoded)), canonical_key(source))
+        self.assertEqual(canonical_key(to_v3(source, self.geometries)), canonical_key(v3))
         return source, v3
 
     def test_neutral_water_grouping_and_source_roles(self):
@@ -67,10 +69,10 @@ class MolecularV3Tests(unittest.TestCase):
     def test_charged_and_neutral_examples_round_trip(self):
         for scope in ("neutral", "valence", "core", "dip"):
             with self.subTest(scope=scope):
-                self.convert(f"docs/examples/molecule-v2-{scope}.json")
+                self.convert(f"docs/examples/molecule-v3-{scope}.json")
 
     def test_conflicting_values_and_settings_stay_independent(self):
-        record = json.loads((ROOT / "docs/examples/molecule-v2-neutral.json").read_text())
+        record = to_v2(json.loads((ROOT / "docs/examples/molecule-v3-neutral.json").read_text()))
         transition = record["transitions"][0]
         original = transition["results"][0]
         duplicate = deepcopy(original)

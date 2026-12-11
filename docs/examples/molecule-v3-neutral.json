@@ -1,0 +1,171 @@
+{
+  "schema_version": 3,
+  "schema_revision": 0,
+  "collection": "MAIN",
+  "molecule_id": "water",
+  "reference_charge": 0,
+  "name": "Water",
+  "formula": "H2O",
+  "example_note": "Selected source-backed states and methods for schema documentation; not the complete molecular dataset.",
+  "geometries": {"water": {"species": "water", "xyz": "geometries/xyz/water.xyz", "texLine": 2476}},
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-ground-dipoles.json",
+          "record_id": "properties2021-13415a1885a63150",
+          "geometry_id": "water"
+        }
+      ],
+      "properties": {},
+      "transitions": []
+    },
+    {
+      "id": "3796fc1fe878f20367e1",
+      "label": "¹B₁",
+      "multiplicity": 1,
+      "character": "rydberg",
+      "transition_type": "n3s",
+      "geometry_id": "water",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "B", "index": 1, "inversion": null, "reflection": null, "primes": 0},
+      "symmetry_root": null,
+      "property_records": [
+        {
+          "path": "data/properties/properties-2021-excited-dipoles.json",
+          "record_id": "properties2021-b1e53bad82afeb06",
+          "geometry_id": "water"
+        }
+      ],
+      "source_ref": "source1",
+      "label_latex": "^1B_1",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 93.4,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source2", "additional_sources": ["source3"]}]
+            }
+          ]
+        }
+      },
+      "transitions": [
+        {
+          "id": "3796fc1fe878f20367e1",
+          "process": "vertical_excitation",
+          "geometry_id": "water",
+          "orbital_character": {
+            "source_code": "n3s",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["3s"]}]
+          },
+          "property_records": [
+            {
+              "path": "data/properties/properties-2021-strengths.json",
+              "record_id": "properties2021-2dd2098bcc08734d",
+              "geometry_id": "water"
+            },
+            {"path": "data/properties/esa-ground-absorption.json", "record_id": "esa-818fea81041fa21e", "geometry_id": "water"},
+            {
+              "path": "data/properties/properties-2021-excitation-energies.json",
+              "record_id": "properties2021-energy-s6-44",
+              "geometry_id": "water"
+            }
+          ],
+          "from": "gs",
+          "to": "3796fc1fe878f20367e1",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 7.626,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "exFCI/AVTZ",
+                "safe": true,
+                "printed_value": "7.626",
+                "sources": [{"position": 0, "source": "source4"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 7.168,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "7.168",
+                "sources": [{"position": 0, "source": "source5"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [
+                {
+                  "value": 0.054,
+                  "method": "LR-CC3",
+                  "basis": "aug-cc-pVTZ",
+                  "sources": [{"position": 0, "source": "source6", "additional_sources": ["source7"]}]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {
+        "path": "data/json/MAIN/Water.json",
+        "state_id": "3796fc1fe878f20367e1",
+        "label": "^1B_1",
+        "occurrence": 1,
+        "metadata": {
+          "Molecule": "Water ",
+          "Size": 1,
+          "Group": 12,
+          "State": "^1B_1",
+          "Spin": 1,
+          "V/R": "R",
+          "Type": "n3s",
+          "Method": "exFCI/AVTZ",
+          "Safe ? (~50 meV)": "Y",
+          "Corr. Method": "CCSDT"
+        }
+      },
+      "context2": {"path": "data/json/MAIN/Water.json", "state_id": "3796fc1fe878f20367e1"},
+      "context3": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Water",
+        "row": 4,
+        "label": "B1 (Ryd, n-3s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
+      }
+    },
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "field": "%T1 [CC3/AVTZ]"},
+      "source3": {"context": "context3", "cell": "X4", "original": 93.4, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "X3"},
+      "source4": {"context": "context2", "field": "TBE/AVTZ"},
+      "source5": {"context": "context2", "field": "CIS(D)"},
+      "source6": {"context": "context2", "field": "f [LR-CC3/AVTZ]"},
+      "source7": {"context": "context3", "cell": "Y4", "original": "f=0.054", "method_header": "LR-CC3/AVTZ", "method_header_cell": "Y3"}
+    }
+  },
+  "source_schema": {"version": 2, "revision": 1}
+}
