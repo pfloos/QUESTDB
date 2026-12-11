@@ -22,9 +22,8 @@ Energy dispositions count expanded original source occurrences (not unique proje
 
 | Disposition | Count |
 |---|---:|
-| not projected review | 299 |
 | projected value | 84182 |
-| represented by component mean or source projection | 248 |
+| represented by verified component mean | 547 |
 | unresolved basis | 11 |
 | verified method alias | 12 |
 | withheld reviewed conflict | 148 |
@@ -35,16 +34,14 @@ Energy dispositions count expanded original source occurrences (not unique proje
 - 1,534 canonical transitions linked to workbook rows; 1,857 benchmark rows.
 - 1 unresolved basis headers; 2 explicitly excluded primary rows.
 - 0 molecular workbook locators not present in the cell archive.
-- 2,164 numeric/formula-like cells on assigned subset rows lack a direct measurement locator; review individually (may be diagnostics or metadata).
+- 93 numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows lack a direct measurement locator (may be absolute energies, derived diagnostics or unlabelled source measurements).
 - 222 consistency report entries retained with source values.
 
-Master workbook comparison (only uniquely identified molecular rows; numeric scientific columns, tolerance 0.00051 in source units):
+Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):
 
-- differing curated value: 3,413.
 - mapped rows: 192.
 - matching numeric cells: 4,251.
-- no curated field: 6.
-- unmatched rows: 10.
+- repeated header scope review: 3,419.
 
 ## Property source inventory
 
@@ -74,7 +71,8 @@ Master workbook comparison (only uniquely identified molecular rows; numeric sci
 Direct measurement-object counts exclude flat table cells; the JSON contains independent table/part counters for printed values, shared values, blanks and metadata. Published transformed copies may consolidate duplicate values or omit verified symmetry-forbidden zeros.
 
 - 9 selectable property datasets.
-- 16 repeated record/method/basis/observable/gauge/response selector keys to review (the interface currently picks the first value).
+- 0 remaining repeated record/method/basis/observable/gauge/response selector keys to review.
+- ESA S38: 14 exactly repeated measurements consolidated with both citations; two printed alternatives (0.000 vs 0.001 and 0.000 vs −0.001) preserved in the publication source column without counting them twice in statistics.
 - 0 explicit Columbus method/software flags found in the structured scans; this is not a proof of author affiliation.
 
 ## Multireference archives
@@ -88,7 +86,7 @@ Direct measurement-object counts exclude flat table cells; the JSON contains ind
 - [Širůček et al. corrected ESA](https://doi.org/10.1021/acs.jctc.6c00505.s001): S1–S38 and S49–S64; 30 geometries. S39–S48 and other statistical summary material not imported as raw independent calculations; verify summary scope against full supplement in future source review.
 - [Damour et al. 2023](https://doi.org/10.1021/acs.jctc.2c01111): I–XI; 11 geometries and HF energies. All 41 source state/transition records linked; preserve extrapolation uncertainty.
 - [Chrayteh et al. 2021](https://doi.org/10.1021/acs.jctc.0c01111): Main Tables 1–12 group rows; SI S1–S7 and 22 geometries. Literature and experimental comparison rows excluded; flagged CBS disagreements retained.
-- [Naim et al. corrected TPA](https://doi.org/10.1021/acs.jctc.6c01763.s001): Main 1, 2, 4; corrected SI S1–S7; 25 geometries. S8–S10 comparison reconstruction, S11 onward archived in original supplement only. Main Table 3 not transcribed; review its scope against article.
+- [Naim et al. corrected TPA](https://doi.org/10.1021/acs.jctc.6c01763.s001): Main 1, 2, 4; corrected SI S1–S7; 25 geometries. Main Tables 3, 5 and 6 report derived error statistics, not independent energies or strengths (verified against the final article, https://hal.science/hal-05221765/document). S8–S10 comparison reconstruction; S11 onward remain in the original supplement.
 
 ## Geometries, benchmark packs and historical subsets
 
