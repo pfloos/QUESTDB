@@ -329,11 +329,13 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                             # The second CHROM block uses the same short header for TDA.
                             # Require the explicitly TDA-labelled source measurement, not
                             # just the position of the column or a similar numerical value.
-                            tda=[r for r in master_measurements[sid] if r.get('method')=='TDA-'+field
+                            alias={'CAM-BLYP':'CAM-B3LYP','RSH-0DH':'RSX-0DH'}.get(field,field)
+                            tda=[r for r in master_measurements[sid] if r.get('method')=='TDA-'+alias
                                  and r.get('basis')=='aug-cc-pVTZ' and same(r.get('value'),value)
                                  and r.get('source',{}).get('table_block') in ('AVTZ/TDA','AVTZ/BSE')]
                             if tda:
-                                master_counts['repeated_header_verified_tda_value']+=1;continue
+                                status='repeated_header_verified_tda_alias' if alias!=field else 'repeated_header_verified_tda_value'
+                                master_counts[status]+=1;continue
                             kind='repeated_header_scope_review'
                     elif same(value,expected):
                         master_counts['matching_numeric_cells']+=1
