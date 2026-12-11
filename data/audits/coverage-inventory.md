@@ -43,8 +43,11 @@ Master workbook comparison (only uniquely identified molecular rows with a finit
 - differing curated value: 31.
 - mapped rows: 1,534.
 - matching numeric cells: 31,638.
-- repeated header scope review: 30,021.
+- repeated header scope review: 244.
 - repeated header value present in molecular sources: 17.
+- repeated header verified tda value: 4,985.
+- verified derived error cell: 24,792.
+- First-block differing values by molecule: CNO (28), Cyclopentadiene (2), Cyclopentadienone (1).
 - BIO: 56/56 distinct canonical transition references matched to master rows.
 - CHROM: 203/203 distinct canonical transition references matched to master rows.
 - MAIN: 927/927 distinct canonical transition references matched to master rows.
