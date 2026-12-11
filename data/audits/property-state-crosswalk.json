@@ -12,23 +12,27 @@
   },
   "counts": {
     "properties-2021-excitation-energies": {
-      "matched": 45,
-      "unresolved": 1
+      "matched": 46,
+      "unresolved": 0
     },
     "esa-ground-absorption": {
-      "matched": 67,
-      "unresolved": 4
+      "matched": 70,
+      "unresolved": 1
     },
     "properties-2021-strengths": {
-      "matched": 33,
-      "unresolved": 1
+      "matched": 34,
+      "unresolved": 0
     },
     "properties-2021-excited-dipoles": {
-      "matched": 39,
-      "unresolved": 1
+      "matched": 40,
+      "unresolved": 0
     },
     "properties-2021-ground-dipoles": {
       "matched": 16,
+      "unresolved": 0
+    },
+    "fci-2023": {
+      "matched": 41,
       "unresolved": 0
     }
   },
@@ -1945,9 +1949,43 @@
       "geometry_id": "thioformaldehyde_GS",
       "source_label": "B1",
       "source_occurrence": 1,
-      "status": "unresolved",
-      "reason": "No same-symmetry state with corroborating CC3 and another method",
-      "candidates": []
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "e50802071efba5cbcbf2",
+      "review_note": "Source B1 vs canonical B2; CC2/CCSD/CC3 exact; source label preserved.",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.815,
+          "quest": 5.815
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.97,
+          "quest": 5.97
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.91,
+          "quest": 5.91
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.9,
+          "quest": 5.9
+        },
+        {
+          "method": "ADC(3)",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.949,
+          "quest": 5.949
+        }
+      ]
     },
     {
       "dataset": "properties-2021-excitation-energies",
@@ -2143,9 +2181,55 @@
       "geometry_id": "ammonia",
       "source_label": "1A2 (R, n-3s)",
       "source_occurrence": null,
-      "status": "unresolved",
-      "reason": "No same-symmetry state with corroborating CC3 and another method",
-      "candidates": []
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ammonia.json",
+      "target_kind": "transitions",
+      "target_id": "8d95c584a83f39a29750",
+      "review_note": "Source A2 vs canonical A1; CC2/CCSD/CC3 exact and n→3s Rydberg assignment.",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "d-aug-cc-pVQZ",
+          "source": 6.611,
+          "quest": 6.611
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": 6.611,
+          "quest": 6.611
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.464,
+          "quest": 6.464
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.573,
+          "quest": 6.573
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.6,
+          "quest": 6.6
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.387,
+          "quest": 6.387
+        },
+        {
+          "method": "CC3",
+          "basis": "d-aug-cc-pVTZ",
+          "source": 6.572,
+          "quest": 6.572
+        }
+      ]
     },
     {
       "dataset": "esa-ground-absorption",
@@ -2221,9 +2305,55 @@
       "geometry_id": "ammonia",
       "source_label": "2A2 (R, n-4s)",
       "source_occurrence": null,
-      "status": "unresolved",
-      "reason": "No same-symmetry state with corroborating CC3 and another method",
-      "candidates": []
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ammonia.json",
+      "target_kind": "transitions",
+      "target_id": "21e32189cae320565656",
+      "review_note": "Source A2 vs canonical A1; CC2/CCSD/CC3 exact; original label retained.",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "d-aug-cc-pVQZ",
+          "source": 9.163,
+          "quest": 9.163
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": 9.774,
+          "quest": 9.774
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": 10.396,
+          "quest": 10.396
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.945,
+          "quest": 9.945
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.953,
+          "quest": 9.953
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.654,
+          "quest": 9.654
+        },
+        {
+          "method": "CC3",
+          "basis": "d-aug-cc-pVTZ",
+          "source": 9.12,
+          "quest": 9.12
+        }
+      ]
     },
     {
       "dataset": "esa-ground-absorption",
@@ -2435,32 +2565,47 @@
       "geometry_id": "diazirine",
       "source_label": "2A1 (V, π-π∗)",
       "source_occurrence": null,
-      "status": "unresolved",
-      "reason": "source character valence differs from rydberg",
-      "candidates": [
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "93e911039de3b84fe545",
+      "review_note": "Identical CC2/CCSD/CC3 and symmetry; source valence vs QUEST Rydberg character remains flagged.",
+      "energy_matches": [
         {
-          "id": "93e911039de3b84fe545",
-          "matching": [
-            {
-              "method": "CC3",
-              "basis": "aug-cc-pVTZ",
-              "source": 8.037,
-              "quest": 8.037
-            },
-            {
-              "method": "CCSD",
-              "basis": "aug-cc-pVTZ",
-              "source": 8.115,
-              "quest": 8.115
-            },
-            {
-              "method": "CC2",
-              "basis": "aug-cc-pVTZ",
-              "source": 7.808,
-              "quest": 7.808
-            }
-          ],
-          "differences": []
+          "method": "CC3",
+          "basis": "d-aug-cc-pVQZ",
+          "source": 8.013,
+          "quest": 8.013
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVQZ",
+          "source": 8.05,
+          "quest": 8.05
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.972,
+          "quest": 7.972
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.037,
+          "quest": 8.037
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.115,
+          "quest": 8.115
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.808,
+          "quest": 7.808
         }
       ]
     },
@@ -4920,9 +5065,11 @@
       "geometry_id": "thioformaldehyde_GS",
       "source_label": "B1",
       "source_occurrence": 1,
-      "status": "unresolved",
-      "reason": "Corresponding S6 state remains unresolved",
-      "candidates": []
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "e50802071efba5cbcbf2",
+      "review_note": "Linked through identical source S6 state; B1/B2 discrepancy retained."
     },
     {
       "dataset": "properties-2021-strengths",
@@ -5386,9 +5533,11 @@
       "geometry_id": "thioformaldehyde_GS",
       "source_label": "B1",
       "source_occurrence": 1,
-      "status": "unresolved",
-      "reason": "Corresponding S6 state remains unresolved",
-      "candidates": []
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "states",
+      "target_id": "e50802071efba5cbcbf2",
+      "review_note": "Linked through identical source S6 state; B1/B2 discrepancy retained."
     },
     {
       "dataset": "properties-2021-excited-dipoles",
@@ -5629,6 +5778,1171 @@
       "target_kind": "states",
       "target_id": "gs",
       "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-BH-GS",
+      "geometry_id": "BH_GS",
+      "source_label": "1Σ+",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BH.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-BH-transition-1",
+      "geometry_id": "BH_GS",
+      "source_label": "1Π(Val)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BH.json",
+      "target_kind": "transitions",
+      "target_id": "d8ac8cca79a4ff31dd14",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.946,
+          "quest": 2.946
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.947,
+          "quest": 2.9474
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.947,
+          "quest": 2.947
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.928,
+          "quest": 2.9277
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.9,
+          "quest": 2.9001
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.901,
+          "quest": 2.9011
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.901,
+          "quest": 2.901
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 2.89,
+          "quest": 2.8897
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-BH-ES1",
+      "geometry_id": "BH_GS",
+      "source_label": "1Π(Val)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BH.json",
+      "target_kind": "states",
+      "target_id": "d8ac8cca79a4ff31dd14",
+      "review_note": "Corroborated by FCI transition fci2023-BH-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-HCl-GS",
+      "geometry_id": "hydrogen_chloride",
+      "source_label": "1Σ+",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_chloride.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-HCl-transition-1",
+      "geometry_id": "hydrogen_chloride",
+      "source_label": "1Π(Val)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_chloride.json",
+      "target_kind": "transitions",
+      "target_id": "bbb99fa9ad5f3cb9101b",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.814,
+          "quest": 7.815
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.822,
+          "quest": 7.822
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.823,
+          "quest": 7.823
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.823,
+          "quest": 7.823
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.906,
+          "quest": 7.906
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.834,
+          "quest": 7.834
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.837,
+          "quest": 7.837
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.837,
+          "quest": 7.837
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 7.88,
+          "quest": 7.88
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-HCl-ES1",
+      "geometry_id": "hydrogen_chloride",
+      "source_label": "1Π(Val)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_chloride.json",
+      "target_kind": "states",
+      "target_id": "bbb99fa9ad5f3cb9101b",
+      "review_note": "Corroborated by FCI transition fci2023-HCl-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2O-GS",
+      "geometry_id": "water",
+      "source_label": "1A1",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2O-transition-1",
+      "geometry_id": "water",
+      "source_label": "1B1 (Ryd, n →3p)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "3796fc1fe878f20367e1",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.497,
+          "quest": 7.497
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.529,
+          "quest": 7.528
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 7.533,
+          "quest": 7.533
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.596,
+          "quest": 7.597
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.591,
+          "quest": 7.591
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.62,
+          "quest": 7.62
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 7.637,
+          "quest": 7.637
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2O-ES1",
+      "geometry_id": "water",
+      "source_label": "1B1 (Ryd, n →3p)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "3796fc1fe878f20367e1",
+      "review_note": "Corroborated by FCI transition fci2023-H2O-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2O-transition-2",
+      "geometry_id": "water",
+      "source_label": "1A2 (Ryd, n →3p)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "65abf6fcc9ac371214f3",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.279,
+          "quest": 9.279
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.313,
+          "quest": 9.313
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.318,
+          "quest": 9.318
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.318,
+          "quest": 9.318
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.361,
+          "quest": 9.361
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.368,
+          "quest": 9.368
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.4,
+          "quest": 9.4
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 9.41,
+          "quest": 9.41
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2O-ES2",
+      "geometry_id": "water",
+      "source_label": "1A2 (Ryd, n →3p)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "65abf6fcc9ac371214f3",
+      "review_note": "Corroborated by FCI transition fci2023-H2O-transition-2."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2O-transition-3",
+      "geometry_id": "water",
+      "source_label": "1A1 (Ryd, n →3s)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "cd45b1d49bf0f02f506b",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.903,
+          "quest": 9.903
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.937,
+          "quest": 9.937
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.941,
+          "quest": 9.941
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 9.941,
+          "quest": 9.941
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.957,
+          "quest": 9.957
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.949,
+          "quest": 9.949
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.981,
+          "quest": 9.981
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.986,
+          "quest": 9.987
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 9.979,
+          "quest": 9.979
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2O-ES3",
+      "geometry_id": "water",
+      "source_label": "1A1 (Ryd, n →3s)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "cd45b1d49bf0f02f506b",
+      "review_note": "Corroborated by FCI transition fci2023-H2O-transition-3."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2S-GS",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "1A1",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2S-transition-1",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "1A2 (Ryd, n →4p)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "transitions",
+      "target_id": "d26d1185e14591850829",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.286,
+          "quest": 6.286
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.286,
+          "quest": 6.286
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.286,
+          "quest": 6.286
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.286,
+          "quest": 6.286
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.246,
+          "quest": 6.246
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.185,
+          "quest": 6.185
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.181,
+          "quest": 6.181
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.181,
+          "quest": 6.181
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 6.153,
+          "quest": 6.153
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2S-ES1",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "1A2 (Ryd, n →4p)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "states",
+      "target_id": "d26d1185e14591850829",
+      "review_note": "Corroborated by FCI transition fci2023-H2S-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2S-transition-2",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "1B1 (Ryd, n →4s)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "transitions",
+      "target_id": "02190a4af31fe4cc8b86",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.098,
+          "quest": 6.098
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.103,
+          "quest": 6.103
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.103,
+          "quest": 6.103
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.103,
+          "quest": 6.103
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.295,
+          "quest": 6.294
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.237,
+          "quest": 6.237
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.238,
+          "quest": 6.238
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 6.288,
+          "quest": 6.288
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2S-ES2",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "1B1 (Ryd, n →4s)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "states",
+      "target_id": "02190a4af31fe4cc8b86",
+      "review_note": "Corroborated by FCI transition fci2023-H2S-transition-2."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-BF-GS",
+      "geometry_id": "BF",
+      "source_label": "1A1",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BF.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-BF-transition-1",
+      "geometry_id": "BF",
+      "source_label": "1Π (Val, σ →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BF.json",
+      "target_kind": "transitions",
+      "target_id": "575712c875ba4afb1c50",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.491,
+          "quest": 6.491
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.486,
+          "quest": 6.485
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.485,
+          "quest": 6.485
+        },
+        {
+          "method": "CIPSI",
+          "basis": "aug-cc-pVDZ",
+          "source": 6.485,
+          "quest": 6.485
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.464,
+          "quest": 6.464
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.423,
+          "quest": 6.423
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.417,
+          "quest": 6.417
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 6.41,
+          "quest": 6.41
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-BF-ES1",
+      "geometry_id": "BF",
+      "source_label": "1Π (Val, σ →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BF.json",
+      "target_kind": "states",
+      "target_id": "575712c875ba4afb1c50",
+      "review_note": "Corroborated by FCI transition fci2023-BF-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-CO-GS",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "1A1",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-CO-transition-1",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "1Π (Val, σ →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "f90d4da04060f39a0cdc",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 8.574,
+          "quest": 8.574
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 8.563,
+          "quest": 8.563
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "aug-cc-pVDZ",
+          "source": 8.561,
+          "quest": 8.561
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.587,
+          "quest": 8.587
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.492,
+          "quest": 8.492
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.48,
+          "quest": 8.48
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVQZ",
+          "source": 8.48,
+          "quest": 8.48
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-CO-ES1",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "1Π (Val, σ →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "f90d4da04060f39a0cdc",
+      "review_note": "Corroborated by FCI transition fci2023-CO-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CO-GS",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "1A1",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CO-transition-1",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "1A2 (Val, n →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "40da94214b14ce7f6ddd",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": 4.011,
+          "quest": 4.011
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": 4.021,
+          "quest": 4.022
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "6-31+G*",
+          "source": 4.023,
+          "quest": 4.023
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 3.986,
+          "quest": 3.986
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 3.997,
+          "quest": 3.997
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.013,
+          "quest": 4.013
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.954,
+          "quest": 3.954
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CO-ES1",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "1A2 (Val, n →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "40da94214b14ce7f6ddd",
+      "review_note": "Corroborated by FCI transition fci2023-H2CO-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CS-GS",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "1A1",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CS-transition-1",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "1A2 (Val, n →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "388886f9e530d805f350",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": 2.244,
+          "quest": 2.244
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": 2.246,
+          "quest": 2.246
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "6-31+G*",
+          "source": 2.247,
+          "quest": 2.247
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.253,
+          "quest": 2.253
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.255,
+          "quest": 2.255
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.291,
+          "quest": 2.291
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.207,
+          "quest": 2.207
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CS-ES1",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "1A2 (Val, n →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "states",
+      "target_id": "388886f9e530d805f350",
+      "review_note": "Corroborated by FCI transition fci2023-H2CS-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-HNO-GS",
+      "geometry_id": "nitroxyl",
+      "source_label": "1A′",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/nitroxyl.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-HNO-transition-1",
+      "geometry_id": "nitroxyl",
+      "source_label": "1A′′ (Val, n →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/nitroxyl.json",
+      "target_kind": "transitions",
+      "target_id": "94183e123e6d44c1ecc1",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": 1.796,
+          "quest": 1.796
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": 1.799,
+          "quest": 1.799
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "6-31+G*",
+          "source": 1.8,
+          "quest": 1.8
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 1.767,
+          "quest": 1.767
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 1.77,
+          "quest": 1.77
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 1.756,
+          "quest": 1.756
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 1.737,
+          "quest": 1.737
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-HNO-ES1",
+      "geometry_id": "nitroxyl",
+      "source_label": "1A′′ (Val, n →π∗)",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/nitroxyl.json",
+      "target_kind": "states",
+      "target_id": "94183e123e6d44c1ecc1",
+      "review_note": "Corroborated by FCI transition fci2023-HNO-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-FCH-GS",
+      "geometry_id": "HCF",
+      "source_label": "1A′",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/HCF.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-FCH-transition-1",
+      "geometry_id": "HCF",
+      "source_label": "1A′′",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/HCF.json",
+      "target_kind": "transitions",
+      "target_id": "cdc356b596d52c67c36b",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": 2.573,
+          "quest": 2.573
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": 2.577,
+          "quest": 2.577
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "6-31+G*",
+          "source": 2.578,
+          "quest": 2.578
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.534,
+          "quest": 2.533
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.507,
+          "quest": 2.507
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.493,
+          "quest": 2.493
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-FCH-ES1",
+      "geometry_id": "HCF",
+      "source_label": "1A′′",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/HCF.json",
+      "target_kind": "states",
+      "target_id": "cdc356b596d52c67c36b",
+      "review_note": "Corroborated by FCI transition fci2023-FCH-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CSi-GS",
+      "geometry_id": "silylidene",
+      "source_label": "1A1",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "review_note": "Canonical neutral GS coordinate fingerprint verified in fci-geometries.json."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CSi-transition-1",
+      "geometry_id": "silylidene",
+      "source_label": "1A2",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "transitions",
+      "target_id": "c7b1d0768654d0fae0cb",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": 2.107,
+          "quest": 2.107
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": 2.101,
+          "quest": 2.101
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "6-31+G*",
+          "source": 2.101,
+          "quest": 2.101
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.146,
+          "quest": 2.146
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 2.14,
+          "quest": 2.14
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.286,
+          "quest": 2.286
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.128,
+          "quest": 2.128
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CSi-ES1",
+      "geometry_id": "silylidene",
+      "source_label": "1A2",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "states",
+      "target_id": "c7b1d0768654d0fae0cb",
+      "review_note": "Corroborated by FCI transition fci2023-H2CSi-transition-1."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CSi-transition-2",
+      "geometry_id": "silylidene",
+      "source_label": "1B2",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "transitions",
+      "target_id": "27794913929963900098",
+      "energy_matches": [
+        {
+          "method": "CCSDT",
+          "basis": "6-31+G*",
+          "source": 3.874,
+          "quest": 3.874
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "6-31+G*",
+          "source": 3.876,
+          "quest": 3.876
+        },
+        {
+          "method": "CCSDTQP",
+          "basis": "6-31+G*",
+          "source": 3.877,
+          "quest": 3.877
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVDZ",
+          "source": 3.795,
+          "quest": 3.795
+        },
+        {
+          "method": "CCSDTQ",
+          "basis": "aug-cc-pVDZ",
+          "source": 3.798,
+          "quest": 3.798
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.877,
+          "quest": 3.877
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.779,
+          "quest": 3.779
+        }
+      ],
+      "review_note": "Unique same-geometry singlet assignment using multiple correlated methods and bases; printed symmetry corroborated in review."
+    },
+    {
+      "dataset": "fci-2023",
+      "record_id": "fci2023-H2CSi-ES2",
+      "geometry_id": "silylidene",
+      "source_label": "1B2",
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "states",
+      "target_id": "27794913929963900098",
+      "review_note": "Corroborated by FCI transition fci2023-H2CSi-transition-2."
     }
   ]
 }
