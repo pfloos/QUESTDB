@@ -275,7 +275,29 @@
           ],
           "source_method": "TD-M06-2X"
         }
-      ]
+      ],
+      "review": {
+        "status": "internally_corroborated_source_conflict",
+        "basis": "aug-cc-pV5Z",
+        "reference_method": "LR-CCSDT",
+        "reference_values": {
+          "B1": "0.052",
+          "A1": "0.092"
+        },
+        "source_conflict": "Section S6.3 states these CCSDT values could not be determined; Table S20 prints them and the same section gives five relative mean errors at this basis.",
+        "relative_mean_error_percent": {
+          "definition": "Arithmetic mean over matched B1 and A1 of 100 × (f_method/f_LR-CCSDT − 1), calculated using the printed values.",
+          "published": {
+            "LR-CCSD": -3,
+            "LR-CC2": 2,
+            "LR-ADC(2)": -13,
+            "TDDFT/B3LYP": -17,
+            "TDDFT/M06-2X": -19
+          },
+          "rounding": "nearest integer percent"
+        },
+        "publication_decision": "Retain the printed strengths in the source download with the source conflict; exclude them from primary benchmark comparisons pending original LR-CCSDT records."
+      }
     },
     {
       "source": {

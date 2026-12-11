@@ -38,10 +38,17 @@ def check_reference_construction(geometry_ids):
 
     study = load('properties-2021-reference-construction')
     counts = dict(same_as=0, compare_with=0, numeric=0, cbs=0)
-    for table, expected_rows in zip(study['tables'], (14, 9, 9, 14, 14), strict=True):
+    caspt2_counts = {}
+    for table, expected_rows in zip(study['tables'], (14, 11, 9, 16, 16), strict=True):
         if len(table['rows']) != expected_rows or table['geometry_id'] not in geometry_ids:
             raise ValueError('Incomplete reference-construction table')
+        caspt2 = [row for row in table['rows'] if row['method'].startswith('CASPT2')]
+        if caspt2:
+            count = check_caspt2_construction(table, caspt2)
+            caspt2_counts[table['table']] = count
         for row in table['rows']:
+            if row['method'].startswith('CASPT2'):
+                continue
             for column, cell in zip(table['columns'], row['cells'], strict=True):
                 if cell is None:
                     continue
@@ -67,6 +74,58 @@ def check_reference_construction(geometry_ids):
                     raise ValueError('An exact repeat was classified as a source difference')
     if counts != dict(same_as=126, compare_with=3, numeric=314, cbs=10):
         raise ValueError(f'Unexpected reference-construction coverage: {counts}')
+    if caspt2_counts != {'S2': 10, 'S4': 14, 'S5': 14}:
+        raise ValueError(f'Unexpected CASPT2 coverage: {caspt2_counts}')
+
+
+def check_caspt2_construction(table, rows):
+    if len(rows) != 2 or [r['method'] for r in rows] != ['CASPT2', 'CASPT2 (No IPEA)']:
+        raise ValueError('Expected both CASPT2 IPEA variants')
+    total = 0
+    footnotes = table['caspt2_active_space_footnotes']
+    for row, shift in zip(rows, (0.25, 0.0), strict=True):
+        if (row['basis'] != 'aug-cc-pVTZ' or row['settings'] != {
+                'ipea_shift_hartree': shift, 'level_shift_hartree': 0.3, 'orbital_response': None}):
+            raise ValueError('Invalid CASPT2 settings')
+        for column, cell, marker in zip(table['columns'], row['cells'], row['cell_footnotes'], strict=True):
+            if cell is None:
+                if marker is not None:
+                    raise ValueError('Footnote on a missing CASPT2 cell')
+                continue
+            if (marker not in footnotes or column['observable'] not in ('energy', 'dipole_moment')
+                    or not math.isfinite(float(cell))):
+                raise ValueError('Invalid CASPT2 value or source footnote')
+            space = footnotes[marker]
+            if not (0 < space['active_electrons'] <= 2 * space['active_orbitals']):
+                raise ValueError('Invalid CASPT2 active space')
+            if column['state'] != 'GS' and column['state'] not in {
+                    state['symmetry'] for state in space['state_average']}:
+                if (table['table'], marker, column['state'], space.get('review_status')) != (
+                        'S5', 'e', 'A2', 'source_symmetry_conflict'):
+                    raise ValueError('Unreviewed CASPT2 state-average conflict')
+            total += 1
+    return total
+
+
+def check_s20_water_review():
+    water = load('properties-2021-water-s19-s22')
+    table = next(t for t in water['tables'] if t['source']['table'] == 'S20')
+    review = table['review']
+    basis = review['basis']
+    index = table['basis'].index(basis)
+    references = {r['state']: r for r in table['rows'] if r['method'] == review['reference_method']}
+    if {state: row['values'][index] for state, row in references.items()} != review['reference_values']:
+        raise ValueError('Table S20 review does not match the printed references')
+    if any(basis not in r.get('excluded_basis', []) for r in references.values()):
+        raise ValueError('Disputed S20 references must stay outside the benchmark')
+    for method, expected in review['relative_mean_error_percent']['published'].items():
+        rows = [r for r in table['rows'] if r['method'] == method]
+        if {r['state'] for r in rows} != references.keys():
+            raise ValueError('Incomplete S20 comparison')
+        error = mean(100 * (float(r['values'][index]) / float(references[r['state']]['values'][index]) - 1)
+                     for r in rows)
+        if round(error) != expected:
+            raise ValueError(f'S20 calculation no longer reproduces the prose for {method}')
 
 
 def check_software_comparisons():
@@ -100,6 +159,7 @@ def check_software_comparisons():
 
 def main():
     check_software_comparisons()
+    check_s20_water_review()
     geometries = {g['id']: g for g in load('esa-geometries')['geometries']}
     for scope, expected in [('ground-absorption', 71), ('ground-geometry', 53),
                             ('relaxed-absorption', 16), ('relaxed-geometry', 14)]:

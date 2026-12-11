@@ -118,7 +118,7 @@ are transcribed from the published supplement with original printed precision:
 | `properties-2021-excited-dipoles.json` | S14–S15 | 40 ES dipoles |
 | `properties-2021-strengths.json` | S10–S12 | 34 oscillator strengths |
 | `properties-2021-excitation-energies.json` | S6 | 46 excited states, 552 energies |
-| `properties-2021-reference-construction.json` | S1–S5, coupled-cluster and TBE blocks | Five molecules, 453 populated cells |
+| `properties-2021-reference-construction.json` | S1–S5, coupled-cluster, TBE and group CASPT2 blocks | Five molecules, 491 populated cells |
 | `properties-2021-geometries.json` | S7.1–S7.18 | 18 source structures |
 
 The primary benchmark calculations use aug-cc-pVTZ as specified by main-article
@@ -146,13 +146,17 @@ the water basis study from [Table S18](properties-2021-water-s18.json) and
 [Tables S19–S22](properties-2021-water-s19-s22.json). The study spans
 aug-cc-pVDZ through aug-cc-pV5Z. The publication build joins it to the primary
 benchmark and cites the supplementary tables. The source transcription records
-the OU–OR differences from S21 and the two disputed CCSDT values in S20. See the
+the OU–OR differences from S21 and the two disputed CCSDT values in S20.
+Tables S19–S22 are also downloadable from Properties with an explicit review
+of the disputed values. See the
 [audit](../audits/one-photon-review.md) for the publication decisions.
 
 Select **Excitation energies (Sarkar et al., 2021)** to compare the S6 calculations
 against the theoretical best estimates printed in S6. The S1–S5 reference
 calculations are downloadable from the Sarkar views. Their CC and TBE blocks
-preserve the printed precision, missing cells, and CBS uncertainties. A
+preserve the printed precision, missing cells, and CBS uncertainties.
+S2, S4 and S5 include 38 additional CASPT2 values from the group, with IPEA
+variants, active spaces, state averaging and a flagged S5 footnote conflict. A
 `same_as` entry points to the exact value in a primary table. A `compare_with`
 entry preserves the printed alternative and its corresponding primary value.
 

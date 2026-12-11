@@ -137,7 +137,7 @@ def publish_property_datasets(root, target):
     review_ground_absorption(sarkar, sirucek, review)
     published = {sarkar_path: sarkar, sirucek_path: sirucek, dipoles_path: dipoles}
     for path in property_directory.glob('*.json'):
-        if path not in published and path not in (water_path, extra_path):
+        if path not in published and path != water_path:
             shutil.copyfile(path, target / path.name)
     for path, data in published.items():
         (target / path.name).write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2) + '\n',

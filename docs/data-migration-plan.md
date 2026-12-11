@@ -52,12 +52,15 @@ inputs must come from the Git repository, not chat attachments.
   QUESTDB transitions at aug-cc-pVDZ and aug-cc-pVTZ, with per-calculation
   settings in the molecular JSON. The remaining systems retain their original
   row assignments in the multireference download pending a transition crosswalk.
-- [ ] **P7 — Remaining one-photon/property tables.** The Sarkar CC/TBE blocks
+- [x] **P7 — Remaining one-photon/property tables.** The Sarkar CC/TBE blocks
   of S1–S5, S6 energies, S8 and S16 cross-code dipoles, and S18–S22 water
   data are integrated. The Chrayteh main-article calculated tables and
   supplement are archived, with comparison links and flagged CBS source
-  differences. Review the group’s CASPT2 calculations in Sarkar S1–S5
-  and the two disputed Sarkar S20 strengths. See the
+  differences. The 38 group CASPT2 values from S2, S4 and S5 are archived
+  with their settings. The S5 footnote e symmetry discrepancy remains
+  flagged. Both S20 LR-CCSDT/aug-cc-pV5Z strengths reproduce the published
+  mean errors, and are downloadable with the source conflict and an
+  exclusion from primary comparisons pending confirmation. See the
   [one-photon audit](../data/audits/one-photon-review.md) and
   [Chrayteh audit](../data/audits/chrayteh-main-article-review.md).
 - [x] **P8 — Corrected two-photon absorption.** The Q-CC3 references,

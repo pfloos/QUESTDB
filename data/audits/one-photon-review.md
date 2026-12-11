@@ -99,8 +99,24 @@ uncertainties. The 317 values include these three source differences.
 | Diazirine B₁ CCSD excitation energy | S3, 4.185 eV | S6, 4.184 eV |
 | Ketene B₁ orbital-relaxed CCSD dipole | S5, −0.865 D | S14, −0.960 D |
 
-All three comparisons use aug-cc-pVTZ. The literature, experimental, and
-CASPT2 comparison rows remain outside this import.
+All three comparisons use aug-cc-pVTZ.
+
+## Group CASPT2 comparisons (S2, S4 and S5)
+
+The authors' additional CASPT2/aug-cc-pVTZ calculations are included in the
+reference-construction download. The six rows comprise 16 excitation energies
+and 22 signed dipoles, with the original blanks. The two IPEA variants use
+0.25 and 0.0 hartree, with a level shift of 0.3 hartree and the RS2 contraction
+in MOLPRO 2019 (main article, Section 3.2). Each populated cell points to its
+active-space and state-averaging footnote. The CASPT2 dipole response is
+unspecified. All literature and experimental comparison rows are excluded.
+
+The S5 second A₂ energy and dipole cells refer to footnote e, which describes
+a (4e,4o) space averaged over one singlet A₁ and two singlet B₁ states.
+The archive records the source symmetry conflict for both IPEA variants.
+The QUEST multireference tables for cyclopropene, diazomethane and ketene
+use different reference spaces. Their energies remain independent of these
+property-study values.
 
 ## Water basis studies
 
@@ -124,6 +140,21 @@ last printed decimal remain visible as alternatives to the primary values.
 
 The text preceding Table S20 says that LR-CCSDT/aug-cc-pV5Z values were unavailable.
 Its B1 and A1 rows print 0.052 and 0.092. The transcription retains those cells
-with an exclusion from publication pending confirmation. The footnotes to S4
-and S5 flag oscillator-strength misprints in an earlier reference. Trace the
-cited literature values when reviewing those tables.
+with an explicit review status and keeps them outside primary benchmark
+comparisons pending confirmation. Both printed strengths are available in the
+water basis-study download. Using them as the reference independently
+reproduces all five aug-cc-pV5Z relative mean errors reported in Section S6.3.
+
+| Method | Recomputed error (%) | Published (%) |
+| --- | ---: | ---: |
+| LR-CCSD | −2.592 | −3 |
+| LR-CC2 | +2.341 | +2 |
+| LR-ADC(2) | −12.584 | −13 |
+| TD-B3LYP | −16.513 | −17 |
+| TD-M06-2X | −18.855 | −19 |
+
+This establishes internal numerical consistency. The original CCSDT output
+would resolve the contradictory statement about the availability of these
+calculations. The footnotes to S4 and S5 flag oscillator-strength misprints
+in an earlier reference. The literature values remain outside the
+reference-construction archive.

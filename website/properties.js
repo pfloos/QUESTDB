@@ -67,6 +67,7 @@ async function openProperties() {
         ];
         if (dataset.startsWith("properties-2021")) downloads.push(
             ["Reference calculations (Tables S1–S5)", "data/v2/properties-2021-reference-construction.json"],
+            ["Water basis studies and source review (Tables S19–S22)", "data/v2/properties-2021-water-s19-s22.json"],
         );
         if (dataset === "properties-2021-ground-dipoles" || dataset === "properties-2021-excited-dipoles") {
             downloads.push(["2021 software comparisons (S8 and S16)", "data/v2/properties-2021-software-comparisons.json"]);

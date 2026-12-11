@@ -9,11 +9,21 @@
       "frozen_core": true,
       "formalism": "LR-CC",
       "oscillator_strength_gauge": "length",
-      "dipole_orbitals": "relaxed"
+      "dipole_orbitals": "relaxed",
+      "scope": "Coupled-cluster and TBE blocks"
     },
     "theoretical_best_estimate": "CCSDT/aug-cc-pVTZ plus the CCSDTQ correction computed in 6-31+G(d).",
-    "cell_provenance": "The row and column positions are one-based within the included coupled-cluster and TBE block. same_as identifies an exact transcription shared with another table. compare_with points to a different reported value.",
-    "scope_note": "Theoretical and experimental literature rows and the CASPT2 comparison rows remain in the supplement."
+    "cell_provenance": "The row and column positions are one-based within the included calculations. same_as identifies an exact transcription shared with another table. compare_with points to a different reported value. CASPT2 cell_footnotes identify the state-averaged CASSCF reference for each populated cell.",
+    "scope_note": "The coupled-cluster and TBE blocks and the authors’ CASPT2 comparisons are included. The theoretical and experimental literature rows remain in the supplement.",
+    "caspt2_method_context": {
+      "source_section": "Main article, Section 3.2",
+      "software": "MOLPRO 2019",
+      "contraction": "RS2",
+      "reference": "SA-CASSCF",
+      "level_shift_hartree": 0.3,
+      "orbital_response": null,
+      "note": "The LR-CC dipole-response convention in the column descriptions applies to the coupled-cluster block. The CASPT2 dipole response and frozen-core specification are not given separately in these tables."
+    }
   },
   "tables": [
     {
@@ -621,8 +631,102 @@
             null,
             null
           ]
+        },
+        {
+          "basis": "aug-cc-pVTZ",
+          "printed_basis": "aug-cc-pVTZ",
+          "method": "CASPT2",
+          "printed_method": "CASPT2 (IPEA)",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "orbital_response": null
+          },
+          "cells": [
+            "0.407",
+            "6.751",
+            null,
+            "-1.471",
+            "6.934",
+            null,
+            "-1.086"
+          ],
+          "cell_footnotes": [
+            "c",
+            "d",
+            null,
+            "d",
+            "c",
+            null,
+            "c"
+          ]
+        },
+        {
+          "basis": "aug-cc-pVTZ",
+          "printed_basis": null,
+          "method": "CASPT2 (No IPEA)",
+          "printed_method": "CASPT2 (No IPEA)",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "orbital_response": null
+          },
+          "cells": [
+            "0.399",
+            "6.527",
+            null,
+            "-1.434",
+            "6.626",
+            null,
+            "-1.078"
+          ],
+          "cell_footnotes": [
+            "c",
+            "d",
+            null,
+            "d",
+            "c",
+            null,
+            "c"
+          ]
         }
-      ]
+      ],
+      "caspt2_active_space_footnotes": {
+        "c": {
+          "active_electrons": 12,
+          "active_orbitals": 11,
+          "orbital_description": "valence πCC and σCC orbitals",
+          "state_average": [
+            {
+              "multiplicity": 1,
+              "symmetry": "A1",
+              "states": 1
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "B2",
+              "states": 1
+            }
+          ]
+        },
+        "d": {
+          "active_electrons": 12,
+          "active_orbitals": 11,
+          "orbital_description": "valence πCC and σCC orbitals",
+          "state_average": [
+            {
+              "multiplicity": 1,
+              "symmetry": "A1",
+              "states": 1
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "B1",
+              "states": 1
+            }
+          ]
+        }
+      }
     },
     {
       "table": "S3",
@@ -1630,8 +1734,110 @@
             null,
             null
           ]
+        },
+        {
+          "basis": "aug-cc-pVTZ",
+          "printed_basis": "aug-cc-pVTZ",
+          "method": "CASPT2",
+          "printed_method": "CASPT2 (IPEA)",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "orbital_response": null
+          },
+          "cells": [
+            "-1.706",
+            "3.059",
+            "-3.047",
+            "5.674",
+            null,
+            "1.483",
+            "5.845",
+            null,
+            "-0.576"
+          ],
+          "cell_footnotes": [
+            "c",
+            "d",
+            "d",
+            "c",
+            null,
+            "c",
+            "d",
+            null,
+            "d"
+          ]
+        },
+        {
+          "basis": "aug-cc-pVTZ",
+          "printed_basis": null,
+          "method": "CASPT2 (No IPEA)",
+          "printed_method": "CASPT2 (No IPEA)",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "orbital_response": null
+          },
+          "cells": [
+            "-1.675",
+            "2.686",
+            "-3.022",
+            "5.426",
+            null,
+            "1.474",
+            "5.142",
+            null,
+            "-0.512"
+          ],
+          "cell_footnotes": [
+            "c",
+            "d",
+            "d",
+            "c",
+            null,
+            "c",
+            "d",
+            null,
+            "d"
+          ]
         }
-      ]
+      ],
+      "caspt2_active_space_footnotes": {
+        "c": {
+          "active_electrons": 4,
+          "active_orbitals": 5,
+          "orbital_description": "valence πNN and πCN orbitals",
+          "state_average": [
+            {
+              "multiplicity": 1,
+              "symmetry": "A1",
+              "states": 1
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "B1",
+              "states": 2
+            }
+          ]
+        },
+        "d": {
+          "active_electrons": 4,
+          "active_orbitals": 4,
+          "orbital_description": "valence πNN and πCN orbitals",
+          "state_average": [
+            {
+              "multiplicity": 1,
+              "symmetry": "A1",
+              "states": 2
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "A2",
+              "states": 1
+            }
+          ]
+        }
+      }
     },
     {
       "table": "S5",
@@ -2201,8 +2407,142 @@
             null,
             null
           ]
+        },
+        {
+          "basis": "aug-cc-pVTZ",
+          "printed_basis": "aug-cc-pVTZ",
+          "method": "CASPT2",
+          "printed_method": "CASPT2 (IPEA)",
+          "settings": {
+            "ipea_shift_hartree": 0.25,
+            "level_shift_hartree": 0.3,
+            "orbital_response": null
+          },
+          "cells": [
+            "-1.243",
+            "3.898",
+            "-3.109",
+            "6.046",
+            null,
+            "-0.936",
+            "7.460",
+            "1.523",
+            null,
+            null,
+            null
+          ],
+          "cell_footnotes": [
+            "c",
+            "d",
+            "d",
+            "c",
+            null,
+            "c",
+            "e",
+            "e",
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "basis": "aug-cc-pVTZ",
+          "printed_basis": null,
+          "method": "CASPT2 (No IPEA)",
+          "printed_method": "CASPT2 (No IPEA)",
+          "settings": {
+            "ipea_shift_hartree": 0.0,
+            "level_shift_hartree": 0.3,
+            "orbital_response": null
+          },
+          "cells": [
+            "-1.236",
+            "3.596",
+            "-3.053",
+            "5.899",
+            null,
+            "-0.944",
+            "7.186",
+            "1.527",
+            null,
+            null,
+            null
+          ],
+          "cell_footnotes": [
+            "c",
+            "d",
+            "d",
+            "c",
+            null,
+            "c",
+            "e",
+            "e",
+            null,
+            null,
+            null
+          ]
         }
-      ]
+      ],
+      "caspt2_active_space_footnotes": {
+        "c": {
+          "active_electrons": 8,
+          "active_orbitals": 9,
+          "orbital_description": "valence n and π orbitals",
+          "state_average": [
+            {
+              "multiplicity": 1,
+              "symmetry": "A1",
+              "states": 1
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "B1",
+              "states": 2
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "A2",
+              "states": 3
+            }
+          ]
+        },
+        "d": {
+          "active_electrons": 6,
+          "active_orbitals": 8,
+          "orbital_description": "valence n and π orbitals",
+          "state_average": [
+            {
+              "multiplicity": 1,
+              "symmetry": "A1",
+              "states": 1
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "A2",
+              "states": 2
+            }
+          ]
+        },
+        "e": {
+          "active_electrons": 4,
+          "active_orbitals": 4,
+          "orbital_description": "valence π orbitals",
+          "state_average": [
+            {
+              "multiplicity": 1,
+              "symmetry": "A1",
+              "states": 1
+            },
+            {
+              "multiplicity": 1,
+              "symmetry": "B1",
+              "states": 2
+            }
+          ],
+          "review_status": "source_symmetry_conflict",
+          "review_note": "The footnote is attached to the second A2 energy and dipole columns but lists B1 excited states in the state average. Retained as printed pending the original calculation record."
+        }
+      }
     }
   ]
 }
