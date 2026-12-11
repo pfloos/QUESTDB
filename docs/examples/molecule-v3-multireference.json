@@ -1,0 +1,233 @@
+{
+  "schema_version": 3,
+  "schema_revision": 0,
+  "collection": "MAIN",
+  "molecule_id": "acetaldehyde",
+  "reference_charge": 0,
+  "name": "Acetaldehyde",
+  "formula": "C2H4O",
+  "example_note": "Selected source-backed states and methods for schema documentation; not the complete molecular dataset.",
+  "geometries": {"acetaldehyde": {"species": "acetaldehyde", "xyz": "geometries/xyz/acetaldehyde.xyz", "texLine": 112}},
+  "states": [
+    {
+      "id": "gs",
+      "label": "Ground state",
+      "charge": 0,
+      "multiplicity": null,
+      "spatial_symmetry": null,
+      "symmetry_root": null,
+      "properties": {},
+      "transitions": []
+    },
+    {
+      "id": "142065ec9c1779309ce5",
+      "label": "¹A″",
+      "multiplicity": 1,
+      "character": "valence",
+      "transition_type": "npi",
+      "geometry_id": "acetaldehyde",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "A", "index": null, "inversion": null, "reflection": null, "primes": 2},
+      "symmetry_root": null,
+      "source_ref": "source1",
+      "label_latex": "^1A^''",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 91.3,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source2", "additional_sources": ["source3"]}]
+            }
+          ]
+        }
+      },
+      "transitions": [
+        {
+          "id": "142065ec9c1779309ce5",
+          "process": "vertical_excitation",
+          "geometry_id": "acetaldehyde",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "from": "gs",
+          "to": "142065ec9c1779309ce5",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 4.304,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]",
+                "safe": true,
+                "printed_value": "4.304",
+                "sources": [{"position": 0, "source": "source4"}]
+              }
+            ],
+            "calculations": [
+              {
+                "method": "CASSCF",
+                "basis": "aug-cc-pVTZ",
+                "value": 4.616,
+                "printed_value": "4.616",
+                "multireference_variant": true,
+                "source_relationship": "rounded_historical_value",
+                "settings_ref": "settings1",
+                "sources": [{"position": 0, "source": "source5"}]
+              },
+              {
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "value": 4.129,
+                "printed_value": "4.129",
+                "multireference_variant": true,
+                "source_relationship": "rounded_historical_value",
+                "settings_ref": "settings2",
+                "sources": [{"position": 1, "source": "source6"}]
+              },
+              {
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "value": 4.354,
+                "printed_value": "4.354",
+                "multireference_variant": true,
+                "source_relationship": "rounded_historical_value",
+                "settings_ref": "settings3",
+                "sources": [{"position": 2, "source": "source7"}]
+              },
+              {
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "value": 4.418,
+                "printed_value": "4.418",
+                "multireference_variant": true,
+                "source_relationship": "rounded_historical_value",
+                "settings_ref": "settings4",
+                "sources": [{"position": 3, "source": "source8"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [
+                {
+                  "value": 0.0,
+                  "method": "LR-CC3",
+                  "basis": "aug-cc-pVTZ",
+                  "sources": [{"position": 0, "source": "source9", "additional_sources": ["source10"]}]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {
+    "profiles": {
+      "settings1": {
+        "active_space_source_text": ["(3,2)"],
+        "state_average_source_text": ["(1,1)"],
+        "active_space_candidates": [{"counts": {"a’": 3, "a”": 2}}],
+        "state_average_candidates": [{"counts": {"A’": 1, "A”": 1}}],
+        "source_footnotes": {"a": "Using reference (6e,5o) active space including valence nO, πCO, σCO and π*CO, σ*CO orbitals."},
+        "active_orbitals_by_irrep": {"a’": 3, "a”": 2},
+        "active_space_ref": "cas1",
+        "state_average_ref": "sa1"
+      },
+      "settings2": {
+        "active_space_source_text": ["(3,2)"],
+        "state_average_source_text": ["(1,1)"],
+        "active_space_candidates": [{"counts": {"a’": 3, "a”": 2}}],
+        "state_average_candidates": [{"counts": {"A’": 1, "A”": 1}}],
+        "ipea_enabled": false,
+        "ipea_shift_hartree": 0.0,
+        "active_orbitals_by_irrep": {"a’": 3, "a”": 2},
+        "active_space_ref": "cas1",
+        "state_average_ref": "sa1"
+      },
+      "settings3": {
+        "active_space_source_text": ["(3,2)"],
+        "state_average_source_text": ["(1,1)"],
+        "active_space_candidates": [{"counts": {"a’": 3, "a”": 2}}],
+        "state_average_candidates": [{"counts": {"A’": 1, "A”": 1}}],
+        "ipea_enabled": true,
+        "active_orbitals_by_irrep": {"a’": 3, "a”": 2},
+        "active_space_ref": "cas1",
+        "state_average_ref": "sa1"
+      },
+      "settings4": {
+        "active_space_source_text": ["(3,2)"],
+        "state_average_source_text": ["(1,1)"],
+        "active_space_candidates": [{"counts": {"a’": 3, "a”": 2}}],
+        "state_average_candidates": [{"counts": {"A’": 1, "A”": 1}}],
+        "active_orbitals_by_irrep": {"a’": 3, "a”": 2},
+        "active_space_ref": "cas1",
+        "state_average_ref": "sa1"
+      }
+    },
+    "active_spaces": {
+      "cas1": {
+        "electrons": 6,
+        "orbitals": 5,
+        "orbitals_by_irrep": {"a’": 3, "a”": 2},
+        "description": "Using reference (6e,5o) active space including valence nO, πCO, σCO and π*CO, σ*CO orbitals."
+      }
+    },
+    "state_averages": {"sa1": {"A’": 1, "A”": 1}}
+  },
+  "source_registry": {
+    "contexts": {
+      "context1": {
+        "path": "data/json/MAIN/Acetaldehyde.json",
+        "state_id": "142065ec9c1779309ce5",
+        "label": "^1A''",
+        "occurrence": 1,
+        "metadata": {
+          "Molecule": "Acetaldehyde",
+          "Size": 3,
+          "Group": 35,
+          "State": "^1A''",
+          "Spin": 1,
+          "V/R": "V",
+          "Type": "npi",
+          "Method": "CCSDTQ/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]",
+          "Safe ? (~50 meV)": "Y",
+          "Corr. Method": "CC3"
+        }
+      },
+      "context2": {"path": "data/json/MAIN/Acetaldehyde.json", "state_id": "142065ec9c1779309ce5"},
+      "context3": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
+      },
+      "context4": {"path": "data/cas/docx/acetaldehyde_mrpt.docx", "table": 1, "row": 2, "label": "1A’’(n,π*)", "source_variant": 1}
+    },
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "field": "%T1 [CC3/AVTZ]"},
+      "source3": {"context": "context3", "cell": "T4", "original": 91.3, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "T3"},
+      "source4": {"context": "context2", "field": "TBE/AVTZ"},
+      "source5": {"context": "context4", "column": 4, "method_header": "CASSCFa"},
+      "source6": {"context": "context4", "column": 5, "method_header": "CASPT2 NOIPEA"},
+      "source7": {"context": "context4", "column": 6, "method_header": "CASPT2 IPEA"},
+      "source8": {"context": "context4", "column": 7, "method_header": "SC-NEVPT2"},
+      "source9": {"context": "context2", "field": "f [LR-CC3/AVTZ]"},
+      "source10": {"context": "context3", "cell": "U4", "original": "f=0.000", "method_header": "LR-CC3/AVTZ", "method_header_cell": "U3"}
+    }
+  },
+  "source_schema": {"version": 2, "revision": 1}
+}

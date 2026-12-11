@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-11",
+  "authority": "Explicit confirmation from QUESTDB project owner Pierre-François Loos",
+  "indacene_basis": {
+    "path": "data/xlsx/QUEST-Chrom.xlsx",
+    "sheet": "Indacene",
+    "cell": "D3",
+    "printed_header": "CCSD/6-31+G(s)",
+    "author_confirmation": "It is a typo for 6-31+G(d)",
+    "normalized_basis": "6-31+G*",
+    "preservation": "Original subset workbook remains unchanged; source header is retained in provenance."
+  },
+  "formamide": {
+    "path": "data/json/MAIN/formamide.json",
+    "state_id": "d240514fd96a87d1a1f5",
+    "previous": {
+      "character": "mixed",
+      "transition_type": "ppi/nsp",
+      "orbital_character": {
+        "source_code": "ppi/nsp",
+        "status": "unresolved",
+        "kind": null,
+        "components": []
+      }
+    },
+    "current": {
+      "character": "valence",
+      "transition_type": "ppi",
+      "orbital_character": {
+        "source_code": "ppi",
+        "status": "assigned",
+        "kind": "orbital_transition",
+        "components": [
+          {
+            "initial_orbitals": [
+              "pi"
+            ],
+            "final_orbitals": [
+              "pi*"
+            ]
+          }
+        ]
+      }
+    },
+    "author_confirmation": "Yes, use π → π* only",
+    "source": {
+      "path": "data/xlsx/QUEST-Main.xlsx",
+      "sheet": "Formamide",
+      "row": 9,
+      "label": "A' (Val, pi-pi*)"
+    },
+    "master_workbook": {
+      "path": "data/xlsx/QUEST-All.xlsx",
+      "sheet": "MAIN",
+      "original_sha256": "b0d6d877d628cc6b89f1ea0cbc5d16afce632d46ffc943bc420b6947aa07b9fa",
+      "corrected_sha256": "eced0aa03b610671623514e522b7b1ac7bfa22fd29de8c728b533eae2d7b15da",
+      "cells": {
+        "G426": {
+          "previous": "M",
+          "current": "V"
+        },
+        "H426": {
+          "previous": "ppi/nsp",
+          "current": "ppi"
+        }
+      },
+      "recalculated_formula_caches": {
+        "H932": {
+          "previous": 386,
+          "current": 387
+        },
+        "F933": {
+          "previous": 659,
+          "current": 660
+        },
+        "C945": {
+          "previous": 112,
+          "current": 113
+        },
+        "E945": {
+          "previous": 2,
+          "current": 1
+        },
+        "C948": {
+          "previous": 376,
+          "current": 377
+        },
+        "E948": {
+          "previous": 8,
+          "current": 7
+        }
+      }
+    }
+  }
+}
