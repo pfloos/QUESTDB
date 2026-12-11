@@ -106,8 +106,8 @@ Direct measurement-object counts exclude flat table cells; the JSON contains ind
 - 233 canonical geometries; 272 source XYZ files; 130 charged assignments; 0 pending geometry species.
 - 10 benchmark packs checked for reference rows, unique state IDs and included XYZ files.
 - 4 charged-data provenance/correction CSV files inventoried.
-- data/diet/diet_subset_50.json: 50 rows, 49 state/reference matches and 1 pending match/reference review.
-- data/diet/filtered_main_set.json: 824 rows, 817 state/reference matches and 7 pending match/reference review.
+- data/diet/diet_subset_50.json: 50 rows, 50 state/reference matches and 0 pending match/reference review.
+- data/diet/filtered_main_set.json: 824 rows, 824 state/reference matches and 0 pending match/reference review.
 
 ## Next review queues
 
