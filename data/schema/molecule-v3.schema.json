@@ -1,0 +1,393 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QUESTDB molecular JSON v3",
+  "description": "State-centric molecular export with reversible measurement and source grouping.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "schema_revision",
+    "collection",
+    "molecule_id",
+    "name",
+    "formula",
+    "reference_charge",
+    "geometries",
+    "states",
+    "calculation_settings",
+    "source_registry",
+    "source_schema"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 3
+    },
+    "schema_revision": {
+      "const": 0
+    },
+    "collection": {
+      "type": "string",
+      "minLength": 1
+    },
+    "molecule_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reference_charge": {
+      "type": "integer"
+    },
+    "geometries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "xyz"
+        ],
+        "properties": {
+          "xyz": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/state"
+      }
+    },
+    "calculation_settings": {
+      "type": "object",
+      "required": [
+        "profiles",
+        "active_spaces",
+        "state_averages"
+      ],
+      "properties": {
+        "profiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "active_spaces": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "state_averages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_registry": {
+      "type": "object",
+      "required": [
+        "contexts",
+        "locators"
+      ],
+      "properties": {
+        "contexts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "locators": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "context"
+            ],
+            "properties": {
+              "context": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_schema": {
+      "type": "object",
+      "required": [
+        "version",
+        "revision"
+      ],
+      "properties": {
+        "version": {
+          "const": 2
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "required": [
+        "position",
+        "source"
+      ],
+      "properties": {
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additional_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "multireference_source": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "measurement": {
+      "type": "object",
+      "required": [
+        "method",
+        "basis",
+        "value",
+        "sources"
+      ],
+      "properties": {
+        "method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "printed_value": {
+          "type": "string"
+        },
+        "settings_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/citation"
+          }
+        }
+      }
+    },
+    "property_group": {
+      "type": "object",
+      "required": [
+        "measurements"
+      ],
+      "properties": {
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "measurements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/property_group"
+      }
+    },
+    "energies": {
+      "type": "object",
+      "required": [
+        "unit",
+        "references",
+        "calculations"
+      ],
+      "properties": {
+        "unit": {
+          "const": "eV"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "calculations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to",
+        "position",
+        "process",
+        "geometry_id",
+        "energies",
+        "properties"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "process": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "energies": {
+          "$ref": "#/$defs/energies"
+        },
+        "properties": {
+          "$ref": "#/$defs/properties"
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "charge",
+        "multiplicity",
+        "spatial_symmetry",
+        "symmetry_root",
+        "properties",
+        "transitions"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label_latex": {
+          "type": "string",
+          "minLength": 1
+        },
+        "charge": {
+          "type": "integer"
+        },
+        "multiplicity": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "spatial_symmetry": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "symmetry_root": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "properties": {
+          "$ref": "#/$defs/properties"
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          }
+        }
+      }
+    }
+  }
+}

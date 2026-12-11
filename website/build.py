@@ -11,6 +11,7 @@ import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from structured import write_structured
+from molecular_v3 import publish_v3
 from validation import validate_property_records
 from molecular_views import collection_rows, write_collection_indexes
 from multireference import integrate_copper, publish_multireference
@@ -220,6 +221,7 @@ def main():
     validate_property_records(ROOT, records)
     if args.molecular_export_only:
         return
+    publish_v3(assets, ROOT / "data/schema/molecule-v3.schema.json", registry["geometries"])
     neutral_transitions = {group: [] for group in NEUTRAL}
     for record in records:
         if record["collection"] in NEUTRAL:

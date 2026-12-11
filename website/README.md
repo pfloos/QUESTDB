@@ -134,6 +134,10 @@ the current molecular file. Historical per-molecule and per-site inputs are
 available at the Git revision recorded in the
 [retirement ledger](../data/audits/retired-json-sources.json). Prefer the schema-documented molecular JSON
 for new scripts, since website indexes may change with the interface.
+The build publishes a state-centric `data/v3/QUESTDB-v3.zip` with grouped
+properties and energies, shared source and calculation settings registries,
+and exact v2 reconstruction checks for every molecule. See the
+[v3 contract and examples](../docs/molecular-json-v3.md).
 The build also creates `data/v2/QUESTDB-v2.zip`, containing one JSON file per
 molecule within each collection. Existing state IDs link records across exports.
 The [molecular contract](../docs/molecular-json-v2.md) describes canonical state notation,

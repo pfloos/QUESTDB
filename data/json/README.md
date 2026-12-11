@@ -1,5 +1,9 @@
 # Molecular JSON v2
 
+The website also generates a full [state-centric JSON v3 archive](https://pfloos.github.io/QUESTDB/data/v3/QUESTDB-v3.zip).
+The [v3 contract and representative examples](../../docs/molecular-json-v3.md)
+describe its layout and exact round-trip verification.
+
 QUESTDB maintains 277 molecular JSON files across the neutral and charged
 collections. The neutral files are in this directory, and the charged files
 are in [`charged/`](../../charged/README.md). The full [format contract](../../docs/molecular-json-v2.md) describes

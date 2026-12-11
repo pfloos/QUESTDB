@@ -79,6 +79,12 @@ inputs must come from the Git repository, not chat attachments.
   records still need review for canonical linkage. See the
   [state crosswalk](../data/audits/property-state-crosswalk.json) and the
   [one-photon audit](../data/audits/one-photon-review.md).
+- [ ] **P9a — State-centric molecular JSON v3.** Generate the complete parallel
+  export with nested state blocks, grouped energy/property calculations, shared
+  provenance and calculation settings, and exact round-trip checks against v2.
+  Review representative neutral, fluorescence, multireference and charged
+  documents before switching the maintained input format and consumers. See
+  the [v3 contract and examples](molecular-json-v3.md).
 - [ ] **P10 — Exhaustive coverage inventory.** Account for every source
   table/sheet/observable as imported, deliberately excluded or awaiting
   interpretation; verify state, method, basis, settings and property coverage.
