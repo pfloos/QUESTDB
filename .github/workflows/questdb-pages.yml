@@ -34,6 +34,7 @@ jobs:
       - run: node website/test_properties.cjs
       - run: python website/build.py --with-workbooks
       - run: python -P scripts/update_molecular_json.py --check --built-site site
+      - run: python -P scripts/audit_coverage.py --check
       - run: node website/test_energy_views.cjs
       - run: python -P scripts/check_structured_exports.py
       - run: python -P scripts/write_schema_examples.py --check
