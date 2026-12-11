@@ -261,7 +261,12 @@ published statistics, the reconstructed values and assignments, and results
 under a more conservative matching rule.
 
 The [canonical state crosswalk](../audits/property-state-crosswalk.json)
-links 200 reviewed Sarkar and corrected Širůček source records across 32
-MAIN molecules and records the unresolved assignments and energy differences.
+links 247 reviewed Sarkar, corrected Širůček and FCI-quality source records,
+including all 26 FCI states and 15 FCI transitions. Six previously unresolved
+records have exact multi-method energy corroboration; printed-label differences
+remain explicit. The butadiene 2Bg assignment is unresolved. The
+[ESA pair crosswalk](../audits/property-esa-pair-crosswalk.json) records
+canonical endpoints for 51 ground-geometry pairs and partial links for two;
+relaxed-geometry entries remain separate pending independent state evidence.
 The molecular files reference the source records without duplicating their
 numerical measurement arrays.

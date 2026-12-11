@@ -10,9 +10,7 @@ unresolved pending the original input or output.
 corroborates three workbook energies and two curated energies at
 aug-cc-pVTZ. For cyclopentadienone, the former curated 5.018 eV is the
 published IPEA result. The original workbook cells and historical source
-locators are retained. The four CNO discrepancies require the original
-active spaces, state averaging, and root assignments for the compared
-calculations.
+locators are retained. The original CNO MRPT DOCX and exact worksheet values establish a shifted historical row assignment across four quartet states. The seven curated multireference methods for each quartet are corrected (28 values). The source labels, active spaces, state averaging, cell locators and former values are recorded in the [correction ledger](p5-cno-multireference-corrections.json). No theoretical best estimate was changed.
 
 | Molecule and state | Method | Historical curated (eV) | Workbook (eV) | Reviewed value (eV) |
 | --- | --- | ---: | ---: | ---: |
@@ -21,13 +19,12 @@ calculations.
 | Cyclopentadienone singlet B₁ | CASPT3 | 5.018 | 5.008 (`X20`) | 5.008 |
 | Nitrous acid singlet A′ | CASPT2 | 7.970 | 7.978 (`V22`) | 7.970 |
 | Nitrous acid singlet A′ | CASPT3 | 7.945 | 7.969 (`X22`) | 7.945 |
-| CNO quartet Σ⁺ | CASPT2 | 5.484 | 5.263 (`L28`) | Pending |
-| CNO quartet Σ⁺ | CASPT3 | 5.756 | 5.766 (`P28`) | Pending |
-| CNO quartet Σ⁻ | CASPT2 | 5.916 | 7.006 (`L31`) | Pending |
-| CNO quartet Σ⁻ | CASPT3 | 6.580 | 7.343 (`P31`) | Pending |
+| CNO quartet Σ⁺ | CASPT2 | 5.484 | 5.263 (`L28`) | 5.263 |
+| CNO quartet Σ⁺ | CASPT3 | 5.756 | 5.766 (`P28`) | 5.766 |
+| CNO quartet Σ⁻ | CASPT2 | 5.916 | 7.006 (`L31`) | 7.006 |
+| CNO quartet Σ⁻ | CASPT3 | 6.580 | 7.343 (`P31`) | 7.343 |
 
-The online comparison retains the curated results for the outstanding
-disagreements, with the original workbook results present in the archive.
+For CNO, the reviewed values represent the correctly assigned source rows. The ⁴Σ⁻ canonical state is linked to the source π→3s row, second active-space/state-average variant, as corroborated by workbook row 31. The distinct valence Σ⁻ source row is retained independently in the MR archive.
 
 ## Neutral and charged labels
 

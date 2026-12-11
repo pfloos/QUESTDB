@@ -10,10 +10,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'website'))
 from catalog import state_id
 from workbooks import primary_rows, symmetry
-from molecular_data import NEUTRAL_COLLECTIONS, molecular_documents, state_transitions, excitation_fields
+from molecular_data import NEUTRAL_COLLECTIONS, molecular_documents, state_transitions, excitation_fields, read_molecule
+from multireference import read_document
+
+
+def check_cno_review():
+    path = ROOT / 'data/json/RAD/CNO.json'
+    doc = read_molecule(path)
+    table = read_document(ROOT, ROOT / 'data/cas/docx/cno_mrpt.docx')['tables'][0]
+    ledger = json.loads((ROOT / 'data/audits/p5-cno-multireference-corrections.json').read_text())['records']
+    assert len(ledger) == 28
+    for entry in ledger:
+        t, = [t for t in doc['transitions'] if t['final_state_id'] == entry['state_id']]
+        origin = entry['source']
+        row = next(r for r in table['rows'] if r['row'] == origin['row'])
+        expected = row['energies'][origin['column'] - 4][origin['source_variant'] - 1]['value']
+        result, = [r for r in t['results'] if r['method'] == entry['method'] and r['basis'] == entry['basis']
+                   and r['source'] == origin]
+        assert expected == result['value'] == entry['value'], entry
+    print('Verified 28 source-reviewed CNO quartet multireference energies.')
 
 
 def main():
+    check_cno_review()
     ledger = json.loads((ROOT / 'data/audits/metadata-corrections-2026-12-09.json').read_text())
     rows = {}
     counts_by_collection = {}

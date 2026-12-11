@@ -1,0 +1,48 @@
+name: Validate P5 and P9 reviewed data and Explorer coverage
+
+on:
+  push:
+    branches: [review/p5-p9-coverage]
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    if: github.ref == 'refs/heads/review/p5-p9-coverage'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r website/requirements.txt
+      - name: Apply reviewed source-backed changes
+        run: |
+          python -P scripts/p5_p9_review_migration.py
+          python -P scripts/update_molecular_json.py --write
+      - name: Scientific checks and website
+        run: |
+          python scripts/check_reference_corrections.py
+          python -P scripts/check_metadata_corrections.py
+          python -P scripts/check_charged_metadata.py
+          python -P scripts/check_two_photon_data.py
+          python -P scripts/check_property_data.py
+          python -P scripts/check_chrayteh_main.py
+          python website/build.py --with-workbooks
+          python -P scripts/update_molecular_json.py --check --built-site site
+          python -P scripts/write_schema_examples.py
+          python -m unittest discover -s website -p 'test_*.py'
+          node website/test_properties.cjs
+          node website/test_energy_views.cjs
+          python -P scripts/check_structured_exports.py
+          python -P scripts/write_schema_examples.py --check
+      - name: Commit verified changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/json data/audits docs/examples
+          git rm scripts/p5_p9_review_migration.py .github/workflows/p5-p9-review.yml
+          git diff --cached --stat
+          git commit -m "Apply reviewed CNO corrections and canonical property links"
+          git push origin HEAD:refs/heads/review/p5-p9-coverage

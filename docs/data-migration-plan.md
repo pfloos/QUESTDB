@@ -42,10 +42,11 @@ inputs must come from the Git repository, not chat attachments.
   records the published resolution of five no-IPEA differences, the review
   of all 52 rows in the 2021 S13/S17 statistical tables, and the resolved
   carbon-dimer character codes and C₃ᵥ configuration labels. The remaining
-  inputs are the Indacene D3 basis, four CNO no-IPEA values, the extra
+  inputs are the Indacene D3 basis, the extra
   Formamide `nsp` component, and the original records needed to resolve
   eight valence-reference differences, six printed charged-state label
-  issues, and the unassigned core-IP output.
+  issues, and the unassigned core-IP output. The original CNO DOCX and
+  worksheet corroborate corrections to 28 historical quartet MR energies.
 - [x] **P6 — Multireference information.** Publish 88 group source tables
   with active spaces, state averaging, frozen-core choices, IPEA variants, and
   explicit level-shift footnotes. Link all 132 CuCl/CuH energies to their 15
@@ -73,10 +74,12 @@ inputs must come from the Git repository, not chat attachments.
   model to standalone property datasets. Bind paper-local electronic states to
   canonical QUEST states only with corroborated quantum numbers, energies and
   character. Preserve alternative geometries and source frames explicitly.
-  The molecular JSON now links 200 reviewed Sarkar and corrected Širůček
-  records across 32 molecules. Seven records remain unresolved. The FCI-quality
-  property dataset, excited-state absorption pairs and alternate-geometry
-  records still need review for canonical linkage. See the
+  The molecular JSON now links 247 reviewed Sarkar, corrected Širůček and FCI-quality records. Six
+  previously unresolved links are corroborated by exact multi-method energies;
+  the butadiene 2Bg assignment remains unresolved. Fifty-one of 53 ground-geometry
+  ESA pairs have both endpoints independently linked, two have partial links.
+  Relaxed-geometry records retain separate source identities pending independent
+  corroboration. See the [ESA pair crosswalk](../data/audits/property-esa-pair-crosswalk.json). See the
   [state crosswalk](../data/audits/property-state-crosswalk.json) and the
   [one-photon audit](../data/audits/one-photon-review.md).
 - [x] **P9a — State-centric molecular JSON v3.** Switch all maintained

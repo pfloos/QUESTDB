@@ -626,7 +626,7 @@ function loadExplore() {
     ui.status.textContent = "Loading data…";
     explorePromise = (async () => {
         const [molecules, ...data] = await Promise.all([
-            loadMolecules(), ...manifest.collections.map(item => loadCollection(item.id)),
+            loadMolecules(), ...manifest.collections.map(item => loadDetailedCollection(item.id)),
         ]);
         for (const molecule of Object.values(molecules)) {
             for (const alias of [molecule.name, molecule.formula, ...molecule.aliases]) {

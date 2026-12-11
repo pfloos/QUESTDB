@@ -198,3 +198,15 @@ The two nondegenerate CO Σ⁺ ISR-ADC(2)/aug-cc-pVTZ length-gauge values
 two CO Π states retain separate strengths because their source conventions
 differ for degenerate components. The silylidene B₂ values of 0.039 and
 0.038 also remain distinct.
+
+## Additional canonical state review
+
+The three thioformaldehyde records labelled B1 in Sarkar are linked to the
+canonical B2 state using exact CC2, CCSD and CC3 aug-cc-pVTZ energies; the
+source label remains unchanged. Two ammonia A2 source labels correspond to
+canonical A1 states by the same independent energy checks, and diazirine A1
+shares all three energies despite the conflicting character description.
+The butadiene 2Bg row has no corroborating candidate and remains unresolved.
+The FCI archive links all 26 state records and 15 vertical transitions using
+canonical geometries, singlet identity and unique energy corroboration across
+multiple correlated methods and bases. No numerical arrays are duplicated.

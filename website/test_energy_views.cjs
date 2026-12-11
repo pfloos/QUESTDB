@@ -122,6 +122,12 @@ async function main() {
             expectedRequests.push(`data/v2/${id}-calculations.json`);
         }
         assert.deepEqual(requests, expectedRequests);
+        if (id === "TM") {
+            const avdz = detailed.filter(row => calculations(row).some(result =>
+                result.basis === "aug-cc-pVDZ" && Number.isFinite(result.energy)));
+            assert.equal(new Set(avdz.map(row => row.moleculeId)).size, 11);
+            assert(avdz.length >= 60, "Explorer must expose AVDZ workbook data for transition metals");
+        }
         added += detailed.reduce((total, row) => total + (row.additionalCalculations?.length ?? 0), 0);
         context.rows = detailed;
         const states = vm.runInContext("benchmarkStates(rows)", context);
