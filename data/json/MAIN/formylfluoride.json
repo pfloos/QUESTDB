@@ -1,11 +1,12 @@
 {
-  "schema_version": 2,
-  "schema_revision": 1,
+  "schema_version": 3,
+  "schema_revision": 0,
   "collection": "MAIN",
   "molecule_id": "formylfluoride",
   "reference_charge": 0,
   "name": "Formylfluoride",
   "formula": "CHFO",
+  "geometries": {"formylfluoride": {"species": "formylfluoride", "xyz": "geometries/xyz/formylfluoride.xyz", "texLine": 1158}},
   "states": [
     {
       "id": "gs",
@@ -14,17 +15,625 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": []
+      "properties": {},
+      "transitions": []
     },
     {
       "id": "84a7cde9b039bcb5bc74",
-      "label": "^1A^''",
+      "label": "¹A″",
       "multiplicity": 1,
       "character": "valence",
       "transition_type": "npi",
       "geometry_id": "formylfluoride",
       "charge": 0,
-      "source": {
+      "spatial_symmetry": {"symbol": "A", "index": null, "inversion": null, "reflection": null, "primes": 2},
+      "symmetry_root": null,
+      "source_ref": "source1",
+      "label_latex": "^1A^''",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 91.2,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source2", "additional_sources": ["source3"]}]
+            }
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 125.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source4"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 0,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 2, "source": "source5"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "12=>18/12=>14", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source6"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "84a7cde9b039bcb5bc74",
+          "process": "vertical_excitation",
+          "geometry_id": "formylfluoride",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "from": "gs",
+          "to": "84a7cde9b039bcb5bc74",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 5.972,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
+                "safe": true,
+                "printed_value": "5.972",
+                "sources": [{"position": 0, "source": "source13"}]
+              },
+              {
+                "value": 5.977,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "5.977",
+                "sources": [{"position": 1, "source": "source14"}]
+              },
+              {
+                "value": 5.972,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.972",
+                "sources": [{"position": 2, "source": "source15"}]
+              },
+              {
+                "value": 5.976999999999999,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.977",
+                "sources": [{"position": 3, "source": "source16"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 6.034,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "6.034",
+                "sources": [{"position": 0, "source": "source17"}, {"position": 33, "source": "source50"}]
+              },
+              {
+                "value": 6.146,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "6.146",
+                "sources": [{"position": 1, "source": "source18"}, {"position": 34, "source": "source51"}]
+              },
+              {
+                "value": 5.995,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.995",
+                "sources": [{"position": 2, "source": "source19"}, {"position": 35, "source": "source52"}]
+              },
+              {
+                "value": 5.86,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.860",
+                "sources": [{"position": 3, "source": "source20"}, {"position": 36, "source": "source53"}]
+              },
+              {
+                "value": 6.016,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "6.016",
+                "sources": [{"position": 4, "source": "source21"}, {"position": 37, "source": "source54"}]
+              },
+              {
+                "value": 5.99,
+                "method": "CCSD(T)(a)*",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.990",
+                "sources": [{"position": 5, "source": "source22"}, {"position": 38, "source": "source55"}]
+              },
+              {
+                "value": 5.991,
+                "method": "CCSDR(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.991",
+                "sources": [{"position": 6, "source": "source23"}, {"position": 39, "source": "source56"}]
+              },
+              {
+                "value": 5.996,
+                "method": "CCSDT-3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.996",
+                "sources": [{"position": 7, "source": "source24"}, {"position": 40, "source": "source57"}]
+              },
+              {
+                "value": 5.988,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.988",
+                "sources": [{"position": 8, "source": "source25"}, {"position": 19, "source": "source36"}, {"position": 41, "source": "source58"}]
+              },
+              {
+                "value": 5.96,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.960",
+                "sources": [{"position": 9, "source": "source26"}, {"position": 26, "source": "source43"}, {"position": 42, "source": "source59"}]
+              },
+              {
+                "value": 5.989,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.989",
+                "sources": [{"position": 10, "source": "source27"}, {"position": 43, "source": "source60"}]
+              },
+              {
+                "value": 6.185,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "6.185",
+                "sources": [{"position": 11, "source": "source28"}, {"position": 44, "source": "source61"}]
+              },
+              {
+                "value": 6.172,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "6.172",
+                "sources": [{"position": 12, "source": "source29"}, {"position": 45, "source": "source62"}]
+              },
+              {
+                "value": 5.775,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.775",
+                "sources": [{"position": 13, "source": "source30"}, {"position": 46, "source": "source63"}]
+              },
+              {
+                "value": 5.91,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.910",
+                "sources": [{"position": 14, "source": "source31"}, {"position": 47, "source": "source64"}]
+              },
+              {
+                "value": 5.935,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.935",
+                "sources": [{"position": 15, "source": "source32"}, {"position": 48, "source": "source65"}]
+              },
+              {
+                "value": 5.923,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.923",
+                "sources": [{"position": 16, "source": "source33"}]
+              },
+              {
+                "value": 6.094,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "6.094",
+                "sources": [{"position": 17, "source": "source34"}]
+              },
+              {
+                "value": 6.034,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "6.034",
+                "sources": [{"position": 18, "source": "source35"}]
+              },
+              {
+                "value": 5.993,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.993",
+                "sources": [{"position": 20, "source": "source37"}]
+              },
+              {
+                "value": 5.996,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "5.996",
+                "sources": [{"position": 21, "source": "source38"}]
+              },
+              {
+                "value": 5.993,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVQZ",
+                "printed_value": "5.993",
+                "sources": [{"position": 22, "source": "source39"}]
+              },
+              {
+                "value": 5.977,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.977",
+                "sources": [{"position": 23, "source": "source40"}]
+              },
+              {
+                "value": 6.062,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "6.062",
+                "sources": [{"position": 24, "source": "source41"}]
+              },
+              {
+                "value": 6.003,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "6.003",
+                "sources": [{"position": 25, "source": "source42"}]
+              },
+              {
+                "value": 6.071,
+                "method": "CC4",
+                "basis": "6-31+G*",
+                "printed_value": "6.071",
+                "sources": [{"position": 27, "source": "source44"}]
+              },
+              {
+                "value": 6.015,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "6.015",
+                "sources": [{"position": 28, "source": "source45"}]
+              },
+              {
+                "value": 5.972,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.972",
+                "sources": [{"position": 29, "source": "source46"}]
+              },
+              {
+                "value": 6.072,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "6.072",
+                "sources": [{"position": 30, "source": "source47"}]
+              },
+              {
+                "value": 6.015,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "6.015",
+                "sources": [{"position": 31, "source": "source48"}]
+              },
+              {
+                "value": 6.0,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.03,
+                "printed_value": "6.000",
+                "sources": [{"position": 32, "source": "source49"}]
+              },
+              {
+                "value": 5.923,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "5.923",
+                "sources": [{"position": 49, "source": "source66"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [{"value": 0.0015, "method": "LR-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 0, "source": "source67"}]}]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e9e4f9ed60fdeca4c632",
+      "label": "³A″",
+      "multiplicity": 3,
+      "character": "valence",
+      "transition_type": "npi",
+      "geometry_id": "formylfluoride",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "A", "index": null, "inversion": null, "reflection": null, "primes": 2},
+      "symmetry_root": null,
+      "source_ref": "source7",
+      "label_latex": "^3A^''",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {"value": 98.0, "method": "CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 0, "source": "source8"}]},
+            {"value": 97.9, "method": "CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source9"}]}
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 125.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source10"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 0,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 3, "source": "source11"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "12=>18/12=>14", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 4, "source": "source12"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "e9e4f9ed60fdeca4c632",
+          "process": "vertical_excitation",
+          "geometry_id": "formylfluoride",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "from": "gs",
+          "to": "e9e4f9ed60fdeca4c632",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 5.611,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]",
+                "safe": true,
+                "printed_value": "5.611",
+                "sources": [{"position": 0, "source": "source68"}]
+              },
+              {
+                "value": 5.622,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "5.622",
+                "sources": [{"position": 1, "source": "source69"}]
+              },
+              {
+                "value": 5.611000000000001,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.611",
+                "sources": [{"position": 2, "source": "source70"}]
+              },
+              {
+                "value": 5.622,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.622",
+                "sources": [{"position": 3, "source": "source71"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 5.634,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.634",
+                "sources": [{"position": 0, "source": "source72"}, {"position": 26, "source": "source98"}]
+              },
+              {
+                "value": 5.71,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.710",
+                "sources": [{"position": 1, "source": "source73"}, {"position": 27, "source": "source99"}]
+              },
+              {
+                "value": 5.596,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.596",
+                "sources": [{"position": 2, "source": "source74"}, {"position": 28, "source": "source100"}]
+              },
+              {
+                "value": 5.5,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.500",
+                "sources": [{"position": 3, "source": "source75"}, {"position": 29, "source": "source101"}]
+              },
+              {
+                "value": 5.597,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.597",
+                "sources": [{"position": 4, "source": "source76"}, {"position": 30, "source": "source102"}]
+              },
+              {
+                "value": 5.622,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.622",
+                "sources": [{"position": 5, "source": "source77"}, {"position": 16, "source": "source88"}, {"position": 31, "source": "source103"}]
+              },
+              {
+                "value": 5.596,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.596",
+                "sources": [{"position": 6, "source": "source78"}, {"position": 23, "source": "source95"}, {"position": 32, "source": "source104"}]
+              },
+              {
+                "value": 5.674,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.674",
+                "sources": [{"position": 7, "source": "source79"}, {"position": 33, "source": "source105"}]
+              },
+              {
+                "value": 5.849,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.849",
+                "sources": [{"position": 8, "source": "source80"}, {"position": 34, "source": "source106"}]
+              },
+              {
+                "value": 5.802,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.802",
+                "sources": [{"position": 9, "source": "source81"}, {"position": 35, "source": "source107"}]
+              },
+              {
+                "value": 5.484,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.484",
+                "sources": [{"position": 10, "source": "source82"}, {"position": 36, "source": "source108"}]
+              },
+              {
+                "value": 5.497,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.497",
+                "sources": [{"position": 11, "source": "source83"}, {"position": 37, "source": "source109"}]
+              },
+              {
+                "value": 5.54,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.540",
+                "sources": [{"position": 12, "source": "source84"}, {"position": 38, "source": "source110"}]
+              },
+              {
+                "value": 5.519,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.519",
+                "sources": [{"position": 13, "source": "source85"}]
+              },
+              {
+                "value": 5.724,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "5.724",
+                "sources": [{"position": 14, "source": "source86"}]
+              },
+              {
+                "value": 5.648,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "5.648",
+                "sources": [{"position": 15, "source": "source87"}]
+              },
+              {
+                "value": 5.633,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.633",
+                "sources": [{"position": 17, "source": "source89"}]
+              },
+              {
+                "value": 5.637,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "5.637",
+                "sources": [{"position": 18, "source": "source90"}]
+              },
+              {
+                "value": 5.632,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVQZ",
+                "printed_value": "5.632",
+                "sources": [{"position": 19, "source": "source91"}]
+              },
+              {
+                "value": 5.616,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.616",
+                "sources": [{"position": 20, "source": "source92"}]
+              },
+              {
+                "value": 5.696,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "5.696",
+                "sources": [{"position": 21, "source": "source93"}]
+              },
+              {
+                "value": 5.621,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "5.621",
+                "sources": [{"position": 22, "source": "source94"}]
+              },
+              {
+                "value": 5.711,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "5.711",
+                "sources": [{"position": 24, "source": "source96"}]
+              },
+              {
+                "value": 5.65,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.01,
+                "printed_value": "5.650",
+                "sources": [{"position": 25, "source": "source97"}]
+              },
+              {
+                "value": 5.519,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "5.519",
+                "sources": [{"position": 39, "source": "source111"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [{"value": 0.0015, "method": "LR-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 0, "source": "source112"}]}]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {
         "path": "data/json/MAIN/Formylfluoride.json",
         "state_id": "84a7cde9b039bcb5bc74",
         "label": "^1A''",
@@ -42,114 +651,35 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 91.2,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Formylfluoride",
-              "row": 4,
-              "label": "A\" (Val, n-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "U4",
-              "original": 91.2,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "U3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 125.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "W4",
-            "original": "<r2>=125",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "W3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "X4",
-            "original": 0,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "X3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "12=>18/12=>14",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Y4",
-            "original": "12=>18/12=>14",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "Y3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "A",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 2
+      "context2": {"path": "data/json/MAIN/Formylfluoride.json", "state_id": "84a7cde9b039bcb5bc74"},
+      "context3": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null
-    },
-    {
-      "id": "e9e4f9ed60fdeca4c632",
-      "label": "^3A^''",
-      "multiplicity": 3,
-      "character": "valence",
-      "transition_type": "npi",
-      "geometry_id": "formylfluoride",
-      "charge": 0,
-      "source": {
+      "context4": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
+      },
+      "context5": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context6": {
         "path": "data/json/MAIN/Formylfluoride.json",
         "state_id": "e9e4f9ed60fdeca4c632",
         "label": "^3A''",
@@ -167,2053 +697,386 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 98.0,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "%T1 [CC3/AVTZ]"
-          }
-        },
-        {
-          "observable": "single_excitation_percent",
-          "value": 97.9,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "U5",
-            "original": 97.9,
-            "method_header": "%T1 (CC3/AVTZ)",
-            "method_header_cell": "U3",
-            "software_label": "Dalton"
-          }
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 125.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "W5",
-            "original": "<r2>=125",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "W3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "X5",
-            "original": 0,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "X3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "12=>18/12=>14",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "Y5",
-            "original": "12=>18/12=>14",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "Y3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "A",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 2
+      "context7": {"path": "data/json/MAIN/Formylfluoride.json", "state_id": "e9e4f9ed60fdeca4c632"},
+      "context8": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null
-    }
-  ],
-  "transitions": [
-    {
-      "id": "84a7cde9b039bcb5bc74",
-      "final_state_id": "84a7cde9b039bcb5bc74",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "formylfluoride",
-      "orbital_character": {
-        "source_code": "npi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
+      "context9": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
       },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 5.972,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
-          "safe": true,
-          "printed_value": "5.972"
-        },
-        {
-          "observable": "energy",
-          "value": 5.977,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "5.977"
-        },
-        {
-          "observable": "energy",
-          "value": 5.972,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "S4",
-            "original": 5.972,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "S3"
-          },
-          "printed_value": "5.972"
-        },
-        {
-          "observable": "energy",
-          "value": 5.976999999999999,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "T4",
-            "original": 5.976999999999999,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "T3"
-          },
-          "printed_value": "5.977"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 6.034,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CIS(D)"
-          },
-          "printed_value": "6.034"
-        },
-        {
-          "observable": "energy",
-          "value": 6.146,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CC2"
-          },
-          "printed_value": "6.146"
-        },
-        {
-          "observable": "energy",
-          "value": 5.995,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "5.995"
-        },
-        {
-          "observable": "energy",
-          "value": 5.86,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "5.860"
-        },
-        {
-          "observable": "energy",
-          "value": 6.016,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CCSD"
-          },
-          "printed_value": "6.016"
-        },
-        {
-          "observable": "energy",
-          "value": 5.99,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CCSD(T)(a)*"
-          },
-          "printed_value": "5.990"
-        },
-        {
-          "observable": "energy",
-          "value": 5.991,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CCSDR(3)"
-          },
-          "printed_value": "5.991"
-        },
-        {
-          "observable": "energy",
-          "value": 5.996,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CCSDT-3"
-          },
-          "printed_value": "5.996"
-        },
-        {
-          "observable": "energy",
-          "value": 5.988,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CC3"
-          },
-          "printed_value": "5.988"
-        },
-        {
-          "observable": "energy",
-          "value": 5.96,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "CCSDT"
-          },
-          "printed_value": "5.960"
-        },
-        {
-          "observable": "energy",
-          "value": 5.989,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "5.989"
-        },
-        {
-          "observable": "energy",
-          "value": 6.185,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "6.185"
-        },
-        {
-          "observable": "energy",
-          "value": 6.172,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "6.172"
-        },
-        {
-          "observable": "energy",
-          "value": 5.775,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "5.775"
-        },
-        {
-          "observable": "energy",
-          "value": 5.91,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "ADC(2)"
-          },
-          "printed_value": "5.910"
-        },
-        {
-          "observable": "energy",
-          "value": 5.935,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "ADC(3)"
-          },
-          "printed_value": "5.935"
-        },
-        {
-          "observable": "energy",
-          "value": 5.923,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "84a7cde9b039bcb5bc74",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "5.923"
-        },
-        {
-          "observable": "energy",
-          "value": 6.094,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C4",
-            "original": 6.094,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "6.094"
-        },
-        {
-          "observable": "energy",
-          "value": 6.034,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D4",
-            "original": 6.034,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "6.034"
-        },
-        {
-          "observable": "energy",
-          "value": 5.988,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E4",
-            "original": 5.988,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.988"
-        },
-        {
-          "observable": "energy",
-          "value": 5.993,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F4",
-            "original": 5.993,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.993"
-        },
-        {
-          "observable": "energy",
-          "value": 5.996,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G4",
-            "original": 5.996,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.996"
-        },
-        {
-          "observable": "energy",
-          "value": 5.993,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H4",
-            "original": 5.993,
-            "method_header": "CC3/dAVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.993"
-        },
-        {
-          "observable": "energy",
-          "value": 5.977,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I4",
-            "original": 5.977,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "I3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.977"
-        },
-        {
-          "observable": "energy",
-          "value": 6.062,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J4",
-            "original": 6.062,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "J3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "6.062"
-        },
-        {
-          "observable": "energy",
-          "value": 6.003,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K4",
-            "original": 6.003,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "K3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "6.003"
-        },
-        {
-          "observable": "energy",
-          "value": 5.96,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L4",
-            "original": 5.96,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "L3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.960"
-        },
-        {
-          "observable": "energy",
-          "value": 6.071,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M4",
-            "original": 6.071,
-            "method_header": "CC4/6-31+G(d)",
-            "method_header_cell": "M3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "6.071"
-        },
-        {
-          "observable": "energy",
-          "value": 6.015,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N4",
-            "original": 6.015,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "N3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "6.015"
-        },
-        {
-          "observable": "energy",
-          "value": 5.972,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O4",
-            "original": 5.972,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "O3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.972"
-        },
-        {
-          "observable": "energy",
-          "value": 6.072,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P4",
-            "original": 6.072,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "P3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "6.072"
-        },
-        {
-          "observable": "energy",
-          "value": 6.015,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q4",
-            "original": 6.015,
-            "method_header": "CCSDTQ/AVDZ",
-            "method_header_cell": "Q3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "6.015"
-        },
-        {
-          "observable": "energy",
-          "value": 6.0,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "R4",
-            "original": "6.00(3)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "R3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.03,
-          "printed_value": "6.000"
-        },
-        {
-          "observable": "energy",
-          "value": 6.034,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "C10",
-            "original": 6.034,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "6.034"
-        },
-        {
-          "observable": "energy",
-          "value": 6.146,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "D10",
-            "original": 6.146,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "TM"
-          },
-          "printed_value": "6.146"
-        },
-        {
-          "observable": "energy",
-          "value": 5.995,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "E10",
-            "original": 5.995,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.995"
-        },
-        {
-          "observable": "energy",
-          "value": 5.86,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "F10",
-            "original": 5.86,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "5.860"
-        },
-        {
-          "observable": "energy",
-          "value": 6.016,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "G10",
-            "original": 6.016,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "6.016"
-        },
-        {
-          "observable": "energy",
-          "value": 5.99,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "H10",
-            "original": 5.99,
-            "method_header": "CCSD(T)(a)*",
-            "method_header_cell": "H9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.990"
-        },
-        {
-          "observable": "energy",
-          "value": 5.991,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "I10",
-            "original": 5.991,
-            "method_header": "CCSDR(3)",
-            "method_header_cell": "I9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.991"
-        },
-        {
-          "observable": "energy",
-          "value": 5.996,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "J10",
-            "original": 5.996,
-            "method_header": "CCSDT-3",
-            "method_header_cell": "J9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.996"
-        },
-        {
-          "observable": "energy",
-          "value": 5.988,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "K10",
-            "original": 5.988,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "5.988"
-        },
-        {
-          "observable": "energy",
-          "value": 5.96,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "L10",
-            "original": 5.96,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.960"
-        },
-        {
-          "observable": "energy",
-          "value": 5.989,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "M10",
-            "original": 5.989,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.989"
-        },
-        {
-          "observable": "energy",
-          "value": 6.185,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "N10",
-            "original": 6.185,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "6.185"
-        },
-        {
-          "observable": "energy",
-          "value": 6.172,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "O10",
-            "original": 6.172,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "6.172"
-        },
-        {
-          "observable": "energy",
-          "value": 5.775,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "P10",
-            "original": 5.775,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.775"
-        },
-        {
-          "observable": "energy",
-          "value": 5.91,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "Q10",
-            "original": 5.91,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.910"
-        },
-        {
-          "observable": "energy",
-          "value": 5.935,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "R10",
-            "original": 5.935,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.935"
-        },
-        {
-          "observable": "energy",
-          "value": 5.923,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "S10",
-            "original": 5.922499999999999,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q10",
-              "R10"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "5.923"
-        }
-      ],
-      "properties": [
-        {
-          "observable": "oscillator_strength",
-          "value": 0.0015,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "V4",
-            "original": "f=0.0015",
-            "method_header": "LR-CC3/AVTZ",
-            "method_header_cell": "V3",
-            "software_label": "Dalton"
-          }
-        }
-      ]
+      "context10": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context11": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false
+      },
+      "context12": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context13": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context14": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context15": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "TM"
+      },
+      "context16": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "QC"
+      },
+      "context17": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Orca"
+      },
+      "context18": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton"
+      },
+      "context19": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour"
+      },
+      "context20": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton/Cfour"
+      },
+      "context21": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour/MRCC"
+      },
+      "context22": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "JPCL",
+        "parent_cells": ["Q10", "R10"]
+      },
+      "context23": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false
+      },
+      "context24": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context25": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context26": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context27": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "TM"
+      },
+      "context28": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "QC"
+      },
+      "context29": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Orca"
+      },
+      "context30": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton"
+      },
+      "context31": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton/Cfour"
+      },
+      "context32": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Cfour/MRCC"
+      },
+      "context33": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Formylfluoride",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "JPCL",
+        "parent_cells": ["Q11", "R11"]
+      }
     },
-    {
-      "id": "e9e4f9ed60fdeca4c632",
-      "final_state_id": "e9e4f9ed60fdeca4c632",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "formylfluoride",
-      "orbital_character": {
-        "source_code": "npi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 5.611,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]",
-          "safe": true,
-          "printed_value": "5.611"
-        },
-        {
-          "observable": "energy",
-          "value": 5.622,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "5.622"
-        },
-        {
-          "observable": "energy",
-          "value": 5.611000000000001,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "S5",
-            "original": 5.611000000000001,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "S3"
-          },
-          "printed_value": "5.611"
-        },
-        {
-          "observable": "energy",
-          "value": 5.622,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "T5",
-            "original": 5.622,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "T3"
-          },
-          "printed_value": "5.622"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 5.634,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "CIS(D)"
-          },
-          "printed_value": "5.634"
-        },
-        {
-          "observable": "energy",
-          "value": 5.71,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "CC2"
-          },
-          "printed_value": "5.710"
-        },
-        {
-          "observable": "energy",
-          "value": 5.596,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "5.596"
-        },
-        {
-          "observable": "energy",
-          "value": 5.5,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "5.500"
-        },
-        {
-          "observable": "energy",
-          "value": 5.597,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "CCSD"
-          },
-          "printed_value": "5.597"
-        },
-        {
-          "observable": "energy",
-          "value": 5.622,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "CC3"
-          },
-          "printed_value": "5.622"
-        },
-        {
-          "observable": "energy",
-          "value": 5.596,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "CCSDT"
-          },
-          "printed_value": "5.596"
-        },
-        {
-          "observable": "energy",
-          "value": 5.674,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "5.674"
-        },
-        {
-          "observable": "energy",
-          "value": 5.849,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "5.849"
-        },
-        {
-          "observable": "energy",
-          "value": 5.802,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "5.802"
-        },
-        {
-          "observable": "energy",
-          "value": 5.484,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "5.484"
-        },
-        {
-          "observable": "energy",
-          "value": 5.497,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "ADC(2)"
-          },
-          "printed_value": "5.497"
-        },
-        {
-          "observable": "energy",
-          "value": 5.54,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "ADC(3)"
-          },
-          "printed_value": "5.540"
-        },
-        {
-          "observable": "energy",
-          "value": 5.519,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "5.519"
-        },
-        {
-          "observable": "energy",
-          "value": 5.724,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "C5",
-            "original": 5.724,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.724"
-        },
-        {
-          "observable": "energy",
-          "value": 5.648,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "D5",
-            "original": 5.648,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.648"
-        },
-        {
-          "observable": "energy",
-          "value": 5.622,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "E5",
-            "original": 5.622,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.622"
-        },
-        {
-          "observable": "energy",
-          "value": 5.633,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "F5",
-            "original": 5.633,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.633"
-        },
-        {
-          "observable": "energy",
-          "value": 5.637,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "G5",
-            "original": 5.637,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.637"
-        },
-        {
-          "observable": "energy",
-          "value": 5.632,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "H5",
-            "original": 5.632,
-            "method_header": "CC3/dAVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.632"
-        },
-        {
-          "observable": "energy",
-          "value": 5.616,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "I5",
-            "original": 5.616,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "I3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.616"
-        },
-        {
-          "observable": "energy",
-          "value": 5.696,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "J5",
-            "original": 5.696,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "J3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.696"
-        },
-        {
-          "observable": "energy",
-          "value": 5.621,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "K5",
-            "original": 5.621,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "K3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.621"
-        },
-        {
-          "observable": "energy",
-          "value": 5.596,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "L5",
-            "original": 5.596,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "L3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.596"
-        },
-        {
-          "observable": "energy",
-          "value": 5.711,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "P5",
-            "original": 5.711,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "P3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.711"
-        },
-        {
-          "observable": "energy",
-          "value": 5.65,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "R5",
-            "original": "5.65(1)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "R3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.01,
-          "printed_value": "5.650"
-        },
-        {
-          "observable": "energy",
-          "value": 5.634,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "C11",
-            "original": 5.634,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.634"
-        },
-        {
-          "observable": "energy",
-          "value": 5.71,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "D11",
-            "original": 5.71,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.710"
-        },
-        {
-          "observable": "energy",
-          "value": 5.596,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "E11",
-            "original": 5.596,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.596"
-        },
-        {
-          "observable": "energy",
-          "value": 5.5,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "F11",
-            "original": 5.5,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "5.500"
-        },
-        {
-          "observable": "energy",
-          "value": 5.597,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "G11",
-            "original": 5.597,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.597"
-        },
-        {
-          "observable": "energy",
-          "value": 5.622,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "K11",
-            "original": 5.622,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "5.622"
-        },
-        {
-          "observable": "energy",
-          "value": 5.596,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "L11",
-            "original": 5.596,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.596"
-        },
-        {
-          "observable": "energy",
-          "value": 5.674,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "M11",
-            "original": 5.674,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.674"
-        },
-        {
-          "observable": "energy",
-          "value": 5.849,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "N11",
-            "original": 5.849,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.849"
-        },
-        {
-          "observable": "energy",
-          "value": 5.802,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "O11",
-            "original": 5.802,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.802"
-        },
-        {
-          "observable": "energy",
-          "value": 5.484,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "P11",
-            "original": 5.484,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.484"
-        },
-        {
-          "observable": "energy",
-          "value": 5.497,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "Q11",
-            "original": 5.497,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.497"
-        },
-        {
-          "observable": "energy",
-          "value": 5.54,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "R11",
-            "original": 5.54,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.540"
-        },
-        {
-          "observable": "energy",
-          "value": 5.519,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Formylfluoride",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "S11",
-            "original": 5.5184999999999995,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q11",
-              "R11"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "5.519"
-        }
-      ],
-      "properties": [
-        {
-          "observable": "oscillator_strength",
-          "value": 0.0015,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Formylfluoride.json",
-            "state_id": "e9e4f9ed60fdeca4c632",
-            "field": "f [LR-CC3/AVTZ]"
-          }
-        }
-      ]
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "field": "%T1 [CC3/AVTZ]"},
+      "source3": {"context": "context3", "cell": "U4", "original": 91.2, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "U3"},
+      "source4": {"context": "context4", "cell": "W4", "original": "<r2>=125", "method_header": "ADC(3)/AVTZ", "method_header_cell": "W3"},
+      "source5": {"context": "context4", "cell": "X4", "original": 0, "method_header": "ADC(3)/AVTZ", "method_header_cell": "X3"},
+      "source6": {"context": "context5", "cell": "Y4", "original": "12=>18/12=>14", "method_header": "CCSD/AVTZ", "method_header_cell": "Y3"},
+      "source7": {"context": "context6"},
+      "source8": {"context": "context7", "field": "%T1 [CC3/AVTZ]"},
+      "source9": {"context": "context8", "cell": "U5", "original": 97.9, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "U3"},
+      "source10": {"context": "context9", "cell": "W5", "original": "<r2>=125", "method_header": "ADC(3)/AVTZ", "method_header_cell": "W3"},
+      "source11": {"context": "context9", "cell": "X5", "original": 0, "method_header": "ADC(3)/AVTZ", "method_header_cell": "X3"},
+      "source12": {"context": "context10", "cell": "Y5", "original": "12=>18/12=>14", "method_header": "CCSD/AVTZ", "method_header_cell": "Y3"},
+      "source13": {"context": "context2", "field": "TBE/AVTZ"},
+      "source14": {"context": "context2", "field": "TBE/AVQZ"},
+      "source15": {"context": "context11", "cell": "S4", "original": 5.972, "method_header": "TBE/AVTZ", "method_header_cell": "S3"},
+      "source16": {"context": "context11", "cell": "T4", "original": 5.976999999999999, "method_header": "TBE/AVQZ", "method_header_cell": "T3"},
+      "source17": {"context": "context2", "field": "CIS(D)"},
+      "source18": {"context": "context2", "field": "CC2"},
+      "source19": {"context": "context2", "field": "EOM-MP2"},
+      "source20": {"context": "context2", "field": "STEOM-CCSD"},
+      "source21": {"context": "context2", "field": "CCSD"},
+      "source22": {"context": "context2", "field": "CCSD(T)(a)*"},
+      "source23": {"context": "context2", "field": "CCSDR(3)"},
+      "source24": {"context": "context2", "field": "CCSDT-3"},
+      "source25": {"context": "context2", "field": "CC3"},
+      "source26": {"context": "context2", "field": "CCSDT"},
+      "source27": {"context": "context2", "field": "SOS-ADC(2) [TM]"},
+      "source28": {"context": "context2", "field": "SOS-CC2"},
+      "source29": {"context": "context2", "field": "SCS-CC2"},
+      "source30": {"context": "context2", "field": "SOS-ADC(2) [QC]"},
+      "source31": {"context": "context2", "field": "ADC(2)"},
+      "source32": {"context": "context2", "field": "ADC(3)"},
+      "source33": {"context": "context2", "field": "ADC(2.5)"},
+      "source34": {"context": "context3", "cell": "C4", "original": 6.094, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source35": {"context": "context3", "cell": "D4", "original": 6.034, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source36": {"context": "context3", "cell": "E4", "original": 5.988, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source37": {"context": "context3", "cell": "F4", "original": 5.993, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source38": {"context": "context3", "cell": "G4", "original": 5.996, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source39": {"context": "context3", "cell": "H4", "original": 5.993, "method_header": "CC3/dAVQZ", "method_header_cell": "H3"},
+      "source40": {"context": "context3", "cell": "I4", "original": 5.977, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "I3"},
+      "source41": {"context": "context12", "cell": "J4", "original": 6.062, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "J3"},
+      "source42": {"context": "context12", "cell": "K4", "original": 6.003, "method_header": "CCSDT/AVDZ", "method_header_cell": "K3"},
+      "source43": {"context": "context12", "cell": "L4", "original": 5.96, "method_header": "CCSDT/AVTZ", "method_header_cell": "L3"},
+      "source44": {"context": "context13", "cell": "M4", "original": 6.071, "method_header": "CC4/6-31+G(d)", "method_header_cell": "M3"},
+      "source45": {"context": "context13", "cell": "N4", "original": 6.015, "method_header": "CC4/AVDZ", "method_header_cell": "N3"},
+      "source46": {"context": "context13", "cell": "O4", "original": 5.972, "method_header": "CC4/AVTZ", "method_header_cell": "O3"},
+      "source47": {"context": "context13", "cell": "P4", "original": 6.072, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "P3"},
+      "source48": {"context": "context13", "cell": "Q4", "original": 6.015, "method_header": "CCSDTQ/AVDZ", "method_header_cell": "Q3"},
+      "source49": {"context": "context14", "cell": "R4", "original": "6.00(3)", "method_header": "CIPSI/AVDZ", "method_header_cell": "R3"},
+      "source50": {"context": "context15", "cell": "C10", "original": 6.034, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source51": {"context": "context15", "cell": "D10", "original": 6.146, "method_header": "CC2", "method_header_cell": "D9"},
+      "source52": {"context": "context16", "cell": "E10", "original": 5.995, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source53": {"context": "context17", "cell": "F10", "original": 5.86, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source54": {"context": "context18", "cell": "G10", "original": 6.016, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source55": {"context": "context19", "cell": "H10", "original": 5.99, "method_header": "CCSD(T)(a)*", "method_header_cell": "H9"},
+      "source56": {"context": "context18", "cell": "I10", "original": 5.991, "method_header": "CCSDR(3)", "method_header_cell": "I9"},
+      "source57": {"context": "context19", "cell": "J10", "original": 5.996, "method_header": "CCSDT-3", "method_header_cell": "J9"},
+      "source58": {"context": "context20", "cell": "K10", "original": 5.988, "method_header": "CC3", "method_header_cell": "K9"},
+      "source59": {"context": "context21", "cell": "L10", "original": 5.96, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source60": {"context": "context15", "cell": "M10", "original": 5.989, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source61": {"context": "context15", "cell": "N10", "original": 6.185, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source62": {"context": "context15", "cell": "O10", "original": 6.172, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source63": {"context": "context16", "cell": "P10", "original": 5.775, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source64": {"context": "context16", "cell": "Q10", "original": 5.91, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source65": {"context": "context16", "cell": "R10", "original": 5.935, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source66": {"context": "context22", "cell": "S10", "original": 5.922499999999999, "method_header": "ADC(2.5)", "method_header_cell": "S9"},
+      "source67": {"context": "context3", "cell": "V4", "original": "f=0.0015", "method_header": "LR-CC3/AVTZ", "method_header_cell": "V3"},
+      "source68": {"context": "context7", "field": "TBE/AVTZ"},
+      "source69": {"context": "context7", "field": "TBE/AVQZ"},
+      "source70": {"context": "context23", "cell": "S5", "original": 5.611000000000001, "method_header": "TBE/AVTZ", "method_header_cell": "S3"},
+      "source71": {"context": "context23", "cell": "T5", "original": 5.622, "method_header": "TBE/AVQZ", "method_header_cell": "T3"},
+      "source72": {"context": "context7", "field": "CIS(D)"},
+      "source73": {"context": "context7", "field": "CC2"},
+      "source74": {"context": "context7", "field": "EOM-MP2"},
+      "source75": {"context": "context7", "field": "STEOM-CCSD"},
+      "source76": {"context": "context7", "field": "CCSD"},
+      "source77": {"context": "context7", "field": "CC3"},
+      "source78": {"context": "context7", "field": "CCSDT"},
+      "source79": {"context": "context7", "field": "SOS-ADC(2) [TM]"},
+      "source80": {"context": "context7", "field": "SOS-CC2"},
+      "source81": {"context": "context7", "field": "SCS-CC2"},
+      "source82": {"context": "context7", "field": "SOS-ADC(2) [QC]"},
+      "source83": {"context": "context7", "field": "ADC(2)"},
+      "source84": {"context": "context7", "field": "ADC(3)"},
+      "source85": {"context": "context7", "field": "ADC(2.5)"},
+      "source86": {"context": "context8", "cell": "C5", "original": 5.724, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source87": {"context": "context8", "cell": "D5", "original": 5.648, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source88": {"context": "context8", "cell": "E5", "original": 5.622, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source89": {"context": "context8", "cell": "F5", "original": 5.633, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source90": {"context": "context8", "cell": "G5", "original": 5.637, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source91": {"context": "context8", "cell": "H5", "original": 5.632, "method_header": "CC3/dAVQZ", "method_header_cell": "H3"},
+      "source92": {"context": "context8", "cell": "I5", "original": 5.616, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "I3"},
+      "source93": {"context": "context24", "cell": "J5", "original": 5.696, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "J3"},
+      "source94": {"context": "context24", "cell": "K5", "original": 5.621, "method_header": "CCSDT/AVDZ", "method_header_cell": "K3"},
+      "source95": {"context": "context24", "cell": "L5", "original": 5.596, "method_header": "CCSDT/AVTZ", "method_header_cell": "L3"},
+      "source96": {"context": "context25", "cell": "P5", "original": 5.711, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "P3"},
+      "source97": {"context": "context26", "cell": "R5", "original": "5.65(1)", "method_header": "CIPSI/AVDZ", "method_header_cell": "R3"},
+      "source98": {"context": "context27", "cell": "C11", "original": 5.634, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source99": {"context": "context27", "cell": "D11", "original": 5.71, "method_header": "CC2", "method_header_cell": "D9"},
+      "source100": {"context": "context28", "cell": "E11", "original": 5.596, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source101": {"context": "context29", "cell": "F11", "original": 5.5, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source102": {"context": "context30", "cell": "G11", "original": 5.597, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source103": {"context": "context31", "cell": "K11", "original": 5.622, "method_header": "CC3", "method_header_cell": "K9"},
+      "source104": {"context": "context32", "cell": "L11", "original": 5.596, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source105": {"context": "context27", "cell": "M11", "original": 5.674, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source106": {"context": "context27", "cell": "N11", "original": 5.849, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source107": {"context": "context27", "cell": "O11", "original": 5.802, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source108": {"context": "context28", "cell": "P11", "original": 5.484, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source109": {"context": "context28", "cell": "Q11", "original": 5.497, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source110": {"context": "context28", "cell": "R11", "original": 5.54, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source111": {"context": "context33", "cell": "S11", "original": 5.5184999999999995, "method_header": "ADC(2.5)", "method_header_cell": "S9"},
+      "source112": {"context": "context7", "field": "f [LR-CC3/AVTZ]"}
     }
-  ]
+  },
+  "source_schema": {"version": 2, "revision": 1}
 }

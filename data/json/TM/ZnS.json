@@ -1,11 +1,12 @@
 {
-  "schema_version": 2,
-  "schema_revision": 1,
+  "schema_version": 3,
+  "schema_revision": 0,
   "collection": "TM",
   "molecule_id": "ZnS",
   "reference_charge": 0,
   "name": "ZnS",
   "formula": "SZn",
+  "geometries": {"ZnS": {"species": "ZnS", "xyz": "geometries/xyz/ZnS.xyz", "texLine": 3872}},
   "states": [
     {
       "id": "gs",
@@ -14,89 +15,978 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": []
+      "properties": {},
+      "transitions": []
     },
     {
       "id": "ff6c999d9872fc3c7f83",
-      "label": "^1\\Pi",
+      "label": "¹Π",
       "multiplicity": 1,
       "character": null,
       "transition_type": "3p4s",
       "geometry_id": "ZnS",
       "charge": 0,
-      "source": {
-        "path": "data/json/TM/ZnS.json",
-        "state_id": "ff6c999d9872fc3c7f83",
-        "label": "^1Pi",
-        "occurrence": 1,
-        "metadata": {
-          "Molecule": "ZnS",
-          "State": "^1Pi",
-          "Spin": 1,
-          "Type": "3p4s",
-          "Method": "exFCI/AVTZ",
-          "Safe ? (~50 meV)": "Y"
-        }
-      },
-      "properties": [
-        {
-          "observable": "computational_symmetry",
-          "value": "B1, B2",
+      "spatial_symmetry": {"symbol": "Pi", "index": null, "inversion": null, "reflection": null, "primes": 0},
+      "symmetry_root": null,
+      "source_ref": "source1",
+      "label_latex": "^1\\Pi",
+      "properties": {
+        "computational_symmetry": {
           "unit": null,
-          "method": null,
-          "basis": null,
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P4",
-            "original": "B1, B2",
-            "method_header": "C2v sym",
-            "method_header_cell": "P3"
-          },
-          "point_group": "C2v"
+          "measurements": [{"value": "B1, B2", "method": null, "basis": null, "point_group": "C2v", "sources": [{"position": 0, "source": "source2"}]}]
         },
-        {
-          "observable": "orbital_assignment",
-          "value": "22=>24/21,22=>24,24/22,21=>24,24",
+        "orbital_assignment": {
           "unit": null,
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q4",
-            "original": "22=>24/21,22=>24,24/22,21=>24,24",
-            "method_header": "MO (CCSDT/ATZ)",
-            "method_header_cell": "Q3"
-          }
+          "measurements": [
+            {
+              "value": "22=>24/21,22=>24,24/22,21=>24,24",
+              "method": "CCSDT",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 1, "source": "source3"}]
+            }
+          ]
         }
-      ],
-      "spatial_symmetry": {
-        "symbol": "Pi",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 0
       },
-      "symmetry_root": null
+      "transitions": [
+        {
+          "id": "ff6c999d9872fc3c7f83",
+          "process": "vertical_excitation",
+          "geometry_id": "ZnS",
+          "orbital_character": {
+            "source_code": "3p4s",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["3p"], "final_orbitals": ["4s"]}]
+          },
+          "from": "gs",
+          "to": "ff6c999d9872fc3c7f83",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 0.8140000000000001,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "exFCI/AVTZ",
+                "safe": true,
+                "printed_value": "0.814",
+                "sources": [{"position": 0, "source": "source19"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 0.802,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.802",
+                "sources": [{"position": 0, "source": "source20"}, {"position": 8, "source": "source28"}]
+              },
+              {
+                "value": 0.787,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.787",
+                "sources": [{"position": 1, "source": "source21"}, {"position": 10, "source": "source30"}]
+              },
+              {
+                "value": 0.801,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.801",
+                "sources": [{"position": 2, "source": "source22"}, {"position": 12, "source": "source32"}]
+              },
+              {
+                "value": 0.774,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.774",
+                "sources": [{"position": 3, "source": "source23"}, {"position": 15, "source": "source35"}]
+              },
+              {
+                "value": 0.72,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.720",
+                "sources": [{"position": 4, "source": "source24"}]
+              },
+              {
+                "value": 0.714,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.714",
+                "sources": [{"position": 5, "source": "source25"}]
+              },
+              {
+                "value": 0.724,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.724",
+                "sources": [{"position": 6, "source": "source26"}]
+              },
+              {
+                "value": 0.769,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.769",
+                "sources": [{"position": 7, "source": "source27"}]
+              },
+              {
+                "value": 0.755,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.755",
+                "sources": [{"position": 9, "source": "source29"}]
+              },
+              {
+                "value": 0.778,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.778",
+                "sources": [{"position": 11, "source": "source31"}]
+              },
+              {
+                "value": 0.774,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.774",
+                "sources": [{"position": 13, "source": "source33"}]
+              },
+              {
+                "value": 0.735,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.735",
+                "sources": [{"position": 14, "source": "source34"}]
+              },
+              {
+                "value": 0.701,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.701",
+                "sources": [{"position": 16, "source": "source36"}]
+              },
+              {
+                "value": 0.724,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.724",
+                "sources": [{"position": 17, "source": "source37"}]
+              },
+              {
+                "value": 0.816,
+                "method": "exFCI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.003,
+                "printed_value": "0.816",
+                "sources": [{"position": 18, "source": "source38"}]
+              },
+              {
+                "value": 0.814,
+                "method": "exFCI",
+                "basis": "aug-cc-pVTZ",
+                "uncertainty": 0.014,
+                "printed_value": "0.814",
+                "sources": [{"position": 19, "source": "source39"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
     },
     {
       "id": "a4149745e74676f3a39d",
-      "label": "^1\\Sigma^+",
+      "label": "¹Σ⁺",
       "multiplicity": 1,
       "character": null,
       "transition_type": "si4s",
       "geometry_id": "ZnS",
       "charge": 0,
-      "source": {
+      "spatial_symmetry": {"symbol": "Sigma", "index": null, "inversion": null, "reflection": "+", "primes": 0},
+      "symmetry_root": null,
+      "source_ref": "source4",
+      "label_latex": "^1\\Sigma^+",
+      "properties": {
+        "computational_symmetry": {
+          "unit": null,
+          "measurements": [{"value": "A1", "method": null, "basis": null, "point_group": "C2v", "sources": [{"position": 0, "source": "source5"}]}]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "21=>24/21,21=>24,24", "method": "CCSDT", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source6"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "a4149745e74676f3a39d",
+          "process": "vertical_excitation",
+          "geometry_id": "ZnS",
+          "orbital_character": {
+            "source_code": "si4s",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["sigma"], "final_orbitals": ["4s"]}]
+          },
+          "from": "gs",
+          "to": "a4149745e74676f3a39d",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 3.641,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
+                "safe": false,
+                "printed_value": "3.641",
+                "sources": [{"position": 0, "source": "source40"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 3.651,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.651",
+                "sources": [{"position": 0, "source": "source41"}, {"position": 8, "source": "source49"}]
+              },
+              {
+                "value": 3.642,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.642",
+                "sources": [{"position": 1, "source": "source42"}, {"position": 10, "source": "source51"}]
+              },
+              {
+                "value": 3.649,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.649",
+                "sources": [{"position": 2, "source": "source43"}, {"position": 12, "source": "source53"}]
+              },
+              {
+                "value": 3.9779999999999998,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.978",
+                "sources": [{"position": 3, "source": "source44"}]
+              },
+              {
+                "value": 3.856,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.856",
+                "sources": [{"position": 4, "source": "source45"}]
+              },
+              {
+                "value": 3.973,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.973",
+                "sources": [{"position": 5, "source": "source46"}]
+              },
+              {
+                "value": 3.915,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.915",
+                "sources": [{"position": 6, "source": "source47"}]
+              },
+              {
+                "value": 3.626,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.626",
+                "sources": [{"position": 7, "source": "source48"}]
+              },
+              {
+                "value": 3.616,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.616",
+                "sources": [{"position": 9, "source": "source50"}]
+              },
+              {
+                "value": 3.63,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.630",
+                "sources": [{"position": 11, "source": "source52"}]
+              },
+              {
+                "value": 3.622,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.622",
+                "sources": [{"position": 13, "source": "source54"}]
+              },
+              {
+                "value": 3.974,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.974",
+                "sources": [{"position": 14, "source": "source55"}]
+              },
+              {
+                "value": 3.978,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.978",
+                "sources": [{"position": 15, "source": "source56"}]
+              },
+              {
+                "value": 3.911,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.911",
+                "sources": [{"position": 16, "source": "source57"}]
+              },
+              {
+                "value": 3.915,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.915",
+                "sources": [{"position": 17, "source": "source58"}]
+              },
+              {
+                "value": 3.673,
+                "method": "exFCI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.051,
+                "printed_value": "3.673",
+                "sources": [{"position": 18, "source": "source59"}]
+              },
+              {
+                "value": 3.867,
+                "method": "exFCI",
+                "basis": "aug-cc-pVTZ",
+                "uncertainty": 0.116,
+                "printed_value": "3.867",
+                "sources": [{"position": 19, "source": "source60"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "id": "a40219028e12d258f765",
+      "label": "¹Δ",
+      "multiplicity": 1,
+      "character": null,
+      "transition_type": "3p4s",
+      "geometry_id": "ZnS",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "Delta", "index": null, "inversion": null, "reflection": null, "primes": 0},
+      "symmetry_root": null,
+      "source_ref": "source7",
+      "label_latex": "^1\\Delta",
+      "properties": {
+        "computational_symmetry": {
+          "unit": null,
+          "measurements": [{"value": "A1,A2", "method": null, "basis": null, "point_group": "C2v", "sources": [{"position": 0, "source": "source8"}]}]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": "23=>30/22=>29/22=>26/23=>25 & sym.",
+              "method": "CCSDT",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 1, "source": "source9"}]
+            }
+          ]
+        }
+      },
+      "transitions": [
+        {
+          "id": "a40219028e12d258f765",
+          "process": "vertical_excitation",
+          "geometry_id": "ZnS",
+          "orbital_character": {
+            "source_code": "3p4s",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["3p"], "final_orbitals": ["4s"]}]
+          },
+          "from": "gs",
+          "to": "a40219028e12d258f765",
+          "position": 2,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 4.229,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
+                "safe": true,
+                "printed_value": "4.229",
+                "sources": [{"position": 0, "source": "source61"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 4.225,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.225",
+                "sources": [{"position": 0, "source": "source62"}, {"position": 8, "source": "source70"}]
+              },
+              {
+                "value": 4.204,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.204",
+                "sources": [{"position": 1, "source": "source63"}, {"position": 10, "source": "source72"}]
+              },
+              {
+                "value": 4.242,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.242",
+                "sources": [{"position": 2, "source": "source64"}, {"position": 12, "source": "source74"}]
+              },
+              {
+                "value": 4.231,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.231",
+                "sources": [{"position": 3, "source": "source65"}, {"position": 15, "source": "source77"}]
+              },
+              {
+                "value": 4.046,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.046",
+                "sources": [{"position": 4, "source": "source66"}]
+              },
+              {
+                "value": 4.209,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.209",
+                "sources": [{"position": 5, "source": "source67"}]
+              },
+              {
+                "value": 4.216,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.216",
+                "sources": [{"position": 6, "source": "source68"}]
+              },
+              {
+                "value": 4.181,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.181",
+                "sources": [{"position": 7, "source": "source69"}]
+              },
+              {
+                "value": 4.162,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.162",
+                "sources": [{"position": 9, "source": "source71"}]
+              },
+              {
+                "value": 4.213,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.213",
+                "sources": [{"position": 11, "source": "source73"}]
+              },
+              {
+                "value": 4.2,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.200",
+                "sources": [{"position": 13, "source": "source75"}]
+              },
+              {
+                "value": 4.198,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.198",
+                "sources": [{"position": 14, "source": "source76"}]
+              },
+              {
+                "value": 4.191,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.191",
+                "sources": [{"position": 16, "source": "source78"}]
+              },
+              {
+                "value": 4.216,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.216",
+                "sources": [{"position": 17, "source": "source79"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "id": "9c3a9841b1a21d71b1d5",
+      "label": "¹Σ⁻",
+      "multiplicity": 1,
+      "character": null,
+      "transition_type": "3p4s",
+      "geometry_id": "ZnS",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "Sigma", "index": null, "inversion": null, "reflection": "-", "primes": 0},
+      "symmetry_root": null,
+      "source_ref": "source10",
+      "label_latex": "^1\\Sigma^-",
+      "properties": {
+        "computational_symmetry": {
+          "unit": null,
+          "measurements": [{"value": "A2", "method": null, "basis": null, "point_group": "C2v", "sources": [{"position": 0, "source": "source11"}]}]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": "23=>29/22=>30/23=>26/22=>25",
+              "method": "CCSDT",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 1, "source": "source12"}]
+            }
+          ]
+        }
+      },
+      "transitions": [
+        {
+          "id": "9c3a9841b1a21d71b1d5",
+          "process": "vertical_excitation",
+          "geometry_id": "ZnS",
+          "orbital_character": {
+            "source_code": "3p4s",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["3p"], "final_orbitals": ["4s"]}]
+          },
+          "from": "gs",
+          "to": "9c3a9841b1a21d71b1d5",
+          "position": 3,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 4.282,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
+                "safe": true,
+                "printed_value": "4.282",
+                "sources": [{"position": 0, "source": "source80"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 4.252,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.252",
+                "sources": [{"position": 0, "source": "source81"}, {"position": 8, "source": "source89"}]
+              },
+              {
+                "value": 4.238,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.238",
+                "sources": [{"position": 1, "source": "source82"}, {"position": 10, "source": "source91"}]
+              },
+              {
+                "value": 4.294,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.294",
+                "sources": [{"position": 2, "source": "source83"}, {"position": 12, "source": "source93"}]
+              },
+              {
+                "value": 4.335,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.335",
+                "sources": [{"position": 3, "source": "source84"}, {"position": 15, "source": "source96"}]
+              },
+              {
+                "value": 4.079,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.079",
+                "sources": [{"position": 4, "source": "source85"}]
+              },
+              {
+                "value": 4.302,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.302",
+                "sources": [{"position": 5, "source": "source86"}]
+              },
+              {
+                "value": 4.258,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.258",
+                "sources": [{"position": 6, "source": "source87"}]
+              },
+              {
+                "value": 4.225,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.225",
+                "sources": [{"position": 7, "source": "source88"}]
+              },
+              {
+                "value": 4.213,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.213",
+                "sources": [{"position": 9, "source": "source90"}]
+              },
+              {
+                "value": 4.279,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.279",
+                "sources": [{"position": 11, "source": "source92"}]
+              },
+              {
+                "value": 4.267,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.267",
+                "sources": [{"position": 13, "source": "source94"}]
+              },
+              {
+                "value": 4.315,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.315",
+                "sources": [{"position": 14, "source": "source95"}]
+              },
+              {
+                "value": 4.252,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.252",
+                "sources": [{"position": 16, "source": "source97"}]
+              },
+              {
+                "value": 4.258,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.258",
+                "sources": [{"position": 17, "source": "source98"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "id": "3dffc23d1cc7dcd0614f",
+      "label": "³Π",
+      "multiplicity": 3,
+      "character": null,
+      "transition_type": "3p4s",
+      "geometry_id": "ZnS",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "Pi", "index": null, "inversion": null, "reflection": null, "primes": 0},
+      "symmetry_root": null,
+      "source_ref": "source13",
+      "label_latex": "^3\\Pi",
+      "properties": {
+        "computational_symmetry": {
+          "unit": null,
+          "measurements": [{"value": "B1, B2", "method": null, "basis": null, "point_group": "C2v", "sources": [{"position": 0, "source": "source14"}]}]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "22=>24 & sym", "method": "CCSDT", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source15"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "3dffc23d1cc7dcd0614f",
+          "process": "vertical_excitation",
+          "geometry_id": "ZnS",
+          "orbital_character": {
+            "source_code": "3p4s",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["3p"], "final_orbitals": ["4s"]}]
+          },
+          "from": "gs",
+          "to": "3dffc23d1cc7dcd0614f",
+          "position": 4,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 0.546,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDT/AVTZ",
+                "safe": false,
+                "printed_value": "0.546",
+                "sources": [{"position": 0, "source": "source99"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 0.5650000000000001,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.565",
+                "sources": [{"position": 0, "source": "source100"}]
+              },
+              {
+                "value": 0.546,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.546",
+                "sources": [{"position": 1, "source": "source101"}, {"position": 9, "source": "source109"}]
+              },
+              {
+                "value": 0.5730000000000001,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.573",
+                "sources": [{"position": 2, "source": "source102"}]
+              },
+              {
+                "value": 0.521,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.521",
+                "sources": [{"position": 3, "source": "source103"}]
+              },
+              {
+                "value": 0.515,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.515",
+                "sources": [{"position": 4, "source": "source104"}]
+              },
+              {
+                "value": 0.524,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.524",
+                "sources": [{"position": 5, "source": "source105"}]
+              },
+              {
+                "value": 0.52,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.520",
+                "sources": [{"position": 6, "source": "source106"}]
+              },
+              {
+                "value": 0.565,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.565",
+                "sources": [{"position": 7, "source": "source107"}]
+              },
+              {
+                "value": 0.503,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.503",
+                "sources": [{"position": 8, "source": "source108"}]
+              },
+              {
+                "value": 0.528,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.528",
+                "sources": [{"position": 10, "source": "source110"}]
+              },
+              {
+                "value": 0.573,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.573",
+                "sources": [{"position": 11, "source": "source111"}]
+              },
+              {
+                "value": 0.496,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "0.496",
+                "sources": [{"position": 12, "source": "source112"}]
+              },
+              {
+                "value": 0.524,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "0.524",
+                "sources": [{"position": 13, "source": "source113"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    },
+    {
+      "id": "80496c86d0093a75ec0e",
+      "label": "³Σ⁺",
+      "multiplicity": 3,
+      "character": null,
+      "transition_type": "si4s",
+      "geometry_id": "ZnS",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "Sigma", "index": null, "inversion": null, "reflection": "+", "primes": 0},
+      "symmetry_root": null,
+      "source_ref": "source16",
+      "label_latex": "^3\\Sigma^+",
+      "properties": {
+        "computational_symmetry": {
+          "unit": null,
+          "measurements": [{"value": "A1", "method": null, "basis": null, "point_group": "C2v", "sources": [{"position": 0, "source": "source17"}]}]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "21=>24", "method": "CCSDT", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source18"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "80496c86d0093a75ec0e",
+          "process": "vertical_excitation",
+          "geometry_id": "ZnS",
+          "orbital_character": {
+            "source_code": "si4s",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["sigma"], "final_orbitals": ["4s"]}]
+          },
+          "from": "gs",
+          "to": "80496c86d0093a75ec0e",
+          "position": 5,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 2.306,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDT/AVTZ",
+                "safe": false,
+                "printed_value": "2.306",
+                "sources": [{"position": 0, "source": "source114"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 2.351,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.351",
+                "sources": [{"position": 0, "source": "source115"}, {"position": 7, "source": "source122"}]
+              },
+              {
+                "value": 2.306,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.306",
+                "sources": [{"position": 1, "source": "source116"}, {"position": 9, "source": "source124"}]
+              },
+              {
+                "value": 2.314,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.314",
+                "sources": [{"position": 2, "source": "source117"}, {"position": 11, "source": "source126"}]
+              },
+              {
+                "value": 2.249,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.249",
+                "sources": [{"position": 3, "source": "source118"}]
+              },
+              {
+                "value": 2.314,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.314",
+                "sources": [{"position": 4, "source": "source119"}]
+              },
+              {
+                "value": 2.306,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.306",
+                "sources": [{"position": 5, "source": "source120"}]
+              },
+              {
+                "value": 2.343,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.343",
+                "sources": [{"position": 6, "source": "source121"}]
+              },
+              {
+                "value": 2.302,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.302",
+                "sources": [{"position": 8, "source": "source123"}]
+              },
+              {
+                "value": 2.311,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.311",
+                "sources": [{"position": 10, "source": "source125"}]
+              },
+              {
+                "value": 2.304,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "2.304",
+                "sources": [{"position": 12, "source": "source127"}]
+              },
+              {
+                "value": 2.306,
+                "method": "NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "2.306",
+                "sources": [{"position": 13, "source": "source128"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {
+        "path": "data/json/TM/ZnS.json",
+        "state_id": "ff6c999d9872fc3c7f83",
+        "label": "^1Pi",
+        "occurrence": 1,
+        "metadata": {"Molecule": "ZnS", "State": "^1Pi", "Spin": 1, "Type": "3p4s", "Method": "exFCI/AVTZ", "Safe ? (~50 meV)": "Y"}
+      },
+      "context2": {"path": "data/xlsx/QUEST-TM.xlsx", "sheet": "ZnS", "row": 4, "label": "Pi (3p-4s)", "multiplicity": 1, "fluorescence": false},
+      "context3": {
         "path": "data/json/TM/ZnS.json",
         "state_id": "a4149745e74676f3a39d",
         "label": "^1Sigma^+",
@@ -110,65 +1000,8 @@
           "Safe ? (~50 meV)": "N"
         }
       },
-      "properties": [
-        {
-          "observable": "computational_symmetry",
-          "value": "A1",
-          "unit": null,
-          "method": null,
-          "basis": null,
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P5",
-            "original": "A1",
-            "method_header": "C2v sym",
-            "method_header_cell": "P3"
-          },
-          "point_group": "C2v"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "21=>24/21,21=>24,24",
-          "unit": null,
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q5",
-            "original": "21=>24/21,21=>24,24",
-            "method_header": "MO (CCSDT/ATZ)",
-            "method_header_cell": "Q3"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "Sigma",
-        "index": null,
-        "inversion": null,
-        "reflection": "+",
-        "primes": 0
-      },
-      "symmetry_root": null
-    },
-    {
-      "id": "a40219028e12d258f765",
-      "label": "^1\\Delta",
-      "multiplicity": 1,
-      "character": null,
-      "transition_type": "3p4s",
-      "geometry_id": "ZnS",
-      "charge": 0,
-      "source": {
+      "context4": {"path": "data/xlsx/QUEST-TM.xlsx", "sheet": "ZnS", "row": 5, "label": "Sigma^+ (sigma-4s)", "multiplicity": 1, "fluorescence": false},
+      "context5": {
         "path": "data/json/TM/ZnS.json",
         "state_id": "a40219028e12d258f765",
         "label": "^1Delta",
@@ -182,65 +1015,8 @@
           "Safe ? (~50 meV)": "Y"
         }
       },
-      "properties": [
-        {
-          "observable": "computational_symmetry",
-          "value": "A1,A2",
-          "unit": null,
-          "method": null,
-          "basis": null,
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P6",
-            "original": "A1,A2",
-            "method_header": "C2v sym",
-            "method_header_cell": "P3"
-          },
-          "point_group": "C2v"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "23=>30/22=>29/22=>26/23=>25 & sym.",
-          "unit": null,
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q6",
-            "original": "23=>30/22=>29/22=>26/23=>25 & sym.",
-            "method_header": "MO (CCSDT/ATZ)",
-            "method_header_cell": "Q3"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "Delta",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 0
-      },
-      "symmetry_root": null
-    },
-    {
-      "id": "9c3a9841b1a21d71b1d5",
-      "label": "^1\\Sigma^-",
-      "multiplicity": 1,
-      "character": null,
-      "transition_type": "3p4s",
-      "geometry_id": "ZnS",
-      "charge": 0,
-      "source": {
+      "context6": {"path": "data/xlsx/QUEST-TM.xlsx", "sheet": "ZnS", "row": 6, "label": "Delta (3p-4p)", "multiplicity": 1, "fluorescence": false},
+      "context7": {
         "path": "data/json/TM/ZnS.json",
         "state_id": "9c3a9841b1a21d71b1d5",
         "label": "^1Sigma^-",
@@ -254,2321 +1030,400 @@
           "Safe ? (~50 meV)": "Y"
         }
       },
-      "properties": [
-        {
-          "observable": "computational_symmetry",
-          "value": "A2",
-          "unit": null,
-          "method": null,
-          "basis": null,
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P7",
-            "original": "A2",
-            "method_header": "C2v sym",
-            "method_header_cell": "P3"
-          },
-          "point_group": "C2v"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "23=>29/22=>30/23=>26/22=>25",
-          "unit": null,
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q7",
-            "original": "23=>29/22=>30/23=>26/22=>25",
-            "method_header": "MO (CCSDT/ATZ)",
-            "method_header_cell": "Q3"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "Sigma",
-        "index": null,
-        "inversion": null,
-        "reflection": "-",
-        "primes": 0
-      },
-      "symmetry_root": null
-    },
-    {
-      "id": "3dffc23d1cc7dcd0614f",
-      "label": "^3\\Pi",
-      "multiplicity": 3,
-      "character": null,
-      "transition_type": "3p4s",
-      "geometry_id": "ZnS",
-      "charge": 0,
-      "source": {
+      "context8": {"path": "data/xlsx/QUEST-TM.xlsx", "sheet": "ZnS", "row": 7, "label": "Sigma^- (3p-4p)", "multiplicity": 1, "fluorescence": false},
+      "context9": {
         "path": "data/json/TM/ZnS.json",
         "state_id": "3dffc23d1cc7dcd0614f",
         "label": "^3Pi",
         "occurrence": 1,
-        "metadata": {
-          "Molecule": "ZnS",
-          "State": "^3Pi",
-          "Spin": 3,
-          "Type": "3p4s",
-          "Method": "CCSDT/AVTZ",
-          "Safe ? (~50 meV)": "N"
-        }
+        "metadata": {"Molecule": "ZnS", "State": "^3Pi", "Spin": 3, "Type": "3p4s", "Method": "CCSDT/AVTZ", "Safe ? (~50 meV)": "N"}
       },
-      "properties": [
-        {
-          "observable": "computational_symmetry",
-          "value": "B1, B2",
-          "unit": null,
-          "method": null,
-          "basis": null,
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "P8",
-            "original": "B1, B2",
-            "method_header": "C2v sym",
-            "method_header_cell": "P3"
-          },
-          "point_group": "C2v"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "22=>24 & sym",
-          "unit": null,
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "Q8",
-            "original": "22=>24 & sym",
-            "method_header": "MO (CCSDT/ATZ)",
-            "method_header_cell": "Q3"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "Pi",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 0
-      },
-      "symmetry_root": null
-    },
-    {
-      "id": "80496c86d0093a75ec0e",
-      "label": "^3\\Sigma^+",
-      "multiplicity": 3,
-      "character": null,
-      "transition_type": "si4s",
-      "geometry_id": "ZnS",
-      "charge": 0,
-      "source": {
+      "context10": {"path": "data/xlsx/QUEST-TM.xlsx", "sheet": "ZnS", "row": 8, "label": "Pi (3p-4s)", "multiplicity": 3, "fluorescence": false},
+      "context11": {
         "path": "data/json/TM/ZnS.json",
         "state_id": "80496c86d0093a75ec0e",
         "label": "^3Sigma^+",
         "occurrence": 1,
-        "metadata": {
-          "Molecule": "ZnS",
-          "State": "^3Sigma^+",
-          "Spin": 3,
-          "Type": "si4s",
-          "Method": "CCSDT/AVTZ",
-          "Safe ? (~50 meV)": "N"
-        }
+        "metadata": {"Molecule": "ZnS", "State": "^3Sigma^+", "Spin": 3, "Type": "si4s", "Method": "CCSDT/AVTZ", "Safe ? (~50 meV)": "N"}
       },
-      "properties": [
-        {
-          "observable": "computational_symmetry",
-          "value": "A1",
-          "unit": null,
-          "method": null,
-          "basis": null,
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "P9",
-            "original": "A1",
-            "method_header": "C2v sym",
-            "method_header_cell": "P3"
-          },
-          "point_group": "C2v"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "21=>24",
-          "unit": null,
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "Q9",
-            "original": "21=>24",
-            "method_header": "MO (CCSDT/ATZ)",
-            "method_header_cell": "Q3"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "Sigma",
-        "index": null,
-        "inversion": null,
-        "reflection": "+",
-        "primes": 0
+      "context12": {"path": "data/xlsx/QUEST-TM.xlsx", "sheet": "ZnS", "row": 9, "label": "Sigma^+ (sigma-4s)", "multiplicity": 3, "fluorescence": false},
+      "context13": {"path": "data/json/TM/ZnS.json", "state_id": "ff6c999d9872fc3c7f83"},
+      "context14": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 4,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/Psi4"
       },
-      "symmetry_root": null
+      "context15": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 4,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context16": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 4,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context17": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 4,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MolPro"
+      },
+      "context18": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 4,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context19": {"path": "data/json/TM/ZnS.json", "state_id": "a4149745e74676f3a39d"},
+      "context20": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 5,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/Psi4"
+      },
+      "context21": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 5,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context22": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 5,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context23": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 5,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MolPro"
+      },
+      "context24": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 5,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context25": {"path": "data/json/TM/ZnS.json", "state_id": "a40219028e12d258f765"},
+      "context26": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 6,
+        "label": "Delta (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/Psi4"
+      },
+      "context27": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 6,
+        "label": "Delta (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context28": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 6,
+        "label": "Delta (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context29": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 6,
+        "label": "Delta (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MolPro"
+      },
+      "context30": {"path": "data/json/TM/ZnS.json", "state_id": "9c3a9841b1a21d71b1d5"},
+      "context31": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 7,
+        "label": "Sigma^- (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/Psi4"
+      },
+      "context32": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 7,
+        "label": "Sigma^- (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context33": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 7,
+        "label": "Sigma^- (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context34": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 7,
+        "label": "Sigma^- (3p-4p)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MolPro"
+      },
+      "context35": {"path": "data/json/TM/ZnS.json", "state_id": "3dffc23d1cc7dcd0614f"},
+      "context36": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 8,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour/Psi4"
+      },
+      "context37": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 8,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context38": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 8,
+        "label": "Pi (3p-4s)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "MolPro"
+      },
+      "context39": {"path": "data/json/TM/ZnS.json", "state_id": "80496c86d0093a75ec0e"},
+      "context40": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 9,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour/Psi4"
+      },
+      "context41": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 9,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context42": {
+        "path": "data/xlsx/QUEST-TM.xlsx",
+        "sheet": "ZnS",
+        "row": 9,
+        "label": "Sigma^+ (sigma-4s)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "MolPro"
+      }
+    },
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "cell": "P4", "original": "B1, B2", "method_header": "C2v sym", "method_header_cell": "P3"},
+      "source3": {
+        "context": "context2",
+        "cell": "Q4",
+        "original": "22=>24/21,22=>24,24/22,21=>24,24",
+        "method_header": "MO (CCSDT/ATZ)",
+        "method_header_cell": "Q3"
+      },
+      "source4": {"context": "context3"},
+      "source5": {"context": "context4", "cell": "P5", "original": "A1", "method_header": "C2v sym", "method_header_cell": "P3"},
+      "source6": {
+        "context": "context4",
+        "cell": "Q5",
+        "original": "21=>24/21,21=>24,24",
+        "method_header": "MO (CCSDT/ATZ)",
+        "method_header_cell": "Q3"
+      },
+      "source7": {"context": "context5"},
+      "source8": {"context": "context6", "cell": "P6", "original": "A1,A2", "method_header": "C2v sym", "method_header_cell": "P3"},
+      "source9": {
+        "context": "context6",
+        "cell": "Q6",
+        "original": "23=>30/22=>29/22=>26/23=>25 & sym.",
+        "method_header": "MO (CCSDT/ATZ)",
+        "method_header_cell": "Q3"
+      },
+      "source10": {"context": "context7"},
+      "source11": {"context": "context8", "cell": "P7", "original": "A2", "method_header": "C2v sym", "method_header_cell": "P3"},
+      "source12": {
+        "context": "context8",
+        "cell": "Q7",
+        "original": "23=>29/22=>30/23=>26/22=>25",
+        "method_header": "MO (CCSDT/ATZ)",
+        "method_header_cell": "Q3"
+      },
+      "source13": {"context": "context9"},
+      "source14": {"context": "context10", "cell": "P8", "original": "B1, B2", "method_header": "C2v sym", "method_header_cell": "P3"},
+      "source15": {"context": "context10", "cell": "Q8", "original": "22=>24 & sym", "method_header": "MO (CCSDT/ATZ)", "method_header_cell": "Q3"},
+      "source16": {"context": "context11"},
+      "source17": {"context": "context12", "cell": "P9", "original": "A1", "method_header": "C2v sym", "method_header_cell": "P3"},
+      "source18": {"context": "context12", "cell": "Q9", "original": "21=>24", "method_header": "MO (CCSDT/ATZ)", "method_header_cell": "Q3"},
+      "source19": {"context": "context13", "field": "TBE/AVTZ"},
+      "source20": {"context": "context13", "field": "CC3"},
+      "source21": {"context": "context13", "field": "CCSDT"},
+      "source22": {"context": "context13", "field": "CC4"},
+      "source23": {"context": "context13", "field": "CASPT2"},
+      "source24": {"context": "context13", "field": "CASPT2 (No IPEA)"},
+      "source25": {"context": "context13", "field": "SC-NEVPT2"},
+      "source26": {"context": "context13", "field": "PC-NEVPT2"},
+      "source27": {"context": "context14", "cell": "C4", "original": 0.769, "method_header": "CC3/AVDZ", "method_header_cell": "C3"},
+      "source28": {"context": "context14", "cell": "D4", "original": 0.802, "method_header": "CC3/AVTZ", "method_header_cell": "D3"},
+      "source29": {"context": "context15", "cell": "E4", "original": 0.755, "method_header": "CCSDT/AVDZ", "method_header_cell": "E3"},
+      "source30": {"context": "context15", "cell": "F4", "original": 0.787, "method_header": "CCSDT/AVTZ", "method_header_cell": "F3"},
+      "source31": {"context": "context16", "cell": "G4", "original": 0.778, "method_header": "CC4/AVDZ", "method_header_cell": "G3"},
+      "source32": {"context": "context16", "cell": "H4", "original": 0.801, "method_header": "CC4/AVTZ", "method_header_cell": "H3"},
+      "source33": {"context": "context15", "cell": "I4", "original": 0.774, "method_header": "CCSDTQ/AVDZ", "method_header_cell": "I3"},
+      "source34": {"context": "context17", "cell": "J4", "original": 0.735, "method_header": "CASPT2/AVDZ", "method_header_cell": "J3"},
+      "source35": {"context": "context17", "cell": "K4", "original": 0.774, "method_header": "CASPT2/AVTZ", "method_header_cell": "K3"},
+      "source36": {"context": "context17", "cell": "L4", "original": 0.701, "method_header": "NEVPT2/AVDZ", "method_header_cell": "L3"},
+      "source37": {"context": "context17", "cell": "M4", "original": 0.724, "method_header": "NEVPT2/AVTZ", "method_header_cell": "M3"},
+      "source38": {"context": "context18", "cell": "N4", "original": "0.816(3)", "method_header": "exFCI/AVDZ", "method_header_cell": "N3"},
+      "source39": {"context": "context18", "cell": "O4", "original": "0.814(14)", "method_header": "exFCI/AVTZ", "method_header_cell": "O3"},
+      "source40": {"context": "context19", "field": "TBE/AVTZ"},
+      "source41": {"context": "context19", "field": "CC3"},
+      "source42": {"context": "context19", "field": "CCSDT"},
+      "source43": {"context": "context19", "field": "CC4"},
+      "source44": {"context": "context19", "field": "CASPT2"},
+      "source45": {"context": "context19", "field": "CASPT2 (No IPEA)"},
+      "source46": {"context": "context19", "field": "SC-NEVPT2"},
+      "source47": {"context": "context19", "field": "PC-NEVPT2"},
+      "source48": {"context": "context20", "cell": "C5", "original": 3.626, "method_header": "CC3/AVDZ", "method_header_cell": "C3"},
+      "source49": {"context": "context20", "cell": "D5", "original": 3.651, "method_header": "CC3/AVTZ", "method_header_cell": "D3"},
+      "source50": {"context": "context21", "cell": "E5", "original": 3.616, "method_header": "CCSDT/AVDZ", "method_header_cell": "E3"},
+      "source51": {"context": "context21", "cell": "F5", "original": 3.642, "method_header": "CCSDT/AVTZ", "method_header_cell": "F3"},
+      "source52": {"context": "context22", "cell": "G5", "original": 3.63, "method_header": "CC4/AVDZ", "method_header_cell": "G3"},
+      "source53": {"context": "context22", "cell": "H5", "original": 3.649, "method_header": "CC4/AVTZ", "method_header_cell": "H3"},
+      "source54": {"context": "context21", "cell": "I5", "original": 3.622, "method_header": "CCSDTQ/AVDZ", "method_header_cell": "I3"},
+      "source55": {"context": "context23", "cell": "J5", "original": 3.974, "method_header": "CASPT2/AVDZ", "method_header_cell": "J3"},
+      "source56": {"context": "context23", "cell": "K5", "original": 3.978, "method_header": "CASPT2/AVTZ", "method_header_cell": "K3"},
+      "source57": {"context": "context23", "cell": "L5", "original": 3.911, "method_header": "NEVPT2/AVDZ", "method_header_cell": "L3"},
+      "source58": {"context": "context23", "cell": "M5", "original": 3.915, "method_header": "NEVPT2/AVTZ", "method_header_cell": "M3"},
+      "source59": {"context": "context24", "cell": "N5", "original": "3.673(51)", "method_header": "exFCI/AVDZ", "method_header_cell": "N3"},
+      "source60": {"context": "context24", "cell": "O5", "original": "3.867(116)", "method_header": "exFCI/AVTZ", "method_header_cell": "O3"},
+      "source61": {"context": "context25", "field": "TBE/AVTZ"},
+      "source62": {"context": "context25", "field": "CC3"},
+      "source63": {"context": "context25", "field": "CCSDT"},
+      "source64": {"context": "context25", "field": "CC4"},
+      "source65": {"context": "context25", "field": "CASPT2"},
+      "source66": {"context": "context25", "field": "CASPT2 (No IPEA)"},
+      "source67": {"context": "context25", "field": "SC-NEVPT2"},
+      "source68": {"context": "context25", "field": "PC-NEVPT2"},
+      "source69": {"context": "context26", "cell": "C6", "original": 4.181, "method_header": "CC3/AVDZ", "method_header_cell": "C3"},
+      "source70": {"context": "context26", "cell": "D6", "original": 4.225, "method_header": "CC3/AVTZ", "method_header_cell": "D3"},
+      "source71": {"context": "context27", "cell": "E6", "original": 4.162, "method_header": "CCSDT/AVDZ", "method_header_cell": "E3"},
+      "source72": {"context": "context27", "cell": "F6", "original": 4.204, "method_header": "CCSDT/AVTZ", "method_header_cell": "F3"},
+      "source73": {"context": "context28", "cell": "G6", "original": 4.213, "method_header": "CC4/AVDZ", "method_header_cell": "G3"},
+      "source74": {"context": "context28", "cell": "H6", "original": 4.242, "method_header": "CC4/AVTZ", "method_header_cell": "H3"},
+      "source75": {"context": "context27", "cell": "I6", "original": 4.2, "method_header": "CCSDTQ/AVDZ", "method_header_cell": "I3"},
+      "source76": {"context": "context29", "cell": "J6", "original": 4.198, "method_header": "CASPT2/AVDZ", "method_header_cell": "J3"},
+      "source77": {"context": "context29", "cell": "K6", "original": 4.231, "method_header": "CASPT2/AVTZ", "method_header_cell": "K3"},
+      "source78": {"context": "context29", "cell": "L6", "original": 4.191, "method_header": "NEVPT2/AVDZ", "method_header_cell": "L3"},
+      "source79": {"context": "context29", "cell": "M6", "original": 4.216, "method_header": "NEVPT2/AVTZ", "method_header_cell": "M3"},
+      "source80": {"context": "context30", "field": "TBE/AVTZ"},
+      "source81": {"context": "context30", "field": "CC3"},
+      "source82": {"context": "context30", "field": "CCSDT"},
+      "source83": {"context": "context30", "field": "CC4"},
+      "source84": {"context": "context30", "field": "CASPT2"},
+      "source85": {"context": "context30", "field": "CASPT2 (No IPEA)"},
+      "source86": {"context": "context30", "field": "SC-NEVPT2"},
+      "source87": {"context": "context30", "field": "PC-NEVPT2"},
+      "source88": {"context": "context31", "cell": "C7", "original": 4.225, "method_header": "CC3/AVDZ", "method_header_cell": "C3"},
+      "source89": {"context": "context31", "cell": "D7", "original": 4.252, "method_header": "CC3/AVTZ", "method_header_cell": "D3"},
+      "source90": {"context": "context32", "cell": "E7", "original": 4.213, "method_header": "CCSDT/AVDZ", "method_header_cell": "E3"},
+      "source91": {"context": "context32", "cell": "F7", "original": 4.238, "method_header": "CCSDT/AVTZ", "method_header_cell": "F3"},
+      "source92": {"context": "context33", "cell": "G7", "original": 4.279, "method_header": "CC4/AVDZ", "method_header_cell": "G3"},
+      "source93": {"context": "context33", "cell": "H7", "original": 4.294, "method_header": "CC4/AVTZ", "method_header_cell": "H3"},
+      "source94": {"context": "context32", "cell": "I7", "original": 4.267, "method_header": "CCSDTQ/AVDZ", "method_header_cell": "I3"},
+      "source95": {"context": "context34", "cell": "J7", "original": 4.315, "method_header": "CASPT2/AVDZ", "method_header_cell": "J3"},
+      "source96": {"context": "context34", "cell": "K7", "original": 4.335, "method_header": "CASPT2/AVTZ", "method_header_cell": "K3"},
+      "source97": {"context": "context34", "cell": "L7", "original": 4.252, "method_header": "NEVPT2/AVDZ", "method_header_cell": "L3"},
+      "source98": {"context": "context34", "cell": "M7", "original": 4.258, "method_header": "NEVPT2/AVTZ", "method_header_cell": "M3"},
+      "source99": {"context": "context35", "field": "TBE/AVTZ"},
+      "source100": {"context": "context35", "field": "CC3"},
+      "source101": {"context": "context35", "field": "CCSDT"},
+      "source102": {"context": "context35", "field": "CASPT2"},
+      "source103": {"context": "context35", "field": "CASPT2 (No IPEA)"},
+      "source104": {"context": "context35", "field": "SC-NEVPT2"},
+      "source105": {"context": "context35", "field": "PC-NEVPT2"},
+      "source106": {"context": "context36", "cell": "C8", "original": 0.52, "method_header": "CC3/AVDZ", "method_header_cell": "C3"},
+      "source107": {"context": "context36", "cell": "D8", "original": 0.565, "method_header": "CC3/AVTZ", "method_header_cell": "D3"},
+      "source108": {"context": "context37", "cell": "E8", "original": 0.503, "method_header": "CCSDT/AVDZ", "method_header_cell": "E3"},
+      "source109": {"context": "context37", "cell": "F8", "original": 0.546, "method_header": "CCSDT/AVTZ", "method_header_cell": "F3"},
+      "source110": {"context": "context38", "cell": "J8", "original": 0.528, "method_header": "CASPT2/AVDZ", "method_header_cell": "J3"},
+      "source111": {"context": "context38", "cell": "K8", "original": 0.573, "method_header": "CASPT2/AVTZ", "method_header_cell": "K3"},
+      "source112": {"context": "context38", "cell": "L8", "original": 0.496, "method_header": "NEVPT2/AVDZ", "method_header_cell": "L3"},
+      "source113": {"context": "context38", "cell": "M8", "original": 0.524, "method_header": "NEVPT2/AVTZ", "method_header_cell": "M3"},
+      "source114": {"context": "context39", "field": "TBE/AVTZ"},
+      "source115": {"context": "context39", "field": "CC3"},
+      "source116": {"context": "context39", "field": "CCSDT"},
+      "source117": {"context": "context39", "field": "CASPT2"},
+      "source118": {"context": "context39", "field": "CASPT2 (No IPEA)"},
+      "source119": {"context": "context39", "field": "SC-NEVPT2"},
+      "source120": {"context": "context39", "field": "PC-NEVPT2"},
+      "source121": {"context": "context40", "cell": "C9", "original": 2.343, "method_header": "CC3/AVDZ", "method_header_cell": "C3"},
+      "source122": {"context": "context40", "cell": "D9", "original": 2.351, "method_header": "CC3/AVTZ", "method_header_cell": "D3"},
+      "source123": {"context": "context41", "cell": "E9", "original": 2.302, "method_header": "CCSDT/AVDZ", "method_header_cell": "E3"},
+      "source124": {"context": "context41", "cell": "F9", "original": 2.306, "method_header": "CCSDT/AVTZ", "method_header_cell": "F3"},
+      "source125": {"context": "context42", "cell": "J9", "original": 2.311, "method_header": "CASPT2/AVDZ", "method_header_cell": "J3"},
+      "source126": {"context": "context42", "cell": "K9", "original": 2.314, "method_header": "CASPT2/AVTZ", "method_header_cell": "K3"},
+      "source127": {"context": "context42", "cell": "L9", "original": 2.304, "method_header": "NEVPT2/AVDZ", "method_header_cell": "L3"},
+      "source128": {"context": "context42", "cell": "M9", "original": 2.306, "method_header": "NEVPT2/AVTZ", "method_header_cell": "M3"}
     }
-  ],
-  "transitions": [
-    {
-      "id": "ff6c999d9872fc3c7f83",
-      "final_state_id": "ff6c999d9872fc3c7f83",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "ZnS",
-      "orbital_character": {
-        "source_code": "3p4s",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "3p"
-            ],
-            "final_orbitals": [
-              "4s"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 0.8140000000000001,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "exFCI/AVTZ",
-          "safe": true,
-          "printed_value": "0.814"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 0.802,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "CC3"
-          },
-          "printed_value": "0.802"
-        },
-        {
-          "observable": "energy",
-          "value": 0.787,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "CCSDT"
-          },
-          "printed_value": "0.787"
-        },
-        {
-          "observable": "energy",
-          "value": 0.801,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "CC4"
-          },
-          "printed_value": "0.801"
-        },
-        {
-          "observable": "energy",
-          "value": 0.774,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "CASPT2"
-          },
-          "printed_value": "0.774"
-        },
-        {
-          "observable": "energy",
-          "value": 0.72,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "0.720"
-        },
-        {
-          "observable": "energy",
-          "value": 0.714,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "0.714"
-        },
-        {
-          "observable": "energy",
-          "value": 0.724,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "ff6c999d9872fc3c7f83",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "0.724"
-        },
-        {
-          "observable": "energy",
-          "value": 0.769,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C4",
-            "original": 0.769,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "C3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "0.769"
-        },
-        {
-          "observable": "energy",
-          "value": 0.802,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D4",
-            "original": 0.802,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "0.802"
-        },
-        {
-          "observable": "energy",
-          "value": 0.755,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E4",
-            "original": 0.755,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "0.755"
-        },
-        {
-          "observable": "energy",
-          "value": 0.787,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F4",
-            "original": 0.787,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "F3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "0.787"
-        },
-        {
-          "observable": "energy",
-          "value": 0.778,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G4",
-            "original": 0.778,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "G3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "0.778"
-        },
-        {
-          "observable": "energy",
-          "value": 0.801,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H4",
-            "original": 0.801,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "H3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "0.801"
-        },
-        {
-          "observable": "energy",
-          "value": 0.774,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I4",
-            "original": 0.774,
-            "method_header": "CCSDTQ/AVDZ",
-            "method_header_cell": "I3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "0.774"
-        },
-        {
-          "observable": "energy",
-          "value": 0.735,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J4",
-            "original": 0.735,
-            "method_header": "CASPT2/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.735"
-        },
-        {
-          "observable": "energy",
-          "value": 0.774,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K4",
-            "original": 0.774,
-            "method_header": "CASPT2/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.774"
-        },
-        {
-          "observable": "energy",
-          "value": 0.701,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L4",
-            "original": 0.701,
-            "method_header": "NEVPT2/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.701"
-        },
-        {
-          "observable": "energy",
-          "value": 0.724,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M4",
-            "original": 0.724,
-            "method_header": "NEVPT2/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.724"
-        },
-        {
-          "observable": "energy",
-          "value": 0.816,
-          "unit": "eV",
-          "method": "exFCI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N4",
-            "original": "0.816(3)",
-            "method_header": "exFCI/AVDZ",
-            "method_header_cell": "N3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.003,
-          "printed_value": "0.816"
-        },
-        {
-          "observable": "energy",
-          "value": 0.814,
-          "unit": "eV",
-          "method": "exFCI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 4,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O4",
-            "original": "0.814(14)",
-            "method_header": "exFCI/AVTZ",
-            "method_header_cell": "O3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.014,
-          "printed_value": "0.814"
-        }
-      ],
-      "properties": []
-    },
-    {
-      "id": "a4149745e74676f3a39d",
-      "final_state_id": "a4149745e74676f3a39d",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "ZnS",
-      "orbital_character": {
-        "source_code": "si4s",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "sigma"
-            ],
-            "final_orbitals": [
-              "4s"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 3.641,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
-          "safe": false,
-          "printed_value": "3.641"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 3.651,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "CC3"
-          },
-          "printed_value": "3.651"
-        },
-        {
-          "observable": "energy",
-          "value": 3.642,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "CCSDT"
-          },
-          "printed_value": "3.642"
-        },
-        {
-          "observable": "energy",
-          "value": 3.649,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "CC4"
-          },
-          "printed_value": "3.649"
-        },
-        {
-          "observable": "energy",
-          "value": 3.9779999999999998,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "CASPT2"
-          },
-          "printed_value": "3.978"
-        },
-        {
-          "observable": "energy",
-          "value": 3.856,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "3.856"
-        },
-        {
-          "observable": "energy",
-          "value": 3.973,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "3.973"
-        },
-        {
-          "observable": "energy",
-          "value": 3.915,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a4149745e74676f3a39d",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "3.915"
-        },
-        {
-          "observable": "energy",
-          "value": 3.626,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C5",
-            "original": 3.626,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "C3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "3.626"
-        },
-        {
-          "observable": "energy",
-          "value": 3.651,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D5",
-            "original": 3.651,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "3.651"
-        },
-        {
-          "observable": "energy",
-          "value": 3.616,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E5",
-            "original": 3.616,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "3.616"
-        },
-        {
-          "observable": "energy",
-          "value": 3.642,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F5",
-            "original": 3.642,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "F3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "3.642"
-        },
-        {
-          "observable": "energy",
-          "value": 3.63,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G5",
-            "original": 3.63,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "G3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.630"
-        },
-        {
-          "observable": "energy",
-          "value": 3.649,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H5",
-            "original": 3.649,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "H3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "3.649"
-        },
-        {
-          "observable": "energy",
-          "value": 3.622,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I5",
-            "original": 3.622,
-            "method_header": "CCSDTQ/AVDZ",
-            "method_header_cell": "I3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "3.622"
-        },
-        {
-          "observable": "energy",
-          "value": 3.974,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J5",
-            "original": 3.974,
-            "method_header": "CASPT2/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "3.974"
-        },
-        {
-          "observable": "energy",
-          "value": 3.978,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K5",
-            "original": 3.978,
-            "method_header": "CASPT2/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "3.978"
-        },
-        {
-          "observable": "energy",
-          "value": 3.911,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L5",
-            "original": 3.911,
-            "method_header": "NEVPT2/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "3.911"
-        },
-        {
-          "observable": "energy",
-          "value": 3.915,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M5",
-            "original": 3.915,
-            "method_header": "NEVPT2/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "3.915"
-        },
-        {
-          "observable": "energy",
-          "value": 3.673,
-          "unit": "eV",
-          "method": "exFCI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N5",
-            "original": "3.673(51)",
-            "method_header": "exFCI/AVDZ",
-            "method_header_cell": "N3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.051,
-          "printed_value": "3.673"
-        },
-        {
-          "observable": "energy",
-          "value": 3.867,
-          "unit": "eV",
-          "method": "exFCI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 5,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O5",
-            "original": "3.867(116)",
-            "method_header": "exFCI/AVTZ",
-            "method_header_cell": "O3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.116,
-          "printed_value": "3.867"
-        }
-      ],
-      "properties": []
-    },
-    {
-      "id": "a40219028e12d258f765",
-      "final_state_id": "a40219028e12d258f765",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "ZnS",
-      "orbital_character": {
-        "source_code": "3p4s",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "3p"
-            ],
-            "final_orbitals": [
-              "4s"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 4.229,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
-          "safe": true,
-          "printed_value": "4.229"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 4.225,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "CC3"
-          },
-          "printed_value": "4.225"
-        },
-        {
-          "observable": "energy",
-          "value": 4.204,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "CCSDT"
-          },
-          "printed_value": "4.204"
-        },
-        {
-          "observable": "energy",
-          "value": 4.242,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "CC4"
-          },
-          "printed_value": "4.242"
-        },
-        {
-          "observable": "energy",
-          "value": 4.231,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "CASPT2"
-          },
-          "printed_value": "4.231"
-        },
-        {
-          "observable": "energy",
-          "value": 4.046,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "4.046"
-        },
-        {
-          "observable": "energy",
-          "value": 4.209,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "4.209"
-        },
-        {
-          "observable": "energy",
-          "value": 4.216,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "a40219028e12d258f765",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "4.216"
-        },
-        {
-          "observable": "energy",
-          "value": 4.181,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C6",
-            "original": 4.181,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "C3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "4.181"
-        },
-        {
-          "observable": "energy",
-          "value": 4.225,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D6",
-            "original": 4.225,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "4.225"
-        },
-        {
-          "observable": "energy",
-          "value": 4.162,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E6",
-            "original": 4.162,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.162"
-        },
-        {
-          "observable": "energy",
-          "value": 4.204,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F6",
-            "original": 4.204,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "F3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.204"
-        },
-        {
-          "observable": "energy",
-          "value": 4.213,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G6",
-            "original": 4.213,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "G3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.213"
-        },
-        {
-          "observable": "energy",
-          "value": 4.242,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H6",
-            "original": 4.242,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "H3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.242"
-        },
-        {
-          "observable": "energy",
-          "value": 4.2,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I6",
-            "original": 4.2,
-            "method_header": "CCSDTQ/AVDZ",
-            "method_header_cell": "I3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.200"
-        },
-        {
-          "observable": "energy",
-          "value": 4.198,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J6",
-            "original": 4.198,
-            "method_header": "CASPT2/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.198"
-        },
-        {
-          "observable": "energy",
-          "value": 4.231,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K6",
-            "original": 4.231,
-            "method_header": "CASPT2/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.231"
-        },
-        {
-          "observable": "energy",
-          "value": 4.191,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L6",
-            "original": 4.191,
-            "method_header": "NEVPT2/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.191"
-        },
-        {
-          "observable": "energy",
-          "value": 4.216,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 6,
-            "label": "Delta (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M6",
-            "original": 4.216,
-            "method_header": "NEVPT2/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.216"
-        }
-      ],
-      "properties": []
-    },
-    {
-      "id": "9c3a9841b1a21d71b1d5",
-      "final_state_id": "9c3a9841b1a21d71b1d5",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "ZnS",
-      "orbital_character": {
-        "source_code": "3p4s",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "3p"
-            ],
-            "final_orbitals": [
-              "4s"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 4.282,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/AVDZ + [CC4/AVTZ - CC4/AVDZ]",
-          "safe": true,
-          "printed_value": "4.282"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 4.252,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "CC3"
-          },
-          "printed_value": "4.252"
-        },
-        {
-          "observable": "energy",
-          "value": 4.238,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "CCSDT"
-          },
-          "printed_value": "4.238"
-        },
-        {
-          "observable": "energy",
-          "value": 4.294,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "CC4"
-          },
-          "printed_value": "4.294"
-        },
-        {
-          "observable": "energy",
-          "value": 4.335,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "CASPT2"
-          },
-          "printed_value": "4.335"
-        },
-        {
-          "observable": "energy",
-          "value": 4.079,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "4.079"
-        },
-        {
-          "observable": "energy",
-          "value": 4.302,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "4.302"
-        },
-        {
-          "observable": "energy",
-          "value": 4.258,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "9c3a9841b1a21d71b1d5",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "4.258"
-        },
-        {
-          "observable": "energy",
-          "value": 4.225,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C7",
-            "original": 4.225,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "C3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "4.225"
-        },
-        {
-          "observable": "energy",
-          "value": 4.252,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D7",
-            "original": 4.252,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "4.252"
-        },
-        {
-          "observable": "energy",
-          "value": 4.213,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E7",
-            "original": 4.213,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.213"
-        },
-        {
-          "observable": "energy",
-          "value": 4.238,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F7",
-            "original": 4.238,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "F3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.238"
-        },
-        {
-          "observable": "energy",
-          "value": 4.279,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G7",
-            "original": 4.279,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "G3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.279"
-        },
-        {
-          "observable": "energy",
-          "value": 4.294,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H7",
-            "original": 4.294,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "H3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.294"
-        },
-        {
-          "observable": "energy",
-          "value": 4.267,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I7",
-            "original": 4.267,
-            "method_header": "CCSDTQ/AVDZ",
-            "method_header_cell": "I3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.267"
-        },
-        {
-          "observable": "energy",
-          "value": 4.315,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J7",
-            "original": 4.315,
-            "method_header": "CASPT2/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.315"
-        },
-        {
-          "observable": "energy",
-          "value": 4.335,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K7",
-            "original": 4.335,
-            "method_header": "CASPT2/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.335"
-        },
-        {
-          "observable": "energy",
-          "value": 4.252,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L7",
-            "original": 4.252,
-            "method_header": "NEVPT2/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.252"
-        },
-        {
-          "observable": "energy",
-          "value": 4.258,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 7,
-            "label": "Sigma^- (3p-4p)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M7",
-            "original": 4.258,
-            "method_header": "NEVPT2/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "4.258"
-        }
-      ],
-      "properties": []
-    },
-    {
-      "id": "3dffc23d1cc7dcd0614f",
-      "final_state_id": "3dffc23d1cc7dcd0614f",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "ZnS",
-      "orbital_character": {
-        "source_code": "3p4s",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "3p"
-            ],
-            "final_orbitals": [
-              "4s"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 0.546,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "3dffc23d1cc7dcd0614f",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDT/AVTZ",
-          "safe": false,
-          "printed_value": "0.546"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 0.5650000000000001,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "3dffc23d1cc7dcd0614f",
-            "field": "CC3"
-          },
-          "printed_value": "0.565"
-        },
-        {
-          "observable": "energy",
-          "value": 0.546,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "3dffc23d1cc7dcd0614f",
-            "field": "CCSDT"
-          },
-          "printed_value": "0.546"
-        },
-        {
-          "observable": "energy",
-          "value": 0.5730000000000001,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "3dffc23d1cc7dcd0614f",
-            "field": "CASPT2"
-          },
-          "printed_value": "0.573"
-        },
-        {
-          "observable": "energy",
-          "value": 0.521,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "3dffc23d1cc7dcd0614f",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "0.521"
-        },
-        {
-          "observable": "energy",
-          "value": 0.515,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "3dffc23d1cc7dcd0614f",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "0.515"
-        },
-        {
-          "observable": "energy",
-          "value": 0.524,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "3dffc23d1cc7dcd0614f",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "0.524"
-        },
-        {
-          "observable": "energy",
-          "value": 0.52,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "C8",
-            "original": 0.52,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "C3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "0.520"
-        },
-        {
-          "observable": "energy",
-          "value": 0.565,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "D8",
-            "original": 0.565,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "0.565"
-        },
-        {
-          "observable": "energy",
-          "value": 0.503,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "E8",
-            "original": 0.503,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "0.503"
-        },
-        {
-          "observable": "energy",
-          "value": 0.546,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "F8",
-            "original": 0.546,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "F3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "0.546"
-        },
-        {
-          "observable": "energy",
-          "value": 0.528,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "J8",
-            "original": 0.528,
-            "method_header": "CASPT2/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.528"
-        },
-        {
-          "observable": "energy",
-          "value": 0.573,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "K8",
-            "original": 0.573,
-            "method_header": "CASPT2/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.573"
-        },
-        {
-          "observable": "energy",
-          "value": 0.496,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "L8",
-            "original": 0.496,
-            "method_header": "NEVPT2/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.496"
-        },
-        {
-          "observable": "energy",
-          "value": 0.524,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 8,
-            "label": "Pi (3p-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "M8",
-            "original": 0.524,
-            "method_header": "NEVPT2/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "0.524"
-        }
-      ],
-      "properties": []
-    },
-    {
-      "id": "80496c86d0093a75ec0e",
-      "final_state_id": "80496c86d0093a75ec0e",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "ZnS",
-      "orbital_character": {
-        "source_code": "si4s",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "sigma"
-            ],
-            "final_orbitals": [
-              "4s"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 2.306,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "80496c86d0093a75ec0e",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDT/AVTZ",
-          "safe": false,
-          "printed_value": "2.306"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 2.351,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "80496c86d0093a75ec0e",
-            "field": "CC3"
-          },
-          "printed_value": "2.351"
-        },
-        {
-          "observable": "energy",
-          "value": 2.306,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "80496c86d0093a75ec0e",
-            "field": "CCSDT"
-          },
-          "printed_value": "2.306"
-        },
-        {
-          "observable": "energy",
-          "value": 2.314,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "80496c86d0093a75ec0e",
-            "field": "CASPT2"
-          },
-          "printed_value": "2.314"
-        },
-        {
-          "observable": "energy",
-          "value": 2.249,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "80496c86d0093a75ec0e",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "2.249"
-        },
-        {
-          "observable": "energy",
-          "value": 2.314,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "80496c86d0093a75ec0e",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "2.314"
-        },
-        {
-          "observable": "energy",
-          "value": 2.306,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/TM/ZnS.json",
-            "state_id": "80496c86d0093a75ec0e",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "2.306"
-        },
-        {
-          "observable": "energy",
-          "value": 2.343,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "C9",
-            "original": 2.343,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "C3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "2.343"
-        },
-        {
-          "observable": "energy",
-          "value": 2.351,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "D9",
-            "original": 2.351,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "D3",
-            "software_label": "Cfour/Psi4"
-          },
-          "printed_value": "2.351"
-        },
-        {
-          "observable": "energy",
-          "value": 2.302,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "E9",
-            "original": 2.302,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "E3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "2.302"
-        },
-        {
-          "observable": "energy",
-          "value": 2.306,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "F9",
-            "original": 2.306,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "F3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "2.306"
-        },
-        {
-          "observable": "energy",
-          "value": 2.311,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "J9",
-            "original": 2.311,
-            "method_header": "CASPT2/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "2.311"
-        },
-        {
-          "observable": "energy",
-          "value": 2.314,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "K9",
-            "original": 2.314,
-            "method_header": "CASPT2/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "2.314"
-        },
-        {
-          "observable": "energy",
-          "value": 2.304,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "L9",
-            "original": 2.304,
-            "method_header": "NEVPT2/AVDZ",
-            "method_header_cell": "L3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "2.304"
-        },
-        {
-          "observable": "energy",
-          "value": 2.306,
-          "unit": "eV",
-          "method": "NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-TM.xlsx",
-            "sheet": "ZnS",
-            "row": 9,
-            "label": "Sigma^+ (sigma-4s)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "M9",
-            "original": 2.306,
-            "method_header": "NEVPT2/AVTZ",
-            "method_header_cell": "M3",
-            "software_label": "MolPro"
-          },
-          "printed_value": "2.306"
-        }
-      ],
-      "properties": []
-    }
-  ]
+  },
+  "source_schema": {"version": 2, "revision": 1}
 }

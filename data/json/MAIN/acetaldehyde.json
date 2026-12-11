@@ -1,11 +1,12 @@
 {
-  "schema_version": 2,
-  "schema_revision": 1,
+  "schema_version": 3,
+  "schema_revision": 0,
   "collection": "MAIN",
   "molecule_id": "acetaldehyde",
   "reference_charge": 0,
   "name": "Acetaldehyde",
   "formula": "C2H4O",
+  "geometries": {"acetaldehyde": {"species": "acetaldehyde", "xyz": "geometries/xyz/acetaldehyde.xyz", "texLine": 112}},
   "states": [
     {
       "id": "gs",
@@ -14,17 +15,757 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": []
+      "properties": {},
+      "transitions": []
     },
     {
       "id": "142065ec9c1779309ce5",
-      "label": "^1A^''",
+      "label": "¹A″",
       "multiplicity": 1,
       "character": "valence",
       "transition_type": "npi",
       "geometry_id": "acetaldehyde",
       "charge": 0,
-      "source": {
+      "spatial_symmetry": {"symbol": "A", "index": null, "inversion": null, "reflection": null, "primes": 2},
+      "symmetry_root": null,
+      "source_ref": "source1",
+      "label_latex": "^1A^''",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 91.3,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source2", "additional_sources": ["source3"]}]
+            }
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 167.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source4"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 0,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 2, "source": "source5"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "12=>24/12=>18", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source6"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "142065ec9c1779309ce5",
+          "process": "vertical_excitation",
+          "geometry_id": "acetaldehyde",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "from": "gs",
+          "to": "142065ec9c1779309ce5",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 4.304,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]",
+                "safe": true,
+                "printed_value": "4.304",
+                "sources": [{"position": 0, "source": "source13"}]
+              },
+              {
+                "value": 4.311,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "4.311",
+                "sources": [{"position": 1, "source": "source14"}]
+              },
+              {
+                "value": 4.304,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.304",
+                "sources": [{"position": 2, "source": "source15"}]
+              },
+              {
+                "value": 4.311,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "4.311",
+                "sources": [{"position": 3, "source": "source16"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 4.36,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.360",
+                "sources": [{"position": 0, "source": "source17"}, {"position": 39, "source": "source56"}]
+              },
+              {
+                "value": 4.411,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.411",
+                "sources": [{"position": 1, "source": "source18"}, {"position": 40, "source": "source57"}]
+              },
+              {
+                "value": 4.313,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.313",
+                "sources": [{"position": 2, "source": "source19"}, {"position": 41, "source": "source58"}]
+              },
+              {
+                "value": 4.254,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.254",
+                "sources": [{"position": 3, "source": "source20"}, {"position": 42, "source": "source59"}]
+              },
+              {
+                "value": 4.362,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.362",
+                "sources": [{"position": 4, "source": "source21"}, {"position": 43, "source": "source60"}]
+              },
+              {
+                "value": 4.315,
+                "method": "CCSD(T)(a)*",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.315",
+                "sources": [{"position": 5, "source": "source22"}, {"position": 44, "source": "source61"}]
+              },
+              {
+                "value": 4.315,
+                "method": "CCSDR(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.315",
+                "sources": [{"position": 6, "source": "source23"}, {"position": 45, "source": "source62"}]
+              },
+              {
+                "value": 4.324,
+                "method": "CCSDT-3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.324",
+                "sources": [{"position": 7, "source": "source24"}, {"position": 46, "source": "source63"}]
+              },
+              {
+                "value": 4.314,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.314",
+                "sources": [{"position": 8, "source": "source25"}, {"position": 26, "source": "source43"}, {"position": 47, "source": "source64"}]
+              },
+              {
+                "value": 4.293,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.293",
+                "sources": [{"position": 9, "source": "source26"}, {"position": 32, "source": "source49"}, {"position": 48, "source": "source65"}]
+              },
+              {
+                "value": 4.388,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.388",
+                "sources": [{"position": 10, "source": "source27"}, {"position": 49, "source": "source66"}]
+              },
+              {
+                "value": 4.538,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.538",
+                "sources": [{"position": 11, "source": "source28"}, {"position": 50, "source": "source67"}]
+              },
+              {
+                "value": 4.496,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.496",
+                "sources": [{"position": 12, "source": "source29"}, {"position": 51, "source": "source68"}]
+              },
+              {
+                "value": 4.184,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.184",
+                "sources": [{"position": 13, "source": "source30"}, {"position": 52, "source": "source69"}]
+              },
+              {
+                "value": 4.237,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.237",
+                "sources": [{"position": 14, "source": "source31"}, {"position": 53, "source": "source70"}]
+              },
+              {
+                "value": 4.286,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.286",
+                "sources": [{"position": 15, "source": "source32"}, {"position": 54, "source": "source71"}]
+              },
+              {
+                "value": 4.262,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.262",
+                "sources": [{"position": 16, "source": "source33"}]
+              },
+              {
+                "value": 4.62,
+                "method": "CASSCF",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.620",
+                "sources": [{"position": 17, "source": "source34"}, {"position": 56, "source": "source73"}]
+              },
+              {
+                "value": 4.35,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.350",
+                "sources": [{"position": 18, "source": "source35"}]
+              },
+              {
+                "value": 4.13,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.130",
+                "sources": [{"position": 19, "source": "source36"}, {"position": 58, "source": "source75"}]
+              },
+              {
+                "value": 4.44,
+                "method": "CASPT3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.440",
+                "sources": [{"position": 20, "source": "source37"}]
+              },
+              {
+                "value": 4.41,
+                "method": "CASPT3 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.410",
+                "sources": [{"position": 21, "source": "source38"}, {"position": 60, "source": "source77"}]
+              },
+              {
+                "value": 4.42,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.420",
+                "sources": [{"position": 22, "source": "source39"}, {"position": 61, "source": "source78"}]
+              },
+              {
+                "value": 4.39,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.390",
+                "sources": [{"position": 23, "source": "source40"}, {"position": 62, "source": "source79"}]
+              },
+              {
+                "value": 4.393,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "4.393",
+                "sources": [{"position": 24, "source": "source41"}]
+              },
+              {
+                "value": 4.344,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.344",
+                "sources": [{"position": 25, "source": "source42"}]
+              },
+              {
+                "value": 4.321,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "4.321",
+                "sources": [{"position": 27, "source": "source44"}]
+              },
+              {
+                "value": 4.323,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "4.323",
+                "sources": [{"position": 28, "source": "source45"}]
+              },
+              {
+                "value": 4.31,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "4.310",
+                "sources": [{"position": 29, "source": "source46"}]
+              },
+              {
+                "value": 4.367,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "4.367",
+                "sources": [{"position": 30, "source": "source47"}]
+              },
+              {
+                "value": 4.321,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.321",
+                "sources": [{"position": 31, "source": "source48"}]
+              },
+              {
+                "value": 4.376,
+                "method": "CC4",
+                "basis": "6-31+G*",
+                "printed_value": "4.376",
+                "sources": [{"position": 33, "source": "source50"}]
+              },
+              {
+                "value": 4.332,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.332",
+                "sources": [{"position": 34, "source": "source51"}]
+              },
+              {
+                "value": 4.376,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "4.376",
+                "sources": [{"position": 35, "source": "source52"}]
+              },
+              {
+                "value": 4.332,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.332",
+                "sources": [{"position": 36, "source": "source53"}]
+              },
+              {
+                "value": 4.35,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.031,
+                "printed_value": "4.350",
+                "sources": [{"position": 37, "source": "source54"}]
+              },
+              {
+                "value": 4.445,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVTZ",
+                "uncertainty": 0.125,
+                "printed_value": "4.445",
+                "sources": [{"position": 38, "source": "source55"}]
+              },
+              {
+                "value": 4.262,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "4.262",
+                "sources": [{"position": 55, "source": "source72"}]
+              },
+              {
+                "value": 4.35,
+                "method": "CASPT2 IPEA",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.350",
+                "sources": [{"position": 57, "source": "source74"}]
+              },
+              {
+                "value": 4.44,
+                "method": "CASPT3 IPEA",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.440",
+                "sources": [{"position": 59, "source": "source76"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [
+                {
+                  "value": 0.0,
+                  "method": "LR-CC3",
+                  "basis": "aug-cc-pVTZ",
+                  "sources": [{"position": 0, "source": "source80", "additional_sources": ["source81"]}]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "8c40e91107a8be23422b",
+      "label": "³A″",
+      "multiplicity": 3,
+      "character": "valence",
+      "transition_type": "npi",
+      "geometry_id": "acetaldehyde",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "A", "index": null, "inversion": null, "reflection": null, "primes": 2},
+      "symmetry_root": null,
+      "source_ref": "source7",
+      "label_latex": "^3A^''",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 97.9,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source8", "additional_sources": ["source9"]}]
+            }
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 167.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source10"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 0,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 2, "source": "source11"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "12=>24/12=>18", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source12"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "8c40e91107a8be23422b",
+          "process": "vertical_excitation",
+          "geometry_id": "acetaldehyde",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "from": "gs",
+          "to": "8c40e91107a8be23422b",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 3.948,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]",
+                "safe": true,
+                "printed_value": "3.948",
+                "sources": [{"position": 0, "source": "source82"}]
+              },
+              {
+                "value": 3.961,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "3.961",
+                "sources": [{"position": 1, "source": "source83"}]
+              },
+              {
+                "value": 3.9479999999999995,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.948",
+                "sources": [{"position": 2, "source": "source84"}]
+              },
+              {
+                "value": 3.960999999999999,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "3.961",
+                "sources": [{"position": 3, "source": "source85"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 3.961,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.961",
+                "sources": [{"position": 0, "source": "source86"}, {"position": 33, "source": "source119"}]
+              },
+              {
+                "value": 3.981,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.981",
+                "sources": [{"position": 1, "source": "source87"}, {"position": 34, "source": "source120"}]
+              },
+              {
+                "value": 3.916,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.916",
+                "sources": [{"position": 2, "source": "source88"}, {"position": 35, "source": "source121"}]
+              },
+              {
+                "value": 4.004,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.004",
+                "sources": [{"position": 3, "source": "source89"}, {"position": 36, "source": "source122"}]
+              },
+              {
+                "value": 3.951,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.951",
+                "sources": [{"position": 4, "source": "source90"}, {"position": 37, "source": "source123"}]
+              },
+              {
+                "value": 3.954,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.954",
+                "sources": [{"position": 5, "source": "source91"}, {"position": 23, "source": "source109"}, {"position": 38, "source": "source124"}]
+              },
+              {
+                "value": 3.937,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.937",
+                "sources": [{"position": 6, "source": "source92"}, {"position": 29, "source": "source115"}, {"position": 39, "source": "source125"}]
+              },
+              {
+                "value": 4.068,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.068",
+                "sources": [{"position": 7, "source": "source93"}, {"position": 40, "source": "source126"}]
+              },
+              {
+                "value": 4.2,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.200",
+                "sources": [{"position": 8, "source": "source94"}, {"position": 41, "source": "source127"}]
+              },
+              {
+                "value": 4.126,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.126",
+                "sources": [{"position": 9, "source": "source95"}, {"position": 42, "source": "source128"}]
+              },
+              {
+                "value": 3.885,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.885",
+                "sources": [{"position": 10, "source": "source96"}, {"position": 43, "source": "source129"}]
+              },
+              {
+                "value": 3.825,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.825",
+                "sources": [{"position": 11, "source": "source97"}, {"position": 44, "source": "source130"}]
+              },
+              {
+                "value": 3.894,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.894",
+                "sources": [{"position": 12, "source": "source98"}, {"position": 45, "source": "source131"}]
+              },
+              {
+                "value": 3.86,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.860",
+                "sources": [{"position": 13, "source": "source99"}]
+              },
+              {
+                "value": 4.28,
+                "method": "CASSCF",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.280",
+                "sources": [{"position": 14, "source": "source100"}, {"position": 47, "source": "source133"}]
+              },
+              {
+                "value": 3.94,
+                "method": "CASPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.940",
+                "sources": [{"position": 15, "source": "source101"}]
+              },
+              {
+                "value": 3.71,
+                "method": "CASPT2 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.710",
+                "sources": [{"position": 16, "source": "source102"}, {"position": 49, "source": "source135"}]
+              },
+              {
+                "value": 4.06,
+                "method": "CASPT3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.060",
+                "sources": [{"position": 17, "source": "source103"}]
+              },
+              {
+                "value": 4.03,
+                "method": "CASPT3 (No IPEA)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.030",
+                "sources": [{"position": 18, "source": "source104"}, {"position": 51, "source": "source137"}]
+              },
+              {
+                "value": 4.03,
+                "method": "SC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.030",
+                "sources": [{"position": 19, "source": "source105"}, {"position": 52, "source": "source138"}]
+              },
+              {
+                "value": 4.0,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.000",
+                "sources": [{"position": 20, "source": "source106"}]
+              },
+              {
+                "value": 4.04,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "4.040",
+                "sources": [{"position": 21, "source": "source107"}]
+              },
+              {
+                "value": 3.964,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.964",
+                "sources": [{"position": 22, "source": "source108"}]
+              },
+              {
+                "value": 3.967,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "3.967",
+                "sources": [{"position": 24, "source": "source110"}]
+              },
+              {
+                "value": 3.973,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "3.973",
+                "sources": [{"position": 25, "source": "source111"}]
+              },
+              {
+                "value": 3.956,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "3.956",
+                "sources": [{"position": 26, "source": "source112"}]
+              },
+              {
+                "value": 4.021,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "4.021",
+                "sources": [{"position": 27, "source": "source113"}]
+              },
+              {
+                "value": 3.947,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.947",
+                "sources": [{"position": 28, "source": "source114"}]
+              },
+              {
+                "value": 4.032,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "4.032",
+                "sources": [{"position": 30, "source": "source116"}]
+              },
+              {
+                "value": 3.98,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "3.980",
+                "sources": [{"position": 31, "source": "source117"}]
+              },
+              {
+                "value": 4,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.000",
+                "sources": [{"position": 32, "source": "source118"}]
+              },
+              {
+                "value": 3.86,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "3.860",
+                "sources": [{"position": 46, "source": "source132"}]
+              },
+              {
+                "value": 3.94,
+                "method": "CASPT2 IPEA",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "3.940",
+                "sources": [{"position": 48, "source": "source134"}]
+              },
+              {
+                "value": 4.06,
+                "method": "CASPT3 IPEA",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.060",
+                "sources": [{"position": 50, "source": "source136"}]
+              },
+              {
+                "value": 4,
+                "method": "PC-NEVPT2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.000",
+                "sources": [{"position": 53, "source": "source139"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {
         "path": "data/json/MAIN/Acetaldehyde.json",
         "state_id": "142065ec9c1779309ce5",
         "label": "^1A''",
@@ -42,114 +783,35 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 91.3,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Acetaldehyde",
-              "row": 4,
-              "label": "A\" (Val, n-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "T4",
-              "original": 91.3,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "T3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 167.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "V4",
-            "original": "<r2>=167",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "V3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "W4",
-            "original": 0,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "W3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "12=>24/12=>18",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "X4",
-            "original": "12=>24/12=>18",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "X3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "A",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 2
+      "context2": {"path": "data/json/MAIN/Acetaldehyde.json", "state_id": "142065ec9c1779309ce5"},
+      "context3": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null
-    },
-    {
-      "id": "8c40e91107a8be23422b",
-      "label": "^3A^''",
-      "multiplicity": 3,
-      "character": "valence",
-      "transition_type": "npi",
-      "geometry_id": "acetaldehyde",
-      "charge": 0,
-      "source": {
+      "context4": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
+      },
+      "context5": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context6": {
         "path": "data/json/MAIN/Acetaldehyde.json",
         "state_id": "8c40e91107a8be23422b",
         "label": "^3A''",
@@ -167,2525 +829,435 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 97.9,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Acetaldehyde",
-              "row": 5,
-              "label": "A\" (Val, n-pi*)",
-              "multiplicity": 3,
-              "fluorescence": false,
-              "cell": "T5",
-              "original": 97.9,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "T3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 167.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "V5",
-            "original": "<r2>=167",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "V3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "W5",
-            "original": 0,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "W3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "12=>24/12=>18",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "X5",
-            "original": "12=>24/12=>18",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "X3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "A",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 2
+      "context7": {"path": "data/json/MAIN/Acetaldehyde.json", "state_id": "8c40e91107a8be23422b"},
+      "context8": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null
-    }
-  ],
-  "transitions": [
-    {
-      "id": "142065ec9c1779309ce5",
-      "final_state_id": "142065ec9c1779309ce5",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "acetaldehyde",
-      "orbital_character": {
-        "source_code": "npi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
+      "context9": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
       },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 4.304,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]",
-          "safe": true,
-          "printed_value": "4.304"
-        },
-        {
-          "observable": "energy",
-          "value": 4.311,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "4.311"
-        },
-        {
-          "observable": "energy",
-          "value": 4.304,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "R4",
-            "original": 4.304,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "R3"
-          },
-          "printed_value": "4.304"
-        },
-        {
-          "observable": "energy",
-          "value": 4.311,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "S4",
-            "original": 4.311,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "S3"
-          },
-          "printed_value": "4.311"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 4.36,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CIS(D)"
-          },
-          "printed_value": "4.360"
-        },
-        {
-          "observable": "energy",
-          "value": 4.411,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CC2"
-          },
-          "printed_value": "4.411"
-        },
-        {
-          "observable": "energy",
-          "value": 4.313,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "4.313"
-        },
-        {
-          "observable": "energy",
-          "value": 4.254,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "4.254"
-        },
-        {
-          "observable": "energy",
-          "value": 4.362,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CCSD"
-          },
-          "printed_value": "4.362"
-        },
-        {
-          "observable": "energy",
-          "value": 4.315,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CCSD(T)(a)*"
-          },
-          "printed_value": "4.315"
-        },
-        {
-          "observable": "energy",
-          "value": 4.315,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CCSDR(3)"
-          },
-          "printed_value": "4.315"
-        },
-        {
-          "observable": "energy",
-          "value": 4.324,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CCSDT-3"
-          },
-          "printed_value": "4.324"
-        },
-        {
-          "observable": "energy",
-          "value": 4.314,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CC3"
-          },
-          "printed_value": "4.314"
-        },
-        {
-          "observable": "energy",
-          "value": 4.293,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CCSDT"
-          },
-          "printed_value": "4.293"
-        },
-        {
-          "observable": "energy",
-          "value": 4.388,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "4.388"
-        },
-        {
-          "observable": "energy",
-          "value": 4.538,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "4.538"
-        },
-        {
-          "observable": "energy",
-          "value": 4.496,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "4.496"
-        },
-        {
-          "observable": "energy",
-          "value": 4.184,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "4.184"
-        },
-        {
-          "observable": "energy",
-          "value": 4.237,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "ADC(2)"
-          },
-          "printed_value": "4.237"
-        },
-        {
-          "observable": "energy",
-          "value": 4.286,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "ADC(3)"
-          },
-          "printed_value": "4.286"
-        },
-        {
-          "observable": "energy",
-          "value": 4.262,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "4.262"
-        },
-        {
-          "observable": "energy",
-          "value": 4.62,
-          "unit": "eV",
-          "method": "CASSCF",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CASSCF"
-          },
-          "printed_value": "4.620"
-        },
-        {
-          "observable": "energy",
-          "value": 4.35,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CASPT2"
-          },
-          "printed_value": "4.350"
-        },
-        {
-          "observable": "energy",
-          "value": 4.13,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "4.130"
-        },
-        {
-          "observable": "energy",
-          "value": 4.44,
-          "unit": "eV",
-          "method": "CASPT3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CASPT3"
-          },
-          "printed_value": "4.440"
-        },
-        {
-          "observable": "energy",
-          "value": 4.41,
-          "unit": "eV",
-          "method": "CASPT3 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "CASPT3 (No IPEA)"
-          },
-          "printed_value": "4.410"
-        },
-        {
-          "observable": "energy",
-          "value": 4.42,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "4.420"
-        },
-        {
-          "observable": "energy",
-          "value": 4.39,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "4.390"
-        },
-        {
-          "observable": "energy",
-          "value": 4.393,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C4",
-            "original": 4.393,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.393"
-        },
-        {
-          "observable": "energy",
-          "value": 4.344,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D4",
-            "original": 4.344,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.344"
-        },
-        {
-          "observable": "energy",
-          "value": 4.314,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E4",
-            "original": 4.314,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.314"
-        },
-        {
-          "observable": "energy",
-          "value": 4.321,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F4",
-            "original": 4.321,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.321"
-        },
-        {
-          "observable": "energy",
-          "value": 4.323,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G4",
-            "original": 4.323,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.323"
-        },
-        {
-          "observable": "energy",
-          "value": 4.31,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H4",
-            "original": 4.31,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.310"
-        },
-        {
-          "observable": "energy",
-          "value": 4.367,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I4",
-            "original": 4.367,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "I3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.367"
-        },
-        {
-          "observable": "energy",
-          "value": 4.321,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J4",
-            "original": 4.321,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.321"
-        },
-        {
-          "observable": "energy",
-          "value": 4.293,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K4",
-            "original": 4.293,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.293"
-        },
-        {
-          "observable": "energy",
-          "value": 4.376,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L4",
-            "original": 4.376,
-            "method_header": "CC4/6-31+G(d)",
-            "method_header_cell": "L3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.376"
-        },
-        {
-          "observable": "energy",
-          "value": 4.332,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M4",
-            "original": 4.332,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "M3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.332"
-        },
-        {
-          "observable": "energy",
-          "value": 4.376,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N4",
-            "original": 4.376,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "N3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.376"
-        },
-        {
-          "observable": "energy",
-          "value": 4.332,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O4",
-            "original": 4.332,
-            "method_header": "CCSDTQ/AVDZ",
-            "method_header_cell": "O3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.332"
-        },
-        {
-          "observable": "energy",
-          "value": 4.35,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P4",
-            "original": "4.350(31)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "P3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.031,
-          "printed_value": "4.350"
-        },
-        {
-          "observable": "energy",
-          "value": 4.445,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q4",
-            "original": "4.445(125)",
-            "method_header": "CIPSI/AVTZ",
-            "method_header_cell": "Q3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.125,
-          "printed_value": "4.445"
-        },
-        {
-          "observable": "energy",
-          "value": 4.36,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "C10",
-            "original": 4.36,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.360"
-        },
-        {
-          "observable": "energy",
-          "value": 4.411,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "D10",
-            "original": 4.411,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.411"
-        },
-        {
-          "observable": "energy",
-          "value": 4.313,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "E10",
-            "original": 4.313,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.313"
-        },
-        {
-          "observable": "energy",
-          "value": 4.254,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "F10",
-            "original": 4.254,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "4.254"
-        },
-        {
-          "observable": "energy",
-          "value": 4.362,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "G10",
-            "original": 4.362,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.362"
-        },
-        {
-          "observable": "energy",
-          "value": 4.315,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "H10",
-            "original": 4.315,
-            "method_header": "CCSD(T)(a)*",
-            "method_header_cell": "H9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.315"
-        },
-        {
-          "observable": "energy",
-          "value": 4.315,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "I10",
-            "original": 4.315,
-            "method_header": "CCSDR(3)",
-            "method_header_cell": "I9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.315"
-        },
-        {
-          "observable": "energy",
-          "value": 4.324,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "J10",
-            "original": 4.324,
-            "method_header": "CCSDT-3",
-            "method_header_cell": "J9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.324"
-        },
-        {
-          "observable": "energy",
-          "value": 4.314,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "K10",
-            "original": 4.314,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "4.314"
-        },
-        {
-          "observable": "energy",
-          "value": 4.293,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "L10",
-            "original": 4.293,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.293"
-        },
-        {
-          "observable": "energy",
-          "value": 4.388,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "M10",
-            "original": 4.388,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.388"
-        },
-        {
-          "observable": "energy",
-          "value": 4.538,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "N10",
-            "original": 4.538,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.538"
-        },
-        {
-          "observable": "energy",
-          "value": 4.496,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "O10",
-            "original": 4.496,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.496"
-        },
-        {
-          "observable": "energy",
-          "value": 4.184,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "P10",
-            "original": 4.184,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.184"
-        },
-        {
-          "observable": "energy",
-          "value": 4.237,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "Q10",
-            "original": 4.237,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.237"
-        },
-        {
-          "observable": "energy",
-          "value": 4.286,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "R10",
-            "original": 4.286,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.286"
-        },
-        {
-          "observable": "energy",
-          "value": 4.262,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "S10",
-            "original": 4.2615,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q10",
-              "R10"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "4.262"
-        },
-        {
-          "observable": "energy",
-          "value": 4.62,
-          "unit": "eV",
-          "method": "CASSCF",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "T10",
-            "original": 4.62,
-            "method_header": "CASSCF",
-            "method_header_cell": "T9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.620"
-        },
-        {
-          "observable": "energy",
-          "value": 4.35,
-          "unit": "eV",
-          "method": "CASPT2 IPEA",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "U10",
-            "original": 4.35,
-            "method_header": "CASPT2 IPEA",
-            "method_header_cell": "U9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.350"
-        },
-        {
-          "observable": "energy",
-          "value": 4.13,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "V10",
-            "original": 4.13,
-            "method_header": "CASPT2 NOIPEA",
-            "method_header_cell": "V9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.130"
-        },
-        {
-          "observable": "energy",
-          "value": 4.44,
-          "unit": "eV",
-          "method": "CASPT3 IPEA",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "W10",
-            "original": 4.44,
-            "method_header": "CASPT3 IPEA",
-            "method_header_cell": "W9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.440"
-        },
-        {
-          "observable": "energy",
-          "value": 4.41,
-          "unit": "eV",
-          "method": "CASPT3 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "X10",
-            "original": 4.41,
-            "method_header": "CASPT3 NOIPEA",
-            "method_header_cell": "X9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.410"
-        },
-        {
-          "observable": "energy",
-          "value": 4.42,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "Y10",
-            "original": 4.42,
-            "method_header": "SC-NEVPT2",
-            "method_header_cell": "Y9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.420"
-        },
-        {
-          "observable": "energy",
-          "value": 4.39,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "Z10",
-            "original": 4.39,
-            "method_header": "PC-NEVPT2",
-            "method_header_cell": "Z9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.390"
-        }
-      ],
-      "properties": [
-        {
-          "observable": "oscillator_strength",
-          "value": 0.0,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "142065ec9c1779309ce5",
-            "field": "f [LR-CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Acetaldehyde",
-              "row": 4,
-              "label": "A\" (Val, n-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "U4",
-              "original": "f=0.000",
-              "method_header": "LR-CC3/AVTZ",
-              "method_header_cell": "U3",
-              "software_label": "Dalton"
-            }
-          ]
-        }
-      ]
+      "context10": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context11": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false
+      },
+      "context12": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context13": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context14": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context15": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "TM"
+      },
+      "context16": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "QC"
+      },
+      "context17": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Orca"
+      },
+      "context18": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton"
+      },
+      "context19": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour"
+      },
+      "context20": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton/Cfour"
+      },
+      "context21": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour/MRCC"
+      },
+      "context22": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "JPCL",
+        "parent_cells": ["Q10", "R10"]
+      },
+      "context23": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "MP"
+      },
+      "context24": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false
+      },
+      "context25": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context26": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context27": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context28": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "TM"
+      },
+      "context29": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "QC"
+      },
+      "context30": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Orca"
+      },
+      "context31": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton"
+      },
+      "context32": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton/Cfour"
+      },
+      "context33": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Cfour/MRCC"
+      },
+      "context34": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "JPCL",
+        "parent_cells": ["Q11", "R11"]
+      },
+      "context35": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Acetaldehyde",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "MP"
+      }
     },
-    {
-      "id": "8c40e91107a8be23422b",
-      "final_state_id": "8c40e91107a8be23422b",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "acetaldehyde",
-      "orbital_character": {
-        "source_code": "npi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 3.948,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/6-31+G(d) + [CCSDT/AVTZ - CCSDT/6-31+G(d)]",
-          "safe": true,
-          "printed_value": "3.948"
-        },
-        {
-          "observable": "energy",
-          "value": 3.961,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "3.961"
-        },
-        {
-          "observable": "energy",
-          "value": 3.9479999999999995,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "R5",
-            "original": 3.9479999999999995,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "R3"
-          },
-          "printed_value": "3.948"
-        },
-        {
-          "observable": "energy",
-          "value": 3.960999999999999,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "S5",
-            "original": 3.960999999999999,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "S3"
-          },
-          "printed_value": "3.961"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 3.961,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CIS(D)"
-          },
-          "printed_value": "3.961"
-        },
-        {
-          "observable": "energy",
-          "value": 3.981,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CC2"
-          },
-          "printed_value": "3.981"
-        },
-        {
-          "observable": "energy",
-          "value": 3.916,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "3.916"
-        },
-        {
-          "observable": "energy",
-          "value": 4.004,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "4.004"
-        },
-        {
-          "observable": "energy",
-          "value": 3.951,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CCSD"
-          },
-          "printed_value": "3.951"
-        },
-        {
-          "observable": "energy",
-          "value": 3.954,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CC3"
-          },
-          "printed_value": "3.954"
-        },
-        {
-          "observable": "energy",
-          "value": 3.937,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CCSDT"
-          },
-          "printed_value": "3.937"
-        },
-        {
-          "observable": "energy",
-          "value": 4.068,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "4.068"
-        },
-        {
-          "observable": "energy",
-          "value": 4.2,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "4.200"
-        },
-        {
-          "observable": "energy",
-          "value": 4.126,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "4.126"
-        },
-        {
-          "observable": "energy",
-          "value": 3.885,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "3.885"
-        },
-        {
-          "observable": "energy",
-          "value": 3.825,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "ADC(2)"
-          },
-          "printed_value": "3.825"
-        },
-        {
-          "observable": "energy",
-          "value": 3.894,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "ADC(3)"
-          },
-          "printed_value": "3.894"
-        },
-        {
-          "observable": "energy",
-          "value": 3.86,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "3.860"
-        },
-        {
-          "observable": "energy",
-          "value": 4.28,
-          "unit": "eV",
-          "method": "CASSCF",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CASSCF"
-          },
-          "printed_value": "4.280"
-        },
-        {
-          "observable": "energy",
-          "value": 3.94,
-          "unit": "eV",
-          "method": "CASPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CASPT2"
-          },
-          "printed_value": "3.940"
-        },
-        {
-          "observable": "energy",
-          "value": 3.71,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CASPT2 (No IPEA)"
-          },
-          "printed_value": "3.710"
-        },
-        {
-          "observable": "energy",
-          "value": 4.06,
-          "unit": "eV",
-          "method": "CASPT3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CASPT3"
-          },
-          "printed_value": "4.060"
-        },
-        {
-          "observable": "energy",
-          "value": 4.03,
-          "unit": "eV",
-          "method": "CASPT3 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "CASPT3 (No IPEA)"
-          },
-          "printed_value": "4.030"
-        },
-        {
-          "observable": "energy",
-          "value": 4.03,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "SC-NEVPT2"
-          },
-          "printed_value": "4.030"
-        },
-        {
-          "observable": "energy",
-          "value": 4.0,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Acetaldehyde.json",
-            "state_id": "8c40e91107a8be23422b",
-            "field": "PC-NEVPT2"
-          },
-          "printed_value": "4.000"
-        },
-        {
-          "observable": "energy",
-          "value": 4.04,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "C5",
-            "original": 4.04,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.040"
-        },
-        {
-          "observable": "energy",
-          "value": 3.964,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "D5",
-            "original": 3.964,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.964"
-        },
-        {
-          "observable": "energy",
-          "value": 3.954,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "E5",
-            "original": 3.954,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.954"
-        },
-        {
-          "observable": "energy",
-          "value": 3.967,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "F5",
-            "original": 3.967,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.967"
-        },
-        {
-          "observable": "energy",
-          "value": 3.973,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "G5",
-            "original": 3.973,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.973"
-        },
-        {
-          "observable": "energy",
-          "value": 3.956,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "H5",
-            "original": 3.956,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.956"
-        },
-        {
-          "observable": "energy",
-          "value": 4.021,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "I5",
-            "original": 4.021,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "I3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.021"
-        },
-        {
-          "observable": "energy",
-          "value": 3.947,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "J5",
-            "original": 3.947,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "J3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "3.947"
-        },
-        {
-          "observable": "energy",
-          "value": 3.937,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "K5",
-            "original": 3.937,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "K3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "3.937"
-        },
-        {
-          "observable": "energy",
-          "value": 4.032,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "N5",
-            "original": 4.032,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "N3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "4.032"
-        },
-        {
-          "observable": "energy",
-          "value": 3.98,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "P5",
-            "original": 3.98,
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "P3",
-            "software_label": "QP"
-          },
-          "printed_value": "3.980"
-        },
-        {
-          "observable": "energy",
-          "value": 4,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "Q5",
-            "original": 4,
-            "method_header": "CIPSI/AVTZ",
-            "method_header_cell": "Q3",
-            "software_label": "QP"
-          },
-          "printed_value": "4.000"
-        },
-        {
-          "observable": "energy",
-          "value": 3.961,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "C11",
-            "original": 3.961,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "3.961"
-        },
-        {
-          "observable": "energy",
-          "value": 3.981,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "D11",
-            "original": 3.981,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "TM"
-          },
-          "printed_value": "3.981"
-        },
-        {
-          "observable": "energy",
-          "value": 3.916,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "E11",
-            "original": 3.916,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.916"
-        },
-        {
-          "observable": "energy",
-          "value": 4.004,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "F11",
-            "original": 4.004,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "4.004"
-        },
-        {
-          "observable": "energy",
-          "value": 3.951,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "G11",
-            "original": 3.951,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "3.951"
-        },
-        {
-          "observable": "energy",
-          "value": 3.954,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "K11",
-            "original": 3.954,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "3.954"
-        },
-        {
-          "observable": "energy",
-          "value": 3.937,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "L11",
-            "original": 3.937,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "3.937"
-        },
-        {
-          "observable": "energy",
-          "value": 4.068,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "M11",
-            "original": 4.068,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.068"
-        },
-        {
-          "observable": "energy",
-          "value": 4.2,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "N11",
-            "original": 4.2,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.200"
-        },
-        {
-          "observable": "energy",
-          "value": 4.126,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "O11",
-            "original": 4.126,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.126"
-        },
-        {
-          "observable": "energy",
-          "value": 3.885,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "P11",
-            "original": 3.885,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.885"
-        },
-        {
-          "observable": "energy",
-          "value": 3.825,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "Q11",
-            "original": 3.825,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.825"
-        },
-        {
-          "observable": "energy",
-          "value": 3.894,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "R11",
-            "original": 3.894,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "3.894"
-        },
-        {
-          "observable": "energy",
-          "value": 3.86,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "S11",
-            "original": 3.8595,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q11",
-              "R11"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "3.860"
-        },
-        {
-          "observable": "energy",
-          "value": 4.28,
-          "unit": "eV",
-          "method": "CASSCF",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "T11",
-            "original": 4.28,
-            "method_header": "CASSCF",
-            "method_header_cell": "T9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.280"
-        },
-        {
-          "observable": "energy",
-          "value": 3.94,
-          "unit": "eV",
-          "method": "CASPT2 IPEA",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "U11",
-            "original": 3.94,
-            "method_header": "CASPT2 IPEA",
-            "method_header_cell": "U9",
-            "software_label": "MP"
-          },
-          "printed_value": "3.940"
-        },
-        {
-          "observable": "energy",
-          "value": 3.71,
-          "unit": "eV",
-          "method": "CASPT2 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "V11",
-            "original": 3.71,
-            "method_header": "CASPT2 NOIPEA",
-            "method_header_cell": "V9",
-            "software_label": "MP"
-          },
-          "printed_value": "3.710"
-        },
-        {
-          "observable": "energy",
-          "value": 4.06,
-          "unit": "eV",
-          "method": "CASPT3 IPEA",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "W11",
-            "original": 4.06,
-            "method_header": "CASPT3 IPEA",
-            "method_header_cell": "W9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.060"
-        },
-        {
-          "observable": "energy",
-          "value": 4.03,
-          "unit": "eV",
-          "method": "CASPT3 (No IPEA)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "X11",
-            "original": 4.03,
-            "method_header": "CASPT3 NOIPEA",
-            "method_header_cell": "X9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.030"
-        },
-        {
-          "observable": "energy",
-          "value": 4.03,
-          "unit": "eV",
-          "method": "SC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "Y11",
-            "original": 4.03,
-            "method_header": "SC-NEVPT2",
-            "method_header_cell": "Y9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.030"
-        },
-        {
-          "observable": "energy",
-          "value": 4,
-          "unit": "eV",
-          "method": "PC-NEVPT2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Acetaldehyde",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "Z11",
-            "original": 4,
-            "method_header": "PC-NEVPT2",
-            "method_header_cell": "Z9",
-            "software_label": "MP"
-          },
-          "printed_value": "4.000"
-        }
-      ],
-      "properties": []
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "field": "%T1 [CC3/AVTZ]"},
+      "source3": {"context": "context3", "cell": "T4", "original": 91.3, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "T3"},
+      "source4": {"context": "context4", "cell": "V4", "original": "<r2>=167", "method_header": "ADC(3)/AVTZ", "method_header_cell": "V3"},
+      "source5": {"context": "context4", "cell": "W4", "original": 0, "method_header": "ADC(3)/AVTZ", "method_header_cell": "W3"},
+      "source6": {"context": "context5", "cell": "X4", "original": "12=>24/12=>18", "method_header": "CCSD/AVTZ", "method_header_cell": "X3"},
+      "source7": {"context": "context6"},
+      "source8": {"context": "context7", "field": "%T1 [CC3/AVTZ]"},
+      "source9": {"context": "context8", "cell": "T5", "original": 97.9, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "T3"},
+      "source10": {"context": "context9", "cell": "V5", "original": "<r2>=167", "method_header": "ADC(3)/AVTZ", "method_header_cell": "V3"},
+      "source11": {"context": "context9", "cell": "W5", "original": 0, "method_header": "ADC(3)/AVTZ", "method_header_cell": "W3"},
+      "source12": {"context": "context10", "cell": "X5", "original": "12=>24/12=>18", "method_header": "CCSD/AVTZ", "method_header_cell": "X3"},
+      "source13": {"context": "context2", "field": "TBE/AVTZ"},
+      "source14": {"context": "context2", "field": "TBE/AVQZ"},
+      "source15": {"context": "context11", "cell": "R4", "original": 4.304, "method_header": "TBE/AVTZ", "method_header_cell": "R3"},
+      "source16": {"context": "context11", "cell": "S4", "original": 4.311, "method_header": "TBE/AVQZ", "method_header_cell": "S3"},
+      "source17": {"context": "context2", "field": "CIS(D)"},
+      "source18": {"context": "context2", "field": "CC2"},
+      "source19": {"context": "context2", "field": "EOM-MP2"},
+      "source20": {"context": "context2", "field": "STEOM-CCSD"},
+      "source21": {"context": "context2", "field": "CCSD"},
+      "source22": {"context": "context2", "field": "CCSD(T)(a)*"},
+      "source23": {"context": "context2", "field": "CCSDR(3)"},
+      "source24": {"context": "context2", "field": "CCSDT-3"},
+      "source25": {"context": "context2", "field": "CC3"},
+      "source26": {"context": "context2", "field": "CCSDT"},
+      "source27": {"context": "context2", "field": "SOS-ADC(2) [TM]"},
+      "source28": {"context": "context2", "field": "SOS-CC2"},
+      "source29": {"context": "context2", "field": "SCS-CC2"},
+      "source30": {"context": "context2", "field": "SOS-ADC(2) [QC]"},
+      "source31": {"context": "context2", "field": "ADC(2)"},
+      "source32": {"context": "context2", "field": "ADC(3)"},
+      "source33": {"context": "context2", "field": "ADC(2.5)"},
+      "source34": {"context": "context2", "field": "CASSCF"},
+      "source35": {"context": "context2", "field": "CASPT2"},
+      "source36": {"context": "context2", "field": "CASPT2 (No IPEA)"},
+      "source37": {"context": "context2", "field": "CASPT3"},
+      "source38": {"context": "context2", "field": "CASPT3 (No IPEA)"},
+      "source39": {"context": "context2", "field": "SC-NEVPT2"},
+      "source40": {"context": "context2", "field": "PC-NEVPT2"},
+      "source41": {"context": "context3", "cell": "C4", "original": 4.393, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source42": {"context": "context3", "cell": "D4", "original": 4.344, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source43": {"context": "context3", "cell": "E4", "original": 4.314, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source44": {"context": "context3", "cell": "F4", "original": 4.321, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source45": {"context": "context3", "cell": "G4", "original": 4.323, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source46": {"context": "context3", "cell": "H4", "original": 4.31, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "H3"},
+      "source47": {"context": "context12", "cell": "I4", "original": 4.367, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "I3"},
+      "source48": {"context": "context12", "cell": "J4", "original": 4.321, "method_header": "CCSDT/AVDZ", "method_header_cell": "J3"},
+      "source49": {"context": "context12", "cell": "K4", "original": 4.293, "method_header": "CCSDT/AVTZ", "method_header_cell": "K3"},
+      "source50": {"context": "context13", "cell": "L4", "original": 4.376, "method_header": "CC4/6-31+G(d)", "method_header_cell": "L3"},
+      "source51": {"context": "context13", "cell": "M4", "original": 4.332, "method_header": "CC4/AVDZ", "method_header_cell": "M3"},
+      "source52": {"context": "context13", "cell": "N4", "original": 4.376, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "N3"},
+      "source53": {"context": "context13", "cell": "O4", "original": 4.332, "method_header": "CCSDTQ/AVDZ", "method_header_cell": "O3"},
+      "source54": {"context": "context14", "cell": "P4", "original": "4.350(31)", "method_header": "CIPSI/AVDZ", "method_header_cell": "P3"},
+      "source55": {"context": "context14", "cell": "Q4", "original": "4.445(125)", "method_header": "CIPSI/AVTZ", "method_header_cell": "Q3"},
+      "source56": {"context": "context15", "cell": "C10", "original": 4.36, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source57": {"context": "context15", "cell": "D10", "original": 4.411, "method_header": "CC2", "method_header_cell": "D9"},
+      "source58": {"context": "context16", "cell": "E10", "original": 4.313, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source59": {"context": "context17", "cell": "F10", "original": 4.254, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source60": {"context": "context18", "cell": "G10", "original": 4.362, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source61": {"context": "context19", "cell": "H10", "original": 4.315, "method_header": "CCSD(T)(a)*", "method_header_cell": "H9"},
+      "source62": {"context": "context18", "cell": "I10", "original": 4.315, "method_header": "CCSDR(3)", "method_header_cell": "I9"},
+      "source63": {"context": "context19", "cell": "J10", "original": 4.324, "method_header": "CCSDT-3", "method_header_cell": "J9"},
+      "source64": {"context": "context20", "cell": "K10", "original": 4.314, "method_header": "CC3", "method_header_cell": "K9"},
+      "source65": {"context": "context21", "cell": "L10", "original": 4.293, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source66": {"context": "context15", "cell": "M10", "original": 4.388, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source67": {"context": "context15", "cell": "N10", "original": 4.538, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source68": {"context": "context15", "cell": "O10", "original": 4.496, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source69": {"context": "context16", "cell": "P10", "original": 4.184, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source70": {"context": "context16", "cell": "Q10", "original": 4.237, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source71": {"context": "context16", "cell": "R10", "original": 4.286, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source72": {"context": "context22", "cell": "S10", "original": 4.2615, "method_header": "ADC(2.5)", "method_header_cell": "S9"},
+      "source73": {"context": "context23", "cell": "T10", "original": 4.62, "method_header": "CASSCF", "method_header_cell": "T9"},
+      "source74": {"context": "context23", "cell": "U10", "original": 4.35, "method_header": "CASPT2 IPEA", "method_header_cell": "U9"},
+      "source75": {"context": "context23", "cell": "V10", "original": 4.13, "method_header": "CASPT2 NOIPEA", "method_header_cell": "V9"},
+      "source76": {"context": "context23", "cell": "W10", "original": 4.44, "method_header": "CASPT3 IPEA", "method_header_cell": "W9"},
+      "source77": {"context": "context23", "cell": "X10", "original": 4.41, "method_header": "CASPT3 NOIPEA", "method_header_cell": "X9"},
+      "source78": {"context": "context23", "cell": "Y10", "original": 4.42, "method_header": "SC-NEVPT2", "method_header_cell": "Y9"},
+      "source79": {"context": "context23", "cell": "Z10", "original": 4.39, "method_header": "PC-NEVPT2", "method_header_cell": "Z9"},
+      "source80": {"context": "context2", "field": "f [LR-CC3/AVTZ]"},
+      "source81": {"context": "context3", "cell": "U4", "original": "f=0.000", "method_header": "LR-CC3/AVTZ", "method_header_cell": "U3"},
+      "source82": {"context": "context7", "field": "TBE/AVTZ"},
+      "source83": {"context": "context7", "field": "TBE/AVQZ"},
+      "source84": {"context": "context24", "cell": "R5", "original": 3.9479999999999995, "method_header": "TBE/AVTZ", "method_header_cell": "R3"},
+      "source85": {"context": "context24", "cell": "S5", "original": 3.960999999999999, "method_header": "TBE/AVQZ", "method_header_cell": "S3"},
+      "source86": {"context": "context7", "field": "CIS(D)"},
+      "source87": {"context": "context7", "field": "CC2"},
+      "source88": {"context": "context7", "field": "EOM-MP2"},
+      "source89": {"context": "context7", "field": "STEOM-CCSD"},
+      "source90": {"context": "context7", "field": "CCSD"},
+      "source91": {"context": "context7", "field": "CC3"},
+      "source92": {"context": "context7", "field": "CCSDT"},
+      "source93": {"context": "context7", "field": "SOS-ADC(2) [TM]"},
+      "source94": {"context": "context7", "field": "SOS-CC2"},
+      "source95": {"context": "context7", "field": "SCS-CC2"},
+      "source96": {"context": "context7", "field": "SOS-ADC(2) [QC]"},
+      "source97": {"context": "context7", "field": "ADC(2)"},
+      "source98": {"context": "context7", "field": "ADC(3)"},
+      "source99": {"context": "context7", "field": "ADC(2.5)"},
+      "source100": {"context": "context7", "field": "CASSCF"},
+      "source101": {"context": "context7", "field": "CASPT2"},
+      "source102": {"context": "context7", "field": "CASPT2 (No IPEA)"},
+      "source103": {"context": "context7", "field": "CASPT3"},
+      "source104": {"context": "context7", "field": "CASPT3 (No IPEA)"},
+      "source105": {"context": "context7", "field": "SC-NEVPT2"},
+      "source106": {"context": "context7", "field": "PC-NEVPT2"},
+      "source107": {"context": "context8", "cell": "C5", "original": 4.04, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source108": {"context": "context8", "cell": "D5", "original": 3.964, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source109": {"context": "context8", "cell": "E5", "original": 3.954, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source110": {"context": "context8", "cell": "F5", "original": 3.967, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source111": {"context": "context8", "cell": "G5", "original": 3.973, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source112": {"context": "context8", "cell": "H5", "original": 3.956, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "H3"},
+      "source113": {"context": "context25", "cell": "I5", "original": 4.021, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "I3"},
+      "source114": {"context": "context25", "cell": "J5", "original": 3.947, "method_header": "CCSDT/AVDZ", "method_header_cell": "J3"},
+      "source115": {"context": "context25", "cell": "K5", "original": 3.937, "method_header": "CCSDT/AVTZ", "method_header_cell": "K3"},
+      "source116": {"context": "context26", "cell": "N5", "original": 4.032, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "N3"},
+      "source117": {"context": "context27", "cell": "P5", "original": 3.98, "method_header": "CIPSI/AVDZ", "method_header_cell": "P3"},
+      "source118": {"context": "context27", "cell": "Q5", "original": 4, "method_header": "CIPSI/AVTZ", "method_header_cell": "Q3"},
+      "source119": {"context": "context28", "cell": "C11", "original": 3.961, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source120": {"context": "context28", "cell": "D11", "original": 3.981, "method_header": "CC2", "method_header_cell": "D9"},
+      "source121": {"context": "context29", "cell": "E11", "original": 3.916, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source122": {"context": "context30", "cell": "F11", "original": 4.004, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source123": {"context": "context31", "cell": "G11", "original": 3.951, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source124": {"context": "context32", "cell": "K11", "original": 3.954, "method_header": "CC3", "method_header_cell": "K9"},
+      "source125": {"context": "context33", "cell": "L11", "original": 3.937, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source126": {"context": "context28", "cell": "M11", "original": 4.068, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source127": {"context": "context28", "cell": "N11", "original": 4.2, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source128": {"context": "context28", "cell": "O11", "original": 4.126, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source129": {"context": "context29", "cell": "P11", "original": 3.885, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source130": {"context": "context29", "cell": "Q11", "original": 3.825, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source131": {"context": "context29", "cell": "R11", "original": 3.894, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source132": {"context": "context34", "cell": "S11", "original": 3.8595, "method_header": "ADC(2.5)", "method_header_cell": "S9"},
+      "source133": {"context": "context35", "cell": "T11", "original": 4.28, "method_header": "CASSCF", "method_header_cell": "T9"},
+      "source134": {"context": "context35", "cell": "U11", "original": 3.94, "method_header": "CASPT2 IPEA", "method_header_cell": "U9"},
+      "source135": {"context": "context35", "cell": "V11", "original": 3.71, "method_header": "CASPT2 NOIPEA", "method_header_cell": "V9"},
+      "source136": {"context": "context35", "cell": "W11", "original": 4.06, "method_header": "CASPT3 IPEA", "method_header_cell": "W9"},
+      "source137": {"context": "context35", "cell": "X11", "original": 4.03, "method_header": "CASPT3 NOIPEA", "method_header_cell": "X9"},
+      "source138": {"context": "context35", "cell": "Y11", "original": 4.03, "method_header": "SC-NEVPT2", "method_header_cell": "Y9"},
+      "source139": {"context": "context35", "cell": "Z11", "original": 4, "method_header": "PC-NEVPT2", "method_header_cell": "Z9"}
     }
-  ]
+  },
+  "source_schema": {"version": 2, "revision": 1}
 }

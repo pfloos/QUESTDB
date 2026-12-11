@@ -1,11 +1,12 @@
 {
-  "schema_version": 2,
-  "schema_revision": 1,
+  "schema_version": 3,
+  "schema_revision": 0,
   "collection": "MAIN",
   "molecule_id": "methanimine",
   "reference_charge": 0,
   "name": "Methanimine",
   "formula": "CH3N",
+  "geometries": {"methanimine": {"species": "methanimine", "xyz": "geometries/xyz/methanimine.xyz", "texLine": 1488}},
   "states": [
     {
       "id": "gs",
@@ -14,17 +15,674 @@
       "multiplicity": null,
       "spatial_symmetry": null,
       "symmetry_root": null,
-      "properties": []
+      "properties": {},
+      "transitions": []
     },
     {
       "id": "33e32adc145c5311938b",
-      "label": "^1A^''",
+      "label": "¹A″",
       "multiplicity": 1,
       "character": "valence",
       "transition_type": "npi",
       "geometry_id": "methanimine",
       "charge": 0,
-      "source": {
+      "spatial_symmetry": {"symbol": "A", "index": null, "inversion": null, "reflection": null, "primes": 2},
+      "symmetry_root": null,
+      "source_ref": "source1",
+      "label_latex": "^1A^''",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 90.7,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source2", "additional_sources": ["source3"]}]
+            }
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 71.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source4"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 1,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 2, "source": "source5"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "8=>14/8=>12/8=>19", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source6"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "33e32adc145c5311938b",
+          "process": "vertical_excitation",
+          "geometry_id": "methanimine",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "from": "gs",
+          "to": "33e32adc145c5311938b",
+          "position": 0,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 5.193,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQP/6-31+G(d) + [CCSDTQ/AVTZ - CCSDTQ/6-31+G(d)]",
+                "safe": true,
+                "printed_value": "5.193",
+                "sources": [{"position": 0, "source": "source13"}]
+              },
+              {
+                "value": 5.188,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "5.188",
+                "sources": [{"position": 1, "source": "source14"}]
+              },
+              {
+                "value": 5.193,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.193",
+                "sources": [{"position": 2, "source": "source15"}]
+              },
+              {
+                "value": 5.188,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.188",
+                "sources": [{"position": 3, "source": "source16"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 5.383,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.383",
+                "sources": [{"position": 0, "source": "source17"}, {"position": 36, "source": "source53"}]
+              },
+              {
+                "value": 5.324,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.324",
+                "sources": [{"position": 1, "source": "source18"}, {"position": 37, "source": "source54"}]
+              },
+              {
+                "value": 5.154,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.154",
+                "sources": [{"position": 2, "source": "source19"}, {"position": 38, "source": "source55"}]
+              },
+              {
+                "value": 5.271,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.271",
+                "sources": [{"position": 3, "source": "source20"}, {"position": 39, "source": "source56"}]
+              },
+              {
+                "value": 5.278,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.278",
+                "sources": [{"position": 4, "source": "source21"}, {"position": 40, "source": "source57"}]
+              },
+              {
+                "value": 5.205,
+                "method": "CCSD(T)(a)*",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.205",
+                "sources": [{"position": 5, "source": "source22"}, {"position": 41, "source": "source58"}]
+              },
+              {
+                "value": 5.205,
+                "method": "CCSDR(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.205",
+                "sources": [{"position": 6, "source": "source23"}, {"position": 42, "source": "source59"}]
+              },
+              {
+                "value": 5.218,
+                "method": "CCSDT-3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.218",
+                "sources": [{"position": 7, "source": "source24"}, {"position": 43, "source": "source60"}]
+              },
+              {
+                "value": 5.203,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.203",
+                "sources": [{"position": 8, "source": "source25"}, {"position": 19, "source": "source36"}, {"position": 44, "source": "source61"}]
+              },
+              {
+                "value": 5.19,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.190",
+                "sources": [{"position": 9, "source": "source26"}, {"position": 26, "source": "source43"}, {"position": 45, "source": "source62"}]
+              },
+              {
+                "value": 5.449,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.449",
+                "sources": [{"position": 10, "source": "source27"}, {"position": 46, "source": "source63"}]
+              },
+              {
+                "value": 5.483,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.483",
+                "sources": [{"position": 11, "source": "source28"}, {"position": 47, "source": "source64"}]
+              },
+              {
+                "value": 5.43,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.430",
+                "sources": [{"position": 12, "source": "source29"}, {"position": 48, "source": "source65"}]
+              },
+              {
+                "value": 5.277,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.277",
+                "sources": [{"position": 13, "source": "source30"}, {"position": 49, "source": "source66"}]
+              },
+              {
+                "value": 5.288,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.288",
+                "sources": [{"position": 14, "source": "source31"}, {"position": 50, "source": "source67"}]
+              },
+              {
+                "value": 5.05,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.050",
+                "sources": [{"position": 15, "source": "source32"}, {"position": 51, "source": "source68"}]
+              },
+              {
+                "value": 5.169,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.169",
+                "sources": [{"position": 16, "source": "source33"}]
+              },
+              {
+                "value": 5.338,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "5.338",
+                "sources": [{"position": 17, "source": "source34"}]
+              },
+              {
+                "value": 5.257,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "5.257",
+                "sources": [{"position": 18, "source": "source35"}]
+              },
+              {
+                "value": 5.198,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.198",
+                "sources": [{"position": 20, "source": "source37"}]
+              },
+              {
+                "value": 5.198,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "5.198",
+                "sources": [{"position": 21, "source": "source38"}]
+              },
+              {
+                "value": 5.198,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVQZ",
+                "printed_value": "5.198",
+                "sources": [{"position": 22, "source": "source39"}]
+              },
+              {
+                "value": 5.184,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "5.184",
+                "sources": [{"position": 23, "source": "source40"}]
+              },
+              {
+                "value": 5.323,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "5.323",
+                "sources": [{"position": 24, "source": "source41"}]
+              },
+              {
+                "value": 5.242,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "5.242",
+                "sources": [{"position": 25, "source": "source42"}]
+              },
+              {
+                "value": 5.326,
+                "method": "CC4",
+                "basis": "6-31+G*",
+                "printed_value": "5.326",
+                "sources": [{"position": 27, "source": "source44"}]
+              },
+              {
+                "value": 5.245,
+                "method": "CC4",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "5.245",
+                "sources": [{"position": 28, "source": "source45"}]
+              },
+              {
+                "value": 5.192,
+                "method": "CC4",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.192",
+                "sources": [{"position": 29, "source": "source46"}]
+              },
+              {
+                "value": 5.327,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "5.327",
+                "sources": [{"position": 30, "source": "source47"}]
+              },
+              {
+                "value": 5.245,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "5.245",
+                "sources": [{"position": 31, "source": "source48"}]
+              },
+              {
+                "value": 5.193,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "5.193",
+                "sources": [{"position": 32, "source": "source49"}]
+              },
+              {
+                "value": 5.327,
+                "method": "CCSDTQP",
+                "basis": "6-31+G*",
+                "printed_value": "5.327",
+                "sources": [{"position": 33, "source": "source50"}]
+              },
+              {
+                "value": 5.257,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.007,
+                "printed_value": "5.257",
+                "sources": [{"position": 34, "source": "source51"}]
+              },
+              {
+                "value": 5.2,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVTZ",
+                "uncertainty": 0.005,
+                "printed_value": "5.200",
+                "sources": [{"position": 35, "source": "source52"}]
+              },
+              {
+                "value": 5.169,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "5.169",
+                "sources": [{"position": 52, "source": "source69"}]
+              }
+            ]
+          },
+          "properties": {
+            "oscillator_strength": {
+              "unit": "1",
+              "measurements": [
+                {
+                  "value": 0.003,
+                  "method": "LR-CC3",
+                  "basis": "aug-cc-pVTZ",
+                  "sources": [{"position": 0, "source": "source70", "additional_sources": ["source71"]}]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "7933575a5de5360139ba",
+      "label": "³A″",
+      "multiplicity": 3,
+      "character": "valence",
+      "transition_type": "npi",
+      "geometry_id": "methanimine",
+      "charge": 0,
+      "spatial_symmetry": {"symbol": "A", "index": null, "inversion": null, "reflection": null, "primes": 2},
+      "symmetry_root": null,
+      "source_ref": "source7",
+      "label_latex": "^3A^''",
+      "properties": {
+        "single_excitation_percent": {
+          "unit": "%",
+          "measurements": [
+            {
+              "value": 98.1,
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "sources": [{"position": 0, "source": "source8", "additional_sources": ["source9"]}]
+            }
+          ]
+        },
+        "spatial_extent": {
+          "unit": null,
+          "measurements": [{"value": 71.0, "method": "ADC(3)", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source10"}]}]
+        },
+        "source_diagnostic": {
+          "unit": null,
+          "measurements": [
+            {
+              "value": 1,
+              "method": "ADC(3)",
+              "basis": "aug-cc-pVTZ",
+              "diagnostic_context": "Column adjacent to a spatial-extent diagnostic",
+              "sources": [{"position": 2, "source": "source11"}]
+            }
+          ]
+        },
+        "orbital_assignment": {
+          "unit": null,
+          "measurements": [{"value": "8=>14/8=>19/8=>12", "method": "CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source12"}]}]
+        }
+      },
+      "transitions": [
+        {
+          "id": "7933575a5de5360139ba",
+          "process": "vertical_excitation",
+          "geometry_id": "methanimine",
+          "orbital_character": {
+            "source_code": "npi",
+            "status": "assigned",
+            "kind": "orbital_transition",
+            "components": [{"initial_orbitals": ["n"], "final_orbitals": ["pi*"]}]
+          },
+          "from": "gs",
+          "to": "7933575a5de5360139ba",
+          "position": 1,
+          "energies": {
+            "unit": "eV",
+            "references": [
+              {
+                "value": 4.612,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "construction": "CCSDTQ/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]",
+                "safe": true,
+                "printed_value": "4.612",
+                "sources": [{"position": 0, "source": "source72"}]
+              },
+              {
+                "value": 4.617,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "construction": "CC3",
+                "printed_value": "4.617",
+                "sources": [{"position": 1, "source": "source73"}]
+              },
+              {
+                "value": 4.611999999999998,
+                "method": "TBE",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.612",
+                "sources": [{"position": 2, "source": "source74"}]
+              },
+              {
+                "value": 4.616999999999999,
+                "method": "TBE",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "4.617",
+                "sources": [{"position": 3, "source": "source75"}]
+              }
+            ],
+            "calculations": [
+              {
+                "value": 4.713,
+                "method": "CIS(D)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.713",
+                "sources": [{"position": 0, "source": "source76"}, {"position": 29, "source": "source105"}]
+              },
+              {
+                "value": 4.646,
+                "method": "CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.646",
+                "sources": [{"position": 1, "source": "source77"}, {"position": 30, "source": "source106"}]
+              },
+              {
+                "value": 4.516,
+                "method": "EOM-MP2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.516",
+                "sources": [{"position": 2, "source": "source78"}, {"position": 31, "source": "source107"}]
+              },
+              {
+                "value": 4.677,
+                "method": "STEOM-CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.677",
+                "sources": [{"position": 3, "source": "source79"}, {"position": 32, "source": "source108"}]
+              },
+              {
+                "value": 4.635,
+                "method": "CCSD",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.635",
+                "sources": [{"position": 4, "source": "source80"}, {"position": 33, "source": "source109"}]
+              },
+              {
+                "value": 4.612,
+                "method": "CC3",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.612",
+                "sources": [{"position": 5, "source": "source81"}, {"position": 16, "source": "source92"}, {"position": 34, "source": "source110"}]
+              },
+              {
+                "value": 4.608,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.608",
+                "sources": [{"position": 6, "source": "source82"}, {"position": 23, "source": "source99"}, {"position": 35, "source": "source111"}]
+              },
+              {
+                "value": 4.867,
+                "method": "SOS-ADC(2) [TM]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.867",
+                "sources": [{"position": 7, "source": "source83"}, {"position": 36, "source": "source112"}]
+              },
+              {
+                "value": 4.898,
+                "method": "SOS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.898",
+                "sources": [{"position": 8, "source": "source84"}, {"position": 37, "source": "source113"}]
+              },
+              {
+                "value": 4.813,
+                "method": "SCS-CC2",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.813",
+                "sources": [{"position": 9, "source": "source85"}, {"position": 38, "source": "source114"}]
+              },
+              {
+                "value": 4.722,
+                "method": "SOS-ADC(2) [QC]",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.722",
+                "sources": [{"position": 10, "source": "source86"}, {"position": 39, "source": "source115"}]
+              },
+              {
+                "value": 4.611,
+                "method": "ADC(2)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.611",
+                "sources": [{"position": 11, "source": "source87"}, {"position": 40, "source": "source116"}]
+              },
+              {
+                "value": 4.442,
+                "method": "ADC(3)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.442",
+                "sources": [{"position": 12, "source": "source88"}, {"position": 41, "source": "source117"}]
+              },
+              {
+                "value": 4.527,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.527",
+                "sources": [{"position": 13, "source": "source89"}]
+              },
+              {
+                "value": 4.719,
+                "method": "CC3",
+                "basis": "6-31+G*",
+                "printed_value": "4.719",
+                "sources": [{"position": 14, "source": "source90"}]
+              },
+              {
+                "value": 4.633,
+                "method": "CC3",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.633",
+                "sources": [{"position": 15, "source": "source91"}]
+              },
+              {
+                "value": 4.617,
+                "method": "CC3",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "4.617",
+                "sources": [{"position": 17, "source": "source93"}]
+              },
+              {
+                "value": 4.62,
+                "method": "CC3",
+                "basis": "aug-cc-pV5Z",
+                "printed_value": "4.620",
+                "sources": [{"position": 18, "source": "source94"}]
+              },
+              {
+                "value": 4.617,
+                "method": "CC3",
+                "basis": "d-aug-cc-pVQZ",
+                "printed_value": "4.617",
+                "sources": [{"position": 19, "source": "source95"}]
+              },
+              {
+                "value": 4.603,
+                "method": "CC3(Full)",
+                "basis": "aug-cc-pVQZ",
+                "printed_value": "4.603",
+                "sources": [{"position": 20, "source": "source96"}]
+              },
+              {
+                "value": 4.715,
+                "method": "CCSDT",
+                "basis": "6-31+G*",
+                "printed_value": "4.715",
+                "sources": [{"position": 21, "source": "source97"}]
+              },
+              {
+                "value": 4.628,
+                "method": "CCSDT",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.628",
+                "sources": [{"position": 22, "source": "source98"}]
+              },
+              {
+                "value": 4.719,
+                "method": "CCSDTQ",
+                "basis": "6-31+G*",
+                "printed_value": "4.719",
+                "sources": [{"position": 24, "source": "source100"}]
+              },
+              {
+                "value": 4.632,
+                "method": "CCSDTQ",
+                "basis": "aug-cc-pVDZ",
+                "printed_value": "4.632",
+                "sources": [{"position": 25, "source": "source101"}]
+              },
+              {
+                "value": 4.719,
+                "method": "CCSDTQP",
+                "basis": "6-31+G*",
+                "printed_value": "4.719",
+                "sources": [{"position": 26, "source": "source102"}]
+              },
+              {
+                "value": 4.648,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVDZ",
+                "uncertainty": 0.009,
+                "printed_value": "4.648",
+                "sources": [{"position": 27, "source": "source103"}]
+              },
+              {
+                "value": 4.65,
+                "method": "CIPSI",
+                "basis": "aug-cc-pVTZ",
+                "printed_value": "4.650",
+                "sources": [{"position": 28, "source": "source104"}]
+              },
+              {
+                "value": 4.527,
+                "method": "ADC(2.5)",
+                "basis": "aug-cc-pVTZ",
+                "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
+                "printed_value": "4.527",
+                "sources": [{"position": 42, "source": "source118"}]
+              }
+            ]
+          },
+          "properties": {}
+        }
+      ]
+    }
+  ],
+  "calculation_settings": {"profiles": {}, "active_spaces": {}, "state_averages": {}},
+  "source_registry": {
+    "contexts": {
+      "context1": {
         "path": "data/json/MAIN/Methanimine.json",
         "state_id": "33e32adc145c5311938b",
         "label": "^1A''",
@@ -42,114 +700,35 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 90.7,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Methanimine",
-              "row": 4,
-              "label": "A\" (Val, n-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "X4",
-              "original": 90.7,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "X3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 71.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Z4",
-            "original": "<r2>=71",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "Z3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 1,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AA4",
-            "original": 1,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AA3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "8=>14/8=>12/8=>19",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "AB4",
-            "original": "8=>14/8=>12/8=>19",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "AB3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "A",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 2
+      "context2": {"path": "data/json/MAIN/Methanimine.json", "state_id": "33e32adc145c5311938b"},
+      "context3": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null
-    },
-    {
-      "id": "7933575a5de5360139ba",
-      "label": "^3A^''",
-      "multiplicity": 3,
-      "character": "valence",
-      "transition_type": "npi",
-      "geometry_id": "methanimine",
-      "charge": 0,
-      "source": {
+      "context4": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
+      },
+      "context5": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context6": {
         "path": "data/json/MAIN/Methanimine.json",
         "state_id": "7933575a5de5360139ba",
         "label": "^3A''",
@@ -167,2169 +746,441 @@
           "Corr. Method": "CC3"
         }
       },
-      "properties": [
-        {
-          "observable": "single_excitation_percent",
-          "value": 98.1,
-          "unit": "%",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "%T1 [CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Methanimine",
-              "row": 5,
-              "label": "A\" (Val, n-pi*)",
-              "multiplicity": 3,
-              "fluorescence": false,
-              "cell": "X5",
-              "original": 98.1,
-              "method_header": "%T1 (CC3/AVTZ)",
-              "method_header_cell": "X3",
-              "software_label": "Dalton"
-            }
-          ]
-        },
-        {
-          "observable": "spatial_extent",
-          "value": 71.0,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "Z5",
-            "original": "<r2>=71",
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "Z3",
-            "software_label": "Q-Chem"
-          }
-        },
-        {
-          "observable": "source_diagnostic",
-          "value": 1,
-          "unit": null,
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "AA5",
-            "original": 1,
-            "method_header": "ADC(3)/AVTZ",
-            "method_header_cell": "AA3",
-            "software_label": "Q-Chem"
-          },
-          "diagnostic_context": "Column adjacent to a spatial-extent diagnostic"
-        },
-        {
-          "observable": "orbital_assignment",
-          "value": "8=>14/8=>19/8=>12",
-          "unit": null,
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "AB5",
-            "original": "8=>14/8=>19/8=>12",
-            "method_header": "CCSD/AVTZ",
-            "method_header_cell": "AB3",
-            "software_label": "Gaussian"
-          }
-        }
-      ],
-      "spatial_symmetry": {
-        "symbol": "A",
-        "index": null,
-        "inversion": null,
-        "reflection": null,
-        "primes": 2
+      "context7": {"path": "data/json/MAIN/Methanimine.json", "state_id": "7933575a5de5360139ba"},
+      "context8": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Dalton"
       },
-      "symmetry_root": null
-    }
-  ],
-  "transitions": [
-    {
-      "id": "33e32adc145c5311938b",
-      "final_state_id": "33e32adc145c5311938b",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "methanimine",
-      "orbital_character": {
-        "source_code": "npi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
+      "context9": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Q-Chem"
       },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 5.193,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQP/6-31+G(d) + [CCSDTQ/AVTZ - CCSDTQ/6-31+G(d)]",
-          "safe": true,
-          "printed_value": "5.193"
-        },
-        {
-          "observable": "energy",
-          "value": 5.188,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "5.188"
-        },
-        {
-          "observable": "energy",
-          "value": 5.193,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "V4",
-            "original": 5.193,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "V3"
-          },
-          "printed_value": "5.193"
-        },
-        {
-          "observable": "energy",
-          "value": 5.188,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "W4",
-            "original": 5.188,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "W3"
-          },
-          "printed_value": "5.188"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 5.383,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CIS(D)"
-          },
-          "printed_value": "5.383"
-        },
-        {
-          "observable": "energy",
-          "value": 5.324,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CC2"
-          },
-          "printed_value": "5.324"
-        },
-        {
-          "observable": "energy",
-          "value": 5.154,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "5.154"
-        },
-        {
-          "observable": "energy",
-          "value": 5.271,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "5.271"
-        },
-        {
-          "observable": "energy",
-          "value": 5.278,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CCSD"
-          },
-          "printed_value": "5.278"
-        },
-        {
-          "observable": "energy",
-          "value": 5.205,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CCSD(T)(a)*"
-          },
-          "printed_value": "5.205"
-        },
-        {
-          "observable": "energy",
-          "value": 5.205,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CCSDR(3)"
-          },
-          "printed_value": "5.205"
-        },
-        {
-          "observable": "energy",
-          "value": 5.218,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CCSDT-3"
-          },
-          "printed_value": "5.218"
-        },
-        {
-          "observable": "energy",
-          "value": 5.203,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CC3"
-          },
-          "printed_value": "5.203"
-        },
-        {
-          "observable": "energy",
-          "value": 5.19,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "CCSDT"
-          },
-          "printed_value": "5.190"
-        },
-        {
-          "observable": "energy",
-          "value": 5.449,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "5.449"
-        },
-        {
-          "observable": "energy",
-          "value": 5.483,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "5.483"
-        },
-        {
-          "observable": "energy",
-          "value": 5.43,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "5.430"
-        },
-        {
-          "observable": "energy",
-          "value": 5.277,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "5.277"
-        },
-        {
-          "observable": "energy",
-          "value": 5.288,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "ADC(2)"
-          },
-          "printed_value": "5.288"
-        },
-        {
-          "observable": "energy",
-          "value": 5.05,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "ADC(3)"
-          },
-          "printed_value": "5.050"
-        },
-        {
-          "observable": "energy",
-          "value": 5.169,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "5.169"
-        },
-        {
-          "observable": "energy",
-          "value": 5.338,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "C4",
-            "original": 5.338,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "5.338"
-        },
-        {
-          "observable": "energy",
-          "value": 5.257,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "D4",
-            "original": 5.257,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "5.257"
-        },
-        {
-          "observable": "energy",
-          "value": 5.203,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "E4",
-            "original": 5.203,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "5.203"
-        },
-        {
-          "observable": "energy",
-          "value": 5.198,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "F4",
-            "original": 5.198,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.198"
-        },
-        {
-          "observable": "energy",
-          "value": 5.198,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "G4",
-            "original": 5.198,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.198"
-        },
-        {
-          "observable": "energy",
-          "value": 5.198,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "H4",
-            "original": 5.198,
-            "method_header": "CC3/dAVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.198"
-        },
-        {
-          "observable": "energy",
-          "value": 5.184,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "I4",
-            "original": 5.184,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "I3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.184"
-        },
-        {
-          "observable": "energy",
-          "value": 5.323,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "J4",
-            "original": 5.323,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "J3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.323"
-        },
-        {
-          "observable": "energy",
-          "value": 5.242,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "K4",
-            "original": 5.242,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "K3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.242"
-        },
-        {
-          "observable": "energy",
-          "value": 5.19,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "L4",
-            "original": 5.19,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "L3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.190"
-        },
-        {
-          "observable": "energy",
-          "value": 5.326,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "M4",
-            "original": 5.326,
-            "method_header": "CC4/6-31+G(d)",
-            "method_header_cell": "M3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.326"
-        },
-        {
-          "observable": "energy",
-          "value": 5.245,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "N4",
-            "original": 5.245,
-            "method_header": "CC4/AVDZ",
-            "method_header_cell": "N3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.245"
-        },
-        {
-          "observable": "energy",
-          "value": 5.192,
-          "unit": "eV",
-          "method": "CC4",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "O4",
-            "original": 5.192,
-            "method_header": "CC4/AVTZ",
-            "method_header_cell": "O3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.192"
-        },
-        {
-          "observable": "energy",
-          "value": 5.327,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "P4",
-            "original": 5.327,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "P3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.327"
-        },
-        {
-          "observable": "energy",
-          "value": 5.245,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "Q4",
-            "original": 5.245,
-            "method_header": "CCSDTQ/ADZ",
-            "method_header_cell": "Q3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.245"
-        },
-        {
-          "observable": "energy",
-          "value": 5.193,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "R4",
-            "original": 5.193,
-            "method_header": "CCSDTQ/ATZ",
-            "method_header_cell": "R3",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.193"
-        },
-        {
-          "observable": "energy",
-          "value": 5.327,
-          "unit": "eV",
-          "method": "CCSDTQP",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "S4",
-            "original": 5.327,
-            "method_header": "CCSDTQP/6-31+G(d)",
-            "method_header_cell": "S3",
-            "software_label": "MRCC"
-          },
-          "printed_value": "5.327"
-        },
-        {
-          "observable": "energy",
-          "value": 5.257,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "T4",
-            "original": "5.257(7)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "T3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.007,
-          "printed_value": "5.257"
-        },
-        {
-          "observable": "energy",
-          "value": 5.2,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 4,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "cell": "U4",
-            "original": "5.200(5)",
-            "method_header": "CIPSI/AVTZ",
-            "method_header_cell": "U3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.005,
-          "printed_value": "5.200"
-        },
-        {
-          "observable": "energy",
-          "value": 5.383,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "C10",
-            "original": 5.383,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.383"
-        },
-        {
-          "observable": "energy",
-          "value": 5.324,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "D10",
-            "original": 5.324,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "Dalton/TM/Cfour"
-          },
-          "printed_value": "5.324"
-        },
-        {
-          "observable": "energy",
-          "value": 5.154,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "E10",
-            "original": 5.154,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.154"
-        },
-        {
-          "observable": "energy",
-          "value": 5.271,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "F10",
-            "original": 5.271,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "5.271"
-        },
-        {
-          "observable": "energy",
-          "value": 5.278,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "G10",
-            "original": 5.278,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.278"
-        },
-        {
-          "observable": "energy",
-          "value": 5.205,
-          "unit": "eV",
-          "method": "CCSD(T)(a)*",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "H10",
-            "original": 5.205,
-            "method_header": "CCSD(T)(a)*",
-            "method_header_cell": "H9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.205"
-        },
-        {
-          "observable": "energy",
-          "value": 5.205,
-          "unit": "eV",
-          "method": "CCSDR(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "I10",
-            "original": 5.205,
-            "method_header": "CCSDR(3)",
-            "method_header_cell": "I9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "5.205"
-        },
-        {
-          "observable": "energy",
-          "value": 5.218,
-          "unit": "eV",
-          "method": "CCSDT-3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "J10",
-            "original": 5.218,
-            "method_header": "CCSDT-3",
-            "method_header_cell": "J9",
-            "software_label": "Cfour"
-          },
-          "printed_value": "5.218"
-        },
-        {
-          "observable": "energy",
-          "value": 5.203,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "K10",
-            "original": 5.203,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "5.203"
-        },
-        {
-          "observable": "energy",
-          "value": 5.19,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "L10",
-            "original": 5.19,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "5.190"
-        },
-        {
-          "observable": "energy",
-          "value": 5.449,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "M10",
-            "original": 5.449,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.449"
-        },
-        {
-          "observable": "energy",
-          "value": 5.483,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "N10",
-            "original": 5.483,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.483"
-        },
-        {
-          "observable": "energy",
-          "value": 5.43,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "O10",
-            "original": 5.43,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "5.430"
-        },
-        {
-          "observable": "energy",
-          "value": 5.277,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "P10",
-            "original": 5.277,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.277"
-        },
-        {
-          "observable": "energy",
-          "value": 5.288,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "Q10",
-            "original": 5.288,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.288"
-        },
-        {
-          "observable": "energy",
-          "value": 5.05,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "R10",
-            "original": 5.05,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "5.050"
-        },
-        {
-          "observable": "energy",
-          "value": 5.169,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 10,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 1,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 4,
-            "cell": "S10",
-            "original": 5.1690000000000005,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q10",
-              "R10"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "5.169"
-        }
-      ],
-      "properties": [
-        {
-          "observable": "oscillator_strength",
-          "value": 0.003,
-          "unit": "1",
-          "method": "LR-CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "33e32adc145c5311938b",
-            "field": "f [LR-CC3/AVTZ]"
-          },
-          "additional_sources": [
-            {
-              "path": "data/xlsx/QUEST-Main.xlsx",
-              "sheet": "Methanimine",
-              "row": 4,
-              "label": "A\" (Val, n-pi*)",
-              "multiplicity": 1,
-              "fluorescence": false,
-              "cell": "Y4",
-              "original": "f=0.003",
-              "method_header": "LR-CC3/AVTZ",
-              "method_header_cell": "Y3",
-              "software_label": "Dalton"
-            }
-          ]
-        }
-      ]
+      "context10": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Gaussian"
+      },
+      "context11": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false
+      },
+      "context12": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Dalton/Cfour"
+      },
+      "context13": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context14": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "Cfour"
+      },
+      "context15": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "MRCC"
+      },
+      "context16": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 4,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context17": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "TM"
+      },
+      "context18": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton/TM/Cfour"
+      },
+      "context19": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "QC"
+      },
+      "context20": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Orca"
+      },
+      "context21": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton"
+      },
+      "context22": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour"
+      },
+      "context23": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Dalton/Cfour"
+      },
+      "context24": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "Cfour/MRCC"
+      },
+      "context25": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 10,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 1,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 4,
+        "software_label": "JPCL",
+        "parent_cells": ["Q10", "R10"]
+      },
+      "context26": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false
+      },
+      "context27": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Dalton/Cfour"
+      },
+      "context28": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "Cfour/MRCC"
+      },
+      "context29": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "MRCC"
+      },
+      "context30": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 5,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "software_label": "QP"
+      },
+      "context31": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "TM"
+      },
+      "context32": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton/TM/Cfour"
+      },
+      "context33": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "QC"
+      },
+      "context34": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Orca"
+      },
+      "context35": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton"
+      },
+      "context36": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Dalton/Cfour"
+      },
+      "context37": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "Cfour/MRCC"
+      },
+      "context38": {
+        "path": "data/xlsx/QUEST-Main.xlsx",
+        "sheet": "Methanimine",
+        "row": 11,
+        "label": "A\" (Val, n-pi*)",
+        "multiplicity": 3,
+        "fluorescence": false,
+        "table_block": "AVTZ",
+        "primary_row": 5,
+        "software_label": "JPCL",
+        "parent_cells": ["Q11", "R11"]
+      }
     },
-    {
-      "id": "7933575a5de5360139ba",
-      "final_state_id": "7933575a5de5360139ba",
-      "initial_state_id": "gs",
-      "process": "vertical_excitation",
-      "geometry_id": "methanimine",
-      "orbital_character": {
-        "source_code": "npi",
-        "status": "assigned",
-        "kind": "orbital_transition",
-        "components": [
-          {
-            "initial_orbitals": [
-              "n"
-            ],
-            "final_orbitals": [
-              "pi*"
-            ]
-          }
-        ]
-      },
-      "references": [
-        {
-          "observable": "energy",
-          "value": 4.612,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "TBE/AVTZ"
-          },
-          "construction": "CCSDTQ/AVDZ + [CCSDT/AVTZ - CCSDT/AVDZ]",
-          "safe": true,
-          "printed_value": "4.612"
-        },
-        {
-          "observable": "energy",
-          "value": 4.617,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "TBE/AVQZ"
-          },
-          "construction": "CC3",
-          "printed_value": "4.617"
-        },
-        {
-          "observable": "energy",
-          "value": 4.611999999999998,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "V5",
-            "original": 4.611999999999998,
-            "method_header": "TBE/AVTZ",
-            "method_header_cell": "V3"
-          },
-          "printed_value": "4.612"
-        },
-        {
-          "observable": "energy",
-          "value": 4.616999999999999,
-          "unit": "eV",
-          "method": "TBE",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "W5",
-            "original": 4.616999999999999,
-            "method_header": "TBE/AVQZ",
-            "method_header_cell": "W3"
-          },
-          "printed_value": "4.617"
-        }
-      ],
-      "results": [
-        {
-          "observable": "energy",
-          "value": 4.713,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "CIS(D)"
-          },
-          "printed_value": "4.713"
-        },
-        {
-          "observable": "energy",
-          "value": 4.646,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "CC2"
-          },
-          "printed_value": "4.646"
-        },
-        {
-          "observable": "energy",
-          "value": 4.516,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "EOM-MP2"
-          },
-          "printed_value": "4.516"
-        },
-        {
-          "observable": "energy",
-          "value": 4.677,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "STEOM-CCSD"
-          },
-          "printed_value": "4.677"
-        },
-        {
-          "observable": "energy",
-          "value": 4.635,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "CCSD"
-          },
-          "printed_value": "4.635"
-        },
-        {
-          "observable": "energy",
-          "value": 4.612,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "CC3"
-          },
-          "printed_value": "4.612"
-        },
-        {
-          "observable": "energy",
-          "value": 4.608,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "CCSDT"
-          },
-          "printed_value": "4.608"
-        },
-        {
-          "observable": "energy",
-          "value": 4.867,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "SOS-ADC(2) [TM]"
-          },
-          "printed_value": "4.867"
-        },
-        {
-          "observable": "energy",
-          "value": 4.898,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "SOS-CC2"
-          },
-          "printed_value": "4.898"
-        },
-        {
-          "observable": "energy",
-          "value": 4.813,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "SCS-CC2"
-          },
-          "printed_value": "4.813"
-        },
-        {
-          "observable": "energy",
-          "value": 4.722,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "SOS-ADC(2) [QC]"
-          },
-          "printed_value": "4.722"
-        },
-        {
-          "observable": "energy",
-          "value": 4.611,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "ADC(2)"
-          },
-          "printed_value": "4.611"
-        },
-        {
-          "observable": "energy",
-          "value": 4.442,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "ADC(3)"
-          },
-          "printed_value": "4.442"
-        },
-        {
-          "observable": "energy",
-          "value": 4.527,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/json/MAIN/Methanimine.json",
-            "state_id": "7933575a5de5360139ba",
-            "field": "ADC(2.5)"
-          },
-          "printed_value": "4.527"
-        },
-        {
-          "observable": "energy",
-          "value": 4.719,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "C5",
-            "original": 4.719,
-            "method_header": "CC3/6-31+G(d)",
-            "method_header_cell": "C3",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "4.719"
-        },
-        {
-          "observable": "energy",
-          "value": 4.633,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "D5",
-            "original": 4.633,
-            "method_header": "CC3/AVDZ",
-            "method_header_cell": "D3",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "4.633"
-        },
-        {
-          "observable": "energy",
-          "value": 4.612,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "E5",
-            "original": 4.612,
-            "method_header": "CC3/AVTZ",
-            "method_header_cell": "E3",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "4.612"
-        },
-        {
-          "observable": "energy",
-          "value": 4.617,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "F5",
-            "original": 4.617,
-            "method_header": "CC3/AVQZ",
-            "method_header_cell": "F3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.617"
-        },
-        {
-          "observable": "energy",
-          "value": 4.62,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pV5Z",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "G5",
-            "original": 4.62,
-            "method_header": "CC3/AV5Z",
-            "method_header_cell": "G3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.620"
-        },
-        {
-          "observable": "energy",
-          "value": 4.617,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "d-aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "H5",
-            "original": 4.617,
-            "method_header": "CC3/dAVQZ",
-            "method_header_cell": "H3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.617"
-        },
-        {
-          "observable": "energy",
-          "value": 4.603,
-          "unit": "eV",
-          "method": "CC3(Full)",
-          "basis": "aug-cc-pVQZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "I5",
-            "original": 4.603,
-            "method_header": "CC3(Full)/AVQZ",
-            "method_header_cell": "I3",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.603"
-        },
-        {
-          "observable": "energy",
-          "value": 4.715,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "J5",
-            "original": 4.715,
-            "method_header": "CCSDT/6-31+G(d)",
-            "method_header_cell": "J3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.715"
-        },
-        {
-          "observable": "energy",
-          "value": 4.628,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "K5",
-            "original": 4.628,
-            "method_header": "CCSDT/AVDZ",
-            "method_header_cell": "K3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.628"
-        },
-        {
-          "observable": "energy",
-          "value": 4.608,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "L5",
-            "original": 4.608,
-            "method_header": "CCSDT/AVTZ",
-            "method_header_cell": "L3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.608"
-        },
-        {
-          "observable": "energy",
-          "value": 4.719,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "P5",
-            "original": 4.719,
-            "method_header": "CCSDTQ/6-31+G(d)",
-            "method_header_cell": "P3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.719"
-        },
-        {
-          "observable": "energy",
-          "value": 4.632,
-          "unit": "eV",
-          "method": "CCSDTQ",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "Q5",
-            "original": 4.632,
-            "method_header": "CCSDTQ/ADZ",
-            "method_header_cell": "Q3",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.632"
-        },
-        {
-          "observable": "energy",
-          "value": 4.719,
-          "unit": "eV",
-          "method": "CCSDTQP",
-          "basis": "6-31+G*",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "S5",
-            "original": 4.719,
-            "method_header": "CCSDTQP/6-31+G(d)",
-            "method_header_cell": "S3",
-            "software_label": "MRCC"
-          },
-          "printed_value": "4.719"
-        },
-        {
-          "observable": "energy",
-          "value": 4.648,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVDZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "T5",
-            "original": "4.648(9)",
-            "method_header": "CIPSI/AVDZ",
-            "method_header_cell": "T3",
-            "software_label": "QP"
-          },
-          "uncertainty": 0.009,
-          "printed_value": "4.648"
-        },
-        {
-          "observable": "energy",
-          "value": 4.65,
-          "unit": "eV",
-          "method": "CIPSI",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 5,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "cell": "U5",
-            "original": 4.65,
-            "method_header": "CIPSI/AVTZ",
-            "method_header_cell": "U3",
-            "software_label": "QP"
-          },
-          "printed_value": "4.650"
-        },
-        {
-          "observable": "energy",
-          "value": 4.713,
-          "unit": "eV",
-          "method": "CIS(D)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "C11",
-            "original": 4.713,
-            "method_header": "CIS(D)",
-            "method_header_cell": "C9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.713"
-        },
-        {
-          "observable": "energy",
-          "value": 4.646,
-          "unit": "eV",
-          "method": "CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "D11",
-            "original": 4.646,
-            "method_header": "CC2",
-            "method_header_cell": "D9",
-            "software_label": "Dalton/TM/Cfour"
-          },
-          "printed_value": "4.646"
-        },
-        {
-          "observable": "energy",
-          "value": 4.516,
-          "unit": "eV",
-          "method": "EOM-MP2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "E11",
-            "original": 4.516,
-            "method_header": "EOM-MP2",
-            "method_header_cell": "E9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.516"
-        },
-        {
-          "observable": "energy",
-          "value": 4.677,
-          "unit": "eV",
-          "method": "STEOM-CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "F11",
-            "original": 4.677,
-            "method_header": "STEOM",
-            "method_header_cell": "F9",
-            "software_label": "Orca"
-          },
-          "printed_value": "4.677"
-        },
-        {
-          "observable": "energy",
-          "value": 4.635,
-          "unit": "eV",
-          "method": "CCSD",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "G11",
-            "original": 4.635,
-            "method_header": "CCSD",
-            "method_header_cell": "G9",
-            "software_label": "Dalton"
-          },
-          "printed_value": "4.635"
-        },
-        {
-          "observable": "energy",
-          "value": 4.612,
-          "unit": "eV",
-          "method": "CC3",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "K11",
-            "original": 4.612,
-            "method_header": "CC3",
-            "method_header_cell": "K9",
-            "software_label": "Dalton/Cfour"
-          },
-          "printed_value": "4.612"
-        },
-        {
-          "observable": "energy",
-          "value": 4.608,
-          "unit": "eV",
-          "method": "CCSDT",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "L11",
-            "original": 4.608,
-            "method_header": "CCSDT",
-            "method_header_cell": "L9",
-            "software_label": "Cfour/MRCC"
-          },
-          "printed_value": "4.608"
-        },
-        {
-          "observable": "energy",
-          "value": 4.867,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [TM]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "M11",
-            "original": 4.867,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "M9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.867"
-        },
-        {
-          "observable": "energy",
-          "value": 4.898,
-          "unit": "eV",
-          "method": "SOS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "N11",
-            "original": 4.898,
-            "method_header": "SOS/CC2",
-            "method_header_cell": "N9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.898"
-        },
-        {
-          "observable": "energy",
-          "value": 4.813,
-          "unit": "eV",
-          "method": "SCS-CC2",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "O11",
-            "original": 4.813,
-            "method_header": "SCS/CC2",
-            "method_header_cell": "O9",
-            "software_label": "TM"
-          },
-          "printed_value": "4.813"
-        },
-        {
-          "observable": "energy",
-          "value": 4.722,
-          "unit": "eV",
-          "method": "SOS-ADC(2) [QC]",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "P11",
-            "original": 4.722,
-            "method_header": "SOS/ADC(2)",
-            "method_header_cell": "P9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.722"
-        },
-        {
-          "observable": "energy",
-          "value": 4.611,
-          "unit": "eV",
-          "method": "ADC(2)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "Q11",
-            "original": 4.611,
-            "method_header": "ADC(2)",
-            "method_header_cell": "Q9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.611"
-        },
-        {
-          "observable": "energy",
-          "value": 4.442,
-          "unit": "eV",
-          "method": "ADC(3)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "R11",
-            "original": 4.442,
-            "method_header": "ADC(3)",
-            "method_header_cell": "R9",
-            "software_label": "QC"
-          },
-          "printed_value": "4.442"
-        },
-        {
-          "observable": "energy",
-          "value": 4.527,
-          "unit": "eV",
-          "method": "ADC(2.5)",
-          "basis": "aug-cc-pVTZ",
-          "source": {
-            "path": "data/xlsx/QUEST-Main.xlsx",
-            "sheet": "Methanimine",
-            "row": 11,
-            "label": "A\" (Val, n-pi*)",
-            "multiplicity": 3,
-            "fluorescence": false,
-            "table_block": "AVTZ",
-            "primary_row": 5,
-            "cell": "S11",
-            "original": 4.5265,
-            "method_header": "ADC(2.5)",
-            "method_header_cell": "S9",
-            "software_label": "JPCL",
-            "parent_cells": [
-              "Q11",
-              "R11"
-            ]
-          },
-          "derivation": "Arithmetic mean of source ADC(2) and ADC(3)",
-          "printed_value": "4.527"
-        }
-      ],
-      "properties": []
+    "locators": {
+      "source1": {"context": "context1"},
+      "source2": {"context": "context2", "field": "%T1 [CC3/AVTZ]"},
+      "source3": {"context": "context3", "cell": "X4", "original": 90.7, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "X3"},
+      "source4": {"context": "context4", "cell": "Z4", "original": "<r2>=71", "method_header": "ADC(3)/AVTZ", "method_header_cell": "Z3"},
+      "source5": {"context": "context4", "cell": "AA4", "original": 1, "method_header": "ADC(3)/AVTZ", "method_header_cell": "AA3"},
+      "source6": {"context": "context5", "cell": "AB4", "original": "8=>14/8=>12/8=>19", "method_header": "CCSD/AVTZ", "method_header_cell": "AB3"},
+      "source7": {"context": "context6"},
+      "source8": {"context": "context7", "field": "%T1 [CC3/AVTZ]"},
+      "source9": {"context": "context8", "cell": "X5", "original": 98.1, "method_header": "%T1 (CC3/AVTZ)", "method_header_cell": "X3"},
+      "source10": {"context": "context9", "cell": "Z5", "original": "<r2>=71", "method_header": "ADC(3)/AVTZ", "method_header_cell": "Z3"},
+      "source11": {"context": "context9", "cell": "AA5", "original": 1, "method_header": "ADC(3)/AVTZ", "method_header_cell": "AA3"},
+      "source12": {"context": "context10", "cell": "AB5", "original": "8=>14/8=>19/8=>12", "method_header": "CCSD/AVTZ", "method_header_cell": "AB3"},
+      "source13": {"context": "context2", "field": "TBE/AVTZ"},
+      "source14": {"context": "context2", "field": "TBE/AVQZ"},
+      "source15": {"context": "context11", "cell": "V4", "original": 5.193, "method_header": "TBE/AVTZ", "method_header_cell": "V3"},
+      "source16": {"context": "context11", "cell": "W4", "original": 5.188, "method_header": "TBE/AVQZ", "method_header_cell": "W3"},
+      "source17": {"context": "context2", "field": "CIS(D)"},
+      "source18": {"context": "context2", "field": "CC2"},
+      "source19": {"context": "context2", "field": "EOM-MP2"},
+      "source20": {"context": "context2", "field": "STEOM-CCSD"},
+      "source21": {"context": "context2", "field": "CCSD"},
+      "source22": {"context": "context2", "field": "CCSD(T)(a)*"},
+      "source23": {"context": "context2", "field": "CCSDR(3)"},
+      "source24": {"context": "context2", "field": "CCSDT-3"},
+      "source25": {"context": "context2", "field": "CC3"},
+      "source26": {"context": "context2", "field": "CCSDT"},
+      "source27": {"context": "context2", "field": "SOS-ADC(2) [TM]"},
+      "source28": {"context": "context2", "field": "SOS-CC2"},
+      "source29": {"context": "context2", "field": "SCS-CC2"},
+      "source30": {"context": "context2", "field": "SOS-ADC(2) [QC]"},
+      "source31": {"context": "context2", "field": "ADC(2)"},
+      "source32": {"context": "context2", "field": "ADC(3)"},
+      "source33": {"context": "context2", "field": "ADC(2.5)"},
+      "source34": {"context": "context12", "cell": "C4", "original": 5.338, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source35": {"context": "context12", "cell": "D4", "original": 5.257, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source36": {"context": "context12", "cell": "E4", "original": 5.203, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source37": {"context": "context3", "cell": "F4", "original": 5.198, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source38": {"context": "context3", "cell": "G4", "original": 5.198, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source39": {"context": "context3", "cell": "H4", "original": 5.198, "method_header": "CC3/dAVQZ", "method_header_cell": "H3"},
+      "source40": {"context": "context3", "cell": "I4", "original": 5.184, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "I3"},
+      "source41": {"context": "context13", "cell": "J4", "original": 5.323, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "J3"},
+      "source42": {"context": "context13", "cell": "K4", "original": 5.242, "method_header": "CCSDT/AVDZ", "method_header_cell": "K3"},
+      "source43": {"context": "context13", "cell": "L4", "original": 5.19, "method_header": "CCSDT/AVTZ", "method_header_cell": "L3"},
+      "source44": {"context": "context14", "cell": "M4", "original": 5.326, "method_header": "CC4/6-31+G(d)", "method_header_cell": "M3"},
+      "source45": {"context": "context14", "cell": "N4", "original": 5.245, "method_header": "CC4/AVDZ", "method_header_cell": "N3"},
+      "source46": {"context": "context14", "cell": "O4", "original": 5.192, "method_header": "CC4/AVTZ", "method_header_cell": "O3"},
+      "source47": {"context": "context13", "cell": "P4", "original": 5.327, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "P3"},
+      "source48": {"context": "context13", "cell": "Q4", "original": 5.245, "method_header": "CCSDTQ/ADZ", "method_header_cell": "Q3"},
+      "source49": {"context": "context14", "cell": "R4", "original": 5.193, "method_header": "CCSDTQ/ATZ", "method_header_cell": "R3"},
+      "source50": {"context": "context15", "cell": "S4", "original": 5.327, "method_header": "CCSDTQP/6-31+G(d)", "method_header_cell": "S3"},
+      "source51": {"context": "context16", "cell": "T4", "original": "5.257(7)", "method_header": "CIPSI/AVDZ", "method_header_cell": "T3"},
+      "source52": {"context": "context16", "cell": "U4", "original": "5.200(5)", "method_header": "CIPSI/AVTZ", "method_header_cell": "U3"},
+      "source53": {"context": "context17", "cell": "C10", "original": 5.383, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source54": {"context": "context18", "cell": "D10", "original": 5.324, "method_header": "CC2", "method_header_cell": "D9"},
+      "source55": {"context": "context19", "cell": "E10", "original": 5.154, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source56": {"context": "context20", "cell": "F10", "original": 5.271, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source57": {"context": "context21", "cell": "G10", "original": 5.278, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source58": {"context": "context22", "cell": "H10", "original": 5.205, "method_header": "CCSD(T)(a)*", "method_header_cell": "H9"},
+      "source59": {"context": "context21", "cell": "I10", "original": 5.205, "method_header": "CCSDR(3)", "method_header_cell": "I9"},
+      "source60": {"context": "context22", "cell": "J10", "original": 5.218, "method_header": "CCSDT-3", "method_header_cell": "J9"},
+      "source61": {"context": "context23", "cell": "K10", "original": 5.203, "method_header": "CC3", "method_header_cell": "K9"},
+      "source62": {"context": "context24", "cell": "L10", "original": 5.19, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source63": {"context": "context17", "cell": "M10", "original": 5.449, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source64": {"context": "context17", "cell": "N10", "original": 5.483, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source65": {"context": "context17", "cell": "O10", "original": 5.43, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source66": {"context": "context19", "cell": "P10", "original": 5.277, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source67": {"context": "context19", "cell": "Q10", "original": 5.288, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source68": {"context": "context19", "cell": "R10", "original": 5.05, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source69": {"context": "context25", "cell": "S10", "original": 5.1690000000000005, "method_header": "ADC(2.5)", "method_header_cell": "S9"},
+      "source70": {"context": "context2", "field": "f [LR-CC3/AVTZ]"},
+      "source71": {"context": "context3", "cell": "Y4", "original": "f=0.003", "method_header": "LR-CC3/AVTZ", "method_header_cell": "Y3"},
+      "source72": {"context": "context7", "field": "TBE/AVTZ"},
+      "source73": {"context": "context7", "field": "TBE/AVQZ"},
+      "source74": {"context": "context26", "cell": "V5", "original": 4.611999999999998, "method_header": "TBE/AVTZ", "method_header_cell": "V3"},
+      "source75": {"context": "context26", "cell": "W5", "original": 4.616999999999999, "method_header": "TBE/AVQZ", "method_header_cell": "W3"},
+      "source76": {"context": "context7", "field": "CIS(D)"},
+      "source77": {"context": "context7", "field": "CC2"},
+      "source78": {"context": "context7", "field": "EOM-MP2"},
+      "source79": {"context": "context7", "field": "STEOM-CCSD"},
+      "source80": {"context": "context7", "field": "CCSD"},
+      "source81": {"context": "context7", "field": "CC3"},
+      "source82": {"context": "context7", "field": "CCSDT"},
+      "source83": {"context": "context7", "field": "SOS-ADC(2) [TM]"},
+      "source84": {"context": "context7", "field": "SOS-CC2"},
+      "source85": {"context": "context7", "field": "SCS-CC2"},
+      "source86": {"context": "context7", "field": "SOS-ADC(2) [QC]"},
+      "source87": {"context": "context7", "field": "ADC(2)"},
+      "source88": {"context": "context7", "field": "ADC(3)"},
+      "source89": {"context": "context7", "field": "ADC(2.5)"},
+      "source90": {"context": "context27", "cell": "C5", "original": 4.719, "method_header": "CC3/6-31+G(d)", "method_header_cell": "C3"},
+      "source91": {"context": "context27", "cell": "D5", "original": 4.633, "method_header": "CC3/AVDZ", "method_header_cell": "D3"},
+      "source92": {"context": "context27", "cell": "E5", "original": 4.612, "method_header": "CC3/AVTZ", "method_header_cell": "E3"},
+      "source93": {"context": "context8", "cell": "F5", "original": 4.617, "method_header": "CC3/AVQZ", "method_header_cell": "F3"},
+      "source94": {"context": "context8", "cell": "G5", "original": 4.62, "method_header": "CC3/AV5Z", "method_header_cell": "G3"},
+      "source95": {"context": "context8", "cell": "H5", "original": 4.617, "method_header": "CC3/dAVQZ", "method_header_cell": "H3"},
+      "source96": {"context": "context8", "cell": "I5", "original": 4.603, "method_header": "CC3(Full)/AVQZ", "method_header_cell": "I3"},
+      "source97": {"context": "context28", "cell": "J5", "original": 4.715, "method_header": "CCSDT/6-31+G(d)", "method_header_cell": "J3"},
+      "source98": {"context": "context28", "cell": "K5", "original": 4.628, "method_header": "CCSDT/AVDZ", "method_header_cell": "K3"},
+      "source99": {"context": "context28", "cell": "L5", "original": 4.608, "method_header": "CCSDT/AVTZ", "method_header_cell": "L3"},
+      "source100": {"context": "context28", "cell": "P5", "original": 4.719, "method_header": "CCSDTQ/6-31+G(d)", "method_header_cell": "P3"},
+      "source101": {"context": "context28", "cell": "Q5", "original": 4.632, "method_header": "CCSDTQ/ADZ", "method_header_cell": "Q3"},
+      "source102": {"context": "context29", "cell": "S5", "original": 4.719, "method_header": "CCSDTQP/6-31+G(d)", "method_header_cell": "S3"},
+      "source103": {"context": "context30", "cell": "T5", "original": "4.648(9)", "method_header": "CIPSI/AVDZ", "method_header_cell": "T3"},
+      "source104": {"context": "context30", "cell": "U5", "original": 4.65, "method_header": "CIPSI/AVTZ", "method_header_cell": "U3"},
+      "source105": {"context": "context31", "cell": "C11", "original": 4.713, "method_header": "CIS(D)", "method_header_cell": "C9"},
+      "source106": {"context": "context32", "cell": "D11", "original": 4.646, "method_header": "CC2", "method_header_cell": "D9"},
+      "source107": {"context": "context33", "cell": "E11", "original": 4.516, "method_header": "EOM-MP2", "method_header_cell": "E9"},
+      "source108": {"context": "context34", "cell": "F11", "original": 4.677, "method_header": "STEOM", "method_header_cell": "F9"},
+      "source109": {"context": "context35", "cell": "G11", "original": 4.635, "method_header": "CCSD", "method_header_cell": "G9"},
+      "source110": {"context": "context36", "cell": "K11", "original": 4.612, "method_header": "CC3", "method_header_cell": "K9"},
+      "source111": {"context": "context37", "cell": "L11", "original": 4.608, "method_header": "CCSDT", "method_header_cell": "L9"},
+      "source112": {"context": "context31", "cell": "M11", "original": 4.867, "method_header": "SOS/ADC(2)", "method_header_cell": "M9"},
+      "source113": {"context": "context31", "cell": "N11", "original": 4.898, "method_header": "SOS/CC2", "method_header_cell": "N9"},
+      "source114": {"context": "context31", "cell": "O11", "original": 4.813, "method_header": "SCS/CC2", "method_header_cell": "O9"},
+      "source115": {"context": "context33", "cell": "P11", "original": 4.722, "method_header": "SOS/ADC(2)", "method_header_cell": "P9"},
+      "source116": {"context": "context33", "cell": "Q11", "original": 4.611, "method_header": "ADC(2)", "method_header_cell": "Q9"},
+      "source117": {"context": "context33", "cell": "R11", "original": 4.442, "method_header": "ADC(3)", "method_header_cell": "R9"},
+      "source118": {"context": "context38", "cell": "S11", "original": 4.5265, "method_header": "ADC(2.5)", "method_header_cell": "S9"}
     }
-  ]
+  },
+  "source_schema": {"version": 2, "revision": 1}
 }
