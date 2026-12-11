@@ -259,3 +259,9 @@ The [method comparison audit](../audits/naim-two-photon-comparison.md) reconstru
 S8–S10 from the printed source cells. The Properties download contains the
 published statistics, the reconstructed values and assignments, and results
 under a more conservative matching rule.
+
+The [canonical state crosswalk](../audits/property-state-crosswalk.json)
+links 200 reviewed Sarkar and corrected Širůček source records across 32
+MAIN molecules and records the unresolved assignments and energy differences.
+The molecular files reference the source records without duplicating their
+numerical measurement arrays.

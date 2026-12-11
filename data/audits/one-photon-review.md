@@ -158,3 +158,43 @@ would resolve the contradictory statement about the availability of these
 calculations. The footnotes to S4 and S5 flag oscillator-strength misprints
 in an earlier reference. The literature values remain outside the
 reference-construction archive.
+
+
+## Canonical property state crosswalk
+
+The [crosswalk](property-state-crosswalk.json) reviews all 207 records in
+Sarkar S6, the associated ground- and excited-state dipole and strength
+datasets, and the corrected Širůček ground-geometry absorption dataset.
+The 200 confirmed links cover 32 MAIN molecules. The previous 26 links
+remain in place, and 174 links are added.
+
+| Source dataset | Linked | Unresolved |
+| --- | ---: | ---: |
+| Sarkar S6 excitation energies | 45 | 1 |
+| Sarkar oscillator strengths | 33 | 1 |
+| Sarkar ground-state dipoles | 16 | 0 |
+| Sarkar excited-state dipoles | 39 | 1 |
+| Corrected Širůček ground-geometry absorption | 67 | 4 |
+
+The match uses the verified canonical geometry, singlet symmetry, a unique
+CC3/aug-cc-pVTZ energy match within 0.001 eV and at least one corroborating
+method at the same basis. Explicit orbital character is checked when
+available. The source labels and individual energy comparisons are retained.
+The Sarkar strengths and excited-state dipoles follow the corresponding S6
+symmetry and source occurrence. Ground-state dipoles link to the unique
+molecular ground state at the source geometry. Numerical measurements stay
+in their original dataset; each molecular JSON references the source record.
+
+The unresolved cases are thioformaldehyde B₁ (S6, strength, and dipole
+records), the two ammonia A₂ labels, the conflicting diazirine A₁ orbital
+character, and the second butadiene B_g state, whose CC3/aug-cc-pVTZ
+energy lacks corroboration. The ketene A₂ CC2 energy differs by 0.300 eV,
+and the first cyclopentadiene A₂ CC2 energy by 0.010 eV. Other matched
+methods corroborate these state assignments; both original values remain.
+
+Five additional common Sarkar/Širůček state assignments are identified.
+The two nondegenerate CO Σ⁺ ISR-ADC(2)/aug-cc-pVTZ length-gauge values
+(0.026 and 0.214) are published once with both source citations. The
+two CO Π states retain separate strengths because their source conventions
+differ for degenerate components. The silylidene B₂ values of 0.039 and
+0.038 also remain distinct.

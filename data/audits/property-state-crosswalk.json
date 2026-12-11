@@ -1,0 +1,5634 @@
+{
+  "schema_version": 1,
+  "scope": "Sarkar 2021 ground/excited dipoles, strengths and S6 energies; corrected Širůček ground-geometry absorption",
+  "assignment_rule": {
+    "geometry": "Verified canonical geometry ID",
+    "multiplicity": 1,
+    "symmetry": "Match normalized symmetry, with source root labels retained separately",
+    "energy": "CC3 and at least one additional method agree at aug-cc-pVTZ to within 0.001 eV; unique qualifying candidate",
+    "character": "When source orbital assignment is specified, require compatibility with canonical character; retain source conflicts",
+    "ground_state": "Unique ground state at canonical geometry",
+    "property_links": "Sarkar dipole and strength records use the S6 source symmetry and occurrence. Numeric values are stored in source datasets; canonical documents carry references."
+  },
+  "counts": {
+    "properties-2021-excitation-energies": {
+      "matched": 45,
+      "unresolved": 1
+    },
+    "esa-ground-absorption": {
+      "matched": 67,
+      "unresolved": 4
+    },
+    "properties-2021-strengths": {
+      "matched": 33,
+      "unresolved": 1
+    },
+    "properties-2021-excited-dipoles": {
+      "matched": 39,
+      "unresolved": 1
+    },
+    "properties-2021-ground-dipoles": {
+      "matched": 16,
+      "unresolved": 0
+    }
+  },
+  "records": [
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-01",
+      "geometry_id": "BF",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BF.json",
+      "target_kind": "transitions",
+      "target_id": "575712c875ba4afb1c50",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.445,
+          "quest": 6.445
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.464,
+          "quest": 6.464
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.41,
+          "quest": 6.41
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.423,
+          "quest": 6.423
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.417,
+          "quest": 6.419
+        }
+      ],
+      "quest_label": "^1\\Pi",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-02",
+      "geometry_id": "BH_GS",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BH.json",
+      "target_kind": "transitions",
+      "target_id": "d8ac8cca79a4ff31dd14",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.901,
+          "quest": 2.901
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.831,
+          "quest": 2.831
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.928,
+          "quest": 2.9277
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.91,
+          "quest": 2.91
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.9,
+          "quest": 2.9001
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Pi",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-03",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "f90d4da04060f39a0cdc",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.638,
+          "quest": 8.638
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.587,
+          "quest": 8.587
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.486,
+          "quest": 8.486
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.492,
+          "quest": 8.492
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.478,
+          "quest": 8.482000000000001
+        }
+      ],
+      "quest_label": "^1\\Pi",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-04",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ-",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "cf28cadd6526c83edd10",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.932,
+          "quest": 9.931
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.297,
+          "quest": 10.297
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.986,
+          "quest": 9.986
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.992,
+          "quest": 9.992
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.94,
+          "quest": 9.94
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Sigma^-",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-05",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Δ",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "ee2e1931858a579700f0",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.065,
+          "quest": 10.065000000000001
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.604,
+          "quest": 10.604
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.123,
+          "quest": 10.123
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.119,
+          "quest": 10.119
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.076,
+          "quest": 10.076
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Delta",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-06",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ+",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "484f7f5e17b630a72879",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.956,
+          "quest": 10.955999999999998
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.106,
+          "quest": 11.106
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.222,
+          "quest": 11.221
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.944,
+          "quest": 10.943
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.987,
+          "quest": 10.987
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Sigma^+",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-07",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ+",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "b6840359227a2e895cdc",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.519,
+          "quest": 11.519
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.626,
+          "quest": 11.626
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.751,
+          "quest": 11.751
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.489,
+          "quest": 11.489
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.54,
+          "quest": 11.54
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Sigma^+",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-08",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Π",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "69c21854f6af9543bbb6",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.715,
+          "quest": 11.715
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.825,
+          "quest": 11.825
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.96,
+          "quest": 11.96
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.69,
+          "quest": 11.69
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.737,
+          "quest": 11.737
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Pi",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-09",
+      "geometry_id": "CF2",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/CF2.json",
+      "target_kind": "transitions",
+      "target_id": "3abc9b149aa7205ff02f",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.066,
+          "quest": 5.066
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.086,
+          "quest": 5.085
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.091,
+          "quest": 5.091
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.069,
+          "quest": 5.069
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.064,
+          "quest": 5.064
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "nspi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-10",
+      "geometry_id": "cyclopropene",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "90f8792ea424b7f2f828",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.671,
+          "quest": 6.670999999999999
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.73,
+          "quest": 6.73
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.764,
+          "quest": 6.764
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.683,
+          "quest": 6.683
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.676,
+          "quest": 6.676
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "spi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-11",
+      "geometry_id": "cyclopropene",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "7f34fb84a869b1f7240a",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.785,
+          "quest": 6.784
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.856,
+          "quest": 6.856
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.733,
+          "quest": 6.733
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.746,
+          "quest": 6.746
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.733,
+          "quest": 6.728999999999999
+        }
+      ],
+      "quest_label": "^1B_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-12",
+      "geometry_id": "diazirine",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "10ebb468162cfb0f4149",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.093,
+          "quest": 4.092999999999999
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.204,
+          "quest": 4.204
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.184,
+          "quest": 4.184
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.114,
+          "quest": 4.114
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.105,
+          "quest": 4.105
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-13",
+      "geometry_id": "diazirine",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "5ee18bfd8b9c7f7b324d",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.454,
+          "quest": 7.454
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.391,
+          "quest": 7.391
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.308,
+          "quest": 7.307
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.283,
+          "quest": 7.283
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.273,
+          "quest": 7.271
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "spi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-14",
+      "geometry_id": "diazirine",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "cf286fdd08af4f8b3be5",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.437,
+          "quest": 7.437999999999999
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.257,
+          "quest": 7.257
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.554,
+          "quest": 7.554
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.45,
+          "quest": 7.45
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.448,
+          "quest": 7.448
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-15",
+      "geometry_id": "diazirine",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "93e911039de3b84fe545",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.017,
+          "quest": 8.018
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.808,
+          "quest": 7.808
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.115,
+          "quest": 8.115
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.037,
+          "quest": 8.037
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.026,
+          "quest": 8.026
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_1",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-16",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "transitions",
+      "target_id": "79efe2966d535929b42a",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.367,
+          "quest": 3.367
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.191,
+          "quest": 3.191
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.07,
+          "quest": 3.07
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.068,
+          "quest": 3.068
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.05,
+          "quest": 3.0470000000000006
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-17",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "transitions",
+      "target_id": "8ee969b00f3cf60e6b46",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.463,
+          "quest": 5.4639999999999995
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.528,
+          "quest": 5.528
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.57,
+          "quest": 5.57
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.45,
+          "quest": 5.451
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.484,
+          "quest": 5.483
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-18",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "transitions",
+      "target_id": "578088c096be344d400d",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.827,
+          "quest": 5.827000000000001
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.002,
+          "quest": 6.002
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.943,
+          "quest": 5.943
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.836,
+          "quest": 5.836
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.859,
+          "quest": 5.859
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_1",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-19",
+      "geometry_id": "dinitrogen",
+      "source_label": "Πu",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "4b74fbcdf54443ee6503",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.152,
+          "quest": 13.152
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.422,
+          "quest": 13.422
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.223,
+          "quest": 13.223
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.14,
+          "quest": 13.14
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.09,
+          "quest": 13.087
+        }
+      ],
+      "quest_label": "^1\\Pi_u",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-20",
+      "geometry_id": "dinitrogen",
+      "source_label": "Σ+u",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "2a02c5f8f562c38a0f7b",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.088,
+          "quest": 13.088
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 12.888,
+          "quest": 12.888
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.264,
+          "quest": 13.263
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.12,
+          "quest": 13.12
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.118,
+          "quest": 13.118
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Sigma_u^+",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-21",
+      "geometry_id": "dinitrogen",
+      "source_label": "Πu",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "16825862f7f30fa9cbe0",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.417,
+          "quest": 13.417
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.963,
+          "quest": 13.963
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.674,
+          "quest": 13.674
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.494,
+          "quest": 13.494
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.455,
+          "quest": 13.455
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Pi_u",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-22",
+      "geometry_id": "dinitrogen",
+      "source_label": "Πu",
+      "source_occurrence": 3,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "69dc249d5217c8820f7f",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 14.009,
+          "quest": 14.009
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 14.498,
+          "quest": 14.497
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 14.307,
+          "quest": 14.307
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 13.974,
+          "quest": 13.974
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 14.034,
+          "quest": 14.034
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Pi_u",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-23",
+      "geometry_id": "ethylene",
+      "source_label": "B3u",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ethylene.json",
+      "target_kind": "transitions",
+      "target_id": "fcec33cab9e6f630fec6",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.293,
+          "quest": 7.293
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.417,
+          "quest": 7.416
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.354,
+          "quest": 7.354
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.365,
+          "quest": 7.365
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.374,
+          "quest": 7.367
+        }
+      ],
+      "quest_label": "^1B_{3u}",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-24",
+      "geometry_id": "ethylene",
+      "source_label": "B1u",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ethylene.json",
+      "target_kind": "transitions",
+      "target_id": "72c947f114445e1df2c3",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.925,
+          "quest": 7.924
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.02,
+          "quest": 8.02
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.905,
+          "quest": 7.905
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.918,
+          "quest": 7.918
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.905,
+          "quest": 7.897
+        }
+      ],
+      "quest_label": "^1B_{1u}",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-25",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "40da94214b14ce7f6ddd",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.966,
+          "quest": 3.966
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.072,
+          "quest": 4.072
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.013,
+          "quest": 4.013
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.97,
+          "quest": 3.971
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.954,
+          "quest": 3.954
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-26",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "d5c4cd4b2e3c6f5a3584",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.558,
+          "quest": 6.558
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.231,
+          "quest": 7.231
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.179,
+          "quest": 7.179
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.165,
+          "quest": 7.165
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.225,
+          "quest": 7.221
+        }
+      ],
+      "quest_label": "^1B_2",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-27",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "B2",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "3f81dc2ce78c6afdc8cb",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.568,
+          "quest": 7.567
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.12,
+          "quest": 8.12
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.086,
+          "quest": 8.086
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.07,
+          "quest": 8.07
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.119,
+          "quest": 8.116000000000001
+        }
+      ],
+      "quest_label": "^1B_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-28",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "8b24808432d9cfbc459a",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.518,
+          "quest": 7.518
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.21,
+          "quest": 8.21
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.182,
+          "quest": 8.182
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.164,
+          "quest": 8.164
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.224,
+          "quest": 8.222
+        }
+      ],
+      "quest_label": "^1A_1",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-29",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "854bc93253e2f77addea",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.537,
+          "quest": 9.537
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.67,
+          "quest": 9.67
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.482,
+          "quest": 9.482
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.488,
+          "quest": 9.488
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.441,
+          "quest": 9.432
+        }
+      ],
+      "quest_label": "^1A_1",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-30",
+      "geometry_id": "HCF",
+      "source_label": "A″",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/HCF.json",
+      "target_kind": "transitions",
+      "target_id": "cdc356b596d52c67c36b",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.498,
+          "quest": 2.498
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.436,
+          "quest": 2.436
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.507,
+          "quest": 2.507
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.496,
+          "quest": 2.496
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.493,
+          "quest": 2.493
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A^''",
+      "quest_character": "nspi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-31",
+      "geometry_id": "hydrogen_chloride",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_chloride.json",
+      "target_kind": "transitions",
+      "target_id": "bbb99fa9ad5f3cb9101b",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.837,
+          "quest": 7.837
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.959,
+          "quest": 7.958
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.906,
+          "quest": 7.906
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.84,
+          "quest": 7.84
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.834,
+          "quest": 7.834
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Pi",
+      "quest_character": "nsi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-32",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "transitions",
+      "target_id": "d26d1185e14591850829",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.181,
+          "quest": 6.181
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.345,
+          "quest": 6.345
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.246,
+          "quest": 6.246
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.192,
+          "quest": 6.192
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.185,
+          "quest": 6.185
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-33",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "transitions",
+      "target_id": "02190a4af31fe4cc8b86",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.304,
+          "quest": 6.304
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.294,
+          "quest": 6.294
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.24,
+          "quest": 6.24
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.237,
+          "quest": 6.237
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.238,
+          "quest": 6.24
+        }
+      ],
+      "quest_label": "^1B_1",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-34",
+      "geometry_id": "ketene_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "c1d89a63b8fdc959cd50",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.861,
+          "quest": 3.86
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.97,
+          "quest": 3.97
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.882,
+          "quest": 3.882
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.874,
+          "quest": 3.874
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.465,
+          "quest": 4.165
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-35",
+      "geometry_id": "ketene_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "fc4568198b026a8570c3",
+      "energy_matches": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.987,
+          "quest": 5.987
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.942,
+          "quest": 5.942
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.093,
+          "quest": 6.093
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.956,
+          "quest": 5.956
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.992,
+          "quest": 5.992
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-36",
+      "geometry_id": "ketene_GS",
+      "source_label": "A2",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "8a6c9147ee8c3fe839cc",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.086,
+          "quest": 7.086
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.292,
+          "quest": 7.292
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.157,
+          "quest": 7.157
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.203,
+          "quest": 7.203
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.2,
+          "quest": 7.202999999999999
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-37",
+      "geometry_id": "ketene_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "ee1752779efdf1cbffc9",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.26,
+          "quest": 7.26
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.356,
+          "quest": 7.356
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.231,
+          "quest": 7.231
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.254,
+          "quest": 7.254
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.25,
+          "quest": 7.247000000000001
+        }
+      ],
+      "quest_label": "^1A_1",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-38",
+      "geometry_id": "nitroxyl",
+      "source_label": "A″",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/nitroxyl.json",
+      "target_kind": "transitions",
+      "target_id": "94183e123e6d44c1ecc1",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 1.741,
+          "quest": 1.741
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 1.756,
+          "quest": 1.756
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 1.747,
+          "quest": 1.747
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 1.737,
+          "quest": 1.737
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 1.74,
+          "quest": 1.7429999999999999
+        }
+      ],
+      "quest_label": "^1A^''",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-39",
+      "geometry_id": "silylidene",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "transitions",
+      "target_id": "c7b1d0768654d0fae0cb",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.366,
+          "quest": 2.366
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.286,
+          "quest": 2.286
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.154,
+          "quest": 2.154
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.128,
+          "quest": 2.128
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.122,
+          "quest": 2.118
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-40",
+      "geometry_id": "silylidene",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "transitions",
+      "target_id": "27794913929963900098",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.852,
+          "quest": 3.852
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.877,
+          "quest": 3.877
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.78,
+          "quest": 3.78
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.779,
+          "quest": 3.779
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.783,
+          "quest": 3.78
+        }
+      ],
+      "quest_label": "^1B_2",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-41",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "388886f9e530d805f350",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.339,
+          "quest": 2.339
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.291,
+          "quest": 2.291
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.228,
+          "quest": 2.228
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.207,
+          "quest": 2.207
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.21,
+          "quest": 2.207
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-42",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "unresolved",
+      "reason": "No same-symmetry state with corroborating CC3 and another method",
+      "candidates": []
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-43",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "17b426af540f02690a85",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.709,
+          "quest": 6.708
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.633,
+          "quest": 6.633
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.484,
+          "quest": 6.484
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.467,
+          "quest": 6.467
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.377,
+          "quest": 6.355000000000001
+        }
+      ],
+      "quest_label": "^1A_1",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-44",
+      "geometry_id": "water",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "3796fc1fe878f20367e1",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.234,
+          "quest": 7.234
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.597,
+          "quest": 7.597
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.605,
+          "quest": 7.605
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.591,
+          "quest": 7.591
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.614,
+          "quest": 7.626
+        }
+      ],
+      "quest_label": "^1B_1",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-45",
+      "geometry_id": "water",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "65abf6fcc9ac371214f3",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.889,
+          "quest": 8.889
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.361,
+          "quest": 9.361
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.382,
+          "quest": 9.382
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.368,
+          "quest": 9.368
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.405,
+          "quest": 9.407
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "properties-2021-excitation-energies",
+      "record_id": "properties2021-energy-s6-46",
+      "geometry_id": "water",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "cd45b1d49bf0f02f506b",
+      "energy_matches": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.58,
+          "quest": 9.58
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.957,
+          "quest": 9.957
+        },
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.966,
+          "quest": 9.966
+        },
+        {
+          "method": "CCSDT",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.949,
+          "quest": 9.949
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "TBE",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.985,
+          "quest": 9.987
+        }
+      ],
+      "quest_label": "^1A_1",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-f805327826794ba1",
+      "geometry_id": "ammonia",
+      "source_label": "1A2 (R, n-3s)",
+      "source_occurrence": null,
+      "status": "unresolved",
+      "reason": "No same-symmetry state with corroborating CC3 and another method",
+      "candidates": []
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-e4ea00d206e0cc6e",
+      "geometry_id": "ammonia",
+      "source_label": "1E (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ammonia.json",
+      "target_kind": "transitions",
+      "target_id": "0e30ba61605be4b74583",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.146,
+          "quest": 8.146
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.148,
+          "quest": 8.148
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.847,
+          "quest": 7.848
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1E",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-4c3fda34c5707ce7",
+      "geometry_id": "ammonia",
+      "source_label": "2A1 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ammonia.json",
+      "target_kind": "transitions",
+      "target_id": "1b6e7b8dddbc293fa8bd",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.318,
+          "quest": 9.318
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.334,
+          "quest": 9.334
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.051,
+          "quest": 9.051
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_1",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-da8e4c34c05da0cf",
+      "geometry_id": "ammonia",
+      "source_label": "2A2 (R, n-4s)",
+      "source_occurrence": null,
+      "status": "unresolved",
+      "reason": "No same-symmetry state with corroborating CC3 and another method",
+      "candidates": []
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-d3557d318ad181a0",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "2Σ+ (R. n.d.)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "484f7f5e17b630a72879",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 10.944,
+          "quest": 10.943
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.222,
+          "quest": 11.221
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.106,
+          "quest": 11.106
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Sigma^+",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-180eab74e9de3b58",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "3Σ+ (R. n.d.)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "b6840359227a2e895cdc",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.489,
+          "quest": 11.489
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.751,
+          "quest": 11.751
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.626,
+          "quest": 11.626
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Sigma^+",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-daed0a429deb623c",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "1Π (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "f90d4da04060f39a0cdc",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.486,
+          "quest": 8.486
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.587,
+          "quest": 8.587
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.638,
+          "quest": 8.638
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Pi",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-cb1491a8c577097a",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "2Π (R, n.d.)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "69c21854f6af9543bbb6",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.69,
+          "quest": 11.69
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.96,
+          "quest": 11.96
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 11.825,
+          "quest": 11.825
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1\\Pi",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-fe427558bdc616f4",
+      "geometry_id": "diazirine",
+      "source_label": "1B1 (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "10ebb468162cfb0f4149",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.114,
+          "quest": 4.114
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.184,
+          "quest": 4.184
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.204,
+          "quest": 4.204
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-5bc55f915963f7f0",
+      "geometry_id": "diazirine",
+      "source_label": "1B2 (R, n-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "cf286fdd08af4f8b3be5",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.45,
+          "quest": 7.45
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.554,
+          "quest": 7.554
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.257,
+          "quest": 7.257
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-8bb41d4b2f84da6b",
+      "geometry_id": "diazirine",
+      "source_label": "2A1 (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "unresolved",
+      "reason": "source character valence differs from rydberg",
+      "candidates": [
+        {
+          "id": "93e911039de3b84fe545",
+          "matching": [
+            {
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "source": 8.037,
+              "quest": 8.037
+            },
+            {
+              "method": "CCSD",
+              "basis": "aug-cc-pVTZ",
+              "source": 8.115,
+              "quest": 8.115
+            },
+            {
+              "method": "CC2",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.808,
+              "quest": 7.808
+            }
+          ],
+          "differences": []
+        }
+      ]
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-dae1719a8c76af92",
+      "geometry_id": "silylidene",
+      "source_label": "1A2 (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "transitions",
+      "target_id": "c7b1d0768654d0fae0cb",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.154,
+          "quest": 2.154
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.286,
+          "quest": 2.286
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.366,
+          "quest": 2.366
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-409ef7e256829371",
+      "geometry_id": "silylidene",
+      "source_label": "1B2 (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "transitions",
+      "target_id": "27794913929963900098",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.78,
+          "quest": 3.78
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.877,
+          "quest": 3.877
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.852,
+          "quest": 3.852
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-afd78b840fafa795",
+      "geometry_id": "water",
+      "source_label": "1A2 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "65abf6fcc9ac371214f3",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.382,
+          "quest": 9.382
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 9.361,
+          "quest": 9.361
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.889,
+          "quest": 8.889
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-818fea81041fa21e",
+      "geometry_id": "water",
+      "source_label": "1B1 (R, n-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "3796fc1fe878f20367e1",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.605,
+          "quest": 7.605
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.596,
+          "quest": 7.597
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.234,
+          "quest": 7.234
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-3f601ad3f4482749",
+      "geometry_id": "acetone",
+      "source_label": "2A1 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/acetone.json",
+      "target_kind": "transitions",
+      "target_id": "a722d7103e4ce6d64b6e",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.484,
+          "quest": 7.484
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.626,
+          "quest": 7.626
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.887,
+          "quest": 6.887
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_1",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-c84c76603f5cbde5",
+      "geometry_id": "acetone",
+      "source_label": "1B2 (R, n-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/acetone.json",
+      "target_kind": "transitions",
+      "target_id": "8ebf2a3624fe5ece3d93",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.427,
+          "quest": 6.427
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.586,
+          "quest": 6.586
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.912,
+          "quest": 5.912
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-963d33c1d82ebe37",
+      "geometry_id": "acetone",
+      "source_label": "2B2 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/acetone.json",
+      "target_kind": "transitions",
+      "target_id": "14b451e120410025d1b7",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.595,
+          "quest": 7.595
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.701,
+          "quest": 7.701
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.024,
+          "quest": 7.024
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-1fd55f3b437e6475",
+      "geometry_id": "acetone",
+      "source_label": "2A2 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/acetone.json",
+      "target_kind": "transitions",
+      "target_id": "fe3b2d1d31886775df46",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.449,
+          "quest": 7.448
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.567,
+          "quest": 7.567
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.842,
+          "quest": 6.842
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-a91b2f3643ba5bfc",
+      "geometry_id": "acrolein",
+      "source_label": "1A” (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/acrolein.json",
+      "target_kind": "transitions",
+      "target_id": "b51786e51d5821791f5a",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.743,
+          "quest": 3.743
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.913,
+          "quest": 3.913
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.853,
+          "quest": 3.853
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A^''",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-f1635d111fd764ae",
+      "geometry_id": "acrolein",
+      "source_label": "2A” (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/acrolein.json",
+      "target_kind": "transitions",
+      "target_id": "cb94135bb989cef06e92",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.752,
+          "quest": 6.752
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.269,
+          "quest": 7.269
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.681,
+          "quest": 6.681
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A^''",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-8916fa3d7a5aed1d",
+      "geometry_id": "benzene",
+      "source_label": "1E1g (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/benzene.json",
+      "target_kind": "transitions",
+      "target_id": "f7ea57c5fc3a6cc5a5d4",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.52,
+          "quest": 6.52
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.577,
+          "quest": 6.577
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.47,
+          "quest": 6.47
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1E_{1g}",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-35667e00a8126095",
+      "geometry_id": "benzene",
+      "source_label": "1E2u (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/benzene.json",
+      "target_kind": "transitions",
+      "target_id": "2a6913ac10b9b89c5b21",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.147,
+          "quest": 7.147
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.197,
+          "quest": 7.197
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.064,
+          "quest": 7.064
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1E_{2u}",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-bb65a7869371c8f3",
+      "geometry_id": "benzene",
+      "source_label": "1A2u (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/benzene.json",
+      "target_kind": "transitions",
+      "target_id": "1221f3c1d5d94286f6ee",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.079,
+          "quest": 7.079
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.117,
+          "quest": 7.118
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.002,
+          "quest": 7.002
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_{2u}",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-0d40bf1092cf4d1d",
+      "geometry_id": "butadiene",
+      "source_label": "1Bg (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/butadiene.json",
+      "target_kind": "transitions",
+      "target_id": "19a5b737850b372349c8",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.329,
+          "quest": 6.33
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.398,
+          "quest": 6.398
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.256,
+          "quest": 6.256
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_g",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-baed805f49591b31",
+      "geometry_id": "butadiene",
+      "source_label": "2Bg (R, π-3d)",
+      "source_occurrence": null,
+      "status": "unresolved",
+      "reason": "No same-symmetry state with corroborating CC3 and another method",
+      "candidates": [
+        {
+          "id": "19a5b737850b372349c8",
+          "matching": [],
+          "differences": [
+            {
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.447,
+              "quest": 6.33
+            },
+            {
+              "method": "CCSD",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.508,
+              "quest": 6.398
+            },
+            {
+              "method": "CC2",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.305,
+              "quest": 6.256
+            }
+          ]
+        },
+        {
+          "id": "d11da01bd845f2a0dd78",
+          "matching": [],
+          "differences": [
+            {
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.447,
+              "quest": 7.537
+            },
+            {
+              "method": "CCSD",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.508,
+              "quest": 7.603
+            },
+            {
+              "method": "CC2",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.305,
+              "quest": 7.425
+            }
+          ]
+        },
+        {
+          "id": "ab862caf12432f34c3e0",
+          "matching": [],
+          "differences": [
+            {
+              "method": "CC3",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.447,
+              "quest": 7.605
+            },
+            {
+              "method": "CCSD",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.508,
+              "quest": 7.663
+            },
+            {
+              "method": "CC2",
+              "basis": "aug-cc-pVTZ",
+              "source": 7.305,
+              "quest": 7.479
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-1e6ca988edef23f9",
+      "geometry_id": "butadiene",
+      "source_label": "1Au (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/butadiene.json",
+      "target_kind": "transitions",
+      "target_id": "61b017aff082d7a34ae2",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.643,
+          "quest": 6.643
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.713,
+          "quest": 6.713
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.572,
+          "quest": 6.571
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_u",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-5c84ff0ea90c5ab0",
+      "geometry_id": "butadiene",
+      "source_label": "2Au (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/butadiene.json",
+      "target_kind": "transitions",
+      "target_id": "55627c8b026bd94339a7",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.799,
+          "quest": 6.799
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.874,
+          "quest": 6.874
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.702,
+          "quest": 6.702
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_u",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-7e278261d1a988e0",
+      "geometry_id": "cyclopentadiene",
+      "source_label": "2A1 (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopentadiene.json",
+      "target_kind": "transitions",
+      "target_id": "4e7ddb3939fd7251b7bd",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.57,
+          "quest": 6.57
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.963,
+          "quest": 6.963
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.86,
+          "quest": 6.86
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_1",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-b93439f675af4ffb",
+      "geometry_id": "cyclopentadiene",
+      "source_label": "1A2 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopentadiene.json",
+      "target_kind": "transitions",
+      "target_id": "8ba83cbd26df20d354b1",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.773,
+          "quest": 5.773
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.833,
+          "quest": 5.833
+        }
+      ],
+      "energy_differences": [
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.659,
+          "quest": 5.669
+        }
+      ],
+      "quest_label": "^1A_2",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-01de5ac147681b86",
+      "geometry_id": "cyclopentadiene",
+      "source_label": "2A2 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopentadiene.json",
+      "target_kind": "transitions",
+      "target_id": "588c173c5422bd26b842",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.447,
+          "quest": 6.447
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.502,
+          "quest": 6.502
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.303,
+          "quest": 6.303
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-0db0f338d8cf967e",
+      "geometry_id": "cyclopentadiene",
+      "source_label": "1B1 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopentadiene.json",
+      "target_kind": "transitions",
+      "target_id": "1710bcf87e1cfe91e921",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.403,
+          "quest": 6.403
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.449,
+          "quest": 6.449
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.256,
+          "quest": 6.256
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-ebe4131eaa2d586a",
+      "geometry_id": "cyclopentadiene",
+      "source_label": "1B2 (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopentadiene.json",
+      "target_kind": "transitions",
+      "target_id": "d22f328ccb31c917a1ce",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.54,
+          "quest": 5.54
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.668,
+          "quest": 5.668
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.522,
+          "quest": 5.522
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-fe57d24a237fd36f",
+      "geometry_id": "cyclopentadiene",
+      "source_label": "2B2 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopentadiene.json",
+      "target_kind": "transitions",
+      "target_id": "f9acd4014d07ec641ef5",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.556,
+          "quest": 6.556
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.608,
+          "quest": 6.608
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.421,
+          "quest": 6.421
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-eb4291541bcbecb2",
+      "geometry_id": "cyclopropene",
+      "source_label": "2B1 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "ecf105d3ed33e53808e2",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.934,
+          "quest": 6.934
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.99,
+          "quest": 6.99
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.832,
+          "quest": 6.831
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-a21aeff5c087eaab",
+      "geometry_id": "cyclopropene",
+      "source_label": "3B1 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "18e477813d51f0bee49a",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.32,
+          "quest": 7.32
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.382,
+          "quest": 7.382
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.228,
+          "quest": 7.228
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-119d9eb793daa3a7",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "1B1 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "transitions",
+      "target_id": "8ee969b00f3cf60e6b46",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.45,
+          "quest": 5.451
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.57,
+          "quest": 5.57
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.528,
+          "quest": 5.528
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-a2393e38bc9b7512",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "1A2 (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "transitions",
+      "target_id": "79efe2966d535929b42a",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.07,
+          "quest": 3.07
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.191,
+          "quest": 3.191
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.367,
+          "quest": 3.367
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-a95f3a092dc20fc7",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "2A1 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "8b24808432d9cfbc459a",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.182,
+          "quest": 8.182
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.21,
+          "quest": 8.21
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.518,
+          "quest": 7.518
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_1",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-dbdd1246e4cc70f8",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "1B2 (R, n-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "d5c4cd4b2e3c6f5a3584",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.179,
+          "quest": 7.179
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.231,
+          "quest": 7.231
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.558,
+          "quest": 6.558
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-aca1ae5d75f35e5e",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "2B2 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "3f81dc2ce78c6afdc8cb",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.086,
+          "quest": 8.086
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.12,
+          "quest": 8.12
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.568,
+          "quest": 7.567
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-f8d72b0eda03abd8",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "1A2 (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "40da94214b14ce7f6ddd",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.97,
+          "quest": 3.971
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.013,
+          "quest": 4.013
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.072,
+          "quest": 4.072
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-ddf7d05397cab6ff",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "2A2 (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "32a52e95948f7a7b77cd",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.636,
+          "quest": 8.636
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.65,
+          "quest": 8.65
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.043,
+          "quest": 8.043
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-a4e4d5f9185891ef",
+      "geometry_id": "furan",
+      "source_label": "1B1 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/furan.json",
+      "target_kind": "transitions",
+      "target_id": "1cc442c00fd6c38d7e6f",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.629,
+          "quest": 6.629
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.708,
+          "quest": 6.708
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.586,
+          "quest": 6.586
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-4985a82197627741",
+      "geometry_id": "furan",
+      "source_label": "2B2 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/furan.json",
+      "target_kind": "transitions",
+      "target_id": "54f6702c3af834dcfb29",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.233,
+          "quest": 7.232
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.324,
+          "quest": 7.324
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.246,
+          "quest": 7.246
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-919dcec7e815fdab",
+      "geometry_id": "furan",
+      "source_label": "1A2 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/furan.json",
+      "target_kind": "transitions",
+      "target_id": "5fd72f5e65eef4849c73",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.078,
+          "quest": 6.078
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.168,
+          "quest": 6.168
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.057,
+          "quest": 6.056
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-68bbd41eff3b4666",
+      "geometry_id": "furan",
+      "source_label": "2A2 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/furan.json",
+      "target_kind": "transitions",
+      "target_id": "bd437f53d8415fe20d5a",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.799,
+          "quest": 6.799
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.89,
+          "quest": 6.89
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.751,
+          "quest": 6.751
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-2c4bb376f19a3c01",
+      "geometry_id": "glyoxal",
+      "source_label": "1Au (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/glyoxal.json",
+      "target_kind": "transitions",
+      "target_id": "fca1b747c2c334a40340",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.876,
+          "quest": 2.876
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 3.009,
+          "quest": 3.009
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.913,
+          "quest": 2.912
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_u",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-f10d0383d59981bd",
+      "geometry_id": "glyoxal",
+      "source_label": "1Bg (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/glyoxal.json",
+      "target_kind": "transitions",
+      "target_id": "5bce97231f9d3eaa8993",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.269,
+          "quest": 4.269
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.418,
+          "quest": 4.418
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.438,
+          "quest": 4.437
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_g",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-0b9615322273966c",
+      "geometry_id": "glyoxal",
+      "source_label": "2Bg (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/glyoxal.json",
+      "target_kind": "transitions",
+      "target_id": "4f8c11b085386b6cc8d3",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.578,
+          "quest": 6.578
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.123,
+          "quest": 7.123
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.511,
+          "quest": 6.51
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_g",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-2ffa9dc42a52a0ed",
+      "geometry_id": "ketene_GS",
+      "source_label": "2A1 (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "ee1752779efdf1cbffc9",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.231,
+          "quest": 7.231
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.356,
+          "quest": 7.356
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.26,
+          "quest": 7.26
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_1",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-9f048c7a2570c13c",
+      "geometry_id": "ketene_GS",
+      "source_label": "1B1 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "fc4568198b026a8570c3",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.956,
+          "quest": 5.956
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.093,
+          "quest": 6.093
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.942,
+          "quest": 5.942
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-d79488eb565df5f7",
+      "geometry_id": "ketene_GS",
+      "source_label": "2A2 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "8a6c9147ee8c3fe839cc",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.157,
+          "quest": 7.157
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.292,
+          "quest": 7.292
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.086,
+          "quest": 7.086
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-cf5541d7d4d67635",
+      "geometry_id": "methylenecyclopropene",
+      "source_label": "1B1 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/methylenecyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "357e20215f405e8e1762",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.439,
+          "quest": 5.44
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.479,
+          "quest": 5.479
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.355,
+          "quest": 5.354
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-60e5062d53895446",
+      "geometry_id": "methylenecyclopropene",
+      "source_label": "1B2 (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/methylenecyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "67e997cdd11783c56760",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.312,
+          "quest": 4.313
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.583,
+          "quest": 4.583
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.507,
+          "quest": 4.507
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_2",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-4a278bf9ac5203c0",
+      "geometry_id": "methylenecyclopropene",
+      "source_label": "1A2 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/methylenecyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "2035c143e5377252fe18",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.954,
+          "quest": 5.954
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.999,
+          "quest": 5.999
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.852,
+          "quest": 5.852
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-dc115c57daab26ab",
+      "geometry_id": "pyrazine",
+      "source_label": "2Ag (R, n-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrazine.json",
+      "target_kind": "transitions",
+      "target_id": "eb0f36e12e3343b60d33",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.656,
+          "quest": 6.656
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.83,
+          "quest": 6.83
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.205,
+          "quest": 6.204
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_g",
+      "quest_character": "n3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-c484c5a8eb8c6b2e",
+      "geometry_id": "pyrazine",
+      "source_label": "1B1u (V, π-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrazine.json",
+      "target_kind": "transitions",
+      "target_id": "1e459c0d7057e97673f2",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.862,
+          "quest": 6.862
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.958,
+          "quest": 6.958
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.889,
+          "quest": 6.889
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_{1u}",
+      "quest_character": "ppi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-00d106fa1865b643",
+      "geometry_id": "pyrazine",
+      "source_label": "2B1u (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrazine.json",
+      "target_kind": "transitions",
+      "target_id": "13c4b42a3340e0e121c3",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.453,
+          "quest": 7.453
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.596,
+          "quest": 7.596
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.032,
+          "quest": 7.032
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_{1u}",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-dda7d89c483c651d",
+      "geometry_id": "pyrazine",
+      "source_label": "2B2u (R, n-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrazine.json",
+      "target_kind": "transitions",
+      "target_id": "41cf5a9fb605e78c56fc",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.253,
+          "quest": 7.253
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.441,
+          "quest": 7.441
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.742,
+          "quest": 6.742
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_{2u}",
+      "quest_character": "n3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-03b91b7385e3a756",
+      "geometry_id": "pyrazine",
+      "source_label": "1B3g (R, n.d.)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrazine.json",
+      "target_kind": "transitions",
+      "target_id": "224d84e7bc4592cd1375",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.001,
+          "quest": 8.001
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 8.156,
+          "quest": 8.156
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 7.474,
+          "quest": 7.473
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_{3g}",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-afb3debf790cfe25",
+      "geometry_id": "pyridazine",
+      "source_label": "2B1 (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyridazine.json",
+      "target_kind": "transitions",
+      "target_id": "d9f573ae6b1ff0f44074",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.369,
+          "quest": 6.369
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.667,
+          "quest": 6.667
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.334,
+          "quest": 6.334
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-7803cca45f0246d5",
+      "geometry_id": "pyridazine",
+      "source_label": "1A2 (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyridazine.json",
+      "target_kind": "transitions",
+      "target_id": "6d3e1edb3831d05f7166",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.373,
+          "quest": 4.373
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.653,
+          "quest": 4.653
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.26,
+          "quest": 4.259
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-5ff741ae609c22ba",
+      "geometry_id": "pyrrole",
+      "source_label": "1B1 (R, mixed)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrrole.json",
+      "target_kind": "transitions",
+      "target_id": "04897bd918ae80c1e4f0",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.982,
+          "quest": 5.982
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.038,
+          "quest": 6.038
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.909,
+          "quest": 5.909
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "n.d."
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-2b2ce5a39f0b3983",
+      "geometry_id": "pyrrole",
+      "source_label": "1A2 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrrole.json",
+      "target_kind": "transitions",
+      "target_id": "e26ca35492783fb11c51",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.241,
+          "quest": 5.241
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.34,
+          "quest": 5.34
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.225,
+          "quest": 5.225
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-1e6f0bf4b22fb89b",
+      "geometry_id": "pyrrole",
+      "source_label": "2A2 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/pyrrole.json",
+      "target_kind": "transitions",
+      "target_id": "b059681316af2a240c2a",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.013,
+          "quest": 6.014
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.088,
+          "quest": 6.088
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.965,
+          "quest": 5.965
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-2234ed54377b44df",
+      "geometry_id": "tetrazine",
+      "source_label": "1B2g (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/tetrazine.json",
+      "target_kind": "transitions",
+      "target_id": "db42363d89274f383c52",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.464,
+          "quest": 5.464
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.836,
+          "quest": 5.836
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.641,
+          "quest": 5.641
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_{2g}",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-73ac485ab0da21df",
+      "geometry_id": "tetrazine",
+      "source_label": "1B1g (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/tetrazine.json",
+      "target_kind": "transitions",
+      "target_id": "59b5e789d4790a310077",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 4.91,
+          "quest": 4.91
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.264,
+          "quest": 5.264
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 5.016,
+          "quest": 5.016
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_{1g}",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-167c5c29efe574e0",
+      "geometry_id": "tetrazine",
+      "source_label": "1B3u (V, n-π∗)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/tetrazine.json",
+      "target_kind": "transitions",
+      "target_id": "cae572c077137c4eb9a8",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.455,
+          "quest": 2.455
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.635,
+          "quest": 2.635
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 2.379,
+          "quest": 2.378
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_{3u}",
+      "quest_character": "npi"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-8926779c9e321118",
+      "geometry_id": "thiophene",
+      "source_label": "1A2 (R, π-3s)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thiophene.json",
+      "target_kind": "transitions",
+      "target_id": "4cb0b442338d3eb8c755",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.141,
+          "quest": 6.141
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.218,
+          "quest": 6.219
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.071,
+          "quest": 6.07
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1A_2",
+      "quest_character": "p3s"
+    },
+    {
+      "dataset": "esa-ground-absorption",
+      "record_id": "esa-6038af904af6c0a6",
+      "geometry_id": "thiophene",
+      "source_label": "1B1 (R, π-3p)",
+      "source_occurrence": null,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thiophene.json",
+      "target_kind": "transitions",
+      "target_id": "e17d99c353ca76ac4147",
+      "energy_matches": [
+        {
+          "method": "CC3",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.136,
+          "quest": 6.136
+        },
+        {
+          "method": "CCSD",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.307,
+          "quest": 6.308
+        },
+        {
+          "method": "CC2",
+          "basis": "aug-cc-pVTZ",
+          "source": 6.155,
+          "quest": 6.155
+        }
+      ],
+      "energy_differences": [],
+      "quest_label": "^1B_1",
+      "quest_character": "p3p"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-8bf6d98169f12d86",
+      "geometry_id": "BF",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BF.json",
+      "target_kind": "transitions",
+      "target_id": "575712c875ba4afb1c50",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-0f045ac6f8586faf",
+      "geometry_id": "BH_GS",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BH.json",
+      "target_kind": "transitions",
+      "target_id": "d8ac8cca79a4ff31dd14",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-f7cb663802275d81",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "f90d4da04060f39a0cdc",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-aa36bbaaba5549ab",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ+",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "484f7f5e17b630a72879",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-18c545f844726114",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ+",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "b6840359227a2e895cdc",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-508f14b401b02249",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Π",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "transitions",
+      "target_id": "69c21854f6af9543bbb6",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-4100f721f413dd9a",
+      "geometry_id": "CF2",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/CF2.json",
+      "target_kind": "transitions",
+      "target_id": "3abc9b149aa7205ff02f",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-823e512905415161",
+      "geometry_id": "cyclopropene",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "90f8792ea424b7f2f828",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-7a921e4dc26106be",
+      "geometry_id": "cyclopropene",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "transitions",
+      "target_id": "7f34fb84a869b1f7240a",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-51e868d456333ae0",
+      "geometry_id": "diazirine",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "10ebb468162cfb0f4149",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-54cd50fdae033909",
+      "geometry_id": "diazirine",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "cf286fdd08af4f8b3be5",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-7594d7fb805cc22f",
+      "geometry_id": "diazirine",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "transitions",
+      "target_id": "93e911039de3b84fe545",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-f10033e1ef2c8e44",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "transitions",
+      "target_id": "8ee969b00f3cf60e6b46",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-870dce3b04b589fe",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "transitions",
+      "target_id": "578088c096be344d400d",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-1d5a6c55854598ea",
+      "geometry_id": "dinitrogen",
+      "source_label": "Πu",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "4b74fbcdf54443ee6503",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-17ec1a8787cba700",
+      "geometry_id": "dinitrogen",
+      "source_label": "Σ+u",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "2a02c5f8f562c38a0f7b",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-579448a268884be9",
+      "geometry_id": "dinitrogen",
+      "source_label": "Πu",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "16825862f7f30fa9cbe0",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-14cadcda5b288fd6",
+      "geometry_id": "dinitrogen",
+      "source_label": "Πu",
+      "source_occurrence": 3,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/dinitrogen.json",
+      "target_kind": "transitions",
+      "target_id": "69dc249d5217c8820f7f",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-6b1cb51283394b04",
+      "geometry_id": "ethylene",
+      "source_label": "B3u",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ethylene.json",
+      "target_kind": "transitions",
+      "target_id": "fcec33cab9e6f630fec6",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-3cbe59c7c054f2a0",
+      "geometry_id": "ethylene",
+      "source_label": "B1u",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ethylene.json",
+      "target_kind": "transitions",
+      "target_id": "72c947f114445e1df2c3",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-9ae095afa98708e6",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "d5c4cd4b2e3c6f5a3584",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-8f9cfeb3f79f48a3",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "B2",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "3f81dc2ce78c6afdc8cb",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-eda6fa9e36cea324",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "8b24808432d9cfbc459a",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-27575669209b94ed",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "854bc93253e2f77addea",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-22c0de7810a7b666",
+      "geometry_id": "HCF",
+      "source_label": "A″",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/HCF.json",
+      "target_kind": "transitions",
+      "target_id": "cdc356b596d52c67c36b",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-11660c7d43cb3ad7",
+      "geometry_id": "hydrogen_chloride",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_chloride.json",
+      "target_kind": "transitions",
+      "target_id": "bbb99fa9ad5f3cb9101b",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-cd4001ed9d9456ff",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "transitions",
+      "target_id": "02190a4af31fe4cc8b86",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-7aff58b2e85e4812",
+      "geometry_id": "ketene_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "fc4568198b026a8570c3",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-df05b1b8ed25290f",
+      "geometry_id": "ketene_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "transitions",
+      "target_id": "ee1752779efdf1cbffc9",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-026a9c00dc54e9e1",
+      "geometry_id": "silylidene",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "transitions",
+      "target_id": "27794913929963900098",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-12e3599245d70f81",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "unresolved",
+      "reason": "Corresponding S6 state remains unresolved",
+      "candidates": []
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-a021241315b64c4a",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "transitions",
+      "target_id": "17b426af540f02690a85",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-2dd2098bcc08734d",
+      "geometry_id": "water",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "3796fc1fe878f20367e1",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-strengths",
+      "record_id": "properties2021-9e8a573dfb7391b9",
+      "geometry_id": "water",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "transitions",
+      "target_id": "cd45b1d49bf0f02f506b",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-5b4318d05583fe06",
+      "geometry_id": "BF",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BF.json",
+      "target_kind": "states",
+      "target_id": "575712c875ba4afb1c50",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-2f6d89a92a512f08",
+      "geometry_id": "BH_GS",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BH.json",
+      "target_kind": "states",
+      "target_id": "d8ac8cca79a4ff31dd14",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-f536c4a74adfca29",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "f90d4da04060f39a0cdc",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-5abc91b5bde09585",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ-",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "cf28cadd6526c83edd10",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-f6b2dd6d0840a587",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Δ",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "ee2e1931858a579700f0",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-523a9a9619e2ebc7",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ+",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "484f7f5e17b630a72879",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-1beec006bd997079",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Σ+",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "b6840359227a2e895cdc",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-51b8bc4b63716f34",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "Π",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "69c21854f6af9543bbb6",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-860247e72c2689eb",
+      "geometry_id": "CF2",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/CF2.json",
+      "target_kind": "states",
+      "target_id": "3abc9b149aa7205ff02f",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-bc5c140e1a91d6a6",
+      "geometry_id": "cyclopropene",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "states",
+      "target_id": "90f8792ea424b7f2f828",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-379ba1c57ece1452",
+      "geometry_id": "cyclopropene",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "states",
+      "target_id": "7f34fb84a869b1f7240a",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-c5e651e0b4ca6dc3",
+      "geometry_id": "diazirine",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "states",
+      "target_id": "10ebb468162cfb0f4149",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-dccaf936d6c3dfcf",
+      "geometry_id": "diazirine",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "states",
+      "target_id": "5ee18bfd8b9c7f7b324d",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-ba88d6a2a39cea69",
+      "geometry_id": "diazirine",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "states",
+      "target_id": "cf286fdd08af4f8b3be5",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-0145ac5c9ef2d748",
+      "geometry_id": "diazirine",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "states",
+      "target_id": "93e911039de3b84fe545",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-96e2e4cf167516df",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "states",
+      "target_id": "79efe2966d535929b42a",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-ceff8a6af6949ca5",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "states",
+      "target_id": "8ee969b00f3cf60e6b46",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-26948447863cb789",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "states",
+      "target_id": "578088c096be344d400d",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-0721dff1f737e5d3",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "40da94214b14ce7f6ddd",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-510ac36b5b1c5df3",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "d5c4cd4b2e3c6f5a3584",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-71e1ce417ba319c7",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "B2",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "3f81dc2ce78c6afdc8cb",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-d3af1c821f24bac4",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "8b24808432d9cfbc459a",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-8a1961e60836cb5e",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "854bc93253e2f77addea",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-ceac4a8a0cf71a1a",
+      "geometry_id": "HCF",
+      "source_label": "A″",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/HCF.json",
+      "target_kind": "states",
+      "target_id": "cdc356b596d52c67c36b",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-5ac43db2d9f9c9fc",
+      "geometry_id": "hydrogen_chloride",
+      "source_label": "Π",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_chloride.json",
+      "target_kind": "states",
+      "target_id": "bbb99fa9ad5f3cb9101b",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-25ed72272f905d3d",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "states",
+      "target_id": "d26d1185e14591850829",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-104cc10efb0d1120",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "states",
+      "target_id": "02190a4af31fe4cc8b86",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-64314e729c419cd6",
+      "geometry_id": "ketene_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "states",
+      "target_id": "c1d89a63b8fdc959cd50",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-38c774b823cc4c22",
+      "geometry_id": "ketene_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "states",
+      "target_id": "fc4568198b026a8570c3",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-60cec23dba16ccc6",
+      "geometry_id": "ketene_GS",
+      "source_label": "A2",
+      "source_occurrence": 2,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "states",
+      "target_id": "8a6c9147ee8c3fe839cc",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-e12cd0c86331ed68",
+      "geometry_id": "ketene_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "states",
+      "target_id": "ee1752779efdf1cbffc9",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-d206678c8c0d9522",
+      "geometry_id": "nitroxyl",
+      "source_label": "A″",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/nitroxyl.json",
+      "target_kind": "states",
+      "target_id": "94183e123e6d44c1ecc1",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-55ee0c36024f1c7b",
+      "geometry_id": "silylidene",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "states",
+      "target_id": "c7b1d0768654d0fae0cb",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-12bb1b50ad1ef144",
+      "geometry_id": "silylidene",
+      "source_label": "B2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "states",
+      "target_id": "27794913929963900098",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-75d6c8e0be08e2d2",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "states",
+      "target_id": "388886f9e530d805f350",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-109b9a21e3719284",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "unresolved",
+      "reason": "Corresponding S6 state remains unresolved",
+      "candidates": []
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-dc36fb628d1eab92",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "states",
+      "target_id": "17b426af540f02690a85",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-b1e53bad82afeb06",
+      "geometry_id": "water",
+      "source_label": "B1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "3796fc1fe878f20367e1",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-0bc41228ee63a046",
+      "geometry_id": "water",
+      "source_label": "A2",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "65abf6fcc9ac371214f3",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-excited-dipoles",
+      "record_id": "properties2021-20867409d3452a85",
+      "geometry_id": "water",
+      "source_label": "A1",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "cd45b1d49bf0f02f506b",
+      "assignment": "S6 source state at matching geometry, symmetry and published occurrence"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-70efa82b22b71bfd",
+      "geometry_id": "BF",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BF.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-e89ddde45716345d",
+      "geometry_id": "BH_GS",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/BH.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-1ae017d13ba0b1c3",
+      "geometry_id": "carbon_monoxide",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/carbon_monoxide.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-03cb345ca65930e9",
+      "geometry_id": "CF2",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/CF2.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-282ef9f656b83722",
+      "geometry_id": "cyclopropene",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/cyclopropene.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-be852426e84cbb84",
+      "geometry_id": "diazirine",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazirine.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-de0893628b4e3b61",
+      "geometry_id": "diazomethane_GS",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/diazomethane.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-432ff0a5d218e239",
+      "geometry_id": "formaldehyde_GS",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/formaldehyde.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-2fad2e67af42013e",
+      "geometry_id": "HCF",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/HCF.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-2b1558336a16c26f",
+      "geometry_id": "hydrogen_chloride",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_chloride.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-95f1f682637cb7e4",
+      "geometry_id": "hydrogen_sulfide",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/hydrogen_sulfide.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-25a23cd6e93dd22e",
+      "geometry_id": "ketene_GS",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/ketene.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-23edf1bb779e5c01",
+      "geometry_id": "nitroxyl",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/nitroxyl.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-fed5341ee90183d4",
+      "geometry_id": "silylidene",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/silylidene.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-a707e6a04c6e2973",
+      "geometry_id": "thioformaldehyde_GS",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/thioformaldehyde.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    },
+    {
+      "dataset": "properties-2021-ground-dipoles",
+      "record_id": "properties2021-13415a1885a63150",
+      "geometry_id": "water",
+      "source_label": "GS",
+      "source_occurrence": 1,
+      "status": "matched",
+      "molecule_file": "data/json/MAIN/water.json",
+      "target_kind": "states",
+      "target_id": "gs",
+      "assignment": "Unique molecular ground state at the verified canonical geometry"
+    }
+  ]
+}

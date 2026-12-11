@@ -157,9 +157,76 @@ def check_software_comparisons():
             raise ValueError(f'Unexpected exact matches or blanks in {label}')
 
 
+def check_property_crosswalk():
+    """Check the reviewed source rows and their canonical link destinations."""
+    crosswalk = json.loads((ROOT / 'data/audits/property-state-crosswalk.json').read_text())
+    records = crosswalk['records']
+    datasets = {}
+    for name in crosswalk['counts']:
+        data = load(name)
+        entries = data.get('records', data.get('transitions'))
+        datasets[name] = {entry['id']: entry for entry in entries}
+    molecules = {}
+    counts = {name: {'matched': 0, 'unresolved': 0} for name in datasets}
+    seen = set()
+    for entry in records:
+        dataset, identifier = entry['dataset'], entry['record_id']
+        key = (dataset, identifier)
+        if key in seen or identifier not in datasets[dataset]:
+            raise ValueError(f'Invalid or repeated crosswalk source: {key}')
+        seen.add(key)
+        status = entry['status']
+        counts[dataset][status] += 1
+        if status == 'unresolved':
+            if not entry['reason']:
+                raise ValueError(f'Missing crosswalk review reason: {key}')
+            continue
+        file = entry['molecule_file']
+        if file not in molecules:
+            molecules[file] = json.loads((ROOT / file).read_text())
+        molecule = molecules[file]
+        target, = (item for item in molecule[entry['target_kind']] if item['id'] == entry['target_id'])
+        link = dict(path=f'data/properties/{dataset}.json', record_id=identifier,
+                    geometry_id=entry['geometry_id'])
+        if target.get('property_records', []).count(link) != 1:
+            raise ValueError(f'Missing or repeated canonical source link: {key}')
+        if 'energy_matches' in entry:
+            source = datasets[dataset][identifier]
+            matches = entry['energy_matches']
+            if len({m['method'] for m in matches if m['method'] != 'TBE'}) < 2 or not any(
+                    m['method'] == 'CC3' for m in matches):
+                raise ValueError(f'Insufficient energy corroboration: {key}')
+            for match in matches:
+                method, basis = match['method'], match['basis']
+                source_values = [r['value'] for r in source['results']
+                                 if r['observable'] == 'energy' and r['basis'] == basis
+                                 and r['method'].removeprefix('LR-') == method]
+                target_values = [r['value'] for r in target['references'] + target['results']
+                                 if r['observable'] == 'energy' and r['basis'] == basis
+                                 and r['method'] == method]
+                if (match['source'] not in source_values or match['quest'] not in target_values
+                        or abs(match['source'] - match['quest']) > 0.00100001):
+                    raise ValueError(f'Outdated energy corroboration: {key}')
+    expected = {(name, identifier) for name, entries in datasets.items() for identifier in entries}
+    if seen != expected or counts != crosswalk['counts']:
+        raise ValueError('Incomplete property crosswalk coverage')
+    expected_links = {(entry['dataset'], entry['record_id']) for entry in records if entry['status'] == 'matched'}
+    actual_links = []
+    for molecule in molecules.values():
+        for target in molecule['states'] + molecule['transitions']:
+            for link in target.get('property_records', []):
+                dataset = Path(link['path']).stem
+                if dataset in datasets:
+                    actual_links.append((dataset, link['record_id']))
+    if len(actual_links) != len(set(actual_links)) or set(actual_links) != expected_links:
+        raise ValueError('Repeated or unreviewed source links in the property crosswalk')
+
+
+
 def main():
     check_software_comparisons()
     check_s20_water_review()
+    check_property_crosswalk()
     geometries = {g['id']: g for g in load('esa-geometries')['geometries']}
     for scope, expected in [('ground-absorption', 71), ('ground-geometry', 53),
                             ('relaxed-absorption', 16), ('relaxed-geometry', 14)]:

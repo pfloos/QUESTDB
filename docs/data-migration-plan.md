@@ -73,9 +73,12 @@ inputs must come from the Git repository, not chat attachments.
   model to standalone property datasets. Bind paper-local electronic states to
   canonical QUEST states only with corroborated quantum numbers, energies and
   character. Preserve alternative geometries and source frames explicitly.
-  The molecular JSON now links 26 reviewed property records for water,
-  diazirine, diazomethane, formaldehyde, and ketene. The remaining records still
-  need individual review. See the [one-photon audit](../data/audits/one-photon-review.md).
+  The molecular JSON now links 200 reviewed Sarkar and corrected Širůček
+  records across 32 molecules. Seven records remain unresolved. The FCI-quality
+  property dataset, excited-state absorption pairs and alternate-geometry
+  records still need review for canonical linkage. See the
+  [state crosswalk](../data/audits/property-state-crosswalk.json) and the
+  [one-photon audit](../data/audits/one-photon-review.md).
 - [ ] **P10 — Exhaustive coverage inventory.** Account for every source
   table/sheet/observable as imported, deliberately excluded or awaiting
   interpretation; verify state, method, basis, settings and property coverage.
