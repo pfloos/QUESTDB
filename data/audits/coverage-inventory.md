@@ -34,14 +34,22 @@ Energy dispositions count expanded original source occurrences (not unique proje
 - 1,534 canonical transitions linked to workbook rows; 1,857 benchmark rows.
 - 1 unresolved basis headers; 2 explicitly excluded primary rows.
 - 0 molecular workbook locators not present in the cell archive.
-- 93 numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows lack a direct measurement locator (may be absolute energies, derived diagnostics or unlabelled source measurements).
+- 42 absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.
+- 72 numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows lack a direct measurement locator (may be absolute energies, derived diagnostics or unlabelled source measurements).
 - 222 consistency report entries retained with source values.
 
 Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):
 
-- mapped rows: 192.
-- matching numeric cells: 4,251.
-- repeated header scope review: 3,419.
+- differing curated value: 31.
+- mapped rows: 1,534.
+- matching numeric cells: 31,638.
+- repeated header scope review: 30,021.
+- repeated header value present in molecular sources: 17.
+- BIO: 56/56 distinct canonical transition references matched to master rows.
+- CHROM: 203/203 distinct canonical transition references matched to master rows.
+- MAIN: 927/927 distinct canonical transition references matched to master rows.
+- RAD: 281/281 distinct canonical transition references matched to master rows.
+- TM: 67/67 distinct canonical transition references matched to master rows.
 
 ## Property source inventory
 
