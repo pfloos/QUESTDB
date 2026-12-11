@@ -34,20 +34,20 @@ Energy dispositions count expanded original source occurrences (not unique proje
 - 1,534 canonical transitions linked to workbook rows; 1,857 benchmark rows.
 - 1 unresolved basis headers; 2 explicitly excluded primary rows.
 - 0 molecular workbook locators not present in the cell archive.
-- 42 absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.
-- 72 numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows lack a direct measurement locator (may be absolute energies, derived diagnostics or unlabelled source measurements).
+- 58 absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.
+- 49 explicitly labelled spatial extents, verified spatial-extent differences and independently checked derived formulas classified separately; source cells preserved.
+- 15 numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows still need direct measurement or source classification.
 - 222 consistency report entries retained with source values.
 
 Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):
 
-- differing curated value: 31.
 - mapped rows: 1,534.
-- matching numeric cells: 31,638.
+- matching numeric cells: 31,669.
 - repeated header value present in molecular sources: 17.
 - repeated header verified tda alias: 244.
 - repeated header verified tda value: 4,985.
 - verified derived error cell: 24,792.
-- First-block differing values by molecule: CNO (28), Cyclopentadiene (2), Cyclopentadienone (1).
+- No differing curated values in the first master measurement block. The 31 reviewed corrections are preserved in [the correction ledger](p10b-master-corrections.json).
 - BIO: 56/56 distinct canonical transition references matched to master rows.
 - CHROM: 203/203 distinct canonical transition references matched to master rows.
 - MAIN: 927/927 distinct canonical transition references matched to master rows.
