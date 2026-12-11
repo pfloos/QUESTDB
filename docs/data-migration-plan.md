@@ -100,7 +100,14 @@ inputs must come from the Git repository, not chat attachments.
   and untranscribed external table scope. The 31 master-workbook discrepancies
   have been reconciled without altering the original subset sources; see the
   [correction ledger](../data/audits/p10b-master-corrections.json). Explicit
-  SCF/ROHF totals and verified workbook diagnostics are inventoried separately.
+  SCF/ROHF totals and workbook diagnostics are inventoried separately.
+  Twelve inline CCSDT-3 cells on six CT states are linked (six new method/basis
+  measurements, six corroborating existing values). The ethylene genuine
+  double's three CIPSI basis assignments and benzoquinone PC-NEVPT2/AVTZ
+  source are verified against [Table 1 of the 2024 doubles paper](https://doi.org/10.1021/acs.jctc.4c00410).
+  No assigned-row workbook cells remain unclassified; the cyclopropene Y5
+  reported spatial-extent difference (5 versus 6 from the displayed rounded
+  values) remains flagged without changing the source.
   The source-study inventory does not
   assert that publications beyond the registered sources have been exhausted.
 - [ ] **P11 — Final documentation and verification.** Refresh stale descriptions,
