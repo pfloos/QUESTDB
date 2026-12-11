@@ -1,0 +1,46 @@
+name: Validate author-confirmed data corrections and maintenance guide
+on:
+  push:
+    branches: ['review/author-confirmed-neutral-and-docs']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r website/requirements.txt
+      - run: python scripts/apply_author_neutral_corrections.py
+      - run: python -P scripts/update_molecular_json.py --write
+      - run: python -P scripts/refresh_diet_subsets.py --write
+      - run: python -P scripts/review_multireference.py --check
+      - run: python -P scripts/refresh_diet_subsets.py --check
+      - run: python scripts/check_reference_corrections.py
+      - run: python -P scripts/check_metadata_corrections.py
+      - run: python -P scripts/check_charged_metadata.py
+      - run: python -P scripts/check_two_photon_data.py
+      - run: python -P scripts/check_property_data.py
+      - run: python -P scripts/check_chrayteh_main.py
+      - run: python -m unittest discover -s website -p "test_*.py"
+      - run: node website/test_properties.cjs
+      - run: python website/build.py --with-workbooks
+      - run: node website/test_property_tables.cjs
+      - run: python -P scripts/update_molecular_json.py --check --built-site site
+      - run: python -P scripts/audit_coverage.py --write
+      - run: python -P scripts/audit_coverage.py --check
+      - run: node website/test_energy_views.cjs
+      - run: python -P scripts/check_structured_exports.py
+      - run: python -P scripts/write_schema_examples.py
+      - run: python -P scripts/write_schema_examples.py --check
+      - name: Commit validated corrections
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/author-review.yml scripts/apply_author_neutral_corrections.py
+          git add data/xlsx/QUEST-All.xlsx data/json/MAIN/formamide.json data/json/CHROM/indacene.json data/json/manifest.json data/diet data/audits/p5-author-confirmations-2026-12-11.json data/audits/coverage-inventory.json data/audits/coverage-inventory.md docs/examples
+          git status --short
+          git commit -m "Generate author-confirmed source corrections and schema examples"
+          git push origin HEAD:review/author-confirmed-neutral-and-docs

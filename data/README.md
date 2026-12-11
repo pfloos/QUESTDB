@@ -15,12 +15,12 @@ The [reviewed TBE corrections of 8 December 2026](TBE-corrections-2026-12-08.md)
 
 | Subset       | Compounds Total | Nature            | Transitions Total | Safe | 1–2 atoms | 3–5 atoms | 6–9 atoms | 10–16 atoms | S   | T   | D   | Q   | Valence | Rydberg | GD  | PD  | CT  | FL |
 |--------------|------------------|--------------------|--------------------|--------|-----------|-----|-----|--------|-----|-----|-----|-----|-------------------------------|---------|-----|-----|-----|----|
-| **Main**     | 117              | Organic & Inorganic      | 927                | 837    | 129       | 318 | 338 | 142    | 582 | 345 |     |     | 659       | 259     | 28  | 21  | 28  | 10 |
+| **Main**     | 117              | Organic & Inorganic      | 927                | 837    | 129       | 318 | 338 | 142    | 582 | 345 |     |     | 660       | 259     | 28  | 21  | 28  | 10 |
 | **Rad**      | 33               | Open-shell         | 281                | 225    | 201       | 80  |     |        |     |     | 213 | 68  | 166       | 82      | 11  | 22  |     |    |
 | **Chrom**    | 23               | Organic Chromophore       | 203                | ~135* |           |     |     | 203    | 110 | 93  |     |     | 194    | 9       |     | 11  |     |    |
 | **Bio**      | 5                | Nucleobases        | 56                 | ~51   |           |     | 33  | 23     | 35  | 21  |     |     | 40         | 16      |     |     |     |    |
 | **TM**       | 11               | Transition metal diatomics | 67                 | 46     | 67        |     |     |        | 28  | 23  | 16  |     |   |         | 4   |     |     |    |
-| **QUEST**    | 189              |                    | 1534               | ~1294*  | 397       | 398 | 371 | 368    | 755 | 482 | 229 | 68  | 1059      | 366     | 43  | 54  | 28  | 10 |
+| **QUEST**    | 189              |                    | 1534               | ~1294*  | 397       | 398 | 371 | 368    | 755 | 482 | 229 | 68  | 1060      | 366     | 43  | 54  | 28  | 10 |
 
 *Safety classifications for the 45 new CHROM transitions are not yet assigned; the approximate safe counts above exclude these additions. See the [CHROM addition notes](CHROM-additions-2026-12-08.md) for sources, approved metadata corrections, and all five new geometries.*
 

@@ -60,7 +60,7 @@ If you're contributing new benchmark data:
   - Method and basis set
   - Source/reference (DOI, paper)
 - Prefer CSV or JSON formats for raw data.
-- Put curated excitations in the appropriate [molecular JSON collection](data/json/README.md). Run `python scripts/update_molecular_json.py --write` to refresh the linked workbook measurements and manifest.
+- Put curated excitations in the appropriate [molecular JSON v3 collection](data/json/README.md). Follow the [data maintenance guide](docs/data-maintenance.md) for new state IDs, geometries, calculation settings, source provenance, and the complete validation workflow.
 
 ---
 

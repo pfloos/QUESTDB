@@ -189,7 +189,7 @@ class WorkbookAssignmentTests(unittest.TestCase):
             ],
             "QUEST-Chrom.xlsx": [
                 ("Naphthalimide", "C3", "CCSD/6-31+G(s)", "6-31+G*", 4.261),
-                ("Indacene", "D3", "CCSD/6-31+G(s)", None, 1.963),
+                ("Indacene", "D3", "CCSD/6-31+G(s)", "6-31+G*", 1.963),
             ],
         }
         for book, entries in cases.items():

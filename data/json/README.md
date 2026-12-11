@@ -45,7 +45,7 @@ may additionally record its build revision.
 5. Published charged-state descriptions and the core provenance CSV supplement
    the molecular metadata. Source array indices remain distinct from reported
    symmetry roots. Standalone property-paper datasets retain their documented
-   scopes until the common-schema integration stage.
+   scopes where canonical state or geometry corroboration is unavailable.
 
 The scripts and website read the molecular files from both locations. The website also generates flat
 collection JSON for older clients. Historical source paths refer to the Git

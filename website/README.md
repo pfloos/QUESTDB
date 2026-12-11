@@ -165,7 +165,16 @@ observable, and gauge. ESA uses QR-CC3/d-aug-cc-pVTZ, ground-state absorption us
 LR-CC3/d-aug-cc-pVTZ, and FCI dipoles use exFCI at the selected basis. Reported
 extrapolation-error estimates remain visible. Original source geometries can be
 downloaded individually or as an archive. State details expose available
-oscillator strengths and diagnostics from uniquely matched workbook rows.
+oscillator strengths and diagnostics from uniquely matched workbook rows. The
+Properties selector also includes corrected two-photon absorption, Chrayteh
+main-article basis-set and supplementary series, Sarkar reference-construction
+and cross-code dipole comparisons. These are source-specific, with no inferred
+canonical state match and no pooled statistics for source-only comparisons.
+Two-photon flags and exclusions remain visible and are omitted from direct
+comparison statistics. Separate multireference source tables in state details
+preserve 4,111 verified numerical source variants, including alternative
+active spaces and more precise historical results, without changing the
+primary energy matrix.
 
 For detailed workbook data, use the full build.
 

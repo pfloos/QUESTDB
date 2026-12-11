@@ -41,9 +41,10 @@ inputs must come from the Git repository, not chat attachments.
 - [ ] **P5 — Resolve source ambiguities.** The [P5 audit](../data/audits/p5-source-review.md)
   records the published resolution of five no-IPEA differences, the review
   of all 52 rows in the 2021 S13/S17 statistical tables, and the resolved
-  carbon-dimer character codes and C₃ᵥ configuration labels. The remaining
-  inputs are the Indacene D3 basis, the extra
-  Formamide `nsp` component, and the original records needed to resolve
+  carbon-dimer character codes and C₃ᵥ configuration labels. The
+  author-confirmed Indacene D3 basis and Formamide character edits are now
+  implemented (see the [confirmation ledger](../data/audits/p5-author-confirmations-2026-12-11.json)).
+  Original records are still needed to resolve
   eight valence-reference differences, six printed charged-state label
   issues, and the unassigned core-IP output. The original CNO DOCX and
   worksheet corroborate corrections to 28 historical quartet MR energies.
@@ -96,7 +97,7 @@ inputs must come from the Git repository, not chat attachments.
   for committed workbooks, cells, molecular records, website projections,
   property source tables, source registries and multireference tables.
   CI checks inventory freshness.
-- [ ] **P10b — Follow-up coverage review.** Resolve the explicit review queues:
+- [x] **P10b — Follow-up coverage implementation.** Resolve the explicit review queues:
   unprojected finite energies, assigned-row numeric cells without molecular
   source locators, master-workbook differences, property selector collisions,
   and untranscribed external table scope. The 31 master-workbook discrepancies
@@ -108,7 +109,8 @@ inputs must come from the Git repository, not chat attachments.
   double's three CIPSI basis assignments and benzoquinone PC-NEVPT2/AVTZ
   source are verified against [Table 1 of the 2024 doubles paper](https://doi.org/10.1021/acs.jctc.4c00410).
   Multireference integration now links 4,111 of 4,206 source variants; the
-  remaining 95 variants on 12 rows lack adequate state corroboration.
+  remaining 95 variants on 12 rows lack adequate state corroboration and
+  remain scientific review items, not missing source data.
   The fixed historical 824-state pool and 50-state diet have been refreshed
   from current MAIN molecular records by stable state IDs; seven distinct
   corrected references and other changed fields are recorded in the
@@ -125,7 +127,9 @@ inputs must come from the Git repository, not chat attachments.
   assert that publications beyond the registered sources have been exhausted.
 - [ ] **P11 — Final documentation and verification.** Refresh stale descriptions,
   provide neutral/IP/core/DIP/property examples and an update/migration guide,
-  check compatibility and complete a visual website review. Automated scientific
+  check compatibility and complete a visual website review. The
+  [maintenance guide](data-maintenance.md) and six small v3 examples now cover
+  the data maintenance workflow; deployment review and release remain. Automated scientific
   and schema checks run as part of every preceding implementation step.
 
 ## Scientific invariants

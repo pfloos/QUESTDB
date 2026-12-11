@@ -1,8 +1,9 @@
 # P5 source review
 
-The basis set for Indacene D3 is still unverified. Its workbook describes
-the source calculations as unpublished. The small-basis header remains
-unresolved pending the original input or output.
+The project owner confirmed on 11 December 2026 that the Indacene D3 CCSD
+basis header is a typo for 6-31+G(d). The importer now normalizes that exact
+header to 6-31+G*, retaining the original printed label in provenance. See
+[the author-confirmation ledger](p5-author-confirmations-2026-12-11.json).
 
 ## CASPT2 and CASPT3 without IPEA
 
@@ -30,8 +31,9 @@ For CNO, the reviewed values represent the correctly assigned source rows. The �
 
 The `Carbon dimer&trimer` worksheet identifies `pis` as π → σ in rows 4 and 7 (singlet and triplet Πᵤ), and `ns` as n → σ in row 8
 (triplet Σᵤ⁺). The Formamide row 9 workbook label and the original paper
-identify π → π* character. Corroboration is needed for the additional
-`nsp` component in the repository's `ppi/nsp` code.
+identify π → π* character. The project owner confirmed removal of the additional `nsp` component on
+11 December 2026. The canonical state is valence `ppi`; its stable ID and
+all excitation energies are unchanged. The master summary metadata agrees.
 
 The [valence audit](valence-state-metadata-2026-12-09.md) records the
 eight unchanged reference differences, the three cleaned C₃ᵥ
