@@ -97,7 +97,11 @@ inputs must come from the Git repository, not chat attachments.
 - [ ] **P10b — Follow-up coverage review.** Resolve the explicit review queues:
   unprojected finite energies, assigned-row numeric cells without molecular
   source locators, master-workbook differences, property selector collisions,
-  and untranscribed external table scope. The source-study inventory does not
+  and untranscribed external table scope. The 31 master-workbook discrepancies
+  have been reconciled without altering the original subset sources; see the
+  [correction ledger](../data/audits/p10b-master-corrections.json). Explicit
+  SCF/ROHF totals and verified workbook diagnostics are inventoried separately.
+  The source-study inventory does not
   assert that publications beyond the registered sources have been exhausted.
 - [ ] **P11 — Final documentation and verification.** Refresh stale descriptions,
   provide neutral/IP/core/DIP/property examples and an update/migration guide,
