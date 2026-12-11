@@ -1,12 +1,12 @@
-# Molecular JSON v2
+# Molecular JSON v3
 
-The website also generates a full [state-centric JSON v3 archive](https://pfloos.github.io/QUESTDB/data/v3/QUESTDB-v3.zip).
+The website generates the full [state-centric JSON v3 archive](https://pfloos.github.io/QUESTDB/data/v3/QUESTDB-v3.zip).
 The [v3 contract and representative examples](../../docs/molecular-json-v3.md)
 describe its layout and exact round-trip verification.
 
 QUESTDB maintains 277 molecular JSON files across the neutral and charged
 collections. The neutral files are in this directory, and the charged files
-are in [`charged/`](../../charged/README.md). The full [format contract](../../docs/molecular-json-v2.md) describes
+are in [`charged/`](../../charged/README.md). The full [format contract](../../docs/molecular-json-v3.md) describes
 states, transitions, measurements, charge, geometry and provenance. The
 [working checklist](../../docs/data-migration-plan.md) tracks the website cutover
 and remaining integration work.
@@ -51,7 +51,7 @@ The scripts and website read the molecular files from both locations. The websit
 collection JSON for older clients. Historical source paths refer to the Git
 revision recorded in the [retirement ledger](../audits/retired-json-sources.json).
 That ledger includes each retired file's SHA-256 checksum. Neutral row metadata
-needed by the wide-table utilities is retained in `state.source.metadata`.
+needed by the wide-table utilities is retained in the state source locator and context referenced by `source_ref`.
 The [website guide](../../website/README.md#structured-data-and-properties)
 describes the public downloads.
 

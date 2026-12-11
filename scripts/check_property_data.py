@@ -3,8 +3,11 @@ import json
 import math
 from pathlib import Path
 from statistics import mean
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'website'))
+from molecular_data import read_molecule
 
 
 def load(name):
@@ -183,7 +186,7 @@ def check_property_crosswalk():
             continue
         file = entry['molecule_file']
         if file not in molecules:
-            molecules[file] = json.loads((ROOT / file).read_text())
+            molecules[file] = read_molecule(ROOT / file)
         molecule = molecules[file]
         target, = (item for item in molecule[entry['target_kind']] if item['id'] == entry['target_id'])
         link = dict(path=f'data/properties/{dataset}.json', record_id=identifier,

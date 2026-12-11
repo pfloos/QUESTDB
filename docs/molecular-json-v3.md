@@ -1,12 +1,11 @@
-# Molecular JSON v3: state-centric export
+# Molecular JSON v3: maintained state-centric format
 
 The [state-centric archive](https://pfloos.github.io/QUESTDB/data/v3/QUESTDB-v3.zip)
-contains every molecular document from the validated v2 export. It is
-generated during each full website build, with a strict round-trip check
-against the original document. The maintained repository inputs and the
-existing benchmark and explorer indexes currently use the
-[v2 contract](molecular-json-v2.md). This parallel export allows the new
-structure to be evaluated before changing the maintained source format.
+contains all 277 maintained molecular documents. The repository files in
+`data/json/` and `charged/` use v3 directly, and the website and utility
+scripts read them through the lossless normalized representation. Builds
+verify the schema and exact scientific round trips. The former v2 molecular
+archive is no longer published; historical files remain available in Git.
 
 ## Organisation
 
@@ -64,7 +63,9 @@ continue to apply.
 
 ## Representative documents
 
-Each example is a complete molecular file from the same archive.
+Each linked example is a complete molecular file from the same archive.
+Smaller, source-backed [repository examples](examples/) illustrate the neutral,
+valence, core and double-ionization formats.
 
 | Document | Features |
 | --- | --- |

@@ -17,7 +17,7 @@ def load_json_files(paths):
     return [row for path in paths for file in input_files(path) for row in excitation_rows(file)]
 
 
-def analyze_data(data: List[dict]) -> dict:
+def analyze_data(data: list[dict]) -> dict:
     stats = defaultdict(Counter)
     unique_molecules = set()
 

@@ -1,6 +1,6 @@
 # Core Ionization Potentials
 
-This directory contains one [v2 JSON file](../../docs/molecular-json-v2.md) per molecule.
+This directory contains one [v3 JSON file](../../docs/molecular-json-v3.md) per molecule.
 
 ## GF2 core-IP benchmark
 

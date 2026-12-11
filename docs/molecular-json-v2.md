@@ -1,4 +1,6 @@
-# Molecular JSON v2: shared contract
+# Historical molecular JSON v2: internal normalization contract
+
+The maintained format and public molecular archive are now [v3](molecular-json-v3.md). This guide documents the lossless internal representation used by validation and tabular consumers.
 
 Schema version 2, revision 1 is the common molecular envelope for neutral
 excitations, valence ionizations/satellites, core ionizations and DIPs. This
@@ -130,10 +132,10 @@ provides deterministic regeneration and freshness checks.
 These small examples are selected from actual source-backed exports and validate
 against the same schema; they contain a subset of methods/states for readability:
 
-- [Neutral water excitation](examples/molecule-v2-neutral.json)
-- [Water valence IP and satellite](examples/molecule-v2-valence.json)
-- [Both carbon and oxygen core sites of CO](examples/molecule-v2-core.json)
-- [Singlet/triplet water DIPs and corrected dynamic pp-BSE settings](examples/molecule-v2-dip.json)
+- [Neutral water excitation](examples/molecule-v3-neutral.json)
+- [Water valence IP and satellite](examples/molecule-v3-valence.json)
+- [Both carbon and oxygen core sites of CO](examples/molecule-v3-core.json)
+- [Singlet/triplet water DIPs and corrected dynamic pp-BSE settings](examples/molecule-v3-dip.json)
 
 ```bash
 python -m pip install -r website/requirements.txt

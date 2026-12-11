@@ -54,9 +54,9 @@ async function openProperties() {
             : "Energies, oscillator strengths, and available transition dipoles from the corrected ESA supplement. State numerals give root order within a symmetry. Signed values follow the source convention.";
         const downloads = [
             ["Dataset JSON", `data/v2/${dataset}.json`],
-            ["Molecular JSON archive", "data/v2/QUESTDB-v2.zip"],
-            ["Coverage manifest", "data/v2/manifest.json"],
-            ["JSON schema", "data/v2/molecule.schema.json"],
+            ["Molecular JSON archive", "data/v3/QUESTDB-v3.zip"],
+            ["Coverage manifest", "data/v3/manifest.json"],
+            ["JSON schema", "data/v3/molecule.schema.json"],
             ["ESA source geometries", "downloads/QUESTDB-ESA-geometries.zip"],
             ["Two-photon strengths and geometries", "data/v2/naim-2024-two-photon.json"],
             ["Two-photon method comparison audit", "data/v2/naim-two-photon-comparison-audit.json"],

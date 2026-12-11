@@ -24,6 +24,18 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"), parse_constant=lambda _: None)
 
 
+def normalized_molecule(value):
+    """Expand a state-centric molecular record for the established table/validation code."""
+    if isinstance(value, dict) and value.get("schema_version") == 3 and "source_schema" in value:
+        from molecular_v3 import to_v2
+        return to_v2(value)
+    return value
+
+
+def read_molecule(path):
+    return normalized_molecule(read_json(path))
+
+
 def collection_path(collection):
     """Return the repository-relative directory of a molecular collection."""
     if collection in NEUTRAL_COLLECTIONS:
@@ -43,9 +55,9 @@ def molecular_documents(root):
     for path in molecular_paths(root):
         record = read_json(path)
         expected = collection_path(record["collection"]) / f"{record['molecule_id']}.json"
-        if record.get("schema_version") != 2 or path.relative_to(root) != expected:
+        if record.get("schema_version") != 3 or path.relative_to(root) != expected:
             raise ValueError(f"{path}: molecular identity differs from filename")
-        yield record
+        yield normalized_molecule(record)
 
 
 def state_transitions(record):
@@ -78,7 +90,7 @@ def source_field(item):
 
 
 def excitation_fields(record, state, transition):
-    """Project the established wide neutral table from curated v2 values."""
+    """Project the established wide neutral table from curated molecular values."""
     source = state.get("source", {})
     fields = dict(source.get("metadata", {}))
     fields.setdefault("Molecule", record["name"])
@@ -104,7 +116,7 @@ def excitation_fields(record, state, transition):
 def valence_references(root, bases):
     """Yield each valence reference vector with its original source identity."""
     for path in molecular_paths(root, ("valence_IPs",)):
-        record = read_json(path)
+        record = read_molecule(path)
         for state, transition in state_transitions(record):
             source = state["source"]
             references = {item["basis"]: item["value"] for item in transition["references"] if item["method"] == "sCI"}

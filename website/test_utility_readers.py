@@ -27,7 +27,7 @@ class UtilityReaderTests(unittest.TestCase):
         with TemporaryDirectory() as temporary:
             directory = Path(temporary)
             (directory / "manifest.json").write_text(
-                '{"schema_version": 2, "files": ["MAIN/water.json", "core_IPs/water.json"]}'
+                '{"schema_version": 3, "files": ["MAIN/water.json", "core_IPs/water.json"]}'
             )
             self.assertEqual(input_files(directory), [directory / "MAIN/water.json"])
             self.assertEqual(input_files(directory, neutral_only=False),

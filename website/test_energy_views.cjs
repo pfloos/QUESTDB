@@ -145,7 +145,7 @@ async function main() {
     assert.equal(coreDescriptions.size, 84);
     assert.equal(added, manifest.structured.calculation_counts.calculations);
     assert(added > 10000, "Expected detailed workbook results at the benchmark entry point");
-    console.log(`Validated v2 loading, legacy-value parity and ${added} lazily loaded benchmark calculations.`);
+    console.log(`Validated collection-index loading, legacy-value parity and ${added} lazily loaded benchmark calculations.`);
 }
 
 main().catch(error => {

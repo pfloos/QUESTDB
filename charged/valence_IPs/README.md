@@ -1,6 +1,6 @@
 ## 🔍 Inner- and Outer-valence Ionization Potentials & Satellite Transitions
 
-This directory contains one [v2 JSON file](../../docs/molecular-json-v2.md) per molecule.
+This directory contains one [v3 JSON file](../../docs/molecular-json-v3.md) per molecule.
 
 Welcome to the data directory accompanying the study by [Marie and Loos](https://pubs.acs.org/10.1021/acs.jctc.4c00216), focusing on **valence ionization potentials (IPs)** and **satellite transitions** across a set of 23 representative molecules.
 

@@ -22,9 +22,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install -r website/requirements.txt
       - name: Validate reviewed reference corrections
         run: python scripts/check_reference_corrections.py
-      - run: python -m pip install -r website/requirements.txt
       - run: python -P scripts/check_metadata_corrections.py
       - run: python -P scripts/check_charged_metadata.py
       - run: python -P scripts/check_two_photon_data.py
@@ -37,6 +37,7 @@ jobs:
       - run: node website/test_energy_views.cjs
       - run: python -P scripts/check_structured_exports.py
       - run: python -P scripts/write_schema_examples.py --check
+      - run: test ! -e site/data/v2/QUESTDB-v2.zip && test ! -e site/data/v2/molecule.schema.json
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

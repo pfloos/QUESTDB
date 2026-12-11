@@ -134,17 +134,16 @@ the current molecular file. Historical per-molecule and per-site inputs are
 available at the Git revision recorded in the
 [retirement ledger](../data/audits/retired-json-sources.json). Prefer the schema-documented molecular JSON
 for new scripts, since website indexes may change with the interface.
-The build publishes a state-centric `data/v3/QUESTDB-v3.zip` with grouped
-properties and energies, shared source and calculation settings registries,
-and exact v2 reconstruction checks for every molecule. See the
-[v3 contract and examples](../docs/molecular-json-v3.md).
-The build also creates `data/v2/QUESTDB-v2.zip`, containing one JSON file per
-molecule within each collection. Existing state IDs link records across exports.
-The [molecular contract](../docs/molecular-json-v2.md) describes canonical state notation,
-charge semantics, source preservation and the [worked examples](../docs/examples).
-Each molecular document holds explicit states and transitions, described by
-[`molecule-v2.schema.json`](../data/schema/molecule-v2.schema.json). Measurements
-record an observable, numeric value, method, basis, units, and source. Neutral
+The sole maintained and published molecular format is the state-centric
+`data/v3/QUESTDB-v3.zip`, with grouped properties and energies, shared source
+and calculation settings registries, and exact normalization checks for every
+molecule. The [v3 contract and examples](../docs/molecular-json-v3.md) and
+[`molecule-v3.schema.json`](../data/schema/molecule-v3.schema.json) describe
+the nested state structure. The former v2 molecular ZIP is no longer published.
+The compact collection indexes and source-specific property datasets remain
+available at their existing paths to preserve website compatibility.
+Measurements record an observable, numeric value, method, basis, units, and
+source. Neutral
 energies also carry a three-decimal `printed_value`. ADC(2.5) uses decimal
 half-up rounding to three decimal places. Other numeric values retain source
 precision. Every energy declares its basis. The neutral default is aug-cc-pVTZ when

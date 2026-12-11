@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "website"))
 from molecular_data import (CHARGED_COLLECTIONS, CHARGED_DIRECTORY, NEUTRAL_COLLECTIONS,
-                            NEUTRAL_PROCESSES, excitation_fields, molecular_paths, read_json,
+                            NEUTRAL_PROCESSES, excitation_fields, molecular_paths, read_json, read_molecule,
                             state_transitions)
 
 
@@ -21,7 +21,7 @@ def input_files(path, *, neutral_only=True):
     manifest = path / "manifest.json"
     if manifest.is_file():
         index = read_json(manifest)
-        if index.get("schema_version") == 2:
+        if index.get("schema_version") in (2, 3):
             # The repository manifest indexes both dataset directories. The ZIP
             # retains its own collection-relative index.
             neutral = neutral_only or "collection_paths" in index
@@ -34,7 +34,7 @@ def input_files(path, *, neutral_only=True):
 
 def excitation_rows(path):
     """Provide one wide row per neutral excitation for filters and statistics."""
-    data = read_json(path)
+    data = read_molecule(path)
     if isinstance(data, list):
         return data
     if isinstance(data, dict) and data.get("schema_version") == 2 and "transitions" in data:
@@ -47,7 +47,7 @@ def excitation_rows(path):
 
 def tabular_rows(path):
     """Flatten neutral documents and charged calculations for CSV/Parquet."""
-    data = read_json(path)
+    data = read_molecule(path)
     if isinstance(data, dict) and data.get("schema_version") == 2 and data.get("collection") not in NEUTRAL_COLLECTIONS:
         return [
             {
