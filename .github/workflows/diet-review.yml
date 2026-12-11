@@ -1,0 +1,33 @@
+name: Validate refreshed diet subsets
+on:
+  push:
+    branches: ['review/refresh-diet']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r website/requirements.txt
+      - run: python -P scripts/refresh_diet_subsets.py --write --historical-revision 6aa84fb797ac002d6d1b644840e2da2fc366a877
+      - run: python -P scripts/refresh_diet_subsets.py --check
+      - run: python -P scripts/review_multireference.py --check
+      - run: python website/build.py --with-workbooks
+      - run: python -P scripts/update_molecular_json.py --check --built-site site
+      - run: python -P scripts/audit_coverage.py --write
+      - run: python -P scripts/audit_coverage.py --check
+      - run: node website/test_energy_views.cjs
+      - run: python -m unittest discover -s website -p "test_*.py"
+      - name: Commit refreshed dataset
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/diet-review.yml
+          git add data/diet data/audits/diet-membership-crosswalk.json data/audits/coverage-inventory.json data/audits/coverage-inventory.md
+          git status --short
+          git commit -m "Refresh fixed historical diet membership and statistics"
+          git push origin HEAD:review/refresh-diet
