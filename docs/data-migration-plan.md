@@ -51,8 +51,10 @@ inputs must come from the Git repository, not chat attachments.
   with active spaces, state averaging, frozen-core choices, IPEA variants, and
   explicit level-shift footnotes. Link all 132 CuCl/CuH energies to their 15
   QUESTDB transitions at aug-cc-pVDZ and aug-cc-pVTZ, with per-calculation
-  settings in the molecular JSON. The remaining systems retain their original
-  row assignments in the multireference download pending a transition crosswalk.
+  settings in the molecular JSON. The [crosswalk](../data/audits/multireference-crosswalk.json)
+  now links 574/586 source rows (4,111/4,206 numerical variants). The remaining
+  12 rows are archived without inferred assignments. Linked source-only variants
+  appear separately in state details and never replace primary benchmark values.
 - [x] **P7 — Remaining one-photon/property tables.** The Sarkar CC/TBE blocks
   of S1–S5, S6 energies, S8 and S16 cross-code dipoles, and S18–S22 water
   data are integrated. The Chrayteh main-article calculated tables and
@@ -105,6 +107,8 @@ inputs must come from the Git repository, not chat attachments.
   measurements, six corroborating existing values). The ethylene genuine
   double's three CIPSI basis assignments and benzoquinone PC-NEVPT2/AVTZ
   source are verified against [Table 1 of the 2024 doubles paper](https://doi.org/10.1021/acs.jctc.4c00410).
+  Multireference integration now links 4,111 of 4,206 source variants; the
+  remaining 95 variants on 12 rows lack adequate state corroboration.
   No assigned-row workbook cells remain unclassified; the cyclopropene Y5
   reported spatial-extent difference (5 versus 6 from the displayed rounded
   values) remains flagged without changing the source.

@@ -11,17 +11,18 @@ Scope: committed repository and registered publications. A source that is archiv
 | BIO | 5 | 61 | 56 | 1466 | 2268 | 1095 |
 | CHROM | 22 | 225 | 203 | 15169 | 22324 | 13832 |
 | DIPs | 23 | 69 | 46 | 506 | 506 | 506 |
-| MAIN | 117 | 1044 | 927 | 31988 | 47678 | 25446 |
-| RAD | 33 | 314 | 281 | 9890 | 12913 | 7365 |
-| TM | 11 | 78 | 67 | 1187 | 1388 | 988 |
+| MAIN | 117 | 1044 | 927 | 34093 | 49459 | 25446 |
+| RAD | 33 | 314 | 281 | 10724 | 12960 | 7365 |
+| TM | 11 | 78 | 67 | 1643 | 1844 | 988 |
 | core_IPs | 43 | 127 | 84 | 1511 | 1511 | 1511 |
 | valence_IPs | 23 | 123 | 100 | 3172 | 3172 | 3172 |
-| **Total** | **277** | **2041** | **1764** | **64889** | **91760** | **53915** |
+| **Total** | **277** | **2041** | **1764** | **68284** | **94044** | **53915** |
 
 Energy dispositions count expanded original source occurrences (not unique projections).
 
 | Disposition | Count |
 |---|---:|
+| linked multireference source variant | 2284 |
 | projected value | 84196 |
 | represented by verified component mean | 547 |
 | unresolved basis | 11 |
@@ -88,8 +89,9 @@ Direct measurement-object counts exclude flat table cells; the JSON contains ind
 
 ## Multireference archives
 
-- 86 source DOCX files, 88 tables; 4,206 numeric source variants, including 160 directly linked by source locator.
-- The rest remain available as source tables, not inferred canonical measurements.
+- 86 source DOCX files, 88 tables; 4,206 numeric source variants, including 4,111 directly linked by source locator.
+- All matched rows have their numerical variants linked. Source-only variants are displayed in state details, separately from primary benchmark energies.
+- Unassigned rows remain available as original source tables, not inferred canonical measurements. See [the row crosswalk](multireference-crosswalk.json).
 
 ## Publication scope and outstanding source review
 

@@ -100,3 +100,7 @@ python website/build.py --with-workbooks
 ```
 
 The generated files are in `site/data/v3/`.
+
+### Multireference source variants
+
+A calculation with `multireference_variant: true` is a source-level result linked to the canonical transition but not selected as a primary benchmark. Its `source_relationship` distinguishes higher precision, a competing value, an independent calculation, or distinct settings. The provenance registry preserves the DOCX table, row, column and variant index. The settings profiles preserve printed active-space and state-average alternatives without choosing unreported assignments. The Explorer state details show these source calculations separately from the primary energy matrix.

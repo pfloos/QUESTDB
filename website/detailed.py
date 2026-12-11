@@ -38,7 +38,24 @@ def write_calculations(assets, collections):
             preferred = {}
             verified_aliases = {}
             candidates = defaultdict(list)
+            multireference = []
             for item in transition['results'] + transition['references']:
+                locators = [item['source'], *item.get('additional_sources', [])]
+                if 'multireference_source' in item:
+                    locators.append(item['multireference_source'])
+                seen = set()
+                for src in locators:
+                    if '/cas/docx/' not in src.get('path', '') or not all(k in src for k in ('table','row','column')):
+                        continue
+                    key = (src['path'],src['table'],src['row'],src['column'],src.get('source_variant',1))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    multireference.append(dict(method=item['method'],basis=item['basis'],energy=item['value'],
+                                               source=src,settings=item.get('settings',{}),
+                                               relationship=item.get('source_relationship','curated_value_corroborated')))
+                if item.get('multireference_variant'):
+                    continue
                 if not workbook_measurement(item):
                     preferred[item['method'], item['basis']] = item['value']
                     source = item.get('multireference_source', item['source'])
@@ -75,8 +92,11 @@ def write_calculations(assets, collections):
                     result['settings'] = settings
                 target = references if method == 'TBE' else calculations
                 target.append(result)
-            if calculations or references:
+            if calculations or references or multireference:
                 output[state_id] = dict(calculations=calculations, references=references)
+                if multireference:
+                    output[state_id]['multireference'] = multireference
+                    counts['multireference'] += len(multireference)
                 counts['states'] += 1
                 counts['calculations'] += len(calculations)
                 counts['references'] += len(references)

@@ -79,7 +79,7 @@ async function main() {
     assert.match(link.textContent, /^\d+\.\d{2}$/);
     assert.equal(link.href, `${manifest.repository}/blob/${manifest.revision}/${coreRow.source}`);
 
-    let added = 0;
+    let added = 0, linkedMR = 0;
     const chargedDescriptions = new Set();
     const coreDescriptions = new Set();
     for (const collection of manifest.collections) {
@@ -128,6 +128,15 @@ async function main() {
             assert.equal(new Set(avdz.map(row => row.moleculeId)).size, 11);
             assert(avdz.length >= 60, "Explorer must expose AVDZ workbook data for transition metals");
         }
+        linkedMR += detailed.reduce((total, row) => total + (row.multireference?.length ?? 0), 0);
+        if (id === "MAIN") {
+            const sourceRow = detailed.find(r => r.multireference?.some(e => e.relationship === "rounded_historical_value"));
+            assert(sourceRow, "Higher-precision MR sources must be accessible separately");
+            assert.deepEqual(calculations(sourceRow), calculations({...sourceRow, multireference: []}));
+            context.sourceRow = sourceRow;
+            const rendered = vm.runInContext("multireferenceTable(sourceRow, sourceRow.multireference)", context);
+            assert.equal(rendered.children[0].children[1].children.length, sourceRow.multireference.length);
+        }
         added += detailed.reduce((total, row) => total + (row.additionalCalculations?.length ?? 0), 0);
         context.rows = detailed;
         const states = vm.runInContext("benchmarkStates(rows)", context);
@@ -150,6 +159,8 @@ async function main() {
     assert.equal(chargedDescriptions.size, 100);
     assert.equal(coreDescriptions.size, 84);
     assert.equal(added, manifest.structured.calculation_counts.calculations);
+    assert.equal(linkedMR, manifest.structured.calculation_counts.multireference);
+    assert(linkedMR > 4000, "Reviewed MR source variants must be accessible in state details");
     assert(added > 10000, "Expected detailed workbook results at the benchmark entry point");
     console.log(`Validated collection-index loading, legacy-value parity and ${added} lazily loaded benchmark calculations.`);
 }

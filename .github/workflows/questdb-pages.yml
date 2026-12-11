@@ -30,6 +30,7 @@ jobs:
       - run: python -P scripts/check_two_photon_data.py
       - run: python -P scripts/check_property_data.py
       - run: python -P scripts/check_chrayteh_main.py
+      - run: python -P scripts/review_multireference.py --check
       - run: python -m unittest discover -s website -p "test_*.py"
       - run: node website/test_properties.cjs
       - run: python website/build.py --with-workbooks

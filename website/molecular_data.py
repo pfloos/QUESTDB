@@ -73,7 +73,7 @@ def workbook_measurement(item):
 
 
 def curated(items):
-    return (item for item in items if not workbook_measurement(item))
+    return (item for item in items if not workbook_measurement(item) and not item.get("multireference_variant"))
 
 
 def source_field(item):

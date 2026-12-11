@@ -92,7 +92,7 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                 if detailed is not None:
                     state["properties"] = [refresh_property_sources(item) for item in curated(state["properties"])]
                     for key in ("references", "results", "properties"):
-                        transition[key] = list(curated(transition[key]))
+                        transition[key] = [item for item in transition[key] if not workbook_measurement(item)]
                     transition["properties"] = [refresh_property_sources(item) for item in transition["properties"]]
                     for item in detailed.get(transition["id"], []):
                         if item["observable"] == "energy":
