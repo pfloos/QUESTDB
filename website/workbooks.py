@@ -37,6 +37,80 @@ REVIEWED_BASIS_HEADERS = {
 BLOCK_HEADER = re.compile(r"(?:[A-Za-z0-9()@_-]+/)?(?:[dt]?AV[DTQ56]Z|6-31[^/\s]*)(?:/(?:TD|TDA|BSE))?", re.I)
 COMPONENT = re.compile(r"\[([12])\]")
 
+# Explicit inline headers in the MAIN TBE search area, not the main header row.
+# Import only the reviewed excitation rows, retaining the actual header locator.
+INLINE_CCSDT3 = {
+    "Dimethylaminobenzonitrile": (5, ("N", "O"), (6, 8, 9), ("CCSDT-3/6-31+G(d)", "CCSDT-3/AVTZ")),
+    "Nitroaniline": (4, ("N", "O"), (5,), ("CCSDT-3/6-31+G(d)", "CCSDT-3/AVTZ")),
+    "Nitrobenzene": (6, ("P", "Q"), (7,), ("CCSDT-3/ADZ", "CCSDT-3/ATZ")),
+    "Nitropyridine N-oxide": (6, ("N", "O"), (7,), ("CCSDT-3/6-31+G(d)", "CCSDT-3/AVTZ")),
+}
+
+
+def inline_ccsdt3_measurements(values, row, path):
+    if path != "data/xlsx/QUEST-Main.xlsx" or "table_block" in row["source"]:
+        return []
+    spec = INLINE_CCSDT3.get(values.title)
+    if spec is None:
+        return []
+    header_row, columns, rows, headings = spec
+    number = row["source"]["row"]
+    if number not in rows:
+        return []
+    # A changed layout or non-numeric cell requires source review, not an inferred basis.
+    if not re.search(r"\bCT\b", row["source"].get("label", "")):
+        raise ValueError(f"Reviewed inline CCSDT-3 row changed: {values.title} {number}")
+    items = []
+    for column, heading in zip(columns, headings):
+        header = values[f"{column}{header_row}"]
+        cell = values[f"{column}{number}"]
+        if header.value != heading or not finite(cell.value):
+            raise ValueError(f"Reviewed inline CCSDT-3 cell changed: {values.title} {cell.coordinate}")
+        method, basis = split_level(heading)
+        origin = dict(path=path, **row["source"], cell=cell.coordinate,
+                      original=cell.value, method_header=heading, method_header_cell=header.coordinate)
+        items.append(measurement("energy", cell.value, "eV", origin, method, basis))
+    return items
+
+
+
+# Table 1 of JCTC 20 (2024) 5655, DOI 10.1021/acs.jctc.4c00410
+# independently identifies all three values and basis sets for ethylene 1Ag.
+# The shared column header U3/V3 applies to other states, not this one row.
+ETHYLENE_CIPSI_ROW = {
+    "U7": ("13.387(3)", "6-31+G*", "CIPSI/AVDZ"),
+    "V7": ("13.068(10)", "aug-cc-pVDZ", "CIPSI/AVTZ"),
+    "W7": ("12.898(29)", "aug-cc-pVTZ", None),
+}
+DOUBLE_EXCITATION_PUBLICATION = "10.1021/acs.jctc.4c00410"
+
+
+def reviewed_double_excitation_row(values, row, path, origin, cell, header, method, basis):
+    if path != "data/xlsx/QUEST-Main.xlsx" or "table_block" in row["source"]:
+        return method, basis
+    if values.title != "Ethylene" or cell.coordinate not in ETHYLENE_CIPSI_ROW:
+        return method, basis
+    old_value, corrected_basis, printed_header = ETHYLENE_CIPSI_ROW[cell.coordinate]
+    if cell.value != old_value or header.value != printed_header or row["source"].get("label") != "Ag (Val, dou, pi,pi-pi*,pi*,pi*)":
+        raise ValueError(f"Review the ethylene CIPSI source cell {cell.coordinate}")
+    origin.update(reviewed_publication_doi=DOUBLE_EXCITATION_PUBLICATION, reviewed_publication_table="Table 1",
+                  basis_review="The published ethylene 1Ag FCI row gives this value and basis; the common workbook header is not applicable to this row.")
+    return "CIPSI", corrected_basis
+
+
+def benzoquinone_pc_nevpt2(values, row, path):
+    if (path != "data/xlsx/QUEST-Main.xlsx" or "table_block" in row["source"]
+            or values.title != "Benzoquinone" or row["source"]["row"] != 6):
+        return []
+    value, header = values["R6"], values["S6"]
+    if value.value != 4.566 or header.value != "PC-NEVPT2" or row["source"].get("label") != "Ag (Val, dou, n,n-pi*,pi*)":
+        raise ValueError("Review the benzoquinone PC-NEVPT2 source cells R6/S6")
+    origin = dict(path=path, **row["source"], cell=value.coordinate,
+                  original=value.value, method_header=header.value, method_header_cell=header.coordinate,
+                  reviewed_publication_doi=DOUBLE_EXCITATION_PUBLICATION, reviewed_publication_table="Table 1",
+                  basis_review="Published benzoquinone genuine double 1Ag PC-NEVPT2/AVTZ (also the TBE).")
+    return [measurement("energy", value.value, "eV", origin, "PC-NEVPT2", "aug-cc-pVTZ")]
+
 
 def normalized(label):
     label = unicodedata.normalize("NFKC", str(label)).casefold().replace('"', "''")
@@ -124,6 +198,7 @@ def row_measurements(values, row, levels, start, end, path):
         origin = dict(source, cell=cell.coordinate, original=value,
                       method_header=header.value, method_header_cell=header.coordinate)
         kind, unit = "energy", "eV"
+        method, basis = reviewed_double_excitation_row(values, row, path, origin, cell, header, method, basis)
         extra = {}
         software_row = 2 if start == 5 and "table_block" not in source else start - 2
         software = values.cell(software_row, column).value
@@ -198,6 +273,8 @@ def row_measurements(values, row, levels, start, end, path):
                  for r in range(start, end)):
             continue
         items.append(measurement(kind, value, unit, origin, method, basis, **extra))
+    items.extend(inline_ccsdt3_measurements(values, row, path))
+    items.extend(benzoquinone_pc_nevpt2(values, row, path))
     return items
 
 

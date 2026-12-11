@@ -223,6 +223,10 @@ def archived_diagnostic(path, sheet, coordinate, cell, cells):
             if gs is not None and es is not None and same(val, es-gs):
                 return dict(kind="verified_spatial_extent_difference", inputs=[left+"1",left+row],
                             scope="excited-state minus ground-state spatial extent; not excitation energy")
+            if sheet == "Cyclopropene" and coordinate == "Y5" and gs == 132 and es == 138 and val == 5:
+                return dict(kind="reported_spatial_extent_difference_review", inputs=[left+"1",left+row],
+                            difference_from_printed_inputs=es-gs,
+                            scope="listed difference 5; the displayed rounded spatial extents give 6. Preserve the original; unrounded extent values unavailable.")
     if sheet in ("Chlorobenzene", "Quinoxaline"):
         formula = cell.get("formula")
         operands = ([f"H{row}", f"F{row}"] if sheet=="Chlorobenzene" else
@@ -600,7 +604,7 @@ def markdown(d):
             f"- {len(w['unresolved_basis_headers'])} unresolved basis headers; {len(w['exclusions'])} explicitly excluded primary rows.",
             f"- {len(w['source_cell_links_not_in_archive'])} molecular workbook locators not present in the cell archive.",
             f"- {len(w['absolute_scf_energies_archive_only'])} absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.",
-            f"- {len(w['archived_diagnostics']):,} explicitly labelled spatial extents, verified spatial-extent differences and independently checked derived formulas classified separately; source cells preserved.",
+            f"- {len(w['archived_diagnostics']):,} spatial extents, spatial-extent differences and independently checked derived formulas classified separately; source cells preserved. One Cyclopropene reported difference is 5 vs 6 from printed rounded inputs and remains flagged.",
             f"- {len(w['assigned_row_unlinked_numeric']):,} numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows still need direct measurement or source classification.",
             f"- {d['workbook_energy_conflicts']:,} consistency report entries retained with source values.",
             '', 'Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):','']
