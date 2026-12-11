@@ -4,7 +4,7 @@ import unittest
 
 from molecular_data import AVTZ, read_json
 from property_publication import (add_water_basis_study, consolidate_property_sources, finite_strengths,
-                                  publish_property_datasets, review_ground_absorption)
+                                  publish_property_datasets, review_ground_absorption, review_esa_basis_repeats)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +68,17 @@ class PropertyPublicationTest(unittest.TestCase):
                                  for source in result.get('additional_sources', [])) for result in s18), 12)
         b1 = next(row for row in water if row['source_state_label'] == 'B1')
         self.assertEqual(finite_strengths(b1)[('LR-CC3', 'aug-cc-pV5Z', 'length', '1')]['printed_value'], '0.052')
+
+    def test_esa_s38_repeats_and_disputed_values_preserved(self):
+        data=read_json(ROOT/'data/properties/esa-ground-geometry.json')
+        record,=[r for r in data['transitions'] if r['id']=='esa-d2b7fc19d4470727']
+        count=len(record['results'])
+        review_esa_basis_repeats(data)
+        self.assertEqual(len(record['results']),count-16)
+        citations=[s for r in record['results'] for s in r.get('additional_sources',[]) if s['table']=='S38']
+        alternatives=[s for r in record['results'] for s in r.get('reported_alternatives',[]) if s['table']=='S38']
+        self.assertEqual(len(citations),14)
+        self.assertEqual(sorted(s['value'] for s in alternatives),[-0.001,0.001])
 
     def test_published_water_strengths_and_dipoles(self):
         with TemporaryDirectory() as directory:

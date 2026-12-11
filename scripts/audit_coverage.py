@@ -21,6 +21,7 @@ from molecular_data import (COLLECTIONS, NEUTRAL_COLLECTIONS, excitation_fields,
                             molecular_paths, normalized_molecule, state_transitions)
 from molecular_v3 import measurement_counts
 from workbooks import normalized, symmetry
+from openpyxl.utils.cell import column_index_from_string
 
 AUDIT = ROOT / 'data/audits'
 TOL = 0.000510001
@@ -122,7 +123,7 @@ def source_rows(site):
 def molecular_inventory(site):
     proj,pcells,ccells,web,conflicts=source_rows(site)
     inv={}; linked=set(); linked_headers=set(); parents=set(); cas_links=set()
-    master=defaultdict(list); unprojected=[]; flagged=[]
+    master=defaultdict(list); master_measurements=defaultdict(list); projected_means=set(); unprojected=[]; flagged=[]
     raw_paths={}
     for path in molecular_paths(ROOT):
         raw=read(path); doc=normalized_molecule(raw); group=doc['collection']
@@ -143,8 +144,19 @@ def molecular_inventory(site):
                 fields=excitation_fields(doc,state,t)
                 key=(group,normalized(fields['Molecule']),symmetry(fields['State']),fields['Spin'])
                 master[key].append((sid,fields))
+                master_measurements[sid].extend(t['references']+t['results']+state['properties']+t['properties'])
             for role,items in [('reference',t['references']),('calculation',t['results']),('transition_property',t['properties'])]:
                 for item in items:measurements.append((sid,role,item))
+                components=defaultdict(lambda:defaultdict(list))
+                for item in items:
+                    if item.get('component') not in ('1','2') or not finite(item.get('value')):continue
+                    compkey=(sid,role,item['method'],item['basis'],json.dumps(item.get('settings',{}),sort_keys=True))
+                    components[compkey][item['component']].append(item['value'])
+                for compkey,parts in components.items():
+                    if set(parts)!= {'1','2'} or any(max(v)-min(v)>TOL for v in parts.values()):continue
+                    mean=(parts['1'][0]+parts['2'][0])/2
+                    _,_,m,b,_=compkey
+                    if any(a==m and z==b and same(mean,e) for a,z,e in proj[(group,sid)]):projected_means.add(compkey)
         for sid,role,item in measurements:
             g['role_counts'][role]+=1;g['observables'][item['observable']]+=1
             g['methods'][str(item.get('method'))]+=1;g['bases'][str(item.get('basis'))]+=1
@@ -170,6 +182,8 @@ def molecular_inventory(site):
             if not finite(value): status='non_numeric_or_missing'
             elif not b: status='unresolved_basis'
             elif any(a in methods and z==b and same(value,e) for a,z,e in proj[key]):status='projected_value'
+            elif item.get('component') in ('1','2') and (sid,role,m,b,json.dumps(settings,sort_keys=True)) in projected_means:
+                status='represented_by_verified_component_mean'
             elif any((key,l) in pcells for l in locs):status='represented_by_component_mean_or_source_projection'
             elif any((key,l) in ccells for l in locs):status='withheld_reviewed_conflict'
             elif m=='NEVPT2' and doc['molecule_id']=='CuCl' and any(a=='PC-NEVPT2' and z==b and same(value,e) for a,z,e in proj[key]):
@@ -183,10 +197,10 @@ def molecular_inventory(site):
     for group,g in inv.items():
         g['distinct_settings_profiles']=len(g.pop('settings_profiles'))
         g['website']=web[group]
-    return inv,master,linked,linked_headers,parents,cas_links,unprojected,flagged,raw_paths,conflicts
+    return inv,master,master_measurements,linked,linked_headers,parents,cas_links,unprojected,flagged,raw_paths,conflicts
 
 
-def workbook_inventory(site,master,linked,headers,parents):
+def workbook_inventory(site,master,master_measurements,linked,headers,parents):
     report=read(site/'data/workbook-reconciliation.json')
     assigned=set(); excluded=set()
     for r in report['assignments']:
@@ -201,7 +215,7 @@ def workbook_inventory(site,master,linked,headers,parents):
             for coordinate,cell in cells.items():
                 loc=(path,sheet,coordinate);seen.add(loc)
                 col,row=CELL.fullmatch(coordinate).groups();row=int(row)
-                value=cell.get('value');numeric=finite(value) or bool(isinstance(value,str) and NUMTEXT.match(value)) or 'formula' in cell
+                value=cell.get('value');numeric=finite(value) or bool(isinstance(value,str) and NUMTEXT.match(value)) or ('formula' in cell and value is None)
                 if loc in linked: status='molecular_measurement'
                 elif loc in parents:status='derived_measurement_input'
                 elif loc in headers:status='method_header'
@@ -209,7 +223,11 @@ def workbook_inventory(site,master,linked,headers,parents):
                 elif path.endswith('QUEST-All.xlsx'):status='master_summary_cell'
                 elif (path,sheet,row) in assigned and numeric:
                     status='assigned_row_unlinked_numeric_review'
-                    gaps.append(dict(path=path,sheet=sheet,cell=coordinate,value=value,formula=cell.get('formula')))
+                    header_candidates=[dict(cell=f'{col}{n}',value=cells[f'{col}{n}']['value']) for n in range(1,row)
+                                       if f'{col}{n}' in cells and isinstance(cells[f'{col}{n}'].get('value'),str)
+                                       and n<=4]
+                    gaps.append(dict(path=path,sheet=sheet,cell=coordinate,value=value,formula=cell.get('formula'),
+                                     header_candidates=header_candidates))
                 elif numeric:status='archive_only_numeric_or_formula'
                 else:status='archive_only_text_or_metadata'
                 counts[status]+=1
@@ -217,13 +235,20 @@ def workbook_inventory(site,master,linked,headers,parents):
             sheets.append(dict(path=path,sheet=sheet,populated_cells=len(cells),**dict(counts)))
             if not path.endswith('QUEST-All.xlsx') or sheet not in NEUTRAL_COLLECTIONS:continue
             hdr={CELL.fullmatch(c).group(1):v['value'] for c,v in cells.items() if CELL.fullmatch(c).group(2)=='2'}
-            primary={v:k for k,v in hdr.items() if v in ('Molecule','State','Spin','TBE/AVTZ')}
+            ordered=sorted(hdr,key=column_index_from_string)
+            primary={}
+            first_headers={}
+            for col in ordered:
+                v=hdr[col]
+                if not isinstance(v,str) or not v.strip():continue
+                first_headers.setdefault(v,col)
+                if v in ('Molecule','State','Spin','TBE/AVTZ'):primary.setdefault(v,col)
             if set(primary)!={'Molecule','State','Spin','TBE/AVTZ'}:continue
             rows=sorted({int(CELL.fullmatch(c).group(2)) for c in cells if int(CELL.fullmatch(c).group(2))>=3})
             for row in rows:
                 val=lambda col:cells.get(f'{col}{row}',{}).get('value')
                 mol,label,spin,anchor=(val(primary[k]) for k in ('Molecule','State','Spin','TBE/AVTZ'))
-                if not isinstance(mol,str) or not isinstance(label,str) or not finite(spin): continue
+                if not isinstance(mol,str) or not isinstance(label,str) or spin not in (1,2,3,4,5) or not finite(anchor): continue
                 key=(sheet,normalized(mol),symmetry(label),spin)
                 candidates=master.get(key,[])
                 exact=[(sid,f) for sid,f in candidates if same(f.get('TBE/AVTZ'),anchor)]
@@ -238,12 +263,22 @@ def workbook_inventory(site,master,linked,headers,parents):
                     value=val(col)
                     if not finite(value):continue
                     expected=fields.get(field)
-                    if same(value,expected):master_counts['matching_numeric_cells']+=1
+                    if col!=first_headers[field]:
+                        # Repeated headers cannot be assumed to use the same settings/basis.
+                        # Match the same named method and value against all canonical source levels.
+                        candidates=[r for r in master_measurements[sid] if r.get('method')==field and same(r.get('value'),value)]
+                        if candidates:
+                            master_counts['repeated_header_value_present_in_molecular_sources']+=1
+                            continue
+                        kind='repeated_header_scope_review'
+                    elif same(value,expected):
+                        master_counts['matching_numeric_cells']+=1
+                        continue
                     else:
                         kind='differing_curated_value' if finite(expected) else 'no_curated_field'
-                        master_counts[kind]+=1
-                        master_diffs.append(dict(sheet=sheet,cell=f'{col}{row}',state_id=sid,molecule=mol,state=label,
-                                                 field=field,source_value=value,curated_value=expected,status=kind))
+                    master_counts[kind]+=1
+                    master_diffs.append(dict(sheet=sheet,cell=f'{col}{row}',state_id=sid,molecule=mol,state=label,
+                                             field=field,source_value=value,curated_value=expected,status=kind))
     dangling=sorted(linked-seen)
     return dict(reconciliation=report['counts'],unresolved_basis_headers=report['unresolved_basis_headers'],
                 exclusions=report['excluded_rows'],sheets=sheets,source_cell_links_not_in_archive=dangling,
@@ -319,6 +354,8 @@ def property_inventory(site):
                         collisions.append(dict(dataset=name,record_id=rec['id'],level=k,values=[x['value'] for x in items],
                                                sources=[x.get('source') for x in items]))
             files[name]['published_measurements']=len(properties(pub))
+            files[name]['published_additional_citations']=sum(len(r.get('additional_sources',[])) for rec in recs for r in rec['results'])
+            files[name]['published_reported_alternatives']=sum(len(r.get('reported_alternatives',[])) for rec in recs for r in rec['results'])
     missing_registered=sorted(regfiles-{p.relative_to(ROOT).as_posix() for p in root.glob('*.json')})
     actual=set(interactive)-files.keys()
     assert not actual and not missing_registered,(actual,missing_registered)
@@ -362,7 +399,7 @@ def source_scope():
         dict(source='Chrayteh et al. 2021',doi='10.1021/acs.jctc.0c01111',imported='Main Tables 1–12 group rows; SI S1–S7 and 22 geometries',
              other='Literature and experimental comparison rows excluded; flagged CBS disagreements retained.'),
         dict(source='Naim et al. corrected TPA',doi='10.1021/acs.jctc.6c01763.s001',imported='Main 1, 2, 4; corrected SI S1–S7; 25 geometries',
-             other='S8–S10 comparison reconstruction, S11 onward archived in original supplement only. Main Table 3 not transcribed; review its scope against article.'),
+             other='Main Tables 3, 5 and 6 report derived error statistics, not independent energies or strengths (verified against the final article, https://hal.science/hal-05221765/document). S8–S10 comparison reconstruction; S11 onward remain in the original supplement.'),
     ]
 
 
@@ -412,8 +449,8 @@ def auxiliary_inventory(site, master):
 
 
 def make_report(site):
-    inv,master,linked,headers,parents,caslinks,gaps,flags,hashes,conflicts=molecular_inventory(site)
-    books=workbook_inventory(site,master,linked,headers,parents)
+    inv,master,master_measurements,linked,headers,parents,caslinks,gaps,flags,hashes,conflicts=molecular_inventory(site)
+    books=workbook_inventory(site,master,master_measurements,linked,headers,parents)
     props=property_inventory(site)
     mr=mr_inventory(site,caslinks)
     cross=read(AUDIT/'property-state-crosswalk.json')
@@ -445,16 +482,17 @@ def markdown(d):
             f"- {w['reconciliation']['linked_states']:,} canonical transitions linked to workbook rows; {w['reconciliation']['linked_benchmark_rows']:,} benchmark rows.",
             f"- {len(w['unresolved_basis_headers'])} unresolved basis headers; {len(w['exclusions'])} explicitly excluded primary rows.",
             f"- {len(w['source_cell_links_not_in_archive'])} molecular workbook locators not present in the cell archive.",
-            f"- {len(w['assigned_row_unlinked_numeric']):,} numeric/formula-like cells on assigned subset rows lack a direct measurement locator; review individually (may be diagnostics or metadata).",
+            f"- {len(w['assigned_row_unlinked_numeric']):,} numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows lack a direct measurement locator (may be absolute energies, derived diagnostics or unlabelled source measurements).",
             f"- {d['workbook_energy_conflicts']:,} consistency report entries retained with source values.",
-            '', 'Master workbook comparison (only uniquely identified molecular rows; numeric scientific columns, tolerance 0.00051 in source units):','']
+            '', 'Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):','']
     for k,v in sorted(m.items()):lines.append(f"- {k.replace('_',' ')}: {v:,}.")
     lines+=['','## Property source inventory','', '| Source file | Publication | Direct measurement objects | Tables or parts | Geometries |','|---|---|---:|---:|---:|']
     for n,f in p['files'].items():
         lines.append(f"| {n} | {f['publication'].replace('_',' ')} | {f['measurements']} | {len(f['tables'])} | {f['geometries']} |")
     lines+=['', 'Direct measurement-object counts exclude flat table cells; the JSON contains independent table/part counters for printed values, shared values, blanks and metadata. Published transformed copies may consolidate duplicate values or omit verified symmetry-forbidden zeros.',
             '',f"- {len(p['selectable'])} selectable property datasets.",
-            f"- {len(p['selector_collisions_review'])} repeated record/method/basis/observable/gauge/response selector keys to review (the interface currently picks the first value).",
+            f"- {len(p['selector_collisions_review'])} remaining repeated record/method/basis/observable/gauge/response selector keys to review.",
+            '- ESA S38: 14 exactly repeated measurements consolidated with both citations; two printed alternatives (0.000 vs 0.001 and 0.000 vs −0.001) preserved in the publication source column without counting them twice in statistics.',
             f"- {len(d['explicit_columbus_flags'])+len(p['explicit_columbus_flags'])} explicit Columbus method/software flags found in the structured scans; this is not a proof of author affiliation.",
             '', '## Multireference archives','']
     tables=[t for doc in mr['documents'] for t in doc['tables']]
