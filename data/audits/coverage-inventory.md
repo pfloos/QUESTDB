@@ -59,8 +59,8 @@ Master workbook comparison (only uniquely identified molecular rows with a finit
 
 | Source file | Publication | Direct measurement objects | Tables or parts | Geometries |
 |---|---|---:|---:|---:|
-| chrayteh-2021-main | download or auxiliary asset | 0 | 14 | 22 |
-| chrayteh-2021-supplement | download or auxiliary asset | 0 | 7 | 22 |
+| chrayteh-2021-main | selectable | 0 | 14 | 22 |
+| chrayteh-2021-supplement | selectable | 0 | 7 | 22 |
 | esa-geometries | download or auxiliary asset | 0 | 0 | 30 |
 | esa-ground-absorption | selectable | 7039 | 18 | 0 |
 | esa-ground-geometry | selectable | 5402 | 20 | 0 |
@@ -68,13 +68,13 @@ Master workbook comparison (only uniquely identified molecular rows with a finit
 | esa-relaxed-geometry | selectable | 672 | 8 | 0 |
 | fci-2023 | selectable | 874 | 11 | 0 |
 | fci-geometries | download or auxiliary asset | 34 | 1 | 11 |
-| naim-2024-two-photon | download or auxiliary asset | 0 | 8 | 25 |
+| naim-2024-two-photon | selectable | 0 | 8 | 25 |
 | properties-2021-excitation-energies | selectable | 552 | 1 | 0 |
 | properties-2021-excited-dipoles | selectable | 1440 | 2 | 0 |
 | properties-2021-geometries | download or auxiliary asset | 0 | 0 | 18 |
 | properties-2021-ground-dipoles | selectable | 568 | 2 | 0 |
-| properties-2021-reference-construction | download or auxiliary asset | 0 | 5 | 0 |
-| properties-2021-software-comparisons | download or auxiliary asset | 0 | 2 | 0 |
+| properties-2021-reference-construction | selectable | 0 | 5 | 0 |
+| properties-2021-software-comparisons | selectable | 0 | 2 | 0 |
 | properties-2021-strengths | selectable | 1224 | 3 | 0 |
 | properties-2021-water-s18 | merged into primary publication | 0 | 1 | 0 |
 | properties-2021-water-s19-s22 | download or auxiliary asset | 0 | 4 | 0 |
@@ -82,7 +82,7 @@ Master workbook comparison (only uniquely identified molecular rows with a finit
 
 Direct measurement-object counts exclude flat table cells; the JSON contains independent table/part counters for printed values, shared values, blanks and metadata. Published transformed copies may consolidate duplicate values or omit verified symmetry-forbidden zeros.
 
-- 9 selectable property datasets.
+- 14 selectable property datasets.
 - 0 remaining repeated record/method/basis/observable/gauge/response selector keys to review.
 - ESA S38: 14 exactly repeated measurements consolidated with both citations; two printed alternatives (0.000 vs 0.001 and 0.000 vs −0.001) preserved in the publication source column without counting them twice in statistics.
 - 0 explicit Columbus method/software flags found in the structured scans; this is not a proof of author affiliation.
