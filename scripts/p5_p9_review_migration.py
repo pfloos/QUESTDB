@@ -35,15 +35,18 @@ def p5_cno():
     path = 'data/json/RAD/CNO.json'
     doc = molecule(path)
     table = read_document(ROOT, ROOT / 'data/cas/docx/cno_mrpt.docx')['tables'][0]
-    rules = [('^4\\Pi', '4Π', 6, 26, 0), ('^4\\Sigma^+', '4Σ+', 7, 28, 0),
-             ('^4\\\\Delta','4Δ',8,29,0), ('^4\\Sigma^-','4Σ–(π,3s)',10,31,1)]
+    rules = [('ba7482b9d0c7a0c4acb9', '4Π', 6, 26, 0),
+             ('5f4375a96dd9bb8f3d2d', '4Σ+', 7, 28, 0),
+             ('8aeaa58d5f5752ee0210', '4Δ', 8, 29, 0),
+             ('16eff55c2ef1e7592a0c', '4Σ–(π,3s)', 10, 31, 1)]
     methods = ['CASSCF','CASPT2 (No IPEA)','CASPT2','SC-NEVPT2','PC-NEVPT2','CASPT3 (No IPEA)','CASPT3']
     workbook_methods = ['CASSCF','CASPT2 (No IPEA)','CASPT2 (IPEA)','SC-NEVPT2','PC-NEVPT2','CASPT3 (No IPEA)','CASPT3 (IPEA)']
     ledger=[]
-    for label, term, rowno, workbook_row, variant in rules:
+    for sid, term, rowno, workbook_row, variant in rules:
         row = next(row for row in table['rows'] if row['row']==rowno)
         assert row['state'].startswith(term), (row['state'],term)
-        state, = [s for s in doc['states'] if s['label']==label]
+        state, = [s for s in doc['states'] if s['id']==sid]
+        assert state['multiplicity']==4
         t, = [t for t in doc['transitions'] if t['final_state_id']==state['id']]
         for i,(method,wbmethod) in enumerate(zip(methods,workbook_methods)):
             item, = [r for r in t['results'] if r['basis']=='aug-cc-pVTZ' and r['method']==method and r['source']['path']==path]
