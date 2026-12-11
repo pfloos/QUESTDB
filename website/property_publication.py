@@ -121,10 +121,43 @@ def review_ground_absorption(sarkar, sirucek, review):
                                  if not (result['observable'] == 'oscillator_strength' and result['value'] == 0)]
 
 
+def review_esa_basis_repeats(dataset):
+    """S38 repeats QR-CC3 entries for one ESA record; preserve both source reports.
+
+    Keep the original primary-table value in comparisons. Equal values share
+    citations; the two discrepant printed alternatives remain visible. The raw
+    source archive is not changed, and no statistical observation is duplicated.
+    """
+    record, = [r for r in dataset['transitions'] if r['id']=='esa-d2b7fc19d4470727']
+    primary={}
+    retained=[]
+    doi=dataset['source']['supplement_doi']
+    counts={'equal':0,'different':0}
+    for result in record['results']:
+        fields={k:v for k,v in result.items() if k not in ('source','additional_sources','reported_alternatives','printed_value','value')}
+        key=json.dumps(fields,sort_keys=True,ensure_ascii=False)
+        previous=primary.get(key)
+        if result['source'].get('table')=='S38' and previous is not None:
+            citation=dict(result['source'],supplement_doi=doi,printed_value=result.get('printed_value'))
+            if result['value']==previous['value']:
+                previous.setdefault('additional_sources',[]).append(citation)
+                counts['equal']+=1
+            else:
+                previous.setdefault('reported_alternatives',[]).append(dict(citation,value=result['value']))
+                counts['different']+=1
+            continue
+        retained.append(result)
+        if previous is None:primary[key]=result
+    if counts!={'equal':14,'different':2}:
+        raise ValueError(f'Unexpected ESA S38 reconciliation: {counts}')
+    record['results']=retained
+
+
 def publish_property_datasets(root, target):
     property_directory = root / 'data/properties'
     sarkar_path = property_directory / 'properties-2021-strengths.json'
     sirucek_path = property_directory / 'esa-ground-absorption.json'
+    esa_path = property_directory / 'esa-ground-geometry.json'
     water_path = property_directory / 'properties-2021-water-s18.json'
     dipoles_path = property_directory / 'properties-2021-excited-dipoles.json'
     extra_path = property_directory / 'properties-2021-water-s19-s22.json'
@@ -135,7 +168,9 @@ def publish_property_datasets(root, target):
         add_water_basis_study(sarkar if 'gauge' in table else dipoles, table)
     review = read_json(root / 'data/audits/one-photon-review.json')
     review_ground_absorption(sarkar, sirucek, review)
-    published = {sarkar_path: sarkar, sirucek_path: sirucek, dipoles_path: dipoles}
+    esa=read_json(esa_path)
+    review_esa_basis_repeats(esa)
+    published = {sarkar_path: sarkar, sirucek_path: sirucek, dipoles_path: dipoles, esa_path: esa}
     for path in property_directory.glob('*.json'):
         if path not in published and path != water_path:
             shutil.copyfile(path, target / path.name)

@@ -210,3 +210,18 @@ options:
 ```
 
 ---
+
+## Coverage inventory (P10)
+
+Following a complete workbook build, regenerate the deterministic inventory when
+source data or website projections change:
+
+```sh
+python website/build.py --with-workbooks
+python -P scripts/audit_coverage.py --write
+python -P scripts/audit_coverage.py --check
+```
+
+The report and machine-readable details are committed under `data/audits/`.
+Unknown assignments, conflicting measurements, and archive-only values are
+review queues rather than inferred benchmark calculations.

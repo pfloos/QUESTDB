@@ -88,9 +88,17 @@ inputs must come from the Git repository, not chat attachments.
   website and repository utilities read v3; the old molecular ZIP and examples
   are retired. Exact normalization and freshness checks preserve source
   identities and values. See the [v3 contract and examples](molecular-json-v3.md).
-- [ ] **P10 — Exhaustive coverage inventory.** Account for every source
-  table/sheet/observable as imported, deliberately excluded or awaiting
-  interpretation; verify state, method, basis, settings and property coverage.
+- [x] **P10 — Repository coverage inventory.** The deterministic
+  [coverage report](../data/audits/coverage-inventory.md) and
+  [machine-readable inventory](../data/audits/coverage-inventory.json) account
+  for committed workbooks, cells, molecular records, website projections,
+  property source tables, source registries and multireference tables.
+  CI checks inventory freshness.
+- [ ] **P10b — Follow-up coverage review.** Resolve the explicit review queues:
+  unprojected finite energies, assigned-row numeric cells without molecular
+  source locators, master-workbook differences, property selector collisions,
+  and untranscribed external table scope. The source-study inventory does not
+  assert that publications beyond the registered sources have been exhausted.
 - [ ] **P11 — Final documentation and verification.** Refresh stale descriptions,
   provide neutral/IP/core/DIP/property examples and an update/migration guide,
   check compatibility and complete a visual website review. Automated scientific
