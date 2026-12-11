@@ -200,6 +200,44 @@ def molecular_inventory(site):
     return inv,master,master_measurements,linked,linked_headers,parents,cas_links,unprojected,flagged,raw_paths,conflicts
 
 
+def archived_diagnostic(path, sheet, coordinate, cell, cells):
+    """Classify only source-explicit diagnostics or arithmetically verified copies."""
+    if not path.endswith("QUEST-Main.xlsx"):
+        return None
+    col, row = CELL.fullmatch(coordinate).groups()
+    val = cell.get("value")
+    def value(ref):
+        return cells.get(ref, {}).get("value")
+    def r2(ref):
+        v = value(ref)
+        if isinstance(v, str):
+            m = re.fullmatch(r"<r\^?2>\s*=\s*([+-]?\d+(?:\.\d+)?)", v.strip())
+            if m:
+                return float(m[1])
+    if r2(coordinate) is not None:
+        return dict(kind="printed_spatial_extent", scope="source-labelled spatial extent, not excitation energy")
+    if sheet in ("Cyclopropene", "Cyclopropenone", "Cyclopropenethione"):
+        left, delta = ("X", "Y") if sheet == "Cyclopropene" else ("T", "U")
+        if col == delta and finite(val):
+            gs, es = r2(left+"1"), r2(left+row)
+            if gs is not None and es is not None and same(val, es-gs):
+                return dict(kind="verified_spatial_extent_difference", inputs=[left+"1",left+row],
+                            scope="excited-state minus ground-state spatial extent; not excitation energy")
+    if sheet in ("Chlorobenzene", "Quinoxaline"):
+        formula = cell.get("formula")
+        operands = ([f"H{row}", f"F{row}"] if sheet=="Chlorobenzene" else
+                    [f"Q{row}", f"F{row}", f"P{row}"])
+        expected_formula = ("="+operands[0]+"-"+operands[1] if len(operands)==2 else
+                            "="+operands[0]+"+"+operands[1]+"-"+operands[2])
+        vals=[value(a) for a in operands]
+        if formula==expected_formula and all(finite(a) for a in vals):
+            expected = vals[0]-vals[1] if len(vals)==2 else vals[0]+vals[1]-vals[2]
+            if same(val,expected):
+                return dict(kind="verified_derived_workbook_formula", inputs=operands,
+                            scope="verified arithmetic on other source cells; not an independent calculation")
+    return None
+
+
 def workbook_inventory(site,master,master_measurements,linked,headers,parents):
     report=read(site/'data/workbook-reconciliation.json')
     assigned=set(); excluded=set()
@@ -208,7 +246,7 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
             assigned.add((src['path'],src['sheet'],src['row']))
     for src in report['excluded_rows']:excluded.add((src['path'],src['sheet'],src['row']))
     sheets=[]; gaps=[]; master_diffs=[]; unmatched=[]; master_counts=Counter(); seen=set()
-    master_ids=defaultdict(set); scf_blocks=[]
+    master_ids=defaultdict(set); scf_blocks=[]; diagnostics=[]
     with ZipFile(site/'data/QUESTDB-workbook-cells.zip') as archive:
         for name in sorted(archive.namelist()):
             d=json.loads(archive.read(name));path=d['path'];sheet=d['sheet'];cells=d['cells']
@@ -216,7 +254,7 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
             scf_cells=set()
             if path.endswith('QUEST-TM.xlsx'):
                 for coordinate,cell in cells.items():
-                    if cell.get('value')!='SCF energies':continue
+                    if cell.get('value') not in ('SCF energies','ROHF energies'):continue
                     column,row=CELL.fullmatch(coordinate).groups();col_index=column_index_from_string(column);row=int(row)
                     for r in range(row+1,row+3):
                         basis=cells.get(f'{column}{r}',{}).get('value')
@@ -228,7 +266,7 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                             if finite(value):
                                 scf_cells.add(coord)
                                 scf_blocks.append(dict(path=path,sheet=sheet,cell=coord,source_basis=basis,
-                                    software=software,value=value,scope='absolute SCF energy, not excitation; source unit not explicitly printed'))
+                                    software=software,value=value,source_label=cell['value'],scope='absolute SCF energy, not excitation; source unit not explicitly printed'))
             for coordinate,cell in cells.items():
                 loc=(path,sheet,coordinate);seen.add(loc)
                 col,row=CELL.fullmatch(coordinate).groups();row=int(row)
@@ -240,6 +278,12 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                 elif (path,sheet,row) in excluded:status='documented_exclusion_row'
                 elif path.endswith('QUEST-All.xlsx'):status='master_summary_cell'
                 elif (path,sheet,row) in assigned and numeric:
+                    classification=archived_diagnostic(path,sheet,coordinate,cell,cells)
+                    if classification:
+                        status=classification['kind']
+                        diagnostics.append(dict(path=path,sheet=sheet,cell=coordinate,value=value,formula=cell.get('formula'),**classification))
+                        counts[status]+=1
+                        continue
                     status='assigned_row_unlinked_numeric_review'
                     header_candidates=[dict(cell=f'{col}{n}',value=cells[f'{col}{n}']['value']) for n in range(1,row)
                                        if f'{col}{n}' in cells and isinstance(cells[f'{col}{n}'].get('value'),str)
@@ -354,7 +398,7 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
               for g,ids in expected.items()}
     return dict(reconciliation=report['counts'],unresolved_basis_headers=report['unresolved_basis_headers'],
                 exclusions=report['excluded_rows'],sheets=sheets,source_cell_links_not_in_archive=dangling,
-                assigned_row_unlinked_numeric=gaps,absolute_scf_energies_archive_only=scf_blocks,
+                assigned_row_unlinked_numeric=gaps,absolute_scf_energies_archive_only=scf_blocks,archived_diagnostics=diagnostics,
                 master_comparison=dict(counts=master_counts,coverage=coverage,unmatched_rows=unmatched,
                                                                         review_cells=master_diffs))
 
@@ -556,11 +600,14 @@ def markdown(d):
             f"- {len(w['unresolved_basis_headers'])} unresolved basis headers; {len(w['exclusions'])} explicitly excluded primary rows.",
             f"- {len(w['source_cell_links_not_in_archive'])} molecular workbook locators not present in the cell archive.",
             f"- {len(w['absolute_scf_energies_archive_only'])} absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.",
-            f"- {len(w['assigned_row_unlinked_numeric']):,} numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows lack a direct measurement locator (may be absolute energies, derived diagnostics or unlabelled source measurements).",
+            f"- {len(w['archived_diagnostics']):,} explicitly labelled spatial extents, verified spatial-extent differences and independently checked derived formulas classified separately; source cells preserved.",
+            f"- {len(w['assigned_row_unlinked_numeric']):,} numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows still need direct measurement or source classification.",
             f"- {d['workbook_energy_conflicts']:,} consistency report entries retained with source values.",
             '', 'Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):','']
     for k,v in sorted(m.items()):lines.append(f"- {k.replace('_',' ')}: {v:,}.")
     differences=Counter(x['molecule'] for x in w['master_comparison']['review_cells'] if x['status']=='differing_curated_value')
+    if not differences:
+        lines.append('- No differing curated values in the first master measurement block. The 31 reviewed corrections are preserved in [the correction ledger](p10b-master-corrections.json).')
     if differences:
         lines.append('- First-block differing values by molecule: '+', '.join(f'{name} ({count})' for name,count in sorted(differences.items()))+'.')
     for g,c in sorted(w['master_comparison']['coverage'].items()):
