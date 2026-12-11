@@ -11,18 +11,18 @@ Scope: committed repository and registered publications. A source that is archiv
 | BIO | 5 | 61 | 56 | 1466 | 2268 | 1095 |
 | CHROM | 22 | 225 | 203 | 15169 | 22324 | 13832 |
 | DIPs | 23 | 69 | 46 | 506 | 506 | 506 |
-| MAIN | 117 | 1044 | 927 | 31981 | 47664 | 25439 |
+| MAIN | 117 | 1044 | 927 | 31987 | 47676 | 25445 |
 | RAD | 33 | 314 | 281 | 9890 | 12913 | 7365 |
 | TM | 11 | 78 | 67 | 1187 | 1388 | 988 |
 | core_IPs | 43 | 127 | 84 | 1511 | 1511 | 1511 |
 | valence_IPs | 23 | 123 | 100 | 3172 | 3172 | 3172 |
-| **Total** | **277** | **2041** | **1764** | **64882** | **91746** | **53908** |
+| **Total** | **277** | **2041** | **1764** | **64888** | **91758** | **53914** |
 
 Energy dispositions count expanded original source occurrences (not unique projections).
 
 | Disposition | Count |
 |---|---:|
-| projected value | 84182 |
+| projected value | 84194 |
 | represented by verified component mean | 547 |
 | unresolved basis | 11 |
 | verified method alias | 12 |
@@ -36,7 +36,7 @@ Energy dispositions count expanded original source occurrences (not unique proje
 - 0 molecular workbook locators not present in the cell archive.
 - 58 absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.
 - 49 explicitly labelled spatial extents, verified spatial-extent differences and independently checked derived formulas classified separately; source cells preserved.
-- 15 numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows still need direct measurement or source classification.
+- 3 numeric/cached-numeric formula or explicitly numeric diagnostic cells on assigned subset rows still need direct measurement or source classification.
 - 222 consistency report entries retained with source values.
 
 Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):
