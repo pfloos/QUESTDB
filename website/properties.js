@@ -4,7 +4,9 @@ const propertyCache = new Map();
 const statePropertyCache = new Map();
 const propertyLevel = result => JSON.stringify([result.method, result.basis, ...(result.settings?.orbital_response ? [result.settings.orbital_response] : [])]);
 const propertyNames = {energy: "Excitation energy", oscillator_strength: "Oscillator strength",
+    two_photon_transition_strength: "Two-photon transition strength", singles_weight: "Single-excitation weight",
     transition_dipole_moment: "Transition dipole moment", dipole_moment: "Permanent dipole (source signed component or total)", dipole_moment_magnitude: "Permanent dipole magnitude"};
+const gaugeResolved = observable => ["oscillator_strength", "two_photon_transition_strength"].includes(observable);
 let propertyGeneration = 0;
 let activePropertyRows = [];
 let activePropertySource;
@@ -39,7 +41,17 @@ async function openProperties() {
         const observables = [...new Set(activePropertyRows.flatMap(t => t.results.map(r => r.observable)))];
         byId("property-observable").replaceChildren(...observables.map(name => option(propertyNames[name] ?? name, name)));
         byId("property-observable").value = data.default_observable ?? (dataset === "fci-2023" ? "dipole_moment_magnitude" : "oscillator_strength");
-        byId("property-description").textContent = dataset === "esa-ground-absorption"
+        byId("property-description").textContent = dataset === "naim-2024-two-photon"
+            ? "Two-photon strengths for degenerate photons and linear polarization, in atomic units, from the corrected Naim benchmark. Source-local state roots are retained; uncertain assignments, excluded source cells and mixed-state sums are displayed without contributing to direct comparison statistics."
+            : dataset === "chrayteh-2021-main"
+            ? "Calculated excitation energies, one-photon strengths, and permanent dipoles across the published basis-set series. The aug-cc-pVTZ TBE is the comparison reference; CBS estimates with uncertainties and flagged table/prose disagreements are selectable separately."
+            : dataset === "chrayteh-2021-supplement"
+            ? "Supplementary code, core-correlation and geometry-specific calculations. Methods and software are kept distinct; no cross-geometry comparison is inferred."
+            : dataset === "properties-2021-reference-construction"
+            ? "Reference-construction Tables S1–S5, including the original coupled-cluster basis series and CASPT2 active-space variants. Source-linked repeated cells are retained in their source-table context, not counted again in benchmark statistics."
+            : dataset === "properties-2021-software-comparisons"
+            ? "Signed or magnitude dipole values from the original cross-code comparisons, retaining software and response labels. No automatic cross-code reference is assigned."
+            : dataset === "esa-ground-absorption"
             ? "Ground-state absorption from the corrected Širůček supplement. Shared strengths appear in the Sarkar dataset with both citations. Confirmed symmetry-forbidden zeros are omitted."
             : dataset === "properties-2021-excitation-energies"
             ? "Vertical excitation energies from Sarkar et al., Table S6. Errors use the theoretical best estimates printed in the same table. Repeated state symmetries are numbered by their order in the table."
@@ -59,6 +71,8 @@ async function openProperties() {
             ["JSON schema", "data/v3/molecule.schema.json"],
             ["ESA source geometries", "downloads/QUESTDB-ESA-geometries.zip"],
             ["Two-photon strengths and geometries", "data/v2/naim-2024-two-photon.json"],
+            ["Two-photon source XYZ geometries", "downloads/QUESTDB-TPA-geometries.zip"],
+            ["Chrayteh source XYZ geometries", "downloads/QUESTDB-Chrayteh-2021-geometries.zip"],
             ["Two-photon method comparison audit", "data/v2/naim-two-photon-comparison-audit.json"],
             ["FCI source geometries", "downloads/QUESTDB-FCI-geometries.zip"],
             ["2021 property geometries", "downloads/QUESTDB-Properties-2021-geometries.zip"],
@@ -103,19 +117,19 @@ function updatePropertyLevels() {
     const preferred = activePropertyPreferred ?? (dataset === "fci-2023" ? ["CCSD", "aug-cc-pVTZ"]
         : [dataset.includes("absorption") ? "LR-CC3" : "QR-CC3", "d-aug-cc-pVTZ"]);
     if (levels.includes(JSON.stringify(preferred))) byId("property-level").value = JSON.stringify(preferred);
-    byId("property-gauge-label").hidden = observable !== "oscillator_strength";
+    byId("property-gauge-label").hidden = !gaugeResolved(observable);
     updatePropertyGauge();
 }
 
 function updatePropertyGauge() {
     const observable = byId("property-observable").value;
-    if (observable === "oscillator_strength") {
+    if (gaugeResolved(observable)) {
         const level = byId("property-level").value;
         const previous = byId("property-gauge").value;
         const gauges = [...new Set(activePropertyRows.flatMap(row => row.results
             .filter(r => propertyLevel(r) === level && r.observable === observable && Number.isFinite(r.value))
-            .map(r => r.gauge)))];
-        byId("property-gauge").replaceChildren(...gauges.map(gauge => option(gauge[0].toUpperCase() + gauge.slice(1), gauge)));
+            .map(r => r.gauge ?? "unreported")))];
+        byId("property-gauge").replaceChildren(...gauges.map(gauge => option(gauge === "unreported" ? "Not reported" : gauge[0].toUpperCase() + gauge.slice(1), gauge)));
         if (gauges.includes(previous)) byId("property-gauge").value = previous;
     }
     renderProperties();
@@ -127,9 +141,9 @@ function renderProperties() {
     if (!level) return;
     const [, basis] = JSON.parse(level);
     const observable = byId("property-observable").value;
-    const gauge = observable === "oscillator_strength" ? byId("property-gauge").value : undefined;
+    const gauge = gaugeResolved(observable) ? byId("property-gauge").value : undefined;
     const dataset = byId("property-dataset").value;
-    const leadingIndex = dataset.startsWith("esa-") ? "root" : "multiplicity";
+    const leadingIndex = dataset.startsWith("esa-") || dataset === "naim-2024-two-photon" || dataset === "chrayteh-2021-main" ? "root" : "multiplicity";
     const referenceMethod = activePropertySource.reference_method ?? (dataset === "fci-2023" ? "exFCI" : dataset.includes("absorption") ? "LR-CC3" : "QR-CC3");
     const referenceBasis = activePropertySource.reference_basis ?? (dataset === "fci-2023" ? basis : "d-aug-cc-pVTZ");
     const errors = [];
@@ -137,26 +151,27 @@ function renderProperties() {
     let unit;
     for (const record of activePropertyRows) {
         if (molecule && record.molecule !== molecule) continue;
-        const matchesObservable = r => r.observable === observable && r.gauge === gauge;
+        const matchesObservable = r => r.observable === observable && (gaugeResolved(observable) ? (r.gauge ?? "unreported") === gauge : r.gauge === gauge);
         const selected = record.results.find(r => propertyLevel(r) === level && matchesObservable(r));
-        if (!Number.isFinite(selected?.value)) continue;
+        if (!Number.isFinite(selected?.value) && !(selected?.excluded_from_statistics && selected?.printed_value)) continue;
         unit = selected.unit;
-        const reference = record.results.find(r => r.method === referenceMethod && r.basis === referenceBasis
-            && r.observable === observable && (r.gauge === gauge || (observable === "oscillator_strength"
+        const reference = activePropertySource.comparison_enabled === false ? null : record.results.find(r => r.method === referenceMethod && r.basis === referenceBasis
+            && r.observable === observable && ((gaugeResolved(observable) ? (r.gauge ?? "unreported") === gauge : r.gauge === gauge) || (gaugeResolved(observable)
                 && activePropertySource.reference_gauge_policy === "length_reference_for_all_gauges" && r.gauge === "length")));
-        const error = Number.isFinite(reference?.value) ? selected.value - reference.value : null;
+        const error = Number.isFinite(selected.value) && Number.isFinite(reference?.value) && !selected.excluded_from_statistics && !reference.excluded_from_statistics ? selected.value - reference.value : null;
         if (error !== null) errors.push(error);
         const tr = element("tr");
         const state = element("td");
         if (record.initial_state_label && record.final_state_label) {
             state.append(stateLabel(record.initial_state_label, leadingIndex), " → ", stateLabel(record.final_state_label, leadingIndex));
         } else {
-            state.append(stateLabel(record.stateLabel));
+            state.append(stateLabel(record.stateLabel, leadingIndex));
+            if (record.source_occurrence > 1) state.append(" (source occurrence " + record.source_occurrence + ")");
         }
         tr.append(element("td", record.molecule), state);
         const geometry = element("td");
         const geometryName = geometryLabel(record.geometry_label);
-        if (record.geometry_id && /^(esa-|fci2023-|properties2021-)/.test(record.geometry_id)) {
+        if (record.geometry_id && /^(esa-|fci2023-|properties2021-|naim-tpa-|chrayteh2021-)/.test(record.geometry_id)) {
             const link = element("a");
             link.append(geometryName);
             link.href = snapshotUrl(`data/v2/property-geometries/${record.geometry_id}.xyz`);
@@ -169,16 +184,21 @@ function renderProperties() {
             element("td", reference?.printed_value ?? "—"), element("td", error === null ? "—" : error.toFixed(3)));
         const source = element("td");
         const link = element("a", `${selected.source.table}, p. ${selected.source.pdf_page}`);
-        link.href = `https://doi.org/${activePropertySource.supplement_doi}`;
+        link.href = "https://doi.org/" + (selected.source.doi ?? activePropertySource.supplement_doi);
         source.append(link);
         const supporting = [...(selected.additional_sources ?? []), ...(selected.reported_alternatives ?? [])];
         for (const citation of supporting) {
-            const study = citation.supplement_doi === activePropertySource.supplement_doi ? "" : " (Širůček et al.)";
+            const study = citation.supplement_doi && citation.supplement_doi !== activePropertySource.supplement_doi ? " (Širůček et al.)" : "";
             const reported = citation.value === undefined ? "" : ` (reports ${citation.printed_value})`;
             const alternate = element("a", `${citation.table}, p. ${citation.pdf_page}${study}${reported}`);
-            alternate.href = `https://doi.org/${citation.supplement_doi}`;
+            alternate.href = "https://doi.org/" + (citation.doi ?? citation.supplement_doi ?? activePropertySource.supplement_doi);
             source.append(" · ", alternate);
         }
+        if (selected.settings?.active_space_source) {
+            const a=selected.settings.active_space_source;
+            source.append(" · Active space (" + a.active_electrons + "e, " + a.active_orbitals + "o)");
+        }
+        if (selected.flags?.length) source.append(" · Excluded from statistics: " + [...new Set(selected.flags)].map(flag => flag.replaceAll("_", " ")).join("; "));
         tr.append(source);
         rows.push(tr);
     }
@@ -189,7 +209,7 @@ function renderProperties() {
     const mae = errors.length ? errors.reduce((sum, error) => sum + Math.abs(error), 0) / errors.length : null;
     const rmse = errors.length ? Math.sqrt(errors.reduce((sum, error) => sum + error ** 2, 0) / errors.length) : null;
     const statistics = errors.length ? `N = ${errors.length}, MSE ${mse.toFixed(3)}, MAE ${mae.toFixed(3)}, RMSE ${rmse.toFixed(3)}${unit && unit !== "1" ? ` ${unit}` : ""}.` : "No matching references available.";
-    byId("property-benchmark").textContent = `Reference ${referenceMethod}/${referenceBasis}, matched by molecule, state, geometry, and property${activePropertySource.reference_gauge_policy === "length_reference_for_all_gauges" && gauge ? "; published length-gauge TBE" : gauge ? ", and gauge" : ""}. ${statistics}`;
+    byId("property-benchmark").textContent = activePropertySource.comparison_enabled === false ? activePropertySource.comparison_scope : `Reference ${referenceMethod}/${referenceBasis}, matched by molecule, state, geometry, and property${activePropertySource.reference_gauge_policy === "length_reference_for_all_gauges" && gauge ? "; published length-gauge " + referenceMethod : gauge ? ", and gauge" : ""}. ${statistics}${activePropertySource.comparison_scope ? " " + activePropertySource.comparison_scope : ""}`;
 }
 
 byId("property-dataset").addEventListener("change", openProperties);

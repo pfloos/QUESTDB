@@ -35,6 +35,7 @@ jobs:
       - run: python -m unittest discover -s website -p "test_*.py"
       - run: node website/test_properties.cjs
       - run: python website/build.py --with-workbooks
+      - run: node website/test_property_tables.cjs
       - run: python -P scripts/update_molecular_json.py --check --built-site site
       - run: python -P scripts/audit_coverage.py --check
       - run: node website/test_energy_views.cjs
