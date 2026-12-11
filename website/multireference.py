@@ -235,6 +235,9 @@ def integrate_copper(root, records):
 
 
 def publish_multireference(root, target):
+    from mr_crosswalk import read_crosswalk
+    ledger = read_crosswalk(root)
+    assignments = {(row["path"], row["table"], row["row"]): row for row in ledger["rows"]}
     directory = root / "data/cas/docx"
     documents = sorted(directory.glob("*_mrpt.docx"))
     if not documents:
@@ -242,10 +245,13 @@ def publish_multireference(root, target):
     with ZipFile(target / "QUESTDB-multireference.zip", "w", ZIP_DEFLATED) as archive:
         for path in documents:
             document = read_document(root, path)
-            for molecule, state_ids in COPPER_STATES.items():
-                if path.stem == f"{molecule.lower()}_mrpt":
-                    for table in document["tables"]:
-                        for state_id, row in zip(state_ids, table["rows"], strict=True):
-                            row["transition_id"] = state_id
+            for table_no, table in enumerate(document["tables"], 1):
+                for row in table["rows"]:
+                    assignment = assignments[(document["source"]["path"], table_no, row["row"])]
+                    row["assignment_status"] = assignment["status"]
+                    if assignment["status"] == "matched":
+                        row["transition_id"] = assignment["assignment"]["state_id"]
+                        row["collection"] = assignment["assignment"]["collection"]
+                        row["molecule_id"] = assignment["assignment"]["molecule"]
             archive.writestr(path.stem + ".json", json.dumps(document, ensure_ascii=False, indent=2) + "\n")
         archive.write(root / "data/cas/README.md", "README.md")

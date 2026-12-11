@@ -181,6 +181,7 @@ def molecular_inventory(site):
             if 'frozen_core_orbitals' in settings:methods.add(f"{m} [{settings['frozen_core_orbitals']} frozen core orbitals]")
             if not finite(value): status='non_numeric_or_missing'
             elif not b: status='unresolved_basis'
+            elif item.get('multireference_variant'): status='linked_multireference_source_variant'
             elif any(a in methods and z==b and same(value,e) for a,z,e in proj[key]):status='projected_value'
             elif item.get('component') in ('1','2') and (sid,role,m,b,json.dumps(settings,sort_keys=True)) in projected_means:
                 status='represented_by_verified_component_mean'
@@ -494,17 +495,29 @@ def mr_inventory(site,links):
             for n,t in enumerate(d['tables'],1):
                 count=Counter()
                 for row in t['rows']:
+                    count['assigned_rows' if row.get('transition_id') else 'unassigned_rows']+=1
                     for j,cell in enumerate(row['energies'],4):
                         for v,item in enumerate(cell,1):
                             if finite(item.get('value')):
                                 count['numeric_variants']+=1
                                 if (p,n,row['row'],j,v) in links: count['linked_molecular_variants']+=1
+                                elif row.get('transition_id'): raise ValueError(f'Assigned MR row lacks source locator: {p} {n} {row["row"]} {j} {v}')
                             else:count['non_numeric_source_entries']+=1
                 tables.append(dict(table=n,basis=t['basis'],rows=len(t['rows']),**dict(count)))
             output.append(dict(path=p,sha256=digest(ROOT/p),tables=tables))
     expected={p.relative_to(ROOT).as_posix() for p in directory.glob('*_mrpt.docx')}
     assert {d['path'] for d in output}==expected
-    return dict(documents=output,legacy_parsed_json=[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'data/cas/json').glob('*.json'))])
+    published=set()
+    for group in NEUTRAL_COLLECTIONS:
+        p=site/f'data/v2/{group}-calculations.json'
+        if p.exists():
+            for state in read(p).values():
+                for entry in state.get('multireference', []):
+                    src=entry['source']
+                    published.add((src['path'],src['table'],src['row'],src['column'],src.get('source_variant',1)))
+    if published!=links:
+        raise ValueError(f'Multireference state-detail coverage differs from molecular locators: {len(links-published)} missing, {len(published-links)} extra')
+    return dict(documents=output,published_source_variants=len(published),legacy_parsed_json=[p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'data/cas/json').glob('*.json'))])
 
 
 def source_scope():
@@ -627,7 +640,8 @@ def markdown(d):
             '', '## Multireference archives','']
     tables=[t for doc in mr['documents'] for t in doc['tables']]
     lines += [f"- {len(mr['documents'])} source DOCX files, {len(tables)} tables; {sum(t.get('numeric_variants',0) for t in tables):,} numeric source variants, including {sum(t.get('linked_molecular_variants',0) for t in tables):,} directly linked by source locator.",
-              '- The rest remain available as source tables, not inferred canonical measurements.',
+              '- All matched rows have their numerical variants linked. Source-only variants are displayed in state details, separately from primary benchmark energies.',
+              '- Unassigned rows remain available as original source tables, not inferred canonical measurements. See [the row crosswalk](multireference-crosswalk.json).',
               '', '## Publication scope and outstanding source review','']
     for s in d['source_publication_scope']:lines.append(f"- [{s['source']}](https://doi.org/{s['doi']}): {s['imported']}. {s['other']}")
     aux=d['auxiliary'];ge=aux['geometry_registry']

@@ -1,0 +1,42 @@
+name: Validate multireference source integration
+on:
+  push:
+    branches: ['review/multireference-crosswalk']
+permissions:
+  contents: write
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r website/requirements.txt
+      - run: python -P scripts/review_multireference.py --write
+      - run: python -P scripts/update_molecular_json.py --write
+      - run: python -P scripts/review_multireference.py --check
+      - run: python scripts/check_reference_corrections.py
+      - run: python -P scripts/check_metadata_corrections.py
+      - run: python -P scripts/check_charged_metadata.py
+      - run: python -P scripts/check_two_photon_data.py
+      - run: python -P scripts/check_property_data.py
+      - run: python -P scripts/check_chrayteh_main.py
+      - run: python -m unittest discover -s website -p "test_*.py"
+      - run: node website/test_properties.cjs
+      - run: python website/build.py --with-workbooks
+      - run: python -P scripts/update_molecular_json.py --check --built-site site
+      - run: python -P scripts/audit_coverage.py --write
+      - run: python -P scripts/audit_coverage.py --check
+      - run: node website/test_energy_views.cjs
+      - run: python -P scripts/check_structured_exports.py
+      - run: python -P scripts/write_schema_examples.py --check
+      - name: Commit deterministic source integration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/mr-review.yml
+          git add data/json data/audits/multireference-crosswalk.json data/audits/coverage-inventory.json data/audits/coverage-inventory.md
+          git status --short
+          git commit -m "Generate verified multireference links and coverage inventory"
+          git push origin HEAD:review/multireference-crosswalk

@@ -73,4 +73,14 @@ For CuCl at aug-cc-pVDZ, the CASSCF and perturbation calculations use the
 reported 12- and 13-orbital active spaces, respectively. The copper CASPT2
 settings use the IPEA and intruder-state shift convention reported in
 [Jacquemin et al. (2023)](https://doi.org/10.1021/acs.jctc.3c01080).
-The other source tables are published with their source state labels.
+The [multireference row crosswalk](../audits/multireference-crosswalk.json) now
+extends this linkage to other molecules using corroborated symmetry,
+multiplicity, process, basis, and energy patterns. 574 of 586 source rows
+(4,111 of 4,206 numerical variants) have a unique reviewed QUESTDB transition.
+The remaining 12 rows stay in the archive without an inferred assignment.
+State details on the website expose all assigned source measurements and
+their reported settings. The primary benchmark values are unchanged:
+additional, higher-precision, or differing source variants are stored with
+`multireference_variant: true` in molecular JSON and reported separately.
+Unresolved active-space alternatives are preserved as source candidate
+settings, not silently assigned to an individual calculation.

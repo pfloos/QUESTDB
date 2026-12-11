@@ -242,7 +242,8 @@ function loadDetailedCollection(group) {
         Promise.all([loadCollection(group), json(snapshotUrl(`data/v2/${group}-calculations.json`))])
             .then(([rows, data]) => rows.map(row => ({...row,
                 additionalCalculations: data[row.stateId]?.calculations ?? [],
-                additionalReferences: data[row.stateId]?.references ?? []})))
+                additionalReferences: data[row.stateId]?.references ?? [],
+                multireference: data[row.stateId]?.multireference ?? []})))
             .catch(error => {detailedCollectionCache.delete(group); throw error;}));
     return detailedCollectionCache.get(group);
 }
@@ -514,6 +515,48 @@ function energyMatrix(row, calculations) {
     return wrapper;
 }
 
+function multireferenceTable(row, entries) {
+    const wrapper = element("div");
+    wrapper.className = "table-wrap compact-table";
+    wrapper.tabIndex = 0;
+    const table = element("table");
+    const head = element("thead"), header = element("tr");
+    for (const label of ["Method", "Basis", "Energy (eV)", "Source settings", "Source relationship"]) {
+        const th = element("th", label); th.scope = "col"; header.append(th);
+    }
+    head.append(header);
+    const body = element("tbody");
+    const relations = {
+        curated_value_corroborated: "Curated value corroborated",
+        same_value_distinct_source_settings: "Same value, source settings",
+        rounded_historical_value: "More precise source value",
+        source_alternative: "Alternative source value",
+        additional_source_calculation: "Additional source calculation",
+    };
+    for (const entry of entries) {
+        const tr = element("tr");
+        const s = entry.settings ?? {};
+        const details = [
+            s.active_space_source_text?.length ? "Active space: " + s.active_space_source_text.join("; ") :
+                s.active_space ? "Active space: (" + s.active_space.electrons + "e, " + s.active_space.orbitals + "o)" : null,
+            s.state_average_source_text?.length ? "State average: " + s.state_average_source_text.join("; ") : null,
+            Number.isInteger(s.frozen_core_orbitals) ? s.frozen_core_orbitals + " frozen core orbitals" : null,
+            Number.isFinite(s.level_shift_hartree) ? "Level shift: " + s.level_shift_hartree + " Eh" : null,
+            Number.isFinite(s.ipea_shift_hartree) ? "IPEA: " + s.ipea_shift_hartree + " Eh" :
+                s.ipea_enabled === true ? "IPEA enabled" : null,
+        ].filter(Boolean).join(" · ");
+        const link = element("a", energyText(row, entry.energy));
+        link.href = sourceLink(entry.source.path);
+        link.title = "Table " + entry.source.table + ", row " + entry.source.row + ", column " + entry.source.column +
+            ", variant " + (entry.source.source_variant ?? 1);
+        const energy = element("td"); energy.append(link);
+        tr.append(element("td", displayMethod(entry.method)), element("td", entry.basis), energy,
+            element("td", details || "See source"), element("td", relations[entry.relationship] ?? entry.relationship));
+        body.append(tr);
+    }
+    table.append(head,body); wrapper.append(table); return wrapper;
+}
+
 let detailGeneration = 0;
 async function showDetails(row, benchmarkFields = null) {
     const generation = ++detailGeneration;
@@ -607,6 +650,11 @@ async function showDetails(row, benchmarkFields = null) {
         matrix.replaceChildren();
         if (values.length) {
             matrix.append(element("h3", "Calculated energies (eV)"), energyMatrix(row, values));
+        }
+        if (fullRow.multireference?.length) {
+            matrix.append(element("h3", "Multireference source calculations"),
+                element("p", "Source precision and alternative active spaces are retained here. Alternative values are not substituted into the primary benchmark."),
+                multireferenceTable(row, fullRow.multireference));
         }
     } catch (error) {
         if (generation === detailGeneration) matrix.textContent = error.message;

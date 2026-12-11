@@ -15,6 +15,7 @@ from molecular_v3 import publish_v3
 from validation import validate_property_records
 from molecular_views import collection_rows, write_collection_indexes
 from multireference import integrate_copper, publish_multireference
+from mr_crosswalk import integrate_reviewed
 from molecular_data import ENERGY_DECIMALS, molecular_documents, state_transitions, read_json
 from detailed import write_calculations
 
@@ -201,6 +202,7 @@ def main():
     ).splitlines()
     records = list(molecular_documents(ROOT))
     integrate_copper(ROOT, records)
+    integrate_reviewed(ROOT, records)
     rows = collection_rows(records)
     collections = [{"id": group, "name": label, "kind": "neutral" if group in NEUTRAL else "charged",
                     "rows": len(rows[group]), "files": len({row["source"] for row in rows[group]})}
