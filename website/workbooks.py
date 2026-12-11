@@ -29,6 +29,8 @@ REVIEWED_BASIS_HEADERS = {
     ("data/xlsx/QUEST-Main.xlsx", "Nitroxyl", "Q3", "6-31+G()"): "6-31+G*",
     # The chromophores paper uses 6-31+G(d), AVDZ, and AVTZ for these CC calculations.
     ("data/xlsx/QUEST-Chrom.xlsx", "Naphthalimide", "C3", "6-31+G(s)"): "6-31+G*",
+    # Indacene D3 confirmed by PF Loos on 2026-12-11 as a typo for 6-31+G(d).
+    ("data/xlsx/QUEST-Chrom.xlsx", "Indacene", "D3", "6-31+G(s)"): "6-31+G*",
     # FCI columns in Table 3, doi:10.1021/acs.jctc.0c00227.
     ("data/xlsx/QUEST-Rad.xlsx", "CO+", "P3", "Pop"): "6-31+G*",
     ("data/xlsx/QUEST-Rad.xlsx", "H2BO", "Q3", "AVT2"): "aug-cc-pVTZ",

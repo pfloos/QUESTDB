@@ -65,7 +65,8 @@ continue to apply.
 
 Each linked example is a complete molecular file from the same archive.
 Smaller, source-backed [repository examples](examples/) illustrate the neutral,
-valence, core and double-ionization formats.
+valence, core and double-ionization formats, plus dedicated property and
+multireference examples. See the [maintenance guide](data-maintenance.md).
 
 | Document | Features |
 | --- | --- |

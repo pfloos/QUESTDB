@@ -20,6 +20,11 @@ def example(record, scope):
     transitions = record['transitions']
     if scope == 'neutral':
         transitions = transitions[:1]
+    elif scope == 'property':
+        from molecular_data import state_transitions
+        transitions = [next(t for _,t in state_transitions(record) if any(i['observable']=='oscillator_strength' and i['value'] is not None and i['value']>0 for i in t['properties']))]
+    elif scope == 'multireference':
+        transitions = [next(t for t in transitions if any(i.get('multireference_variant') for i in t['results']))]
     elif scope == 'valence':
         transitions = [next(t for t in transitions if t['process'] == process)
                        for process in ['valence_ionization', 'satellite_ionization']]
@@ -27,11 +32,18 @@ def example(record, scope):
         transition['references'] = [r for r in transition['references'] if r['basis'] in {'aug-cc-pVTZ','aug-cc-pCVTZ'}][:1]
         if scope == 'core':
             transition['results'] = [r for r in transition['results'] if r['method'] in {'G0W0@PBEh', 'evGF2@HF', 'qsGF2'}]
+        elif scope == 'multireference':
+            primary=[r for r in transition['results'] if r.get('multireference_source') and not r.get('multireference_variant')]
+            alternate=[r for r in transition['results'] if r.get('multireference_variant')]
+            transition['results']=primary[:2]+alternate[:4]
         elif scope == 'dip':
             transition['results'] = [r for r in transition['results'] if r['method'] == 'TDA dynBSE@GW']
         else:
             transition['results'] = [r for r in transition['results'] if r['basis'] == 'aug-cc-pVTZ'][:1]
-        transition['properties'] = transition['properties'][:1]
+        if scope == 'property':
+            transition['properties'] = [r for r in transition['properties'] if r['observable']=='oscillator_strength']
+        else:
+            transition['properties'] = transition['properties'][:1]
     identifiers = {t[key] for t in transitions for key in ['initial_state_id', 'final_state_id']}
     record['states'] = [state for state in record['states'] if state['id'] in identifiers]
     for state in record['states']:
@@ -50,7 +62,8 @@ def main():
     destination = ROOT / 'docs/examples'
     destination.mkdir(exist_ok=True)
     files = [('MAIN/water.json', 'neutral'), ('valence_IPs/water.json', 'valence'),
-             ('core_IPs/carbon_monoxide.json', 'core'), ('DIPs/water.json', 'dip')]
+             ('core_IPs/carbon_monoxide.json', 'core'), ('DIPs/water.json', 'dip'),
+             ('MAIN/water.json', 'property'), ('MAIN/acetaldehyde.json','multireference')]
     with ZipFile(ROOT / 'site/data/v3/QUESTDB-v3.zip') as archive:
         for source, scope in files:
             text = example(to_v2(json.loads(archive.read(source))), scope)
@@ -60,7 +73,7 @@ def main():
                     raise ValueError(f'Stale schema example: run python -P scripts/write_schema_examples.py ({path.name})')
             else:
                 path.write_text(text)
-    print(('Checked' if check else 'Wrote') + ' four validated, source-backed molecular schema examples.')
+    print(('Checked' if check else 'Wrote') + ' six validated, source-backed molecular schema examples.')
 
 
 if __name__ == '__main__':

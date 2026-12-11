@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / 'website'))
 from molecular_data import COLLECTIONS, NEUTRAL_COLLECTIONS, NEUTRAL_DIRECTORY, collection_path, molecular_paths
 from molecular_v3 import to_v2
 
-DEPENDENCIES = ['data/audits/multireference-crosswalk.json', 'geometries/registry.json', 'geometries/TeX/QUEST-geometries.tex',
+DEPENDENCIES = ['data/audits/p5-author-confirmations-2026-12-11.json', 'data/audits/multireference-crosswalk.json', 'geometries/registry.json', 'geometries/TeX/QUEST-geometries.tex',
                 'data/schema/molecule-v2.schema.json', 'data/schema/molecule-v3.schema.json', 'data/state-id-aliases.json',
                 'data/valence-state-metadata.json', 'charged/core_IPs/gf2_provenance.csv',
                 'data/audits/retired-json-sources.json', 'data/properties/esa-geometries.json',

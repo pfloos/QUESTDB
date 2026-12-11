@@ -9,23 +9,22 @@ Scope: committed repository and registered publications. A source that is archiv
 | Collection | Files | States | Transitions | v3 measurement rows | Original source occurrences | Website finite energy projections |
 |---|---:|---:|---:|---:|---:|---:|
 | BIO | 5 | 61 | 56 | 1466 | 2268 | 1095 |
-| CHROM | 22 | 225 | 203 | 15169 | 22324 | 13832 |
+| CHROM | 22 | 225 | 203 | 15169 | 22324 | 13843 |
 | DIPs | 23 | 69 | 46 | 506 | 506 | 506 |
 | MAIN | 117 | 1044 | 927 | 34093 | 49459 | 25446 |
 | RAD | 33 | 314 | 281 | 10724 | 12960 | 7365 |
 | TM | 11 | 78 | 67 | 1643 | 1844 | 988 |
 | core_IPs | 43 | 127 | 84 | 1511 | 1511 | 1511 |
 | valence_IPs | 23 | 123 | 100 | 3172 | 3172 | 3172 |
-| **Total** | **277** | **2041** | **1764** | **68284** | **94044** | **53915** |
+| **Total** | **277** | **2041** | **1764** | **68284** | **94044** | **53926** |
 
 Energy dispositions count expanded original source occurrences (not unique projections).
 
 | Disposition | Count |
 |---|---:|
 | linked multireference source variant | 2284 |
-| projected value | 84196 |
+| projected value | 84207 |
 | represented by verified component mean | 547 |
-| unresolved basis | 11 |
 | verified method alias | 12 |
 | withheld reviewed conflict | 148 |
 
@@ -33,7 +32,7 @@ Energy dispositions count expanded original source occurrences (not unique proje
 
 - 189 sheets / 173,040 populated source cells archived.
 - 1,534 canonical transitions linked to workbook rows; 1,857 benchmark rows.
-- 1 unresolved basis headers; 2 explicitly excluded primary rows.
+- 0 unresolved basis headers; 2 explicitly excluded primary rows.
 - 0 molecular workbook locators not present in the cell archive.
 - 58 absolute SCF values explicitly separated from excitation energies; preserved in the workbook archive.
 - 50 spatial extents, spatial-extent differences and independently checked derived formulas classified separately; source cells preserved. One Cyclopropene reported difference is 5 vs 6 from printed rounded inputs and remains flagged.

@@ -31,8 +31,36 @@ def check_cno_review():
     print('Verified 28 source-reviewed CNO quartet multireference energies.')
 
 
+def check_author_confirmations():
+    ledger=json.loads((ROOT/'data/audits/p5-author-confirmations-2026-12-11.json').read_text())
+    f=ledger['formamide']
+    doc=read_molecule(ROOT/f['path'])
+    state,transition=next((s,t) for s,t in state_transitions(doc) if t['id']==f['state_id'])
+    assert state['character']==f['current']['character']=='valence'
+    assert state['transition_type']==f['current']['transition_type']=='ppi'
+    assert transition['orbital_character']==f['current']['orbital_character']
+    assert excitation_fields(doc,state,transition)['V/R']=='V'
+    assert excitation_fields(doc,state,transition)['Type']=='ppi'
+    master=load_workbook(ROOT/f['master_workbook']['path'],data_only=True)['MAIN']
+    for cell,change in f['master_workbook']['cells'].items():
+        assert master[cell].value==change['current']
+    # The workbook's live formulas are preserved, and the saved counts match
+    # the actual current rows; do not lock future changes to a stale cache.
+    assert master['H932'].value==sum(master.cell(i,8).value=='ppi' for i in range(3,930))
+    assert master['F933'].value==sum(master.cell(i,7).value=='V' for i in range(3,930))
+    i=ledger['indacene_basis']
+    sh=load_workbook(ROOT/i['path'],data_only=True)[i['sheet']]
+    assert sh[i['cell']].value==i['printed_header']
+    doc=read_molecule(ROOT/'data/json/CHROM/indacene.json')
+    linked=[r for _,t in state_transitions(doc) for r in t['results']
+            if r['source'].get('method_header_cell')==i['cell'] and r['source'].get('sheet')==i['sheet']]
+    assert linked and all(r['basis']==i['normalized_basis'] and not r.get('basis_status') for r in linked)
+    print('Validated author-confirmed Indacene basis and formamide valence character, including master workbook counts.')
+
+
 def main():
     check_cno_review()
+    check_author_confirmations()
     ledger = json.loads((ROOT / 'data/audits/metadata-corrections-2026-12-09.json').read_text())
     rows = {}
     counts_by_collection = {}
