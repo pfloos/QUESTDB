@@ -303,13 +303,38 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                     if not finite(value):continue
                     expected=fields.get(field)
                     if col!=first_headers[field]:
-                        # Repeated headers cannot be assumed to use the same settings/basis.
-                        # Match the same named method and value against all canonical source levels.
-                        candidates=[r for r in master_measurements[sid] if r.get('method')==field and same(r.get('value'),value)]
-                        if candidates:
-                            master_counts['repeated_header_value_present_in_molecular_sources']+=1
-                            continue
-                        kind='repeated_header_scope_review'
+                        # The master CHROM sheet also repeats headings over signed/absolute
+                        # error formula blocks. Verify the printed formula against its
+                        # cached source operands rather than treating it as a calculation.
+                        formula=cells[f'{col}{row}'].get('formula','')
+                        sub=re.search(r',\$?([A-Z]+)\$?(\d+)-\$?([A-Z]+)\$?(\d+),""\)$',formula)
+                        absolute=re.search(r',ABS\(\$?([A-Z]+)\$?(\d+)\),""\)$',formula)
+                        derived=None
+                        if sub:
+                            ca,ra,cb,rb=sub.groups()
+                            va=cells.get(ca+ra,{}).get('value');vb=cells.get(cb+rb,{}).get('value')
+                            if finite(va) and finite(vb):derived=va-vb
+                        elif absolute:
+                            ca,ra=absolute.groups();va=cells.get(ca+ra,{}).get('value')
+                            if finite(va):derived=abs(va)
+                        if sub or absolute:
+                            if same(value,derived):
+                                master_counts['verified_derived_error_cell']+=1;continue
+                            kind='derived_error_cache_review'
+                        else:
+                            candidates=[r for r in master_measurements[sid]
+                                        if r.get('method')==field and same(r.get('value'),value)]
+                            if candidates:
+                                master_counts['repeated_header_value_present_in_molecular_sources']+=1;continue
+                            # The second CHROM block uses the same short header for TDA.
+                            # Require the explicitly TDA-labelled source measurement, not
+                            # just the position of the column or a similar numerical value.
+                            tda=[r for r in master_measurements[sid] if r.get('method')=='TDA-'+field
+                                 and r.get('basis')=='aug-cc-pVTZ' and same(r.get('value'),value)
+                                 and r.get('source',{}).get('table_block') in ('AVTZ/TDA','AVTZ/BSE')]
+                            if tda:
+                                master_counts['repeated_header_verified_tda_value']+=1;continue
+                            kind='repeated_header_scope_review'
                     elif same(value,expected):
                         master_counts['matching_numeric_cells']+=1
                         continue
@@ -317,7 +342,8 @@ def workbook_inventory(site,master,master_measurements,linked,headers,parents):
                         kind='differing_curated_value' if finite(expected) else 'no_curated_field'
                     master_counts[kind]+=1
                     master_diffs.append(dict(sheet=sheet,cell=f'{col}{row}',state_id=sid,molecule=mol,state=label,
-                                             field=field,source_value=value,curated_value=expected,status=kind))
+                                             field=field,source_value=value,curated_value=expected,status=kind,
+                                             formula=cells[f'{col}{row}'].get('formula')))
     dangling=sorted(linked-seen)
     expected=defaultdict(set)
     for key,options in master.items():
@@ -532,6 +558,9 @@ def markdown(d):
             f"- {d['workbook_energy_conflicts']:,} consistency report entries retained with source values.",
             '', 'Master workbook comparison (only uniquely identified molecular rows with a finite TBE; numeric scientific cells, tolerance 0.00051 in source units; repeated headers are separate review candidates):','']
     for k,v in sorted(m.items()):lines.append(f"- {k.replace('_',' ')}: {v:,}.")
+    differences=Counter(x['molecule'] for x in w['master_comparison']['review_cells'] if x['status']=='differing_curated_value')
+    if differences:
+        lines.append('- First-block differing values by molecule: '+', '.join(f'{name} ({count})' for name,count in sorted(differences.items()))+'.')
     for g,c in sorted(w['master_comparison']['coverage'].items()):
         lines.append(f"- {g}: {c['matched']}/{c['expected']} distinct canonical transition references matched to master rows.")
     lines+=['','## Property source inventory','', '| Source file | Publication | Direct measurement objects | Tables or parts | Geometries |','|---|---|---:|---:|---:|']
