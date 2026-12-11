@@ -5,6 +5,8 @@ import shutil
 from itertools import product
 
 from molecular_data import read_json, workbook_measurement
+from property_table_views import (tpa_view, chrayteh_view, software_view,
+                                  chrayteh_supplement_view, construction_view)
 
 
 def measurement_fields(item):
@@ -170,7 +172,19 @@ def publish_property_datasets(root, target):
     review_ground_absorption(sarkar, sirucek, review)
     esa=read_json(esa_path)
     review_esa_basis_repeats(esa)
-    published = {sarkar_path: sarkar, sirucek_path: sirucek, dipoles_path: dipoles, esa_path: esa}
+    tpa_path = property_directory / 'naim-2024-two-photon.json'
+    chrayteh_path = property_directory / 'chrayteh-2021-main.json'
+    software_path = property_directory / 'properties-2021-software-comparisons.json'
+    chrayteh_si_path = property_directory / 'chrayteh-2021-supplement.json'
+    construction_path = property_directory / 'properties-2021-reference-construction.json'
+    source_records = {name: {r["id"]:r for r in read_json(property_directory / (name + ".json"))["records"]}
+                      for name in ("properties-2021-ground-dipoles","properties-2021-excited-dipoles",
+                                   "properties-2021-excitation-energies","properties-2021-strengths")}
+    published = {sarkar_path: sarkar, sirucek_path: sirucek, dipoles_path: dipoles, esa_path: esa,
+                 tpa_path: tpa_view(read_json(tpa_path)), chrayteh_path: chrayteh_view(read_json(chrayteh_path)),
+                 software_path: software_view(read_json(software_path)),
+                 chrayteh_si_path: chrayteh_supplement_view(read_json(chrayteh_si_path)),
+                 construction_path: construction_view(read_json(construction_path), source_records)}
     for path in property_directory.glob('*.json'):
         if path not in published and path != water_path:
             shutil.copyfile(path, target / path.name)

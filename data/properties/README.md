@@ -270,3 +270,21 @@ canonical endpoints for 51 ground-geometry pairs and partial links for two;
 relaxed-geometry entries remain separate pending independent state evidence.
 The molecular files reference the source records without duplicating their
 numerical measurement arrays.
+
+### Interactive source-table views
+
+The Properties selector additionally exposes the corrected Naim two-photon
+source tables (including excluded values marked as such, 143 source records)
+and Chrayteh main-article basis-set series (50 source records). All original
+source tables remain in the downloads. The two-photon view uses direct
+same-source-state comparisons to Q-CC3/aug-cc-pVDZ, without guessing uncertain
+state assignments or treating individual mixed-state components as statistical
+observations. The Chrayteh view includes CBS estimates and uncertainties, and
+excludes the three table/prose disagreements from comparison statistics.
+Separate XYZ files and geometry ZIPs preserve each study's own structures.
+
+The Chrayteh supplement, cross-code dipole tables (S8 and S16), and reference
+construction (S1–S5, including all 38 CASPT2 values) are also interactive as
+source-level views. Software, core choices, geometry labels, active-space
+footnotes, and conflicting source rows are retained; these views do not
+assign an automatic reference or duplicate the primary benchmark statistics.

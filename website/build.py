@@ -264,6 +264,19 @@ def main():
                 (geometry_directory / filename).write_text(text)
                 archive.writestr(filename, text)
             archive.writestr("source-geometries.json", json.dumps(property_geometries, ensure_ascii=False, indent=2))
+    for source_name, archive_name in [("naim-2024-two-photon", "TPA"), ("chrayteh-2021-main", "Chrayteh-2021")]:
+        property_geometries = read_json(ROOT / f"data/properties/{source_name}.json")["geometries"]
+        with ZipFile(out / f"downloads/QUESTDB-{archive_name}-geometries.zip", "w", ZIP_DEFLATED) as archive:
+            for geometry in property_geometries:
+                factor = BOHR_TO_ANGSTROM if geometry["coordinate_unit"] == "bohr" else 1
+                lines = [str(len(geometry["atoms"])), f"{geometry['molecule']} source geometry, angstrom, {archive_name}"]
+                lines.extend(atom["element"] + " " + " ".join(f"{coordinate * factor:.10f}" for coordinate in atom["coordinates"])
+                             for atom in geometry["atoms"])
+                text = "\n".join(lines) + "\n"
+                filename = geometry["id"] + ".xyz"
+                (geometry_directory / filename).write_text(text)
+                archive.writestr(filename, text)
+            archive.writestr("source-geometries.json", json.dumps(property_geometries, ensure_ascii=False, indent=2))
     shutil.copyfile(ROOT / "data/valence-state-metadata.json", assets / "v2/valence-state-metadata.json")
     structured["workbooks"] = args.with_workbooks
     for group, group_rows in rows.items():

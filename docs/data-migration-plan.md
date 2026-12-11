@@ -114,6 +114,10 @@ inputs must come from the Git repository, not chat attachments.
   corrected references and other changed fields are recorded in the
   [diet crosswalk](../data/audits/diet-membership-crosswalk.json). No new
   genetic optimization or membership change was made.
+  The corrected Naim two-photon archive and Chrayteh basis-set series are
+  selectable in Properties, with source geometries and exclusion flags. The
+  supplementary code comparisons and reference-construction tables are
+  also selectable as source-level data without pooled benchmark statistics.
   No assigned-row workbook cells remain unclassified; the cyclopropene Y5
   reported spatial-extent difference (5 versus 6 from the displayed rounded
   values) remains flagged without changing the source.
