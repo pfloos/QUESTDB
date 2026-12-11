@@ -109,6 +109,11 @@ inputs must come from the Git repository, not chat attachments.
   source are verified against [Table 1 of the 2024 doubles paper](https://doi.org/10.1021/acs.jctc.4c00410).
   Multireference integration now links 4,111 of 4,206 source variants; the
   remaining 95 variants on 12 rows lack adequate state corroboration.
+  The fixed historical 824-state pool and 50-state diet have been refreshed
+  from current MAIN molecular records by stable state IDs; seven distinct
+  corrected references and other changed fields are recorded in the
+  [diet crosswalk](../data/audits/diet-membership-crosswalk.json). No new
+  genetic optimization or membership change was made.
   No assigned-row workbook cells remain unclassified; the cyclopropene Y5
   reported spatial-extent difference (5 versus 6 from the displayed rounded
   values) remains flagged without changing the source.
