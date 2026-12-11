@@ -2,12 +2,39 @@
 import unittest
 from pathlib import Path
 from openpyxl import Workbook, load_workbook
-from workbooks import match_rows, primary_rows, row_measurements, symmetry
+from workbooks import match_rows, primary_rows, row_measurements, symmetry, inline_ccsdt3_measurements
 from structured import basis_name, split_level
 from detailed import combined_value
 
 
 class WorkbookAssignmentTests(unittest.TestCase):
+    def test_inline_ccsdt3_source_values_and_basis(self):
+        root = Path(__file__).resolve().parents[1]
+        path = "data/xlsx/QUEST-Main.xlsx"
+        workbook = load_workbook(root / path, data_only=True)
+        expected = {
+            "Dimethylaminobenzonitrile": [(6, 5.002, 4.910), (8, 4.235, 4.184), (9, 4.992, 4.845)],
+            "Nitroaniline": [(5, 4.462, 4.428)],
+            "Nitrobenzene": [(7, 5.468, 5.426)],
+            "Nitropyridine N-oxide": [(7, 4.165, 4.100)],
+        }
+        try:
+            for name, records in expected.items():
+                sheet = workbook[name]
+                for number, first, second in records:
+                    row = dict(source=dict(sheet=name, row=number, label=sheet[f"B{number}"].value))
+                    items = inline_ccsdt3_measurements(sheet, row, path)
+                    self.assertEqual([item["value"] for item in items], [first, second])
+                    self.assertEqual([item["method"] for item in items], ["CCSDT-3"] * 2)
+                    self.assertEqual([item["basis"] for item in items],
+                                     ["aug-cc-pVDZ" if name == "Nitrobenzene" else "6-31+G*", "aug-cc-pVTZ"])
+                    for item in items:
+                        src = item["source"]
+                        self.assertEqual(sheet[src["method_header_cell"]].value, src["method_header"])
+                    self.assertEqual(inline_ccsdt3_measurements(sheet, row, "other.xlsx"), [])
+        finally:
+            workbook.close()
+
     def test_linear_symmetry_keeps_sign_and_parity(self):
         self.assertEqual(symmetry(r"^3\Sigma_u^-"), symmetry("Sigma^-_u (Val)"))
         self.assertNotEqual(symmetry(r"^3\Sigma_g^+"), symmetry("Sigma_g^- (Val)"))

@@ -37,6 +37,42 @@ REVIEWED_BASIS_HEADERS = {
 BLOCK_HEADER = re.compile(r"(?:[A-Za-z0-9()@_-]+/)?(?:[dt]?AV[DTQ56]Z|6-31[^/\s]*)(?:/(?:TD|TDA|BSE))?", re.I)
 COMPONENT = re.compile(r"\[([12])\]")
 
+# Explicit inline headers in the MAIN TBE search area, not the main header row.
+# Import only the reviewed excitation rows, retaining the actual header locator.
+INLINE_CCSDT3 = {
+    "Dimethylaminobenzonitrile": (5, ("N", "O"), (6, 8, 9), ("CCSDT-3/6-31+G(d)", "CCSDT-3/AVTZ")),
+    "Nitroaniline": (4, ("N", "O"), (5,), ("CCSDT-3/6-31+G(d)", "CCSDT-3/AVTZ")),
+    "Nitrobenzene": (6, ("P", "Q"), (7,), ("CCSDT-3/ADZ", "CCSDT-3/ATZ")),
+    "Nitropyridine N-oxide": (6, ("N", "O"), (7,), ("CCSDT-3/6-31+G(d)", "CCSDT-3/AVTZ")),
+}
+
+
+def inline_ccsdt3_measurements(values, row, path):
+    if path != "data/xlsx/QUEST-Main.xlsx" or "table_block" in row["source"]:
+        return []
+    spec = INLINE_CCSDT3.get(values.title)
+    if spec is None:
+        return []
+    header_row, columns, rows, headings = spec
+    number = row["source"]["row"]
+    if number not in rows:
+        return []
+    # A changed layout or non-numeric cell requires source review, not an inferred basis.
+    if not re.search(r"\bCT\b", row["source"].get("label", "")):
+        raise ValueError(f"Reviewed inline CCSDT-3 row changed: {values.title} {number}")
+    items = []
+    for column, heading in zip(columns, headings):
+        header = values[f"{column}{header_row}"]
+        cell = values[f"{column}{number}"]
+        if header.value != heading or not finite(cell.value):
+            raise ValueError(f"Reviewed inline CCSDT-3 cell changed: {values.title} {cell.coordinate}")
+        method, basis = split_level(heading)
+        origin = dict(path=path, **row["source"], cell=cell.coordinate,
+                      original=cell.value, method_header=heading, method_header_cell=header.coordinate)
+        items.append(measurement("energy", cell.value, "eV", origin, method, basis))
+    return items
+
+
 
 def normalized(label):
     label = unicodedata.normalize("NFKC", str(label)).casefold().replace('"', "''")
@@ -198,6 +234,7 @@ def row_measurements(values, row, levels, start, end, path):
                  for r in range(start, end)):
             continue
         items.append(measurement(kind, value, unit, origin, method, basis, **extra))
+    items.extend(inline_ccsdt3_measurements(values, row, path))
     return items
 
 

@@ -101,6 +101,9 @@ inputs must come from the Git repository, not chat attachments.
   have been reconciled without altering the original subset sources; see the
   [correction ledger](../data/audits/p10b-master-corrections.json). Explicit
   SCF/ROHF totals and verified workbook diagnostics are inventoried separately.
+  Twelve inline CCSDT-3 source values are linked to the six assigned charge-transfer
+  states, with original method/basis header locators. Three workbook cells still
+  require scientific source review (benzoquinone, cyclopropene, ethylene).
   The source-study inventory does not
   assert that publications beyond the registered sources have been exhausted.
 - [ ] **P11 — Final documentation and verification.** Refresh stale descriptions,
