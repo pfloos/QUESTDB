@@ -36,8 +36,11 @@ identify π → π* character. The project owner confirmed removal of the additi
 all excitation energies are unchanged. The master summary metadata agrees.
 
 The [valence audit](valence-state-metadata-2026-12-09.md) records the
-eight unchanged reference differences, the three cleaned C₃ᵥ
-configurations, and the six remaining source-label issues. The unassigned
+eight retained reference differences, the three cleaned C₃ᵥ
+configurations, and the six remaining source-label issues. On 12 December
+2026 the project owner approved retaining the current repository reference
+values and explicit flags for the unresolved labels for v1.4.0.
+Original calculations are still needed to resolve their scientific provenance. The unassigned
 core-IP output has insufficient provenance for a molecule/site/method
 assignment. The [S13 and S17 audit](property-statistics-2021-2026-12-09.md)
 documents the source statistical headings, missing EOM-CC3 values and

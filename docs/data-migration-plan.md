@@ -38,15 +38,18 @@ inputs must come from the Git repository, not chat attachments.
   method labels, with the original headers preserved. The Properties view
   displays symmetry indices, reported multiplicities, source roots and
   geometry indices according to each dataset's convention.
-- [ ] **P5 — Resolve source ambiguities.** The [P5 audit](../data/audits/p5-source-review.md)
+- [x] **P5 — Source review and conservative release disposition.** The [P5 audit](../data/audits/p5-source-review.md)
   records the published resolution of five no-IPEA differences, the review
   of all 52 rows in the 2021 S13/S17 statistical tables, and the resolved
   carbon-dimer character codes and C₃ᵥ configuration labels. The
   author-confirmed Indacene D3 basis and Formamide character edits are now
   implemented (see the [confirmation ledger](../data/audits/p5-author-confirmations-2026-12-11.json)).
-  Original records are still needed to resolve
+  On 12 December 2026 the project owner approved retaining the repository
+  reference values and explicitly flagging unresolved assignments for v1.4.0.
+  Original records are still needed to resolve the scientific provenance of
   eight valence-reference differences, six printed charged-state label
-  issues, and the unassigned core-IP output. The original CNO DOCX and
+  issues, and the unassigned core-IP output. See the
+  [valence audit](../data/audits/valence-state-metadata-2026-12-09.md). The original CNO DOCX and
   worksheet corroborate corrections to 28 historical quartet MR energies.
 - [x] **P6 — Multireference information.** Publish 88 group source tables
   with active spaces, state averaging, frozen-core choices, IPEA variants, and
@@ -73,7 +76,7 @@ inputs must come from the Git repository, not chat attachments.
   [S8–S10 comparison audit](../data/audits/naim-two-photon-comparison.md)
   records the inferred assignments and the results under conservative
   matching.
-- [ ] **P9 — Common property/state integration.** Apply the shared measurement
+- [x] **P9 — Common property/state integration with conservative matching.** Apply the shared measurement
   model to standalone property datasets. Bind paper-local electronic states to
   canonical QUEST states only with corroborated quantum numbers, energies and
   character. Preserve alternative geometries and source frames explicitly.
@@ -82,7 +85,9 @@ inputs must come from the Git repository, not chat attachments.
   the butadiene 2Bg assignment remains unresolved. Fifty-one of 53 ground-geometry
   ESA pairs have both endpoints independently linked, two have partial links.
   Relaxed-geometry records retain separate source identities pending independent
-  corroboration. See the [ESA pair crosswalk](../data/audits/property-esa-pair-crosswalk.json). See the
+  corroboration. This conservative disposition was accepted for v1.4.0;
+  these outstanding scientific assignments are not claimed as resolved.
+  See the [ESA pair crosswalk](../data/audits/property-esa-pair-crosswalk.json). See the
   [state crosswalk](../data/audits/property-state-crosswalk.json) and the
   [one-photon audit](../data/audits/one-photon-review.md).
 - [x] **P9a — State-centric molecular JSON v3.** Switch all maintained
@@ -125,12 +130,16 @@ inputs must come from the Git repository, not chat attachments.
   values) remains flagged without changing the source.
   The source-study inventory does not
   assert that publications beyond the registered sources have been exhausted.
-- [ ] **P11 — Final documentation and verification.** Refresh stale descriptions,
+- [x] **P11 — Final documentation and verification.** Refresh stale descriptions,
   provide neutral/IP/core/DIP/property examples and an update/migration guide,
   check compatibility and complete a visual website review. The
   [maintenance guide](data-maintenance.md) and six small v3 examples now cover
-  the data maintenance workflow; deployment review and release remain. Automated scientific
-  and schema checks run as part of every preceding implementation step.
+  the data maintenance workflow. The 11 December 2026 deployment was verified
+  at `f59f3ea`: Explore and detailed state tables, Benchmark (including all
+  67 transition-metal CC3/aug-cc-pVDZ and aug-cc-pVTZ states), Properties,
+  Gaussian/Lorentzian spectra, geometry viewer and downloads. All 51 Python
+  regression tests, JavaScript checks and the production build/deployment
+  passed. The v1.4.0 release includes the approved source-review limitations.
 
 ## Scientific invariants
 

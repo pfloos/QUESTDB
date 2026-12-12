@@ -2,9 +2,11 @@
 
 All 100 source state descriptions are bound uniquely using at least three identical FCI energies across four bases. The numerical values were retained during this metadata review. Labels come from arXiv v2; every source FCI vector was checked against the published article.
 
-## Reference differences to review
+## Reference differences retained under the approved release policy
 
 These may include later repository calculations or transcription/rounding differences. The [repository import](https://github.com/pfloos/QUESTDB/commit/d672a2f2063499f8f8baebc46a1d4b12e868d531) postdates publication and already contains the repository values. It gives no calculation-level explanation for the differences. Both values remain in the comparison ledger. The H₂S aug-cc-pVQZ satellite is repository-only.
+
+**Decision, 12 December 2026:** Pierre-François Loos approved retaining the repository reference values, including the repository-only H₂S satellite, as the curated QUESTDB values for v1.4.0. The published alternatives and their differences remain documented; this decision does not establish which original calculation produced the difference. The six unresolved charged-state label issues below are retained with explicit flags and distinct source identifiers; no physical root or configuration is inferred.
 
 | Molecule file | Sector | Array root | Basis | Repository / eV | Published / eV |
 | --- | --- | --- | --- | ---: | ---: |
