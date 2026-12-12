@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 import unittest
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
 
 from molecular_v3 import canonical_key, measurement_counts, readable_json, to_v2, to_v3
+from molecular_data import normalized_molecule, format_energy
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -70,6 +71,25 @@ class MolecularV3Tests(unittest.TestCase):
         for scope in ("neutral", "valence", "core", "dip"):
             with self.subTest(scope=scope):
                 self.convert(f"docs/examples/molecule-v3-{scope}.json")
+
+    def test_legacy_display_is_derivable_and_not_a_measurement(self):
+        v3 = json.loads((ROOT / "docs/examples/molecule-v3-core.json").read_text())
+        transition = next(t for state in v3["states"] for t in state["transitions"])
+        result = transition["energies"]["calculations"][0]
+        value = result["value"]
+        legacy = deepcopy(v3)
+        legacy["schema_revision"] = 0
+        old = next(t for state in legacy["states"] for t in state["transitions"])
+        old["energies"]["calculations"][0]["printed_value"] = format_energy(value, 2)
+        self.assertEqual(canonical_key(normalized_molecule(legacy)), canonical_key(to_v2(v3)))
+        # Current schema rejects the redundant field even though source metadata remains extensible.
+        legacy["schema_revision"] = 1
+        with self.assertRaises(ValidationError):
+            self.validator.validate(legacy)
+        legacy["schema_revision"] = 0
+        old["energies"]["calculations"][0]["printed_value"] = "not a generated display"
+        with self.assertRaisesRegex(ValueError, "Non-redundant"):
+            normalized_molecule(legacy)
 
     def test_conflicting_values_and_settings_stay_independent(self):
         record = to_v2(json.loads((ROOT / "docs/examples/molecule-v3-neutral.json").read_text()))

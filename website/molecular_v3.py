@@ -173,7 +173,7 @@ def to_v3(record, geometry_registry):
                 if key not in {"schema_version", "schema_revision", "states", "transitions"}}
     return {
         "schema_version": 3,
-        "schema_revision": 0,
+        "schema_revision": 1,
         **metadata,
         "geometries": {key: deepcopy(geometry_registry[key]) for key in geometry_ids},
         "states": list(states.values()),
@@ -327,7 +327,7 @@ def publish_v3(assets, schema_path, geometry_registry):
                 (examples / path.replace("/", "-")).write_text(payload, encoding="utf-8")
         if not set(EXAMPLES) <= statistics.keys():
             raise ValueError("Missing representative v3 examples")
-        index = {"schema_version": 3, "schema_revision": 0, "revision": v2_index["revision"],
+        index = {"schema_version": 3, "schema_revision": 1, "revision": v2_index["revision"],
                  "files": v2_index["files"], "transitions": v2_index["transitions"],
                  "property_counts": v2_index["property_counts"], "statistics": statistics,
                  "totals": {key: sum(item[key] for item in statistics.values())

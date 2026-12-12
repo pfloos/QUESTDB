@@ -6,8 +6,8 @@ For these neutral-excitation collections, TBEs and method energies without an ex
 
 Stored `ADC(2.5)` energies are recomputed from matching `ADC(2)` and
 `ADC(3)` values with decimal arithmetic and rounded to **three decimal
-places in eV**, using round-half-up. The molecular `printed_value` field
-includes trailing zeros. The workbook formulas retain their source precision.
+places in eV**, using round-half-up. The numeric `value` is the sole
+measurement value; display trailing zeros are added dynamically. The workbook formulas retain their source precision.
 Other observables have separate precision rules. See the
 [9 December correction notes](corrections-2026-12-09.md).
 

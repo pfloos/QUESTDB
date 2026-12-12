@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "schema_revision": 0,
+  "schema_revision": 1,
   "collection": "core_IPs",
   "molecule_id": "carbon_monoxide",
   "reference_charge": 0,
@@ -61,7 +61,6 @@
                 "basis": "aug-cc-pCVDZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "297.60",
                 "sources": [{"position": 0, "source": "source1"}]
               },
               {
@@ -70,7 +69,6 @@
                 "basis": "aug-cc-pCVTZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "296.26",
                 "sources": [{"position": 1, "source": "source1"}]
               },
               {
@@ -79,80 +77,24 @@
                 "basis": "aug-cc-pCVQZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "296.18",
                 "sources": [{"position": 2, "source": "source1"}]
               }
             ],
             "calculations": [
-              {
-                "value": 297.2,
-                "method": "Delta ROHF",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "297.20",
-                "sources": [{"position": 0, "source": "source1"}]
-              },
-              {
-                "value": 296.4,
-                "method": "Delta UHF",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "296.40",
-                "sources": [{"position": 1, "source": "source1"}]
-              },
-              {
-                "value": 297.75,
-                "method": "Delta UMP2",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "297.75",
-                "sources": [{"position": 2, "source": "source1"}]
-              },
-              {
-                "value": 297.73,
-                "method": "CC2",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "297.73",
-                "sources": [{"position": 3, "source": "source1"}]
-              },
-              {
-                "value": 297.66,
-                "method": "CCSD",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "297.66",
-                "sources": [{"position": 4, "source": "source1"}]
-              },
-              {
-                "value": 296.57,
-                "method": "CC3",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "296.57",
-                "sources": [{"position": 5, "source": "source1"}]
-              },
-              {
-                "value": 296.47,
-                "method": "CCSDT",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "296.47",
-                "sources": [{"position": 6, "source": "source1"}]
-              },
-              {
-                "value": 296.31,
-                "method": "CC4",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "296.31",
-                "sources": [{"position": 7, "source": "source1"}]
-              },
-              {
-                "value": 296.31,
-                "method": "CCSDTQ",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "296.31",
-                "sources": [{"position": 8, "source": "source1"}]
-              },
+              {"value": 297.2, "method": "Delta ROHF", "basis": "aug-cc-pCVTZ", "sources": [{"position": 0, "source": "source1"}]},
+              {"value": 296.4, "method": "Delta UHF", "basis": "aug-cc-pCVTZ", "sources": [{"position": 1, "source": "source1"}]},
+              {"value": 297.75, "method": "Delta UMP2", "basis": "aug-cc-pCVTZ", "sources": [{"position": 2, "source": "source1"}]},
+              {"value": 297.73, "method": "CC2", "basis": "aug-cc-pCVTZ", "sources": [{"position": 3, "source": "source1"}]},
+              {"value": 297.66, "method": "CCSD", "basis": "aug-cc-pCVTZ", "sources": [{"position": 4, "source": "source1"}]},
+              {"value": 296.57, "method": "CC3", "basis": "aug-cc-pCVTZ", "sources": [{"position": 5, "source": "source1"}]},
+              {"value": 296.47, "method": "CCSDT", "basis": "aug-cc-pCVTZ", "sources": [{"position": 6, "source": "source1"}]},
+              {"value": 296.31, "method": "CC4", "basis": "aug-cc-pCVTZ", "sources": [{"position": 7, "source": "source1"}]},
+              {"value": 296.31, "method": "CCSDTQ", "basis": "aug-cc-pCVTZ", "sources": [{"position": 8, "source": "source1"}]},
               {
                 "value": 296.14,
                 "method": "G0W0@PBEh",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.7,
-                "printed_value": "296.14",
                 "settings_ref": "settings1",
                 "sources": [{"position": 9, "source": "source1"}]
               },
@@ -161,7 +103,6 @@
                 "method": "G0W0@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.892703,
-                "printed_value": "301.69",
                 "sources": [{"position": 10, "source": "source1"}]
               },
               {
@@ -169,7 +110,6 @@
                 "method": "evGW@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.848356,
-                "printed_value": "300.38",
                 "settings_ref": "settings2",
                 "sources": [{"position": 11, "source": "source1"}]
               },
@@ -177,7 +117,6 @@
                 "value": 298.97,
                 "method": "qsGW",
                 "basis": "aug-cc-pCVTZ",
-                "printed_value": "298.97",
                 "settings_ref": "settings2",
                 "sources": [{"position": 12, "source": "source1"}]
               },
@@ -186,7 +125,6 @@
                 "method": "GF2@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.821235,
-                "printed_value": "298.56",
                 "sources": [{"position": 13, "source": "source1"}]
               },
               {
@@ -194,7 +132,6 @@
                 "method": "evGF2@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.873156,
-                "printed_value": "296.41",
                 "settings_ref": "settings3",
                 "sources": [{"position": 14, "source": "source1"}]
               },
@@ -202,7 +139,6 @@
                 "value": 294.040458,
                 "method": "qsGF2",
                 "basis": "aug-cc-pCVTZ",
-                "printed_value": "294.04",
                 "settings_ref": "settings3",
                 "sources": [{"position": 15, "source": "source1"}]
               }
@@ -253,7 +189,6 @@
                 "basis": "aug-cc-pCVDZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "544.42",
                 "sources": [{"position": 0, "source": "source2"}]
               },
               {
@@ -262,7 +197,6 @@
                 "basis": "aug-cc-pCVTZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "542.47",
                 "sources": [{"position": 1, "source": "source2"}]
               },
               {
@@ -271,80 +205,24 @@
                 "basis": "aug-cc-pCVQZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "542.32",
                 "sources": [{"position": 2, "source": "source2"}]
               }
             ],
             "calculations": [
-              {
-                "value": 541.61,
-                "method": "Delta ROHF",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "541.61",
-                "sources": [{"position": 0, "source": "source2"}]
-              },
-              {
-                "value": 541.3,
-                "method": "Delta UHF",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "541.30",
-                "sources": [{"position": 1, "source": "source2"}]
-              },
-              {
-                "value": 542.92,
-                "method": "Delta UMP2",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "542.92",
-                "sources": [{"position": 2, "source": "source2"}]
-              },
-              {
-                "value": 540.29,
-                "method": "CC2",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "540.29",
-                "sources": [{"position": 3, "source": "source2"}]
-              },
-              {
-                "value": 544.26,
-                "method": "CCSD",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "544.26",
-                "sources": [{"position": 4, "source": "source2"}]
-              },
-              {
-                "value": 541.54,
-                "method": "CC3",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "541.54",
-                "sources": [{"position": 5, "source": "source2"}]
-              },
-              {
-                "value": 542.24,
-                "method": "CCSDT",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "542.24",
-                "sources": [{"position": 6, "source": "source2"}]
-              },
-              {
-                "value": 542.53,
-                "method": "CC4",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "542.53",
-                "sources": [{"position": 7, "source": "source2"}]
-              },
-              {
-                "value": 542.43,
-                "method": "CCSDTQ",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "542.43",
-                "sources": [{"position": 8, "source": "source2"}]
-              },
+              {"value": 541.61, "method": "Delta ROHF", "basis": "aug-cc-pCVTZ", "sources": [{"position": 0, "source": "source2"}]},
+              {"value": 541.3, "method": "Delta UHF", "basis": "aug-cc-pCVTZ", "sources": [{"position": 1, "source": "source2"}]},
+              {"value": 542.92, "method": "Delta UMP2", "basis": "aug-cc-pCVTZ", "sources": [{"position": 2, "source": "source2"}]},
+              {"value": 540.29, "method": "CC2", "basis": "aug-cc-pCVTZ", "sources": [{"position": 3, "source": "source2"}]},
+              {"value": 544.26, "method": "CCSD", "basis": "aug-cc-pCVTZ", "sources": [{"position": 4, "source": "source2"}]},
+              {"value": 541.54, "method": "CC3", "basis": "aug-cc-pCVTZ", "sources": [{"position": 5, "source": "source2"}]},
+              {"value": 542.24, "method": "CCSDT", "basis": "aug-cc-pCVTZ", "sources": [{"position": 6, "source": "source2"}]},
+              {"value": 542.53, "method": "CC4", "basis": "aug-cc-pCVTZ", "sources": [{"position": 7, "source": "source2"}]},
+              {"value": 542.43, "method": "CCSDTQ", "basis": "aug-cc-pCVTZ", "sources": [{"position": 8, "source": "source2"}]},
               {
                 "value": 541.76,
                 "method": "G0W0@PBEh",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.66,
-                "printed_value": "541.76",
                 "settings_ref": "settings1",
                 "sources": [{"position": 9, "source": "source2"}]
               },
@@ -353,7 +231,6 @@
                 "method": "G0W0@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.868553,
-                "printed_value": "548.88",
                 "sources": [{"position": 10, "source": "source2"}]
               },
               {
@@ -361,7 +238,6 @@
                 "method": "evGW@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.785765,
-                "printed_value": "545.96",
                 "settings_ref": "settings2",
                 "sources": [{"position": 11, "source": "source2"}]
               },
@@ -369,7 +245,6 @@
                 "value": 545.45,
                 "method": "qsGW",
                 "basis": "aug-cc-pCVTZ",
-                "printed_value": "545.45",
                 "settings_ref": "settings2",
                 "sources": [{"position": 12, "source": "source2"}]
               },
@@ -378,7 +253,6 @@
                 "method": "GF2@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.753285,
-                "printed_value": "540.56",
                 "sources": [{"position": 13, "source": "source2"}]
               },
               {
@@ -386,7 +260,6 @@
                 "method": "evGF2@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.755931,
-                "printed_value": "531.15",
                 "settings_ref": "settings3",
                 "sources": [{"position": 14, "source": "source2"}]
               },
@@ -394,7 +267,6 @@
                 "value": 529.755478,
                 "method": "qsGF2",
                 "basis": "aug-cc-pCVTZ",
-                "printed_value": "529.76",
                 "settings_ref": "settings3",
                 "sources": [{"position": 15, "source": "source2"}]
               }

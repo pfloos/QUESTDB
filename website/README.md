@@ -145,10 +145,10 @@ the nested state structure. The former v2 molecular ZIP is no longer published.
 The compact collection indexes and source-specific property datasets remain
 available at their existing paths to preserve website compatibility.
 Measurements record an observable, numeric value, method, basis, units, and
-source. Neutral
-energies also carry a three-decimal `printed_value`. ADC(2.5) uses decimal
-half-up rounding to three decimal places. Other numeric values retain source
-precision. Every energy declares its basis. The neutral default is aug-cc-pVTZ when
+source. The numeric `value` is the sole measurement value; the display formats
+neutral and valence energies to three decimals and core energies to two.
+ADC(2.5) retains its established decimal half-up rounding to three decimal
+places. Other numeric values retain source precision. Every energy declares its basis. The neutral default is aug-cc-pVTZ when
 the source provides no overriding basis.
 
 References carry their construction and safety annotation where available.

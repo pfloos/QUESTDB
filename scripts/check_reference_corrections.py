@@ -39,7 +39,7 @@ def main():
                     a = methods["ADC(2)", basis]["value"]
                     b = methods["ADC(3)", basis]["value"]
                     expected = ((Decimal(a) + Decimal(b)) / 2).quantize(STEP, rounding=ROUND_HALF_UP)
-                    if item["value"] != expected or item["printed_value"] != f"{expected:.3f}":
+                    if item["value"] != expected:
                         raise ValueError(f"{path}: wrong ADC(2.5) value or precision at {transition['id']}")
                     adc_count += 1
 

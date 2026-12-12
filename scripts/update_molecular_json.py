@@ -78,7 +78,7 @@ def expected_documents(root, site):
             payload = archive.read(name)
             v3 = json.loads(payload)
             record = to_v2(v3)
-            if (v3['schema_version'] != 3 or v3['schema_revision'] != 0
+            if (v3['schema_version'] != 3 or v3['schema_revision'] != 1
                     or record['collection'] != path.parts[0] or record['molecule_id'] != path.stem):
                 raise ValueError(f'Molecular identity differs from archive path: {name}')
             documents[name] = payload.rstrip(b'\n') + b'\n'
@@ -98,7 +98,7 @@ def expected_documents(root, site):
             raise ValueError(f'Invalid/missing repository source: {name}')
         with (root / name).open('rb') as stream:
             hashes[name] = hashlib.file_digest(stream, 'sha256').hexdigest()
-    manifest = dict(schema_version=3, schema_revision=0,
+    manifest = dict(schema_version=3, schema_revision=1,
                     generated_by='scripts/update_molecular_json.py',
                     files=sorted(documents), transitions=index['transitions'], historical_source_revision=retired['revision'],
                     collection_paths={group: str(collection_path(group)) for group in COLLECTIONS},

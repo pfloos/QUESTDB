@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "schema_revision": 0,
+  "schema_revision": 1,
   "collection": "RAD",
   "molecule_id": "NO",
   "reference_charge": 0,
@@ -81,7 +81,6 @@
                 "basis": "aug-cc-pVTZ",
                 "construction": "CCSDTQP/AVDZ + [CCSDTQ/AVTZ - CCSDTQ/AVDZ]",
                 "safe": true,
-                "printed_value": "6.115",
                 "sources": [{"position": 0, "source": "source43"}]
               },
               {
@@ -89,86 +88,64 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "construction": "CCSDT",
-                "printed_value": "6.104",
                 "sources": [{"position": 1, "source": "source44"}]
               },
-              {
-                "value": 6.115,
-                "method": "TBE",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.115",
-                "sources": [{"position": 2, "source": "source45"}]
-              },
-              {
-                "value": 6.104,
-                "method": "TBE",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "6.104",
-                "sources": [{"position": 3, "source": "source46"}]
-              }
+              {"value": 6.115, "method": "TBE", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source45"}]},
+              {"value": 6.104, "method": "TBE", "basis": "aug-cc-pVQZ", "sources": [{"position": 3, "source": "source46"}]}
             ],
             "calculations": [
               {
                 "value": 6.142,
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.142",
                 "sources": [{"position": 0, "source": "source47"}, {"position": 31, "source": "source85"}]
               },
               {
                 "value": 6.198,
                 "method": "U-ADC(3)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.198",
                 "sources": [{"position": 1, "source": "source48"}, {"position": 32, "source": "source86"}]
               },
               {
                 "value": 5.953,
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "5.953",
                 "sources": [{"position": 2, "source": "source49"}, {"position": 33, "source": "source87"}]
               },
               {
                 "value": 5.921,
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "5.921",
                 "sources": [{"position": 3, "source": "source50"}, {"position": 34, "source": "source88"}]
               },
               {
                 "value": 6.23,
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.230",
                 "sources": [{"position": 4, "source": "source51"}, {"position": 35, "source": "source89"}]
               },
               {
                 "value": 6.211,
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.211",
                 "sources": [{"position": 5, "source": "source52"}, {"position": 36, "source": "source90"}]
               },
               {
                 "value": 6.133,
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.133",
                 "sources": [{"position": 6, "source": "source53"}, {"position": 37, "source": "source91"}]
               },
               {
                 "value": 6.12,
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.120",
                 "sources": [{"position": 7, "source": "source54"}, {"position": 17, "source": "source71"}, {"position": 38, "source": "source92"}]
               },
               {
                 "value": 5.287,
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "5.287",
                 "settings_ref": "settings1",
                 "sources": [{"position": 8, "source": "source55", "multireference_source": "source56"}]
               },
@@ -176,7 +153,6 @@
                 "value": 6.058,
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.058",
                 "settings_ref": "settings2",
                 "sources": [{"position": 9, "source": "source57", "multireference_source": "source58"}]
               },
@@ -184,7 +160,6 @@
                 "value": 6.057,
                 "method": "CASPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.057",
                 "settings_ref": "settings3",
                 "sources": [{"position": 10, "source": "source59", "multireference_source": "source60"}]
               },
@@ -192,7 +167,6 @@
                 "value": 6.057,
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.057",
                 "settings_ref": "settings4",
                 "sources": [{"position": 11, "source": "source61", "multireference_source": "source62"}]
               },
@@ -200,7 +174,6 @@
                 "value": 6.083,
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.083",
                 "settings_ref": "settings4",
                 "sources": [{"position": 12, "source": "source63", "multireference_source": "source64"}]
               },
@@ -208,7 +181,6 @@
                 "value": 6.065,
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.065",
                 "settings_ref": "settings2",
                 "sources": [{"position": 13, "source": "source65", "multireference_source": "source66"}]
               },
@@ -216,100 +188,26 @@
                 "value": 6.052,
                 "method": "CASPT3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.052",
                 "settings_ref": "settings3",
                 "sources": [{"position": 14, "source": "source67", "multireference_source": "source68"}]
               },
-              {
-                "value": 6.101,
-                "method": "RO-CC3",
-                "basis": "6-31+G*",
-                "printed_value": "6.101",
-                "sources": [{"position": 15, "source": "source69"}]
-              },
-              {
-                "value": 6.027,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.027",
-                "sources": [{"position": 16, "source": "source70"}]
-              },
-              {
-                "value": 6.106,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "6.106",
-                "sources": [{"position": 18, "source": "source72"}]
-              },
-              {
-                "value": 6.112,
-                "method": "RO-CCSDT",
-                "basis": "6-31+G*",
-                "printed_value": "6.112",
-                "sources": [{"position": 19, "source": "source73"}]
-              },
-              {
-                "value": 6.025,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.025",
-                "sources": [{"position": 20, "source": "source74"}]
-              },
-              {
-                "value": 6.123,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.123",
-                "sources": [{"position": 21, "source": "source75"}]
-              },
-              {
-                "value": 6.112,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "6.112",
-                "sources": [{"position": 22, "source": "source76"}]
-              },
-              {
-                "value": 6.109,
-                "method": "RO-CCSDTQ",
-                "basis": "6-31+G*",
-                "printed_value": "6.109",
-                "sources": [{"position": 23, "source": "source77"}]
-              },
-              {
-                "value": 6.022,
-                "method": "RO-CCSDTQ",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.022",
-                "sources": [{"position": 24, "source": "source78"}]
-              },
-              {
-                "value": 6.117,
-                "method": "RO-CCSDTQ",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.117",
-                "sources": [{"position": 25, "source": "source79"}]
-              },
-              {
-                "value": 6.106,
-                "method": "RO-CCSDTQP",
-                "basis": "6-31+G*",
-                "printed_value": "6.106",
-                "sources": [{"position": 26, "source": "source80"}]
-              },
-              {
-                "value": 6.02,
-                "method": "RO-CCSDTQP",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.020",
-                "sources": [{"position": 27, "source": "source81"}]
-              },
+              {"value": 6.101, "method": "RO-CC3", "basis": "6-31+G*", "sources": [{"position": 15, "source": "source69"}]},
+              {"value": 6.027, "method": "RO-CC3", "basis": "aug-cc-pVDZ", "sources": [{"position": 16, "source": "source70"}]},
+              {"value": 6.106, "method": "RO-CC3", "basis": "aug-cc-pVQZ", "sources": [{"position": 18, "source": "source72"}]},
+              {"value": 6.112, "method": "RO-CCSDT", "basis": "6-31+G*", "sources": [{"position": 19, "source": "source73"}]},
+              {"value": 6.025, "method": "RO-CCSDT", "basis": "aug-cc-pVDZ", "sources": [{"position": 20, "source": "source74"}]},
+              {"value": 6.123, "method": "RO-CCSDT", "basis": "aug-cc-pVTZ", "sources": [{"position": 21, "source": "source75"}]},
+              {"value": 6.112, "method": "RO-CCSDT", "basis": "aug-cc-pVQZ", "sources": [{"position": 22, "source": "source76"}]},
+              {"value": 6.109, "method": "RO-CCSDTQ", "basis": "6-31+G*", "sources": [{"position": 23, "source": "source77"}]},
+              {"value": 6.022, "method": "RO-CCSDTQ", "basis": "aug-cc-pVDZ", "sources": [{"position": 24, "source": "source78"}]},
+              {"value": 6.117, "method": "RO-CCSDTQ", "basis": "aug-cc-pVTZ", "sources": [{"position": 25, "source": "source79"}]},
+              {"value": 6.106, "method": "RO-CCSDTQP", "basis": "6-31+G*", "sources": [{"position": 26, "source": "source80"}]},
+              {"value": 6.02, "method": "RO-CCSDTQP", "basis": "aug-cc-pVDZ", "sources": [{"position": 27, "source": "source81"}]},
               {
                 "value": 6.107,
                 "method": "CISPI",
                 "basis": "6-31+G*",
                 "uncertainty": 0.003,
-                "printed_value": "6.107",
                 "sources": [{"position": 28, "source": "source82"}]
               },
               {
@@ -317,7 +215,6 @@
                 "method": "CISPI",
                 "basis": "aug-cc-pVDZ",
                 "uncertainty": 0.005,
-                "printed_value": "6.021",
                 "sources": [{"position": 29, "source": "source83"}]
               },
               {
@@ -325,58 +222,15 @@
                 "method": "iCIPT2",
                 "basis": "aug-cc-pVTZ",
                 "uncertainty": 0.01,
-                "printed_value": "6.110",
                 "sources": [{"position": 30, "source": "source84"}]
               },
-              {
-                "value": 5.287,
-                "method": "CASSCF",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "5.287",
-                "sources": [{"position": 39, "source": "source93"}]
-              },
-              {
-                "value": 6.058,
-                "method": "CASPT2 (No IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.058",
-                "sources": [{"position": 40, "source": "source94"}]
-              },
-              {
-                "value": 6.057,
-                "method": "CASPT2 (IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.057",
-                "sources": [{"position": 41, "source": "source95"}]
-              },
-              {
-                "value": 6.057,
-                "method": "SC-NEVPT2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.057",
-                "sources": [{"position": 42, "source": "source96"}]
-              },
-              {
-                "value": 6.083,
-                "method": "PC-NEVPT2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.083",
-                "sources": [{"position": 43, "source": "source97"}]
-              },
-              {
-                "value": 6.065,
-                "method": "CASPT3 (No IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.065",
-                "sources": [{"position": 44, "source": "source98"}]
-              },
-              {
-                "value": 6.052,
-                "method": "CASPT3 (IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.052",
-                "sources": [{"position": 45, "source": "source99"}]
-              }
+              {"value": 5.287, "method": "CASSCF", "basis": "aug-cc-pVTZ", "sources": [{"position": 39, "source": "source93"}]},
+              {"value": 6.058, "method": "CASPT2 (No IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 40, "source": "source94"}]},
+              {"value": 6.057, "method": "CASPT2 (IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 41, "source": "source95"}]},
+              {"value": 6.057, "method": "SC-NEVPT2", "basis": "aug-cc-pVTZ", "sources": [{"position": 42, "source": "source96"}]},
+              {"value": 6.083, "method": "PC-NEVPT2", "basis": "aug-cc-pVTZ", "sources": [{"position": 43, "source": "source97"}]},
+              {"value": 6.065, "method": "CASPT3 (No IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 44, "source": "source98"}]},
+              {"value": 6.052, "method": "CASPT3 (IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 45, "source": "source99"}]}
             ]
           },
           "properties": {
@@ -499,7 +353,6 @@
                 "basis": "aug-cc-pVTZ",
                 "construction": "CCSDTQP/AVDZ + [CCSDTQ/AVTZ - CCSDTQ/AVDZ]",
                 "safe": true,
-                "printed_value": "7.220",
                 "sources": [{"position": 0, "source": "source102"}]
               },
               {
@@ -507,7 +360,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "construction": "CCSDT",
-                "printed_value": "7.144",
                 "sources": [{"position": 1, "source": "source103"}]
               },
               {
@@ -515,7 +367,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.220",
                 "sources": [{"position": 2, "source": "source104"}]
               },
               {
@@ -523,7 +374,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "7.145",
                 "sources": [{"position": 3, "source": "source105"}]
               },
               {
@@ -531,7 +381,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.220",
                 "sources": [{"position": 4, "source": "source106"}]
               },
               {
@@ -539,7 +388,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "7.143",
                 "sources": [{"position": 5, "source": "source107"}]
               }
             ],
@@ -548,56 +396,18 @@
                 "value": 7.212999999999999,
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.213",
                 "sources": [{"position": 0, "source": "source108"}]
               },
-              {
-                "value": 7.095000000000001,
-                "method": "U-CC2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.095",
-                "sources": [{"position": 1, "source": "source109"}]
-              },
-              {
-                "value": 7.0735,
-                "method": "RO-CC2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.074",
-                "sources": [{"position": 2, "source": "source110"}]
-              },
-              {
-                "value": 7.461,
-                "method": "U-CCSD",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.461",
-                "sources": [{"position": 3, "source": "source111"}]
-              },
-              {
-                "value": 7.444,
-                "method": "RO-CCSD",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.444",
-                "sources": [{"position": 4, "source": "source112"}]
-              },
-              {
-                "value": 7.3,
-                "method": "U-CC3",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.300",
-                "sources": [{"position": 5, "source": "source113"}]
-              },
-              {
-                "value": 7.2835,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.284",
-                "sources": [{"position": 6, "source": "source114"}]
-              },
+              {"value": 7.095000000000001, "method": "U-CC2", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source109"}]},
+              {"value": 7.0735, "method": "RO-CC2", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source110"}]},
+              {"value": 7.461, "method": "U-CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source111"}]},
+              {"value": 7.444, "method": "RO-CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 4, "source": "source112"}]},
+              {"value": 7.3, "method": "U-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 5, "source": "source113"}]},
+              {"value": 7.2835, "method": "RO-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 6, "source": "source114"}]},
               {
                 "value": 5.92,
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "5.920",
                 "settings_ref": "settings5",
                 "sources": [{"position": 7, "source": "source115", "multireference_source": "source116"}]
               },
@@ -605,7 +415,6 @@
                 "value": 7.18,
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.180",
                 "settings_ref": "settings6",
                 "sources": [{"position": 8, "source": "source117", "multireference_source": "source118"}]
               },
@@ -613,7 +422,6 @@
                 "value": 7.085,
                 "method": "CASPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.085",
                 "settings_ref": "settings7",
                 "sources": [{"position": 9, "source": "source119", "multireference_source": "source120"}]
               },
@@ -621,7 +429,6 @@
                 "value": 7.139,
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.139",
                 "settings_ref": "settings8",
                 "sources": [{"position": 10, "source": "source121", "multireference_source": "source122"}]
               },
@@ -629,7 +436,6 @@
                 "value": 7.288,
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.288",
                 "settings_ref": "settings8",
                 "sources": [{"position": 11, "source": "source123", "multireference_source": "source124"}]
               },
@@ -637,7 +443,6 @@
                 "value": 7.169,
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.169",
                 "settings_ref": "settings6",
                 "sources": [{"position": 12, "source": "source125", "multireference_source": "source126"}]
               },
@@ -645,7 +450,6 @@
                 "value": 7.13,
                 "method": "CASPT3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.130",
                 "settings_ref": "settings7",
                 "sources": [{"position": 13, "source": "source127", "multireference_source": "source128"}]
               },
@@ -654,7 +458,6 @@
                 "method": "RO-CC3",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "7.575",
                 "sources": [{"position": 14, "source": "source129"}]
               },
               {
@@ -662,7 +465,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "7.348",
                 "sources": [{"position": 15, "source": "source130"}]
               },
               {
@@ -670,7 +472,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.287",
                 "sources": [{"position": 16, "source": "source131"}, {"position": 48, "source": "source163"}]
               },
               {
@@ -678,7 +479,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "7.202",
                 "sources": [{"position": 17, "source": "source132"}]
               },
               {
@@ -686,7 +486,6 @@
                 "method": "RO-CCSDT",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "7.483",
                 "sources": [{"position": 18, "source": "source133"}]
               },
               {
@@ -694,7 +493,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "7.286",
                 "sources": [{"position": 19, "source": "source134"}]
               },
               {
@@ -702,7 +500,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.245",
                 "sources": [{"position": 20, "source": "source135"}]
               },
               {
@@ -710,7 +507,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "7.170",
                 "sources": [{"position": 21, "source": "source136"}]
               },
               {
@@ -718,7 +514,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "7.451",
                 "sources": [{"position": 22, "source": "source137"}]
               },
               {
@@ -726,7 +521,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "7.269",
                 "sources": [{"position": 23, "source": "source138"}]
               },
               {
@@ -734,7 +528,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.223",
                 "sources": [{"position": 24, "source": "source139"}]
               },
               {
@@ -742,7 +535,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "7.449",
                 "sources": [{"position": 25, "source": "source140"}]
               },
               {
@@ -750,7 +542,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "7.266",
                 "sources": [{"position": 26, "source": "source141"}]
               },
               {
@@ -759,7 +550,6 @@
                 "basis": "6-31+G*",
                 "component": "1",
                 "uncertainty": 0.004,
-                "printed_value": "7.448",
                 "sources": [{"position": 27, "source": "source142"}]
               },
               {
@@ -768,7 +558,6 @@
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
                 "uncertainty": 0.004,
-                "printed_value": "7.267",
                 "sources": [{"position": 28, "source": "source143"}]
               },
               {
@@ -776,7 +565,6 @@
                 "method": "RO-CC3",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "7.568",
                 "sources": [{"position": 29, "source": "source144"}]
               },
               {
@@ -784,7 +572,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "7.342",
                 "sources": [{"position": 30, "source": "source145"}]
               },
               {
@@ -792,7 +579,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.280",
                 "sources": [{"position": 31, "source": "source146"}, {"position": 62, "source": "source177"}]
               },
               {
@@ -800,7 +586,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "7.192",
                 "sources": [{"position": 32, "source": "source147"}]
               },
               {
@@ -808,7 +593,6 @@
                 "method": "RO-CCSDT",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "7.497",
                 "sources": [{"position": 33, "source": "source148"}]
               },
               {
@@ -816,7 +600,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "7.295",
                 "sources": [{"position": 34, "source": "source149"}]
               },
               {
@@ -824,7 +607,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.250",
                 "sources": [{"position": 35, "source": "source150"}]
               },
               {
@@ -832,7 +614,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "7.173",
                 "sources": [{"position": 36, "source": "source151"}]
               },
               {
@@ -840,7 +621,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "7.454",
                 "sources": [{"position": 37, "source": "source152"}]
               },
               {
@@ -848,7 +628,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "7.270",
                 "sources": [{"position": 38, "source": "source153"}]
               },
               {
@@ -856,7 +635,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.224",
                 "sources": [{"position": 39, "source": "source154"}]
               },
               {
@@ -864,7 +642,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "7.449",
                 "sources": [{"position": 40, "source": "source155"}]
               },
               {
@@ -872,7 +649,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "7.266",
                 "sources": [{"position": 41, "source": "source156"}]
               },
               {
@@ -880,7 +656,6 @@
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.156",
                 "sources": [{"position": 42, "source": "source157"}]
               },
               {
@@ -888,7 +663,6 @@
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.065",
                 "sources": [{"position": 43, "source": "source158"}]
               },
               {
@@ -896,7 +670,6 @@
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.041",
                 "sources": [{"position": 44, "source": "source159"}]
               },
               {
@@ -904,7 +677,6 @@
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.432",
                 "sources": [{"position": 45, "source": "source160"}]
               },
               {
@@ -912,7 +684,6 @@
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.409",
                 "sources": [{"position": 46, "source": "source161"}]
               },
               {
@@ -920,7 +691,6 @@
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.305",
                 "sources": [{"position": 47, "source": "source162"}]
               },
               {
@@ -928,7 +698,6 @@
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "5.920",
                 "sources": [{"position": 49, "source": "source164"}]
               },
               {
@@ -936,7 +705,6 @@
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.180",
                 "sources": [{"position": 50, "source": "source165"}]
               },
               {
@@ -944,7 +712,6 @@
                 "method": "CASPT2 (IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.085",
                 "sources": [{"position": 51, "source": "source166"}]
               },
               {
@@ -952,7 +719,6 @@
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.139",
                 "sources": [{"position": 52, "source": "source167"}]
               },
               {
@@ -960,7 +726,6 @@
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.288",
                 "sources": [{"position": 53, "source": "source168"}]
               },
               {
@@ -968,7 +733,6 @@
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.169",
                 "sources": [{"position": 54, "source": "source169"}]
               },
               {
@@ -976,7 +740,6 @@
                 "method": "CASPT3 (IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.130",
                 "sources": [{"position": 55, "source": "source170"}]
               },
               {
@@ -984,7 +747,6 @@
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.270",
                 "sources": [{"position": 56, "source": "source171"}]
               },
               {
@@ -992,7 +754,6 @@
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.125",
                 "sources": [{"position": 57, "source": "source172"}]
               },
               {
@@ -1000,7 +761,6 @@
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.106",
                 "sources": [{"position": 58, "source": "source173"}]
               },
               {
@@ -1008,7 +768,6 @@
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.490",
                 "sources": [{"position": 59, "source": "source174"}]
               },
               {
@@ -1016,7 +775,6 @@
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.479",
                 "sources": [{"position": 60, "source": "source175"}]
               },
               {
@@ -1024,7 +782,6 @@
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.295",
                 "sources": [{"position": 61, "source": "source176"}]
               }
             ]
@@ -1096,7 +853,6 @@
                 "basis": "aug-cc-pVTZ",
                 "construction": "CCSDTQP/AVDZ + [CCSDTQ/AVTZ - CCSDTQ/AVDZ]",
                 "safe": true,
-                "printed_value": "7.284",
                 "sources": [{"position": 0, "source": "source178"}]
               },
               {
@@ -1104,86 +860,64 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "construction": "CCSDT",
-                "printed_value": "7.204",
                 "sources": [{"position": 1, "source": "source179"}]
               },
-              {
-                "value": 7.284000000000002,
-                "method": "TBE",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.284",
-                "sources": [{"position": 2, "source": "source180"}]
-              },
-              {
-                "value": 7.2040000000000015,
-                "method": "TBE",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "7.204",
-                "sources": [{"position": 3, "source": "source181"}]
-              }
+              {"value": 7.284000000000002, "method": "TBE", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source180"}]},
+              {"value": 7.2040000000000015, "method": "TBE", "basis": "aug-cc-pVQZ", "sources": [{"position": 3, "source": "source181"}]}
             ],
             "calculations": [
               {
                 "value": 7.189,
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.189",
                 "sources": [{"position": 0, "source": "source182"}, {"position": 31, "source": "source220"}]
               },
               {
                 "value": 7.334,
                 "method": "U-ADC(3)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.334",
                 "sources": [{"position": 1, "source": "source183"}, {"position": 32, "source": "source221"}]
               },
               {
                 "value": 7.031,
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.031",
                 "sources": [{"position": 2, "source": "source184"}, {"position": 33, "source": "source222"}]
               },
               {
                 "value": 7.004,
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.004",
                 "sources": [{"position": 3, "source": "source185"}, {"position": 34, "source": "source223"}]
               },
               {
                 "value": 7.399,
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.399",
                 "sources": [{"position": 4, "source": "source186"}, {"position": 35, "source": "source224"}]
               },
               {
                 "value": 7.38,
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.380",
                 "sources": [{"position": 5, "source": "source187"}, {"position": 36, "source": "source225"}]
               },
               {
                 "value": 7.296,
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.296",
                 "sources": [{"position": 6, "source": "source188"}, {"position": 37, "source": "source226"}]
               },
               {
                 "value": 7.284,
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.284",
                 "sources": [{"position": 7, "source": "source189"}, {"position": 17, "source": "source206"}, {"position": 38, "source": "source227"}]
               },
               {
                 "value": 5.921,
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "5.921",
                 "settings_ref": "settings9",
                 "sources": [{"position": 8, "source": "source190", "multireference_source": "source191"}]
               },
@@ -1191,7 +925,6 @@
                 "value": 7.245,
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.245",
                 "settings_ref": "settings10",
                 "sources": [{"position": 9, "source": "source192", "multireference_source": "source193"}]
               },
@@ -1199,7 +932,6 @@
                 "value": 7.13,
                 "method": "CASPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.130",
                 "settings_ref": "settings11",
                 "sources": [{"position": 10, "source": "source194", "multireference_source": "source195"}]
               },
@@ -1207,7 +939,6 @@
                 "value": 7.153,
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.153",
                 "settings_ref": "settings12",
                 "sources": [{"position": 11, "source": "source196", "multireference_source": "source197"}]
               },
@@ -1215,7 +946,6 @@
                 "value": 7.293,
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.293",
                 "settings_ref": "settings12",
                 "sources": [{"position": 12, "source": "source198", "multireference_source": "source199"}]
               },
@@ -1223,7 +953,6 @@
                 "value": 7.176,
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.176",
                 "settings_ref": "settings10",
                 "sources": [{"position": 13, "source": "source200", "multireference_source": "source201"}]
               },
@@ -1231,100 +960,26 @@
                 "value": 7.146,
                 "method": "CASPT3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.146",
                 "settings_ref": "settings11",
                 "sources": [{"position": 14, "source": "source202", "multireference_source": "source203"}]
               },
-              {
-                "value": 7.565,
-                "method": "RO-CC3",
-                "basis": "6-31+G*",
-                "printed_value": "7.565",
-                "sources": [{"position": 15, "source": "source204"}]
-              },
-              {
-                "value": 7.343,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "7.343",
-                "sources": [{"position": 16, "source": "source205"}]
-              },
-              {
-                "value": 7.2,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "7.200",
-                "sources": [{"position": 18, "source": "source207"}]
-              },
-              {
-                "value": 7.583,
-                "method": "RO-CCSDT",
-                "basis": "6-31+G*",
-                "printed_value": "7.583",
-                "sources": [{"position": 19, "source": "source208"}]
-              },
-              {
-                "value": 7.332,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "7.332",
-                "sources": [{"position": 20, "source": "source209"}]
-              },
-              {
-                "value": 7.281,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.281",
-                "sources": [{"position": 21, "source": "source210"}]
-              },
-              {
-                "value": 7.201,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "7.201",
-                "sources": [{"position": 22, "source": "source211"}]
-              },
-              {
-                "value": 7.589,
-                "method": "RO-CCSDTQ",
-                "basis": "6-31+G*",
-                "printed_value": "7.589",
-                "sources": [{"position": 23, "source": "source212"}]
-              },
-              {
-                "value": 7.342,
-                "method": "RO-CCSDTQ",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "7.342",
-                "sources": [{"position": 24, "source": "source213"}]
-              },
-              {
-                "value": 7.285,
-                "method": "RO-CCSDTQ",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.285",
-                "sources": [{"position": 25, "source": "source214"}]
-              },
-              {
-                "value": 7.587,
-                "method": "RO-CCSDTQP",
-                "basis": "6-31+G*",
-                "printed_value": "7.587",
-                "sources": [{"position": 26, "source": "source215"}]
-              },
-              {
-                "value": 7.341,
-                "method": "RO-CCSDTQP",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "7.341",
-                "sources": [{"position": 27, "source": "source216"}]
-              },
+              {"value": 7.565, "method": "RO-CC3", "basis": "6-31+G*", "sources": [{"position": 15, "source": "source204"}]},
+              {"value": 7.343, "method": "RO-CC3", "basis": "aug-cc-pVDZ", "sources": [{"position": 16, "source": "source205"}]},
+              {"value": 7.2, "method": "RO-CC3", "basis": "aug-cc-pVQZ", "sources": [{"position": 18, "source": "source207"}]},
+              {"value": 7.583, "method": "RO-CCSDT", "basis": "6-31+G*", "sources": [{"position": 19, "source": "source208"}]},
+              {"value": 7.332, "method": "RO-CCSDT", "basis": "aug-cc-pVDZ", "sources": [{"position": 20, "source": "source209"}]},
+              {"value": 7.281, "method": "RO-CCSDT", "basis": "aug-cc-pVTZ", "sources": [{"position": 21, "source": "source210"}]},
+              {"value": 7.201, "method": "RO-CCSDT", "basis": "aug-cc-pVQZ", "sources": [{"position": 22, "source": "source211"}]},
+              {"value": 7.589, "method": "RO-CCSDTQ", "basis": "6-31+G*", "sources": [{"position": 23, "source": "source212"}]},
+              {"value": 7.342, "method": "RO-CCSDTQ", "basis": "aug-cc-pVDZ", "sources": [{"position": 24, "source": "source213"}]},
+              {"value": 7.285, "method": "RO-CCSDTQ", "basis": "aug-cc-pVTZ", "sources": [{"position": 25, "source": "source214"}]},
+              {"value": 7.587, "method": "RO-CCSDTQP", "basis": "6-31+G*", "sources": [{"position": 26, "source": "source215"}]},
+              {"value": 7.341, "method": "RO-CCSDTQP", "basis": "aug-cc-pVDZ", "sources": [{"position": 27, "source": "source216"}]},
               {
                 "value": 7.589,
                 "method": "CISPI",
                 "basis": "6-31+G*",
                 "uncertainty": 0.004,
-                "printed_value": "7.589",
                 "sources": [{"position": 28, "source": "source217"}]
               },
               {
@@ -1332,7 +987,6 @@
                 "method": "CISPI",
                 "basis": "aug-cc-pVDZ",
                 "uncertainty": 0.006,
-                "printed_value": "7.345",
                 "sources": [{"position": 29, "source": "source218"}]
               },
               {
@@ -1340,58 +994,15 @@
                 "method": "iCIPT2",
                 "basis": "aug-cc-pVTZ",
                 "uncertainty": 0.01,
-                "printed_value": "7.280",
                 "sources": [{"position": 30, "source": "source219"}]
               },
-              {
-                "value": 5.921,
-                "method": "CASSCF",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "5.921",
-                "sources": [{"position": 39, "source": "source228"}]
-              },
-              {
-                "value": 7.245,
-                "method": "CASPT2 (No IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.245",
-                "sources": [{"position": 40, "source": "source229"}]
-              },
-              {
-                "value": 7.13,
-                "method": "CASPT2 (IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.130",
-                "sources": [{"position": 41, "source": "source230"}]
-              },
-              {
-                "value": 7.153,
-                "method": "SC-NEVPT2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.153",
-                "sources": [{"position": 42, "source": "source231"}]
-              },
-              {
-                "value": 7.293,
-                "method": "PC-NEVPT2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.293",
-                "sources": [{"position": 43, "source": "source232"}]
-              },
-              {
-                "value": 7.176,
-                "method": "CASPT3 (No IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.176",
-                "sources": [{"position": 44, "source": "source233"}]
-              },
-              {
-                "value": 7.146,
-                "method": "CASPT3 (IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.146",
-                "sources": [{"position": 45, "source": "source234"}]
-              }
+              {"value": 5.921, "method": "CASSCF", "basis": "aug-cc-pVTZ", "sources": [{"position": 39, "source": "source228"}]},
+              {"value": 7.245, "method": "CASPT2 (No IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 40, "source": "source229"}]},
+              {"value": 7.13, "method": "CASPT2 (IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 41, "source": "source230"}]},
+              {"value": 7.153, "method": "SC-NEVPT2", "basis": "aug-cc-pVTZ", "sources": [{"position": 42, "source": "source231"}]},
+              {"value": 7.293, "method": "PC-NEVPT2", "basis": "aug-cc-pVTZ", "sources": [{"position": 43, "source": "source232"}]},
+              {"value": 7.176, "method": "CASPT3 (No IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 44, "source": "source233"}]},
+              {"value": 7.146, "method": "CASPT3 (IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 45, "source": "source234"}]}
             ]
           },
           "properties": {
@@ -1507,7 +1118,6 @@
                 "basis": "aug-cc-pVTZ",
                 "construction": "CCSDTQP/AVDZ + [CCSDTQ/AVTZ - CCSDTQ/AVDZ]",
                 "safe": true,
-                "printed_value": "7.793",
                 "sources": [{"position": 0, "source": "source237"}]
               },
               {
@@ -1515,7 +1125,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "construction": "CCSDT",
-                "printed_value": "7.776",
                 "sources": [{"position": 1, "source": "source238"}]
               },
               {
@@ -1523,7 +1132,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.793",
                 "sources": [{"position": 2, "source": "source239"}]
               },
               {
@@ -1531,7 +1139,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "7.778",
                 "sources": [{"position": 3, "source": "source240"}]
               },
               {
@@ -1539,7 +1146,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.793",
                 "sources": [{"position": 4, "source": "source241"}]
               },
               {
@@ -1547,65 +1153,21 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "7.775",
                 "sources": [{"position": 5, "source": "source242"}]
               }
             ],
             "calculations": [
-              {
-                "value": 8.881,
-                "method": "U-ADC(2)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "8.881",
-                "sources": [{"position": 0, "source": "source243"}]
-              },
-              {
-                "value": 9.019,
-                "method": "U-CC2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "9.019",
-                "sources": [{"position": 1, "source": "source244"}]
-              },
-              {
-                "value": 8.979500000000002,
-                "method": "RO-CC2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "8.980",
-                "sources": [{"position": 2, "source": "source245"}]
-              },
-              {
-                "value": 8.4315,
-                "method": "U-CCSD",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "8.432",
-                "sources": [{"position": 3, "source": "source246"}]
-              },
-              {
-                "value": 8.413499999999999,
-                "method": "RO-CCSD",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "8.413",
-                "sources": [{"position": 4, "source": "source247"}]
-              },
-              {
-                "value": 8.058,
-                "method": "U-CC3",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "8.058",
-                "sources": [{"position": 5, "source": "source248"}]
-              },
-              {
-                "value": 8.04,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "8.040",
-                "sources": [{"position": 6, "source": "source249"}]
-              },
+              {"value": 8.881, "method": "U-ADC(2)", "basis": "aug-cc-pVTZ", "sources": [{"position": 0, "source": "source243"}]},
+              {"value": 9.019, "method": "U-CC2", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source244"}]},
+              {"value": 8.979500000000002, "method": "RO-CC2", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source245"}]},
+              {"value": 8.4315, "method": "U-CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source246"}]},
+              {"value": 8.413499999999999, "method": "RO-CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 4, "source": "source247"}]},
+              {"value": 8.058, "method": "U-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 5, "source": "source248"}]},
+              {"value": 8.04, "method": "RO-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 6, "source": "source249"}]},
               {
                 "value": 7.944,
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.944",
                 "settings_ref": "settings13",
                 "sources": [{"position": 7, "source": "source250", "multireference_source": "source251"}]
               },
@@ -1613,7 +1175,6 @@
                 "value": 7.604,
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.604",
                 "settings_ref": "settings14",
                 "sources": [{"position": 8, "source": "source252", "multireference_source": "source253"}]
               },
@@ -1621,7 +1182,6 @@
                 "value": 7.752,
                 "method": "CASPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.752",
                 "settings_ref": "settings15",
                 "sources": [{"position": 9, "source": "source254", "multireference_source": "source255"}]
               },
@@ -1629,7 +1189,6 @@
                 "value": 7.838,
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.838",
                 "settings_ref": "settings16",
                 "sources": [{"position": 10, "source": "source256", "multireference_source": "source257"}]
               },
@@ -1637,7 +1196,6 @@
                 "value": 7.811,
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.811",
                 "settings_ref": "settings16",
                 "sources": [{"position": 11, "source": "source258", "multireference_source": "source259"}]
               },
@@ -1645,7 +1203,6 @@
                 "value": 7.705,
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.705",
                 "settings_ref": "settings14",
                 "sources": [{"position": 12, "source": "source260", "multireference_source": "source261"}]
               },
@@ -1653,7 +1210,6 @@
                 "value": 7.744,
                 "method": "CASPT3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.744",
                 "settings_ref": "settings15",
                 "sources": [{"position": 13, "source": "source262", "multireference_source": "source263"}]
               },
@@ -1662,7 +1218,6 @@
                 "method": "RO-CC3",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "8.220",
                 "sources": [{"position": 14, "source": "source264"}]
               },
               {
@@ -1670,7 +1225,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "8.172",
                 "sources": [{"position": 15, "source": "source265"}]
               },
               {
@@ -1678,7 +1232,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "8.109",
                 "sources": [{"position": 16, "source": "source266"}, {"position": 49, "source": "source299"}]
               },
               {
@@ -1686,7 +1239,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "8.093",
                 "sources": [{"position": 17, "source": "source267"}]
               },
               {
@@ -1694,7 +1246,6 @@
                 "method": "RO-CCSDT",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "8.063",
                 "sources": [{"position": 18, "source": "source268"}]
               },
               {
@@ -1702,7 +1253,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "7.968",
                 "sources": [{"position": 19, "source": "source269"}]
               },
               {
@@ -1710,7 +1260,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.896",
                 "sources": [{"position": 20, "source": "source270"}]
               },
               {
@@ -1718,7 +1267,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "7.881",
                 "sources": [{"position": 21, "source": "source271"}]
               },
               {
@@ -1726,7 +1274,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "8.022",
                 "sources": [{"position": 22, "source": "source272"}]
               },
               {
@@ -1734,7 +1281,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "7.902",
                 "sources": [{"position": 23, "source": "source273"}]
               },
               {
@@ -1742,7 +1288,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.796",
                 "sources": [{"position": 24, "source": "source274"}]
               },
               {
@@ -1750,7 +1295,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "8.020",
                 "sources": [{"position": 25, "source": "source275"}]
               },
               {
@@ -1758,7 +1302,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "7.899",
                 "sources": [{"position": 26, "source": "source276"}]
               },
               {
@@ -1767,7 +1310,6 @@
                 "basis": "6-31+G*",
                 "component": "1",
                 "uncertainty": 0.002,
-                "printed_value": "8.021",
                 "sources": [{"position": 27, "source": "source277"}]
               },
               {
@@ -1776,7 +1318,6 @@
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
                 "uncertainty": 0.003,
-                "printed_value": "7.900",
                 "sources": [{"position": 28, "source": "source278"}]
               },
               {
@@ -1785,7 +1326,6 @@
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
                 "uncertainty": 0.0,
-                "printed_value": "7.790",
                 "sources": [{"position": 29, "source": "source279"}]
               },
               {
@@ -1793,7 +1333,6 @@
                 "method": "RO-CC3",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "8.133",
                 "sources": [{"position": 30, "source": "source280"}]
               },
               {
@@ -1801,7 +1340,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "8.066",
                 "sources": [{"position": 31, "source": "source281"}]
               },
               {
@@ -1809,7 +1347,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.971",
                 "sources": [{"position": 32, "source": "source282"}, {"position": 63, "source": "source313"}]
               },
               {
@@ -1817,7 +1354,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "7.954",
                 "sources": [{"position": 33, "source": "source283"}]
               },
               {
@@ -1825,7 +1361,6 @@
                 "method": "RO-CCSDT",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "8.053",
                 "sources": [{"position": 34, "source": "source284"}]
               },
               {
@@ -1833,7 +1368,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "7.957",
                 "sources": [{"position": 35, "source": "source285"}]
               },
               {
@@ -1841,7 +1375,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.870",
                 "sources": [{"position": 36, "source": "source286"}]
               },
               {
@@ -1849,7 +1382,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "7.852",
                 "sources": [{"position": 37, "source": "source287"}]
               },
               {
@@ -1857,7 +1389,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "8.023",
                 "sources": [{"position": 38, "source": "source288"}]
               },
               {
@@ -1865,7 +1396,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "7.903",
                 "sources": [{"position": 39, "source": "source289"}]
               },
               {
@@ -1873,7 +1403,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.797",
                 "sources": [{"position": 40, "source": "source290"}]
               },
               {
@@ -1881,7 +1410,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "8.020",
                 "sources": [{"position": 41, "source": "source291"}]
               },
               {
@@ -1889,7 +1417,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "7.899",
                 "sources": [{"position": 42, "source": "source292"}]
               },
               {
@@ -1897,7 +1424,6 @@
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "8.926",
                 "sources": [{"position": 43, "source": "source293"}]
               },
               {
@@ -1905,7 +1431,6 @@
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "9.129",
                 "sources": [{"position": 44, "source": "source294"}]
               },
               {
@@ -1913,7 +1438,6 @@
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "9.108",
                 "sources": [{"position": 45, "source": "source295"}]
               },
               {
@@ -1921,7 +1445,6 @@
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "8.494",
                 "sources": [{"position": 46, "source": "source296"}]
               },
               {
@@ -1929,7 +1452,6 @@
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "8.452",
                 "sources": [{"position": 47, "source": "source297"}]
               },
               {
@@ -1937,7 +1459,6 @@
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "8.137",
                 "sources": [{"position": 48, "source": "source298"}]
               },
               {
@@ -1945,7 +1466,6 @@
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.944",
                 "sources": [{"position": 50, "source": "source300"}]
               },
               {
@@ -1953,7 +1473,6 @@
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.604",
                 "sources": [{"position": 51, "source": "source301"}]
               },
               {
@@ -1961,7 +1480,6 @@
                 "method": "CASPT2 (IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.752",
                 "sources": [{"position": 52, "source": "source302"}]
               },
               {
@@ -1969,7 +1487,6 @@
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.838",
                 "sources": [{"position": 53, "source": "source303"}]
               },
               {
@@ -1977,7 +1494,6 @@
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.811",
                 "sources": [{"position": 54, "source": "source304"}]
               },
               {
@@ -1985,7 +1501,6 @@
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.705",
                 "sources": [{"position": 55, "source": "source305"}]
               },
               {
@@ -1993,7 +1508,6 @@
                 "method": "CASPT3 (IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.744",
                 "sources": [{"position": 56, "source": "source306"}]
               },
               {
@@ -2001,7 +1515,6 @@
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "8.836",
                 "sources": [{"position": 57, "source": "source307"}]
               },
               {
@@ -2009,7 +1522,6 @@
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "8.909",
                 "sources": [{"position": 58, "source": "source308"}]
               },
               {
@@ -2017,7 +1529,6 @@
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "8.851",
                 "sources": [{"position": 59, "source": "source309"}]
               },
               {
@@ -2025,7 +1536,6 @@
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "8.369",
                 "sources": [{"position": 60, "source": "source310"}]
               },
               {
@@ -2033,7 +1543,6 @@
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "8.375",
                 "sources": [{"position": 61, "source": "source311"}]
               },
               {
@@ -2041,7 +1550,6 @@
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.979",
                 "sources": [{"position": 62, "source": "source312"}]
               }
             ]
@@ -2113,7 +1621,6 @@
                 "basis": "aug-cc-pVTZ",
                 "construction": "CCSDTQP/AVDZ + [CCSDTQ/AVTZ - CCSDTQ/AVDZ]",
                 "safe": true,
-                "printed_value": "6.363",
                 "sources": [{"position": 0, "source": "source314"}]
               },
               {
@@ -2121,86 +1628,64 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "construction": "CCSDT",
-                "printed_value": "6.380",
                 "sources": [{"position": 1, "source": "source315"}]
               },
-              {
-                "value": 6.3629999999999995,
-                "method": "TBE",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.363",
-                "sources": [{"position": 2, "source": "source316"}]
-              },
-              {
-                "value": 6.38,
-                "method": "TBE",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "6.380",
-                "sources": [{"position": 3, "source": "source317"}]
-              }
+              {"value": 6.3629999999999995, "method": "TBE", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source316"}]},
+              {"value": 6.38, "method": "TBE", "basis": "aug-cc-pVQZ", "sources": [{"position": 3, "source": "source317"}]}
             ],
             "calculations": [
               {
                 "value": 7.139,
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.139",
                 "sources": [{"position": 0, "source": "source318"}, {"position": 31, "source": "source356"}]
               },
               {
                 "value": 5.713,
                 "method": "U-ADC(3)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "5.713",
                 "sources": [{"position": 1, "source": "source319"}, {"position": 32, "source": "source357"}]
               },
               {
                 "value": 7.183,
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.183",
                 "sources": [{"position": 2, "source": "source320"}, {"position": 33, "source": "source358"}]
               },
               {
                 "value": 7.193,
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "7.193",
                 "sources": [{"position": 3, "source": "source321"}, {"position": 34, "source": "source359"}]
               },
               {
                 "value": 6.894,
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.894",
                 "sources": [{"position": 4, "source": "source322"}, {"position": 35, "source": "source360"}]
               },
               {
                 "value": 6.875,
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.875",
                 "sources": [{"position": 5, "source": "source323"}, {"position": 36, "source": "source361"}]
               },
               {
                 "value": 6.629,
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.629",
                 "sources": [{"position": 6, "source": "source324"}, {"position": 37, "source": "source362"}]
               },
               {
                 "value": 6.61,
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.610",
                 "sources": [{"position": 7, "source": "source325"}, {"position": 17, "source": "source342"}, {"position": 38, "source": "source363"}]
               },
               {
                 "value": 6.725,
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.725",
                 "settings_ref": "settings17",
                 "sources": [{"position": 8, "source": "source326", "multireference_source": "source327"}]
               },
@@ -2208,7 +1693,6 @@
                 "value": 6.093,
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.093",
                 "settings_ref": "settings18",
                 "sources": [{"position": 9, "source": "source328", "multireference_source": "source329"}]
               },
@@ -2216,7 +1700,6 @@
                 "value": 6.28,
                 "method": "CASPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.280",
                 "settings_ref": "settings19",
                 "sources": [{"position": 10, "source": "source330", "multireference_source": "source331"}]
               },
@@ -2224,7 +1707,6 @@
                 "value": 6.417,
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.417",
                 "settings_ref": "settings20",
                 "sources": [{"position": 11, "source": "source332", "multireference_source": "source333"}]
               },
@@ -2232,7 +1714,6 @@
                 "value": 6.368,
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.368",
                 "settings_ref": "settings20",
                 "sources": [{"position": 12, "source": "source334", "multireference_source": "source335"}]
               },
@@ -2240,7 +1721,6 @@
                 "value": 6.376,
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.376",
                 "settings_ref": "settings18",
                 "sources": [{"position": 13, "source": "source336", "multireference_source": "source337"}]
               },
@@ -2248,100 +1728,26 @@
                 "value": 6.396,
                 "method": "CASPT3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.396",
                 "settings_ref": "settings19",
                 "sources": [{"position": 14, "source": "source338", "multireference_source": "source339"}]
               },
-              {
-                "value": 6.613,
-                "method": "RO-CC3",
-                "basis": "6-31+G*",
-                "printed_value": "6.613",
-                "sources": [{"position": 15, "source": "source340"}]
-              },
-              {
-                "value": 6.586,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.586",
-                "sources": [{"position": 16, "source": "source341"}]
-              },
-              {
-                "value": 6.62,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "6.620",
-                "sources": [{"position": 18, "source": "source343"}]
-              },
-              {
-                "value": 6.444,
-                "method": "RO-CCSDT",
-                "basis": "6-31+G*",
-                "printed_value": "6.444",
-                "sources": [{"position": 19, "source": "source344"}]
-              },
-              {
-                "value": 6.436,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.436",
-                "sources": [{"position": 20, "source": "source345"}]
-              },
-              {
-                "value": 6.476,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.476",
-                "sources": [{"position": 21, "source": "source346"}]
-              },
-              {
-                "value": 6.493,
-                "method": "RO-CCSDT",
-                "basis": "aug-cc-pVQZ",
-                "printed_value": "6.493",
-                "sources": [{"position": 22, "source": "source347"}]
-              },
-              {
-                "value": 6.368,
-                "method": "RO-CCSDTQ",
-                "basis": "6-31+G*",
-                "printed_value": "6.368",
-                "sources": [{"position": 23, "source": "source348"}]
-              },
-              {
-                "value": 6.352,
-                "method": "RO-CCSDTQ",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.352",
-                "sources": [{"position": 24, "source": "source349"}]
-              },
-              {
-                "value": 6.372,
-                "method": "RO-CCSDTQ",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.372",
-                "sources": [{"position": 25, "source": "source350"}]
-              },
-              {
-                "value": 6.359,
-                "method": "RO-CCSDTQP",
-                "basis": "6-31+G*",
-                "printed_value": "6.359",
-                "sources": [{"position": 26, "source": "source351"}]
-              },
-              {
-                "value": 6.343,
-                "method": "RO-CCSDTQP",
-                "basis": "aug-cc-pVDZ",
-                "printed_value": "6.343",
-                "sources": [{"position": 27, "source": "source352"}]
-              },
+              {"value": 6.613, "method": "RO-CC3", "basis": "6-31+G*", "sources": [{"position": 15, "source": "source340"}]},
+              {"value": 6.586, "method": "RO-CC3", "basis": "aug-cc-pVDZ", "sources": [{"position": 16, "source": "source341"}]},
+              {"value": 6.62, "method": "RO-CC3", "basis": "aug-cc-pVQZ", "sources": [{"position": 18, "source": "source343"}]},
+              {"value": 6.444, "method": "RO-CCSDT", "basis": "6-31+G*", "sources": [{"position": 19, "source": "source344"}]},
+              {"value": 6.436, "method": "RO-CCSDT", "basis": "aug-cc-pVDZ", "sources": [{"position": 20, "source": "source345"}]},
+              {"value": 6.476, "method": "RO-CCSDT", "basis": "aug-cc-pVTZ", "sources": [{"position": 21, "source": "source346"}]},
+              {"value": 6.493, "method": "RO-CCSDT", "basis": "aug-cc-pVQZ", "sources": [{"position": 22, "source": "source347"}]},
+              {"value": 6.368, "method": "RO-CCSDTQ", "basis": "6-31+G*", "sources": [{"position": 23, "source": "source348"}]},
+              {"value": 6.352, "method": "RO-CCSDTQ", "basis": "aug-cc-pVDZ", "sources": [{"position": 24, "source": "source349"}]},
+              {"value": 6.372, "method": "RO-CCSDTQ", "basis": "aug-cc-pVTZ", "sources": [{"position": 25, "source": "source350"}]},
+              {"value": 6.359, "method": "RO-CCSDTQP", "basis": "6-31+G*", "sources": [{"position": 26, "source": "source351"}]},
+              {"value": 6.343, "method": "RO-CCSDTQP", "basis": "aug-cc-pVDZ", "sources": [{"position": 27, "source": "source352"}]},
               {
                 "value": 6.359,
                 "method": "CISPI",
                 "basis": "6-31+G*",
                 "uncertainty": 0.006,
-                "printed_value": "6.359",
                 "sources": [{"position": 28, "source": "source353"}]
               },
               {
@@ -2349,7 +1755,6 @@
                 "method": "CISPI",
                 "basis": "aug-cc-pVDZ",
                 "uncertainty": 0.003,
-                "printed_value": "6.343",
                 "sources": [{"position": 29, "source": "source354"}]
               },
               {
@@ -2357,58 +1762,15 @@
                 "method": "iCIPT2",
                 "basis": "aug-cc-pVTZ",
                 "uncertainty": 0.0,
-                "printed_value": "6.360",
                 "sources": [{"position": 30, "source": "source355"}]
               },
-              {
-                "value": 6.725,
-                "method": "CASSCF",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.725",
-                "sources": [{"position": 39, "source": "source364"}]
-              },
-              {
-                "value": 6.093,
-                "method": "CASPT2 (No IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.093",
-                "sources": [{"position": 40, "source": "source365"}]
-              },
-              {
-                "value": 6.28,
-                "method": "CASPT2 (IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.280",
-                "sources": [{"position": 41, "source": "source366"}]
-              },
-              {
-                "value": 6.417,
-                "method": "SC-NEVPT2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.417",
-                "sources": [{"position": 42, "source": "source367"}]
-              },
-              {
-                "value": 6.368,
-                "method": "PC-NEVPT2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.368",
-                "sources": [{"position": 43, "source": "source368"}]
-              },
-              {
-                "value": 6.376,
-                "method": "CASPT3 (No IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.376",
-                "sources": [{"position": 44, "source": "source369"}]
-              },
-              {
-                "value": 6.396,
-                "method": "CASPT3 (IPEA)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.396",
-                "sources": [{"position": 45, "source": "source370"}]
-              }
+              {"value": 6.725, "method": "CASSCF", "basis": "aug-cc-pVTZ", "sources": [{"position": 39, "source": "source364"}]},
+              {"value": 6.093, "method": "CASPT2 (No IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 40, "source": "source365"}]},
+              {"value": 6.28, "method": "CASPT2 (IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 41, "source": "source366"}]},
+              {"value": 6.417, "method": "SC-NEVPT2", "basis": "aug-cc-pVTZ", "sources": [{"position": 42, "source": "source367"}]},
+              {"value": 6.368, "method": "PC-NEVPT2", "basis": "aug-cc-pVTZ", "sources": [{"position": 43, "source": "source368"}]},
+              {"value": 6.376, "method": "CASPT3 (No IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 44, "source": "source369"}]},
+              {"value": 6.396, "method": "CASPT3 (IPEA)", "basis": "aug-cc-pVTZ", "sources": [{"position": 45, "source": "source370"}]}
             ]
           },
           "properties": {}
@@ -2523,7 +1885,6 @@
                 "basis": "aug-cc-pVTZ",
                 "construction": "CCSDTQP/AVDZ + [CCSDTQ/AVTZ - CCSDTQ/AVDZ]",
                 "safe": true,
-                "printed_value": "6.785",
                 "sources": [{"position": 0, "source": "source371"}]
               },
               {
@@ -2531,7 +1892,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "construction": "CCSDT",
-                "printed_value": "6.809",
                 "sources": [{"position": 1, "source": "source372"}]
               },
               {
@@ -2539,7 +1899,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.785",
                 "sources": [{"position": 2, "source": "source373"}]
               },
               {
@@ -2547,7 +1906,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "6.807",
                 "sources": [{"position": 3, "source": "source374"}]
               },
               {
@@ -2555,7 +1913,6 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "6.786",
                 "sources": [{"position": 4, "source": "source375"}]
               },
               {
@@ -2563,65 +1920,21 @@
                 "method": "TBE",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "6.811",
                 "sources": [{"position": 5, "source": "source376"}]
               }
             ],
             "calculations": [
-              {
-                "value": 7.549,
-                "method": "U-ADC(2)",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.549",
-                "sources": [{"position": 0, "source": "source377"}]
-              },
-              {
-                "value": 7.7095,
-                "method": "U-CC2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.710",
-                "sources": [{"position": 1, "source": "source378"}]
-              },
-              {
-                "value": 7.7385,
-                "method": "RO-CC2",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.739",
-                "sources": [{"position": 2, "source": "source379"}]
-              },
-              {
-                "value": 7.133,
-                "method": "U-CCSD",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.133",
-                "sources": [{"position": 3, "source": "source380"}]
-              },
-              {
-                "value": 7.1175,
-                "method": "RO-CCSD",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "7.118",
-                "sources": [{"position": 4, "source": "source381"}]
-              },
-              {
-                "value": 6.9985,
-                "method": "U-CC3",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.999",
-                "sources": [{"position": 5, "source": "source382"}]
-              },
-              {
-                "value": 6.994999999999999,
-                "method": "RO-CC3",
-                "basis": "aug-cc-pVTZ",
-                "printed_value": "6.995",
-                "sources": [{"position": 6, "source": "source383"}]
-              },
+              {"value": 7.549, "method": "U-ADC(2)", "basis": "aug-cc-pVTZ", "sources": [{"position": 0, "source": "source377"}]},
+              {"value": 7.7095, "method": "U-CC2", "basis": "aug-cc-pVTZ", "sources": [{"position": 1, "source": "source378"}]},
+              {"value": 7.7385, "method": "RO-CC2", "basis": "aug-cc-pVTZ", "sources": [{"position": 2, "source": "source379"}]},
+              {"value": 7.133, "method": "U-CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 3, "source": "source380"}]},
+              {"value": 7.1175, "method": "RO-CCSD", "basis": "aug-cc-pVTZ", "sources": [{"position": 4, "source": "source381"}]},
+              {"value": 6.9985, "method": "U-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 5, "source": "source382"}]},
+              {"value": 6.994999999999999, "method": "RO-CC3", "basis": "aug-cc-pVTZ", "sources": [{"position": 6, "source": "source383"}]},
               {
                 "value": 6.802,
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.802",
                 "settings_ref": "settings21",
                 "sources": [{"position": 7, "source": "source384", "multireference_source": "source385"}]
               },
@@ -2629,7 +1942,6 @@
                 "value": 6.667,
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.667",
                 "settings_ref": "settings22",
                 "sources": [{"position": 8, "source": "source386", "multireference_source": "source387"}]
               },
@@ -2637,7 +1949,6 @@
                 "value": 6.773,
                 "method": "CASPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.773",
                 "settings_ref": "settings23",
                 "sources": [{"position": 9, "source": "source388", "multireference_source": "source389"}]
               },
@@ -2645,7 +1956,6 @@
                 "value": 6.813,
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.813",
                 "settings_ref": "settings24",
                 "sources": [{"position": 10, "source": "source390", "multireference_source": "source391"}]
               },
@@ -2653,7 +1963,6 @@
                 "value": 6.812,
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.812",
                 "settings_ref": "settings24",
                 "sources": [{"position": 11, "source": "source392", "multireference_source": "source393"}]
               },
@@ -2661,7 +1970,6 @@
                 "value": 6.745,
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.745",
                 "settings_ref": "settings22",
                 "sources": [{"position": 12, "source": "source394", "multireference_source": "source395"}]
               },
@@ -2669,7 +1977,6 @@
                 "value": 6.769,
                 "method": "CASPT3",
                 "basis": "aug-cc-pVTZ",
-                "printed_value": "6.769",
                 "settings_ref": "settings23",
                 "sources": [{"position": 13, "source": "source396", "multireference_source": "source397"}]
               },
@@ -2678,7 +1985,6 @@
                 "method": "RO-CC3",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "6.971",
                 "sources": [{"position": 14, "source": "source398"}]
               },
               {
@@ -2686,7 +1992,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "6.967",
                 "sources": [{"position": 15, "source": "source399"}]
               },
               {
@@ -2694,7 +1999,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.959",
                 "sources": [{"position": 16, "source": "source400"}, {"position": 48, "source": "source432"}]
               },
               {
@@ -2702,7 +2006,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "6.974",
                 "sources": [{"position": 17, "source": "source401"}]
               },
               {
@@ -2710,7 +2013,6 @@
                 "method": "RO-CCSDT",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "6.851",
                 "sources": [{"position": 18, "source": "source402"}]
               },
               {
@@ -2718,7 +2020,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "6.854",
                 "sources": [{"position": 19, "source": "source403"}]
               },
               {
@@ -2726,7 +2027,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.857",
                 "sources": [{"position": 20, "source": "source404"}]
               },
               {
@@ -2734,7 +2034,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVQZ",
                 "component": "1",
-                "printed_value": "6.879",
                 "sources": [{"position": 21, "source": "source405"}]
               },
               {
@@ -2742,7 +2041,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "6.804",
                 "sources": [{"position": 22, "source": "source406"}]
               },
               {
@@ -2750,7 +2048,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "6.801",
                 "sources": [{"position": 23, "source": "source407"}]
               },
               {
@@ -2758,7 +2055,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.788",
                 "sources": [{"position": 24, "source": "source408"}]
               },
               {
@@ -2766,7 +2062,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "6-31+G*",
                 "component": "1",
-                "printed_value": "6.802",
                 "sources": [{"position": 25, "source": "source409"}]
               },
               {
@@ -2774,7 +2069,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
-                "printed_value": "6.798",
                 "sources": [{"position": 26, "source": "source410"}]
               },
               {
@@ -2783,7 +2077,6 @@
                 "basis": "6-31+G*",
                 "component": "1",
                 "uncertainty": 0.002,
-                "printed_value": "6.802",
                 "sources": [{"position": 27, "source": "source411"}]
               },
               {
@@ -2792,7 +2085,6 @@
                 "basis": "aug-cc-pVDZ",
                 "component": "1",
                 "uncertainty": 0.004,
-                "printed_value": "6.799",
                 "sources": [{"position": 28, "source": "source412"}]
               },
               {
@@ -2801,7 +2093,6 @@
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
                 "uncertainty": 0.0,
-                "printed_value": "6.780",
                 "sources": [{"position": 29, "source": "source413"}]
               },
               {
@@ -2809,7 +2100,6 @@
                 "method": "RO-CC3",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "7.031",
                 "sources": [{"position": 30, "source": "source414"}]
               },
               {
@@ -2817,7 +2107,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.031",
                 "sources": [{"position": 31, "source": "source415"}, {"position": 62, "source": "source446"}]
               },
               {
@@ -2825,7 +2114,6 @@
                 "method": "RO-CC3",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "7.047",
                 "sources": [{"position": 32, "source": "source416"}]
               },
               {
@@ -2833,7 +2121,6 @@
                 "method": "RO-CCSDT",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "6.883",
                 "sources": [{"position": 33, "source": "source417"}]
               },
               {
@@ -2841,7 +2128,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "6.889",
                 "sources": [{"position": 34, "source": "source418"}]
               },
               {
@@ -2849,7 +2135,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "6.896",
                 "sources": [{"position": 35, "source": "source419"}]
               },
               {
@@ -2857,7 +2142,6 @@
                 "method": "RO-CCSDT",
                 "basis": "aug-cc-pVQZ",
                 "component": "2",
-                "printed_value": "6.921",
                 "sources": [{"position": 36, "source": "source420"}]
               },
               {
@@ -2865,7 +2149,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "6.809",
                 "sources": [{"position": 37, "source": "source421"}]
               },
               {
@@ -2873,7 +2156,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "6.806",
                 "sources": [{"position": 38, "source": "source422"}]
               },
               {
@@ -2881,7 +2163,6 @@
                 "method": "RO-CCSDTQ",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "6.793",
                 "sources": [{"position": 39, "source": "source423"}]
               },
               {
@@ -2889,7 +2170,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "6-31+G*",
                 "component": "2",
-                "printed_value": "6.802",
                 "sources": [{"position": 40, "source": "source424"}]
               },
               {
@@ -2897,7 +2177,6 @@
                 "method": "RO-CCSDTQP",
                 "basis": "aug-cc-pVDZ",
                 "component": "2",
-                "printed_value": "6.799",
                 "sources": [{"position": 41, "source": "source425"}]
               },
               {
@@ -2905,7 +2184,6 @@
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.355",
                 "sources": [{"position": 42, "source": "source426"}]
               },
               {
@@ -2913,7 +2191,6 @@
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.487",
                 "sources": [{"position": 43, "source": "source427"}]
               },
               {
@@ -2921,7 +2198,6 @@
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "7.572",
                 "sources": [{"position": 44, "source": "source428"}]
               },
               {
@@ -2929,7 +2205,6 @@
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.957",
                 "sources": [{"position": 45, "source": "source429"}]
               },
               {
@@ -2937,7 +2212,6 @@
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.950",
                 "sources": [{"position": 46, "source": "source430"}]
               },
               {
@@ -2945,7 +2219,6 @@
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.961",
                 "sources": [{"position": 47, "source": "source431"}]
               },
               {
@@ -2953,7 +2226,6 @@
                 "method": "CASSCF",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.802",
                 "sources": [{"position": 49, "source": "source433"}]
               },
               {
@@ -2961,7 +2233,6 @@
                 "method": "CASPT2 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.667",
                 "sources": [{"position": 50, "source": "source434"}]
               },
               {
@@ -2969,7 +2240,6 @@
                 "method": "CASPT2 (IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.773",
                 "sources": [{"position": 51, "source": "source435"}]
               },
               {
@@ -2977,7 +2247,6 @@
                 "method": "SC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.813",
                 "sources": [{"position": 52, "source": "source436"}]
               },
               {
@@ -2985,7 +2254,6 @@
                 "method": "PC-NEVPT2",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.812",
                 "sources": [{"position": 53, "source": "source437"}]
               },
               {
@@ -2993,7 +2261,6 @@
                 "method": "CASPT3 (No IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.745",
                 "sources": [{"position": 54, "source": "source438"}]
               },
               {
@@ -3001,7 +2268,6 @@
                 "method": "CASPT3 (IPEA)",
                 "basis": "aug-cc-pVTZ",
                 "component": "1",
-                "printed_value": "6.769",
                 "sources": [{"position": 55, "source": "source439"}]
               },
               {
@@ -3009,7 +2275,6 @@
                 "method": "U-ADC(2)",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.743",
                 "sources": [{"position": 56, "source": "source440"}]
               },
               {
@@ -3017,7 +2282,6 @@
                 "method": "U-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.932",
                 "sources": [{"position": 57, "source": "source441"}]
               },
               {
@@ -3025,7 +2289,6 @@
                 "method": "RO-CC2",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.905",
                 "sources": [{"position": 58, "source": "source442"}]
               },
               {
@@ -3033,7 +2296,6 @@
                 "method": "U-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.309",
                 "sources": [{"position": 59, "source": "source443"}]
               },
               {
@@ -3041,7 +2303,6 @@
                 "method": "RO-CCSD",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.285",
                 "sources": [{"position": 60, "source": "source444"}]
               },
               {
@@ -3049,7 +2310,6 @@
                 "method": "U-CC3",
                 "basis": "aug-cc-pVTZ",
                 "component": "2",
-                "printed_value": "7.036",
                 "sources": [{"position": 61, "source": "source445"}]
               }
             ]

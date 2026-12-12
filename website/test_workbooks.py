@@ -138,7 +138,7 @@ class WorkbookAssignmentTests(unittest.TestCase):
         levels = {c: (sheet.cell(3, c).value, "aug-cc-pVTZ", False) for c in [3, 4, 5]}
         row = dict(source=dict(row=4, sheet="Example"), component=None)
         item = row_measurements(sheet, row, levels, 4, 5, "source.xlsx")[-1]
-        self.assertEqual(item["printed_value"], "5.000")
+        self.assertNotIn("printed_value", item)
         self.assertEqual(item["source"]["original"], 4.999499999999999)
         self.assertEqual(basis_name("ADZ"), "aug-cc-pVDZ")
 

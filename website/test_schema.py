@@ -20,7 +20,7 @@ def molecule():
                 transitions=[dict(id='transition', initial_state_id='gs', final_state_id='excited',
                     geometry_id='CO+', process='vertical_excitation',
                     orbital_character=transition_character(None), references=[], properties=[],
-                    results=[dict(observable='energy', value=7.123, printed_value='7.123', unit='eV',
+                    results=[dict(observable='energy', value=7.123, unit='eV',
                                   method='CC3', basis='aug-cc-pVTZ', source=dict(path='example.xlsx', cell='D4'))])])
 
 
@@ -90,7 +90,7 @@ class MolecularValidationTests(unittest.TestCase):
         self.assertEqual(format_energy(7.5, ENERGY_DECIMALS["RAD"]), "7.500")
         data = molecule()
         data["transitions"][0]["results"][0]["printed_value"] = "7.12"
-        with self.assertRaisesRegex(ValueError, "3 decimals"):
+        with self.assertRaises(ValidationError):
             validate_molecule(data)
 
     def test_missing_basis_needs_explicit_review_status(self):

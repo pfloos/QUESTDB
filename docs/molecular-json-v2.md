@@ -106,7 +106,7 @@ and canonical `geometry_id`. The published dataset is available under `data/v2/`
 using the same filename. Values derived from supplemental tables are included
 in that published dataset.
 
-`printed_value` and the website display neutral excitations and valence
+The website displays neutral excitations and valence
 ionizations to three decimal places in eV, and core ionizations to two.
 DIPs are displayed to three decimal places. Presentation uses decimal
 half-up rounding. ADC(2.5) values are the arithmetic mean of the corresponding

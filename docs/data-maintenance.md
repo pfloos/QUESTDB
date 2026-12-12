@@ -39,8 +39,9 @@ Use the source-backed examples in [docs/examples](examples/) as templates:
 For each measurement, identify method, basis, observable, unit and provenance.
 Include settings, uncertainties, gauge, software and frozen-core/orbital-response
 choices when reported. Leave unreported fields unknown. Preserve the source
-precision: neutral and valence energies are *displayed* to three decimals, core
-energies to two. Do not round away the numeric value.
+precision: use the numerical `value` alone. Neutral and valence energies are
+*displayed* to three decimals, core energies to two. Do not round away the
+numeric value or add a second display string to a measurement.
 
 A primary benchmark energy and a more precise or settings-dependent source
 variant are not interchangeable. Linked multireference variants use

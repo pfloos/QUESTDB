@@ -34,13 +34,15 @@ Unassigned quantum numbers and source review notes remain explicit.
 
 The `energies` object contains `unit`, `references` and `calculations`.
 Method results and theoretical best estimates retain separate arrays.
-A numerical row records the method, basis, value, uncertainty, printed
-precision and other measurement metadata as applicable.
+A numerical row records the method, basis, value, uncertainty and other measurement metadata as applicable. Since schema
+revision 1, the redundant `printed_value` field is absent; display precision is
+computed from `value`. Source-reported text and precision stay in original
+source archives or provenance where applicable.
 
 Rows with identical scientific payloads within the same state or transition
 and measurement group are coalesced. Every original occurrence is preserved
 in the `sources` array. Distinct settings, values, components, diagnostics,
-uncertainties and printed source precision yield distinct rows. Unknown
+uncertainties and other scientific metadata yield distinct rows. Unknown
 settings remain unknown. The conversion does not infer gauge, software,
 or calculation equivalence from numeric agreement alone.
 

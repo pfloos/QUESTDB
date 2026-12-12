@@ -229,7 +229,7 @@ def integrate_copper(root, records):
                     item["multireference_source"] = locator
             else:
                 item = {"observable": "energy", "value": value["value"], "unit": "eV", "method": method,
-                        "basis": basis, "source": locator, "printed_value": value["printed_value"]}
+                        "basis": basis, "source": locator}
                 results.append(item)
             item["settings"] = settings
 

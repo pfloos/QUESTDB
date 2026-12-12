@@ -65,6 +65,7 @@
   "$defs": {
     "measurement": {
       "type": "object",
+      "not": {"required": ["printed_value"]},
       "required": [
         "observable",
         "value",
@@ -83,9 +84,6 @@
             "string",
             "null"
           ]
-        },
-        "printed_value": {
-          "type": "string"
         },
         "method": {
           "type": [

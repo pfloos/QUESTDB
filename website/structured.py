@@ -6,7 +6,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from validation import validate_molecule
-from molecular_data import ENERGY_DECIMALS, curated, format_energy, state_transitions, workbook_measurement
+from molecular_data import curated, state_transitions, workbook_measurement
 from notation import state_notation
 from property_publication import consolidate_property_sources
 
@@ -53,7 +53,6 @@ def measurement(kind, value, unit, source, method=None, basis=None, **extra):
     if kind == "energy" and isinstance(value, (int, float)):
         if method and "ADC(2.5)" in method:
             value = float(Decimal(str(value)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP))
-        extra["printed_value"] = format_energy(value)
     return dict(observable=kind, value=value, unit=unit, method=method, basis=basis, source=source, **extra)
 
 
@@ -104,9 +103,6 @@ def write_structured(assets, records, revision, retired_sources, detailed=None, 
                             state["properties"].append(item)
                 state["properties"] = consolidate_property_sources(state["properties"])
                 transition["properties"] = consolidate_property_sources(transition["properties"])
-                for item in transition["references"] + transition["results"]:
-                    if item["observable"] == "energy" and item["value"] is not None:
-                        item["printed_value"] = format_energy(item["value"], ENERGY_DECIMALS[collection])
                 items = state["properties"] + transition["properties"]
                 if items:
                     for item in items:

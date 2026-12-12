@@ -297,7 +297,7 @@ def integrate_reviewed(root, records):
                                 "rounded_historical_value" if any(equivalent(item["value"],source["value"]) for item in primary)
                                 else "source_alternative" if primary else "additional_source_calculation")
                 item = dict(observable="energy",unit="eV",method=method,basis=table["basis"],value=source["value"],
-                            printed_value=source["printed_value"],source=loc,settings=settings,
+                            source=loc,settings=settings,
                             multireference_variant=True,source_relationship=relationship)
                 existing.append(item)
                 known[location(loc)] = item

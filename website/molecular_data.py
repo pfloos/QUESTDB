@@ -24,11 +24,27 @@ def read_json(path):
     return json.loads(Path(path).read_text(encoding="utf-8"), parse_constant=lambda _: None)
 
 
+def remove_legacy_energy_display(record):
+    """Discard only deterministically generated energy presentation strings."""
+    digits = ENERGY_DECIMALS[record["collection"]]
+    for transition in record["transitions"]:
+        for item in transition["references"] + transition["results"]:
+            if "printed_value" not in item:
+                continue
+            if item["observable"] != "energy" or item["value"] is None or item["printed_value"] != format_energy(item["value"], digits):
+                raise ValueError(f"Non-redundant printed energy at {transition['id']}; review source before migrating")
+            del item["printed_value"]
+    return record
+
+
 def normalized_molecule(value):
     """Expand a state-centric molecular record for the established table/validation code."""
     if isinstance(value, dict) and value.get("schema_version") == 3 and "source_schema" in value:
         from molecular_v3 import to_v2
-        return to_v2(value)
+        record = to_v2(value)
+        if value.get("schema_revision") == 0:
+            remove_legacy_energy_display(record)
+        return record
     return value
 
 

@@ -22,7 +22,7 @@
       "const": 3
     },
     "schema_revision": {
-      "const": 0
+      "const": 1
     },
     "collection": {
       "type": "string",
@@ -175,6 +175,7 @@
     },
     "measurement": {
       "type": "object",
+      "not": {"required": ["printed_value"]},
       "required": [
         "method",
         "basis",
@@ -206,9 +207,6 @@
             "string",
             "null"
           ]
-        },
-        "printed_value": {
-          "type": "string"
         },
         "settings_ref": {
           "type": "string",

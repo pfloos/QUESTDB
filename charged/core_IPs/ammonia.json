@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "schema_revision": 0,
+  "schema_revision": 1,
   "collection": "core_IPs",
   "molecule_id": "ammonia",
   "reference_charge": 0,
@@ -59,7 +59,6 @@
                 "basis": "aug-cc-pCVDZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "407.27",
                 "sources": [{"position": 0, "source": "source1"}]
               },
               {
@@ -68,7 +67,6 @@
                 "basis": "aug-cc-pCVTZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "405.63",
                 "sources": [{"position": 1, "source": "source1"}]
               },
               {
@@ -77,80 +75,24 @@
                 "basis": "aug-cc-pCVQZ",
                 "uncertainty": 0,
                 "approximation": "CVS",
-                "printed_value": "405.49",
                 "sources": [{"position": 2, "source": "source1"}]
               }
             ],
             "calculations": [
-              {
-                "value": 405.4,
-                "method": "Delta ROHF",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.40",
-                "sources": [{"position": 0, "source": "source1"}]
-              },
-              {
-                "value": 405.12,
-                "method": "Delta UHF",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.12",
-                "sources": [{"position": 1, "source": "source1"}]
-              },
-              {
-                "value": 405.78,
-                "method": "Delta UMP2",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.78",
-                "sources": [{"position": 2, "source": "source1"}]
-              },
-              {
-                "value": 405.1,
-                "method": "CC2",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.10",
-                "sources": [{"position": 3, "source": "source1"}]
-              },
-              {
-                "value": 407.04,
-                "method": "CCSD",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "407.04",
-                "sources": [{"position": 4, "source": "source1"}]
-              },
-              {
-                "value": 405.17,
-                "method": "CC3",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.17",
-                "sources": [{"position": 5, "source": "source1"}]
-              },
-              {
-                "value": 405.47,
-                "method": "CCSDT",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.47",
-                "sources": [{"position": 6, "source": "source1"}]
-              },
-              {
-                "value": 405.63,
-                "method": "CC4",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.63",
-                "sources": [{"position": 7, "source": "source1"}]
-              },
-              {
-                "value": 405.64,
-                "method": "CCSDTQ",
-                "basis": "aug-cc-pCVTZ",
-                "printed_value": "405.64",
-                "sources": [{"position": 8, "source": "source1"}]
-              },
+              {"value": 405.4, "method": "Delta ROHF", "basis": "aug-cc-pCVTZ", "sources": [{"position": 0, "source": "source1"}]},
+              {"value": 405.12, "method": "Delta UHF", "basis": "aug-cc-pCVTZ", "sources": [{"position": 1, "source": "source1"}]},
+              {"value": 405.78, "method": "Delta UMP2", "basis": "aug-cc-pCVTZ", "sources": [{"position": 2, "source": "source1"}]},
+              {"value": 405.1, "method": "CC2", "basis": "aug-cc-pCVTZ", "sources": [{"position": 3, "source": "source1"}]},
+              {"value": 407.04, "method": "CCSD", "basis": "aug-cc-pCVTZ", "sources": [{"position": 4, "source": "source1"}]},
+              {"value": 405.17, "method": "CC3", "basis": "aug-cc-pCVTZ", "sources": [{"position": 5, "source": "source1"}]},
+              {"value": 405.47, "method": "CCSDT", "basis": "aug-cc-pCVTZ", "sources": [{"position": 6, "source": "source1"}]},
+              {"value": 405.63, "method": "CC4", "basis": "aug-cc-pCVTZ", "sources": [{"position": 7, "source": "source1"}]},
+              {"value": 405.64, "method": "CCSDTQ", "basis": "aug-cc-pCVTZ", "sources": [{"position": 8, "source": "source1"}]},
               {
                 "value": 405.3,
                 "method": "G0W0@PBEh",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.66,
-                "printed_value": "405.30",
                 "settings_ref": "settings1",
                 "sources": [{"position": 9, "source": "source1"}]
               },
@@ -159,7 +101,6 @@
                 "method": "G0W0@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.872796,
-                "printed_value": "411.84",
                 "sources": [{"position": 10, "source": "source1"}]
               },
               {
@@ -167,7 +108,6 @@
                 "method": "evGW@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.808599,
-                "printed_value": "409.57",
                 "settings_ref": "settings2",
                 "sources": [{"position": 11, "source": "source1"}]
               },
@@ -175,7 +115,6 @@
                 "value": 408.66,
                 "method": "qsGW",
                 "basis": "aug-cc-pCVTZ",
-                "printed_value": "408.66",
                 "settings_ref": "settings2",
                 "sources": [{"position": 12, "source": "source1"}]
               },
@@ -184,7 +123,6 @@
                 "method": "GF2@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.771739,
-                "printed_value": "405.56",
                 "sources": [{"position": 13, "source": "source1"}]
               },
               {
@@ -192,7 +130,6 @@
                 "method": "evGF2@HF",
                 "basis": "aug-cc-pCVTZ",
                 "quasiparticle_weight": 0.773816,
-                "printed_value": "399.35",
                 "settings_ref": "settings3",
                 "sources": [{"position": 14, "source": "source1"}]
               },
@@ -200,7 +137,6 @@
                 "value": 397.458097,
                 "method": "qsGF2",
                 "basis": "aug-cc-pCVTZ",
-                "printed_value": "397.46",
                 "settings_ref": "settings3",
                 "sources": [{"position": 15, "source": "source1"}]
               }

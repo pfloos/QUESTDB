@@ -11,6 +11,10 @@ states, transitions, measurements, charge, geometry and provenance. The
 [working checklist](../../docs/data-migration-plan.md) records completed migration tasks and the unresolved scientific assignments
 kept explicitly separate. See the [v1.4.0 release notes](../../docs/releases/v1.4.0.md).
 
+The current schema revision (3.1) stores only the numerical `value` in each
+measurement, with formatting applied at display time. Historical v3.0 archives
+remain readable.
+
 ## Layout
 
 - `MAIN/`, `RAD/`, `CHROM/`, `BIO/`, `TM/`: charge-conserving excitations.
