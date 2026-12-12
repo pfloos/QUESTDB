@@ -1,6 +1,6 @@
 ## ✨ Active Space Information
 
-This directory provides detailed information on the **active spaces** used in each CASSCF calculation. For every molecular system and transition, it includes a description of the active space configuration across symmetry representations.
+This directory provides detailed information on the **active spaces** reported in the archived CASSCF source tables. For documented molecular systems and transitions, it includes a description of the active space configuration across symmetry representations.
 
 ---
 
@@ -15,7 +15,7 @@ In CASSCF-based methods, selecting an appropriate active space is **crucial**. I
 
 ### 🧩 What's Included
 
-For each system and transition, the following information is provided:
+Where reported, the following information is provided:
 
 - The **number of active orbitals** used per **irreducible representation**
 - Details on the **state-averaging procedure**, specifying the number of averaged states per irreducible representation
@@ -32,7 +32,7 @@ cas/
 ├── docx/       # Human-readable active space info (.docx format)
 ├── json/       # JSON-formatted versions of the DOCX files
 │   └── docx2json.py  # Script to convert DOCX files into JSON
-├── out/        # Compressed CASSCF/MRPT output files (.tar.gz)
+├── CuCl-CuH-spreadsheet-crosscheck.json  # Verified CuCl/CuH source assignments
 └── README.md   # This file
 ```
 
@@ -40,11 +40,10 @@ cas/
 
 ### 📄 File Naming Convention
 
-All files follow a \`{molecule}_mrpt\` prefix convention to ensure consistency across \`.docx\`, \`.json\`, and \`.tar.gz\` outputs. For example:
+Source tables generally use the `{molecule}_mrpt` naming convention. For example:
 
 - \`ch2o+_mrpt.docx\` → Active space description
 - \`ch2o+_mrpt.json\` → Parsed JSON version of the above
-- \`ch2o+_mrpt_output.tar.gz\` → Raw calculation outputs
 
 ---
 
@@ -52,7 +51,7 @@ All files follow a \`{molecule}_mrpt\` prefix convention to ensure consistency a
 
 - All \`.docx\` files are manually curated and serve as the primary source of information.
 - The \`.json\` files are intended for programmatic use (e.g., in workflows or pipelines).
-- The \`.tar.gz\` files contain raw MRPT outputs, suitable for reference or re-analysis.
+- Raw calculation output archives are not included in this directory.
 
 
 ### QUESTDB website export

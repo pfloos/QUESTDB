@@ -2,14 +2,16 @@
 
 Welcome to the **TeX Molecular Structures** directory of the QUEST database!
 
-This folder provides the **Cartesian coordinates** of all molecules, compiled in a format suitable for documentation, sharing, and citation.
+This folder provides the **Cartesian coordinates** of the documented neutral-collection structures, compiled in a format suitable for documentation, sharing, and citation.
 
 ## 📂 Contents
 
-- `QUEST-geometries.tex` — LaTeX source file containing the full list of molecular geometries.
+- `QUEST-geometries.tex` — LaTeX source file containing the documented neutral-collection geometries.
 - `QUEST-geometries.pdf` — Human-readable PDF generated from the LaTeX source for easy viewing.
 
 All five December 2026 CHROM additions are included in the TeX source and appended to the PDF as pages S74–S78. The corrected Selenoindigo structure is on page S78.
+
+For charged-only and property-source structures, consult the [canonical geometry registry](../README.md) and its source links.
 
 ## ⚡ Important Information
 

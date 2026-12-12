@@ -43,7 +43,7 @@ This script implements a feedforward neural network using PyTorch to predict **T
 ## ⚙️  Workflow
 
 1. **Data Handling**
-   - Load `.json` files containing molecular excitations
+   - Load molecular JSON v3 files or legacy neutral excitation tables through the common QUESTDB reader
    - Clean and standardize numerical data
    - One-hot encode categorical features
 
@@ -71,16 +71,18 @@ This script implements a feedforward neural network using PyTorch to predict **T
   
 ## 🚀 Quick Start: Basic Usage
 
+Run the following commands from the repository root. Use distinct training and evaluation states for independent model assessment.
+
 ### 🔧 Training:
 
 ```bash
-python quest_nn.py --train --data-dir data/training/ --model model.pt
+python scripts/nn/quest_nn.py --train --data-dir data/json/MAIN --model model.pt
 ```
 
 ### 🔍 Prediction:
 
 ```bash
-python quest_nn.py --predict data/samples/ --model model.pt
+python scripts/nn/quest_nn.py --predict data/json/CHROM/heptazine.json --model model.pt
 ```
 
 ---

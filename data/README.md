@@ -29,11 +29,11 @@ GD, PD, CT, and FL denote genuine double, partial double, charge transfer, and f
 
 ---
 
-The [structured-data migration status](audits/migration-status-2026-12-09.md) records completed imports, validation, and remaining source interpretations.
+The [coverage inventory](audits/coverage-inventory.md) and [v1.4.0 release notes](../docs/releases/v1.4.0.md) document the current imports, validation and outstanding scientific interpretations. The table counts compound/geometry entries as in the source overview; CHROM's 23 entries are grouped into 22 molecular JSON files. Across the five charge-conserving collections there are 188 molecular files.
 
 ## 📋 Available Information
 
-To assist users in identifying excited states using their preferred methodology, the QUEST database provides the percentage of single excitation involved in the transition (%T₁), oscillator strength $f$, the extent of the electron cloud $\langle r^2 \rangle$, and dominant orbital contributions for all excited states, computed with reasonably high levels of theory. Additionally, $\langle S^2 \rangle$ values are provided for doublet and quartet states, along with the dominant orbital combinations.
+To assist users in identifying excited states using their preferred methodology, the QUEST database provides the percentage of single excitation involved in the transition (%T₁), oscillator strength $f$, the extent of the electron cloud $\langle r^2 \rangle$, and dominant orbital contributions where available, computed with reasonably high levels of theory. Additionally, $\langle S^2 \rangle$ values are provided for doublet and quartet states, along with the dominant orbital combinations.
 
 | **Field**                       | **Description**                                                                                                                                     | **Values / Notes**                                                                                                  |
 |--------------------------------|-------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
@@ -44,13 +44,13 @@ To assist users in identifying excited states using their preferred methodology,
 | **Nature of Excited State**    | Nature of the electronic excitation                               | `V` = Valence, `R` = Rydberg, `M` = Mixed                                                                           |
 | **Type of Transition**         | Orbital character of the transition                               | `ppi`, `npi`, `n3s`, `p3s`, `n3p`, `p3p`, `n4s`, `n4p`, `dou`, `n.d.`                                               |
 | **Special Features**           | Flags for particular physical characteristics                     | `FL`, `PD`, `GD`, `wCT`, `sCT`                                                                                      |
-| **%T₁**                        | Percentage of single excitation character                         | Computed at CC3/aug-cc-pVTZ                                                                                         |
-| **Oscillator Strength (_f_)**  | Transition intensity                                              | Computed at LR-CC3/aug-cc-pVTZ                                                                                      |
+| **%T₁**                        | Percentage of single excitation character                         | Typically CC3/aug-cc-pVTZ; explicit source basis takes precedence                                                                                         |
+| **Oscillator Strength (_f_)**  | Transition intensity                                              | Typically LR-CC3/aug-cc-pVTZ; other methods, bases and gauges are available                                                                                      |
 | **TBE (aug-cc-pVTZ)**          | Theoretical best estimate excitation energy                       | Computed using composite methods                                                                                    |
 | **Method**                     | Composite method used to obtain the TBE/AVTZ value                | Composite scheme                                                                                                    |
 | **TBE (aug-cc-pVQZ)**          | TBE with larger basis set                                         | Includes extrapolation corrections                                                                                  |
 | **Corr. Method**                       | Correction applied to TBE/AVTZ value to get TBE/AVQZ value        | Obtained at least at the CC3 level                                                                                  |
-| **Chemical Accuracy**       | Indicates whether the excitation is chemically accurate              | `safe` or `unsafe`                                                                                                  |
+| **Chemical Accuracy**       | Indicates whether the excitation is chemically accurate              | `safe`, `unsafe`, or not yet assigned                                                                                                  |
 | **Vertical Excitation Energies**| Energies from various methods                                    | `CIS(D)`, `CC2`, `ADC(2)`, `ADC(3)`, `CC3`, `CCSDT`, `TDDFT-*`, `CASPT2`, `NEVPT2`, etc. (see list below)           |
 
 Dedicated files for subsets (see below) also include:
@@ -106,7 +106,7 @@ The spreadsheets are in [`data/xlsx/`](xlsx). Molecular JSON combines their link
 
 ### 🧮 Active Spaces
 
-The folder `cas` contains detailed information on the **active spaces** used in all CASSCF-based calculations. Each entry specifies:
+The [CAS archive](cas/README.md) contains reported active spaces and state-averaging settings. Of 586 source rows, 574 are linked to canonical transitions (4,111 of 4,206 numerical variants); the remaining 12 rows stay archived without inferred assignments. Each entry specifies:
 
 - The number of **active orbitals** per irreducible representation
 - The **state-averaging scheme**, including the number of states per symmetry
@@ -124,11 +124,9 @@ The following subset is available:
 
 - **50 excitations** across **20 molecules**: `diet_subset_50.json`  
 
-This set is derived from the QUEST *Main* dataset, excluding unsafe and genuine double excitations (resulting in 824 transitions across 119 molecules). This filtered set of excitations can be found in `filtered_main_set.json`. The corresponding output file (`diet_subset_50.out`) generated using the `quest-diet.py` script is also provided, as well as the analysis of the excitations included in this diet subset (`excitations_diet_subset_50.out ` and `analysis_diet_subset_50.out`).
+The historical MAIN candidate pool contains 824 safe transitions across 116 canonical molecules (119 distinct historical source labels), excluding genuine double excitations. The 50-state subset retains its original membership. Both JSON files have been refreshed by stable state IDs, with current errors and method counts in [current-statistics.json](diet/current-statistics.json). The original `.out` files are historical optimization logs, not updated statistics. See the [diet documentation](diet/README.md).
 
-> **Note 1:** This *diet* subset is **not unique**. It is generated using a genetic algorithm, which is inherently stochastic — meaning that operations like selection, crossover, and mutation involve random choices. As a result, running the `quest-diet.py` script multiple times (even with the same parameters) can produce different subsets of excitations. This variability allows for exploration of multiple near-optimal solutions, but it also means that results are not guaranteed to be reproducible unless a fixed random seed is explicitly set in the script or passed as a parameter.
-
-> **Note 2:** This set was obtained using a genetic algorithm that minimizes a scoring function incorporating the MAE, MSE, and RMSE of single-reference wave function methods. Multireference methods (e.g., CASSCF, CASPT2, and NEVPT2) are excluded. The script can be easily modified to target a different set of methods.
+New subsets can be generated separately with `scripts/quest_diet.py`, whose stochastic genetic algorithm optimizes single-reference method error statistics; the historical membership is not reoptimized.
 
 ## 🧠 Notes
 

@@ -2,7 +2,7 @@
 
 ## Canonical geometry registry
 
-Use [`registry.json`](registry.json) to find the canonical XYZ and the original geometry used by each charged benchmark. XYZ coordinates are in ångströms.
+The v1.4.0 registry contains 233 canonical geometries. Use [`registry.json`](registry.json) to find the canonical XYZ and the original geometry used by each charged benchmark. XYZ coordinates are in ångströms.
 
 - `geometries` is keyed by stable geometry ID. Each entry identifies a `species` and its canonical `xyz` path. A species with one geometry uses that entry as its default. Species with multiple geometries have named `variant` entries and one entry marked `default`. The default for an explicitly identified ground/excited pair is the ground-state geometry.
 - `charge`, where provided, records the formal system charge and `charge_source` identifies its TeX source line. Unmarked entries use zero. CO+, CH2O+, N2+ and all three streptocyanines have explicit charge +1. Neutral excitation conserves this charge.
@@ -24,12 +24,12 @@ This directory provides the **molecular structures** used in QUESTDB in two conv
 ## 📄 Contents
 
 - 📚 **TeX Format** (`TeX/`)  
-  Contains a `.tex` source file along with its compiled `.pdf`, presenting the **Cartesian coordinates** of all molecules in a **clean, citable format**.  
+  Contains a `.tex` source file along with its compiled `.pdf`, presenting the **Cartesian coordinates** of the documented neutral-collection structures in a **clean, citable format**.  
   Ideal for inclusion in scientific articles and reports.  
   All Cartesian coordinates are expressed in **atomic units (bohr)**.
 
 - 🧪 **XYZ Format** (`xyz/`)  
-  Includes individual `.xyz` files for **each molecule**, ready for **direct input** into computational chemistry software (e.g., Gaussian, ORCA, Q-Chem).  
+  Includes individual `.xyz` files for **documented structures**, ready for **direct input** into computational chemistry software (e.g., Gaussian, ORCA, Q-Chem).  
 All Cartesian coordinates are expressed in **Angstrom**.
 
 ---

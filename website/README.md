@@ -5,7 +5,7 @@ requires Python 3.12 and Git. The published output contains only static files.
 
 ```bash
 python3 -m pip install -r website/requirements.txt
-python3 website/build.py
+python3 website/build.py --with-workbooks
 python3 -m http.server 8000 --directory site
 ```
 
@@ -15,7 +15,7 @@ packs use indexes generated from the versioned molecular JSON and the geometry
 registry. Explore displays 40 records per page and exports the full filtered
 result as CSV with state IDs, source URLs and the commit.
 
-The homepage counts neutral and charged states separately. Charged counts use
+The v1.4.0 release covers 1,534 charge-conserving transitions and 230 charged transitions. The homepage counts neutral and charged states separately. Charged counts use
 distinct state IDs, so additional methods and basis sets do not inflate the total.
 
 ## Explore
@@ -101,6 +101,8 @@ first deployment if the initial push happened before Pages was enabled.
 Check the published explorer at https://pfloos.github.io/QUESTDB/. The
 snapshot shown on the page should match the intended source commit.
 
+See the [release notes](../docs/releases/v1.4.0.md) and [maintenance guide](../docs/data-maintenance.md) for the validated release and update workflow.
+
 The [legacy website](https://lcpq.github.io/QUESTDB_website/) displays a
 move notice. Its source and history are in
 [`LCPQ/QUESTDB_website`](https://github.com/LCPQ/QUESTDB_website).
@@ -157,7 +159,7 @@ assignment ambiguity from the core provenance CSV. Additional quantum numbers
 require a documented assignment. A molecular document's `gs` ID is local to
 that document. ESA has independent paper-local state IDs.
 
-The Properties tab includes ground-state and excited-state absorption at both
+The Properties tab includes 14 selectable datasets, including ground-state and excited-state absorption at both
 S0 and optimized S1/S2 geometries, transition dipoles, and the 2023 FCI benchmark
 of permanent dipole magnitudes. Filters select dataset, observable, molecule,
 method/basis, and available gauge. Paired MSE, MAE, and RMSE match state, geometry,
@@ -194,8 +196,7 @@ orders and prime notation. TM uses CC3/AVTZ as its
 anchor. A unique match is required in both directions. Every linked measurement
 retains its sheet, row, cell, and original value. Later method-benchmark blocks
 are available in the complete cell archive. `data/workbook-reconciliation.json`
-records unresolved rows and unsupported or unmatched sheets. These entries
-need scientific review before their data can be assigned to existing states.
+records unresolved rows and unsupported or unmatched sheets. At v1.4.0 no unresolved basis headers or unclassified assigned-row numeric cells remain. Explicitly excluded rows and unresolved scientific source assignments remain separately documented.
 
 The molecular archive includes workbook measurements. Benchmark and state
 details use `data/v2/<collection>-calculations.json` for the additional reviewed

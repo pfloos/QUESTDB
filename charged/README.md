@@ -1,6 +1,6 @@
 # ⚡ Charged Excitations of the QUEST Database
 
-The molecular JSON collections contain the charged excitation energies. This directory contains their provenance, benchmark geometries and documentation.
+This directory contains the maintained [state-centric molecular JSON v3 files](../docs/molecular-json-v3.md), their provenance, benchmark geometries and documentation.
 
 📌 At this stage, the dataset includes **electron-removal processes** (i.e., ionization potentials). Future updates aim to incorporate **electron-addition transitions** (e.g., electron affinities).
 
@@ -39,13 +39,13 @@ Each molecule’s `.json` file contains:
 - **TBEs** and **FCI-based uncertainties**
 - **Geometries** provided for reproducibility
 
-> 🧪 Ideal for benchmarking **inner- and outer-valence IPs** and validating many-body methods like pp-RPA, pp-BSE, GW, DIP-EOM-CCSD, etc.
+> 🧪 Ideal for benchmarking **inner- and outer-valence IPs** and validating many-body methods like GW, GF2 and IP-EOM-CC methods.
 
 ---
 
 ### [Core molecular JSON](core_IPs/)
 **Core Ionization Potentials**  
-Based on the study by [Marie, Burth and Loos (2026)](https://arxiv.org/pdf/2604.05920), this dataset provides high-quality reference data for core-level ionization potentials. This new collection is intended to support benchmarking of methods that target deep core electrons and core spectroscopies (XPS-like transitions).
+Based on the study by [Marie, Burth and Loos (2026)](https://doi.org/10.1021/acs.jctc.6c00713), this dataset provides high-quality reference data for core-level ionization potentials. This new collection is intended to support benchmarking of methods that target deep core electrons and core spectroscopies (XPS-like transitions).
 
 The core collection provides:
 - Per-molecule `.json` files containing core-ionization energies (vertical) for selected atoms/sites in each molecule
@@ -72,11 +72,11 @@ because equivalent sites could not be distinguished by their orbital populations
 
 ### [Double-ionization molecular JSON](DIPs/)
 **Valence Double Ionization Potentials (DIPs)**  
-From [Marie *et al.* (2024)](https://doi.org/10.1063/5.0250155), this set includes:
+From [Marie *et al.* (2025)](https://doi.org/10.1063/5.0250155), this set includes:
 - **Singlet and triplet DIPs** for 23 molecules
 - All computed using the **aug-cc-pVTZ** basis
 
-Each `.json` file contains excitation energies obtained with methods like **GW**, **CCSD**, or **CC4**, along with their theoretical rationale.
+Each `.json` file contains reference and calculated double-ionization energies, including the pp-BSE benchmarks; see the [DIP README](DIPs/README.md) for the published erratum.
 
 > 🧬 Complements the valence IP dataset with challenging **two-electron removal** benchmarks.
 
@@ -84,34 +84,10 @@ Each `.json` file contains excitation energies obtained with methods like **GW**
 
 ## 📈 Purpose
 
-These datasets aim to support:
-- Method development and comparison (Green’s function, EOM, CI, etc.)
-- Assessment of **electron correlation**, **satellite states**, and **multielectron processes**
-- Construction of **machine learning datasets** for charged excitations- Molecular geometries and computational details for reproducibility
+These datasets support:
 
-> 🧭 This dataset complements the valence IP and DIP collections and is particularly valuable for benchmarking core-level spectroscopies, basis-set effects, and relativistic corrections.
+- Development and benchmarking of electronic-structure methods (Green’s functions, EOM, CI, etc.).
+- Assessment of electron correlation, satellite states and multielectron processes.
+- Construction of machine-learning datasets and comparisons across valence, core and double ionization regimes.
 
----
-
-### 🔹 `DIPs/`
-**Valence Double Ionization Potentials**
-
-Based on the work of Marie *et al.* (2024), this dataset contains:
-
-- **Singlet and triplet double ionization potentials (DIPs)** for **23 molecules**
-- Reference calculations performed using the **aug-cc-pVTZ** basis set
-
-Each `.json` file includes transition energies computed with methods such as **GW**, **CCSD**, and **CC4**, together with methodological details and theoretical justification.
-
-> 🧬 This collection complements the valence IP dataset by providing challenging benchmarks for **two-electron removal processes**.
-
----
-
-## 📈 Purpose
-
-These datasets are intended to support:
-
-- Development and benchmarking of electronic structure methods (Green’s function, EOM, CI, etc.)
-- Assessment of **electron correlation effects**, **satellite structures**, and **multielectron processes**
-- Construction of **machine-learning datasets** for charged excitations
-- Systematic evaluation of accuracy across different ionization regimes (valence, core, and double ionization)
+The [valence source audit](../data/audits/valence-state-metadata-2026-12-09.md) documents the author-approved retention of repository references and the unresolved state-label flags. Two unidentified core-IP energies are [archived without inferred assignments](../data/audits/core-ip-unassigned-output.json).

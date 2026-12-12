@@ -1,7 +1,7 @@
 # 🚀 QUESTDB: A Database of Highly-Accurate Excitation Energies
 
 [![Funding](https://img.shields.io/badge/Funding-ERC%20PTEROSOR-orange)](https://lcpq.github.io/PTEROSOR/)
-[![License](https://img.shields.io/badge/License-CC%20BY%20SA%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
+[![License](https://img.shields.io/badge/License-CC%20BY%20SA%204.0-lightgrey)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Last Update](https://img.shields.io/github/last-commit/pfloos/QUESTDB?label=last%20update)](https://github.com/pfloos/QUESTDB/commits/main)
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/pfloos/QUESTDB?style=social)](https://github.com/pfloos/QUESTDB/stargazers)
@@ -12,7 +12,9 @@
 
 **[Open the QUESTDB website](https://pfloos.github.io/QUESTDB/)** to search by name or formula, inspect reference energies and molecular spectra, benchmark methods, and download geometries and ready-to-run benchmark packs. The site is rebuilt from the database after pushes to `main`.
 
-The **[Properties view](https://pfloos.github.io/QUESTDB/#properties)** includes 14 selectable spectroscopic property datasets: dipoles, oscillator strengths, corrected excited-state and two-photon absorption, basis-set series, and source-level method/code comparisons. Source-specific geometries and provenance remain explicit. State details also include linked multireference source results and active-space settings, separately from the primary benchmark matrix. The [molecular JSON files](data/json/README.md) provide the shared neutral/charged structure directly in the repository. The website also offers a [state-centric v3 archive](https://pfloos.github.io/QUESTDB/data/v3/QUESTDB-v3.zip) with [documented examples](docs/molecular-json-v3.md). The [prioritized migration checklist](docs/data-migration-plan.md) tracks the remaining work. The [P10 coverage inventory](data/audits/coverage-inventory.md) documents every committed workbook, property archive and molecular collection, including source and website review queues. See the [data maintenance guide](docs/data-maintenance.md) for adding and validating records.
+**Latest release:** [QUESTDB v1.4.0](https://github.com/pfloos/QUESTDB/releases/tag/v1.4.0) (12 December 2026): 1,534 charge-conserving and 230 charged transitions, 277 molecular JSON v3 documents, 14 property datasets and 233 canonical XYZ geometries. See the [release notes](docs/releases/v1.4.0.md) for the scientific review limitations.
+
+The **[Properties view](https://pfloos.github.io/QUESTDB/#properties)** includes 14 selectable spectroscopic property datasets: dipoles, oscillator strengths, corrected excited-state and two-photon absorption, basis-set series, and source-level method/code comparisons. Source-specific geometries and provenance remain explicit. State details also include linked multireference source results and active-space settings, separately from the primary benchmark matrix. The [molecular JSON files](data/json/README.md) provide the shared neutral/charged structure directly in the repository. The website also offers a [state-centric v3 archive](https://pfloos.github.io/QUESTDB/data/v3/QUESTDB-v3.zip) with [documented examples](docs/molecular-json-v3.md). The [prioritized migration checklist](docs/data-migration-plan.md) records completed migration work and remaining scientific review items. The [P10 coverage inventory](data/audits/coverage-inventory.md) documents every committed workbook, property archive and molecular collection, including source and website review queues. See the [data maintenance guide](docs/data-maintenance.md) for adding and validating records.
 
 For neutral excitations, theoretical best estimates (TBEs) and method energies without an explicit basis label use **aug-cc-pVTZ (AVTZ)** by default. Explicit basis labels, including `TBE/AVQZ`, take precedence. Core-IP data use aug-cc-pCVTZ. Energies are reported in eV. See the [data documentation](data/README.md) and [charged-excitation documentation](charged/README.md) for collection-specific details.
 
@@ -119,7 +121,7 @@ P.-F. Loos, M. Boggio-Pasqua, A. Blondel, F. Lipparini, and D. Jacquemin,
 ### Other contributors
 
 - [Xavier Blase](https://perso.neel.cnrs.fr/xavier.blase/) (Institut Néel, Grenoble)
-- [Aymeric Blondel](https://www.univ-nantes.fr/aymeric-blondel) ( Nantes)
+- [Aymeric Blondel](https://www.univ-nantes.fr/aymeric-blondel) (Nantes)
 - [Martial Boggio-Pasqua](https://www.lcpq.ups-tlse.fr/spip.php?rubrique313&lang=fr) (Toulouse)
 - [Loris Burth](https://github.com/lburth) (Toulouse)
 - [Yann Damour](https://ydrnan.github.io/damour) (Toulouse)
@@ -230,7 +232,7 @@ Here is the short description of the **charged** excited states included in QUES
 A. Marie and P.-F. Loos,  
 *J. Chem. Theory Comput.* **20**, 4751 (2024).
 
-- Valence Double IPs (DIPs) and Double Core Holes (DCHs):  
+- Valence Double IPs (DIPs):  
 [**Anomalous propagators and the particle-particle channel: Bethe-Salpeter equation**](https://doi.org/10.1063/5.0250155)  
 A. Marie, P. Romaniello, X. Blase, and P.-F. Loos,  
 *J. Chem. Phys.* **162**, 134105 (2025). [Published erratum; corrected dynamic pp-BSE data](https://doi.org/10.1063/5.0315355).
@@ -248,13 +250,13 @@ A. Marie, L. Burth, and P.-F. Loos,
   `.xyz` or `.TeX` formats
 
 - **Excitation Energies, Oscillator Strengths and Other Properties:**  
-  `.xls` spreadsheets and `.json` files
+  `.xlsx` source spreadsheets and state-centric `.json` files
 
 - **Scripts to Convert and Analyze Data**  
   `.py` scripts to convert data from one format to another and analyze them.
 
 - **Additional Metadata:**  
-  *(Planned for future releases)*
+  State identities, orbital character, geometry links, active spaces, calculation settings, uncertainties, and source provenance are included where reported. See the [v3 format](docs/molecular-json-v3.md) and [coverage inventory](data/audits/coverage-inventory.md).
 
 ---
 

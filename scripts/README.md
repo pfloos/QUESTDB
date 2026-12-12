@@ -211,7 +211,11 @@ options:
 
 ---
 
-## Coverage inventory (P10)
+## Maintenance and source coverage
+
+The [maintenance guide](../docs/data-maintenance.md) lists the full reproducible refresh and validation workflow. Use `python -P scripts/review_multireference.py --write` when source active-space tables or assignments change, and `python -P scripts/refresh_diet_subsets.py --write` to refresh the historical diet without reoptimizing membership. Both scripts support `--check`. Run `python -P scripts/write_schema_examples.py` after changes to example records (and verify with `--check`).
+
+### Coverage inventory (P10)
 
 Following a complete workbook build, regenerate the deterministic inventory when
 source data or website projections change:

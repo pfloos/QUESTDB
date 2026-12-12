@@ -8,8 +8,8 @@ QUESTDB maintains 277 molecular JSON files across the neutral and charged
 collections. The neutral files are in this directory, and the charged files
 are in [`charged/`](../../charged/README.md). The full [format contract](../../docs/molecular-json-v3.md) describes
 states, transitions, measurements, charge, geometry and provenance. The
-[working checklist](../../docs/data-migration-plan.md) tracks the website cutover
-and remaining integration work.
+[working checklist](../../docs/data-migration-plan.md) records completed migration tasks and the unresolved scientific assignments
+kept explicitly separate. See the [v1.4.0 release notes](../../docs/releases/v1.4.0.md).
 
 ## Layout
 
@@ -73,6 +73,10 @@ the workbook measurements and manifest. Edit the corresponding repository
 workbook for a correction to a workbook measurement. Review the resulting diff
 and commit the source and molecular changes together. The refresh validates
 every document and blocks on unmatched workbook assignments.
+
+For changes to multireference sources or the historical diet, see the
+[maintenance workflow](../../docs/data-maintenance.md) for the crosswalk, diet,
+coverage inventory and schema-example refresh steps.
 
 CI performs a full website build and then uses
 `python -P scripts/update_molecular_json.py --check --built-site site` to check

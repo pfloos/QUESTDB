@@ -35,18 +35,17 @@ Therefore, qsGW `Z` values are **not reported in the molecular JSON files**;
 the separately labeled `qsGW_Z_diagnostic` column is retained in
 `gw_z_provenance.csv` for reproducibility. The qsGW IPs are unchanged.
 The full computational settings and orbital-assignment caveats are given
-in `charged/README.md`. In particular, the published PBEh starting point
+in the [charged data guide](../README.md). In particular, the published PBEh starting point
 uses 45% exchange for second-row and 70% for third-row core IPs.
 
 The `gw_z_provenance.csv` file in this directory provides the 84 source
 records, the higher-precision calculated GW energies, site-mapping
 metadata, three GW residues, and the separate qsGW self-energy derivative
-diagnostic. The update script and its source table
-are also available in the corresponding update package.
+diagnostic. The provenance CSV provides the reported calculation and assignment metadata.
 
 ## Structured target descriptions
 
-The version-2 molecular exports group all core sites of a molecule in one
+The state-centric v3 molecular files and exports group all core sites of a molecule in one
 file, with each historical source path and stable state ID. Each target explicitly records the ionized element, atomic `1s`
 character, original site label, mapped benchmark-geometry site, HF molecular
 orbital index, and assignment-ambiguity flag. Atomic orbital character is
@@ -58,3 +57,5 @@ The published `G0W0@PBEh` settings are explicit in the structured results:
 nonlinear quasiparticle-equation solution. The separate GF2 flow parameter
 `s = 1` and GW flow parameter `s = 500` remain attached to their respective
 methods. Existing numerical data are unchanged.
+
+The collection contains 84 reference transitions across 43 molecule files. Core IPs are displayed to two decimal places in eV, without changing stored precision. The [unassigned output](../../data/audits/core-ip-unassigned-output.json) is archived separately because its molecule, site and method are not known.

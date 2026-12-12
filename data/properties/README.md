@@ -166,7 +166,7 @@ entry preserves the printed alternative and its corresponding primary value.
 precision of the cross-code ground-state (S8) and excited-state (S16) dipoles,
 including six blank Psi4 cells in S16. Each row points to the corresponding
 primary dipole record and source geometry. The two tables are available as a
-single JSON download in both 2021 dipole views. The benchmark statistics
+single JSON download in both 2021 dipole views and as the **2021 cross-code dipole comparisons** dataset. The benchmark statistics
 continue to use the primary dipole datasets.
 
 The BH Π EOM-CCSD dipole differs by 0.304 D between CFOUR and Psi4 in S16.
@@ -198,7 +198,7 @@ dataset contains the values and the original source citations.
 [`chrayteh-2021-supplement.json`](chrayteh-2021-supplement.json) transcribes
 Tables S1–S7 and all geometries in Section S4 of the
 [Chrayteh et al. supplement](https://doi.org/10.1021/acs.jctc.0c01111.s001).
-It is available as a download from the Sarkar oscillator-strength view.
+It is selectable as **Chrayteh supplementary properties** and available in the source downloads.
 
 | Scope | Populated cells |
 | --- | ---: |
@@ -249,7 +249,7 @@ assignments, and state-sum components. Divergent strengths are flagged
 explicitly. State-sum metadata lists the component rows and affected
 method columns. Table S5 labels its shared energy column CCSD.
 
-The Properties download provides the source tables. It does not feed
+The interactive **Two-photon absorption (Naim et al., corrected)** dataset and source download provide the tables. They do not feed
 these values into one-photon statistics or infer state assignments across
 methods. For example, the ethylene Rydberg row appears as 1B₁g in the
 main tables and 1B₂g in S5 and S7. Both labels remain as printed. The
@@ -288,3 +288,5 @@ construction (S1–S5, including all 38 CASPT2 values) are also interactive as
 source-level views. Software, core choices, geometry labels, active-space
 footnotes, and conflicting source rows are retained; these views do not
 assign an automatic reference or duplicate the primary benchmark statistics.
+
+The 14 selectable property datasets in v1.4.0 use the source-specific conventions above. See the [release notes](../../docs/releases/v1.4.0.md) for unresolved assignments retained without inferred matches.

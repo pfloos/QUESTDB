@@ -6,7 +6,7 @@ This folder provides the **Cartesian coordinates** for each molecule in the **st
 
 ## 📂 Organization
 
-- Each molecule is stored in a **separate `.xyz` file** for ease of access and automation.
+- Each documented structure is stored in a **separate `.xyz` file**. A molecule can have multiple structures (GS, ES, isomer or conformer); consult the [geometry registry](../registry.json) and [guide](../README.md) for canonical IDs and original charged benchmark coordinates.
 - File names are organized systematically to facilitate **direct integration into quantum chemistry software**.
 
 ## ⚡ Important Information

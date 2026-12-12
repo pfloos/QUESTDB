@@ -31,11 +31,14 @@ the four basis sets, is unique, and checks the source FCI vector against the
 published article. Source array roots and electronic symmetry-root numbers
 are separate fields; they are not interchangeable.
 
-These descriptions are included in the website and the version-2 molecular
-JSON exports. Dominant configurations are annotations, rather than exact
+These descriptions are included in the website and the state-centric v3 molecular
+JSON files and exports. Dominant configurations are annotations, rather than exact
 wavefunctions. Printed source inconsistencies and eight source/repository
 reference differences are recorded explicitly. Existing numerical data and
-uncertainties have not been replaced by paper values.
+uncertainties have not been replaced by paper values. The [12 December 2026
+release decision](../../data/audits/valence-state-metadata-2026-12-09.md)
+retains the repository values (including the repository-only H₂S satellite)
+and preserves explicit flags for the six unresolved charged-state label issues.
 
 The metadata importer takes the arXiv v2 HTML (machine-readable formula labels)
 and the published article HTML (independent FCI vector check):
